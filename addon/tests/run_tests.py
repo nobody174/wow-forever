@@ -8549,6 +8549,7 @@ def main():
     test_training_shipped()
     test_talent_game_art()
     test_hunter_aspect()
+    test_shaman_maelstrom()
     test_combat_banner_pet()
     test_class_timers()
     test_timers_in_combat()
@@ -9450,6 +9451,28 @@ def test_hunter_aspect():
     check(lua.eval("R2F.Aspect.Problem()") is None, "aspect: unreadable auras -> say nothing")
     lua2, _ = reminder_runtime("MAGE")
     check(lua2.eval("R2FAspectFrame == nil"), "aspect: no frame for other classes")
+
+
+def test_shaman_maelstrom():
+    """Maelstrom Weapon warning (Shamans only): shows at 5 stacks, quiet below or when unreadable."""
+    lua, T = reminder_runtime("SHAMAN")
+    lua.execute("""TEST.stacks = 4
+      C_UnitAuras = { GetUnitAuras = function() return { { name = 'Maelstrom Weapon', applications = TEST.stacks } } end }""")
+    shown = "(function() R2F.Maelstrom.Update() return R2FMaelstromFrame:IsShown() end)()"
+    lua.execute("TEST.sounds = 0 SOUNDKIT = { RAID_WARNING = 8959 } PlaySound = function() TEST.sounds = TEST.sounds + 1 end")
+    check(not lua.eval(shown), "maelstrom: 4 stacks -> quiet")
+    lua.execute("TEST.stacks = 5")
+    check(lua.eval(shown), "maelstrom: 5 stacks -> warning")
+    lua.eval(shown)
+    check(lua.eval("TEST.sounds") == 1, "maelstrom: the sound plays once, not on every aura change")
+    lua.execute("TEST.stacks = nil")
+    check(not lua.eval(shown), "maelstrom: unreadable stacks -> quiet")
+    lua.execute("C_UnitAuras.GetUnitAuras = function() return {} end")
+    check(lua.eval("R2F.Maelstrom.Stacks()") == 0 and not lua.eval(shown), "maelstrom: no buff -> quiet")
+    lua.execute("R2F.Maelstrom.SetLock(false)")
+    check(lua.eval(shown), "maelstrom: unlocked -> shown so it can be moved")
+    lua2, _ = reminder_runtime("MAGE")
+    check(lua2.eval("R2FMaelstromFrame == nil"), "maelstrom: no frame for other classes")
 
 
 def test_combat_banner_pet():

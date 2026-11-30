@@ -1,0 +1,149 @@
+-- Maelstrom.lua: Shaman warning when Maelstrom Weapon reaches 5 stacks.
+--
+-- A framed icon with big text under it, shown only while your Maelstrom Weapon buff is at Maelstrom.STACKS. Hidden
+-- otherwise, unless the icon is unlocked so it can be moved. Shamans only; the frame is never made for other classes.
+--
+-- Read-only: your own aura list, no protected calls. The aura is matched by its English name. If the game hides it
+-- (secret values) nothing is shown rather than guessed.
+-- Settings live in R2FDB.maelstrom: shown, lock, sound, scale, x, y. Changed from the Tweaks tab or /r2f maelstrom [lock].
+
+local _, R2F = ...
+local L = R2F.L
+
+local Maelstrom = {}
+R2F.Maelstrom = Maelstrom
+
+local AURA = "Maelstrom Weapon"
+local ICON = "Interface\\Icons\\Spell_Shaman_MaelstromWeapon"
+Maelstrom.STACKS = 5
+
+Maelstrom.MIN_SCALE, Maelstrom.MAX_SCALE = R2F.Reminders.MIN_SCALE, R2F.Reminders.MAX_SCALE
+
+local frame
+local wasReady = false     -- the sound plays once, when the stacks arrive
+local isSecret = R2F.Util.isSecret
+
+local function db()
+  return R2F.Library.db.maelstrom
+end
+Maelstrom.Db = db
+
+function Maelstrom.Applies()
+  return R2F.playerClass == "SHAMAN"
+end
+
+-- The stacks on you: 0 when the buff is not there, nil when the game will not say. A hidden aura elsewhere in the list
+-- is skipped, so ours is still found when it is readable.
+function Maelstrom.Stacks()
+  local ns = _G.C_UnitAuras
+  if not (ns and ns.GetUnitAuras) then return nil end
+  local ok, list = pcall(ns.GetUnitAuras, "player", "HELPFUL")
+  if not ok or type(list) ~= "table" then return nil end
+  local hidden = false
+  for _, aura in ipairs(list) do
+    if type(aura) ~= "table" or isSecret(aura.name) then
+      hidden = true
+    elseif aura.name == AURA then
+      local n = aura.applications
+      if isSecret(n) or type(n) ~= "number" then return nil end
+      return n
+    end
+  end
+  if hidden then return nil end
+  return 0
+end
+
+local function playWarning()
+  if PlaySound and _G.SOUNDKIT and _G.SOUNDKIT.RAID_WARNING then pcall(PlaySound, _G.SOUNDKIT.RAID_WARNING) end
+end
+
+function Maelstrom.Update()
+  if not frame then return end
+  local d = db()
+  local stacks = Maelstrom.Stacks()
+  local ready = stacks ~= nil and stacks >= Maelstrom.STACKS
+  if ready and not wasReady and d.shown and d.sound then playWarning() end
+  -- Unreadable (nil) is not "gone": no second sound when the game shows the buff again.
+  if stacks ~= nil then wasReady = ready end
+  local show = d.shown and (ready or not d.lock)
+  frame:SetShown(show)
+  if not show then return end
+  frame.border:SetColorTexture(ready and 0.1 or 0.4, ready and 0.6 or 0.4, ready and 1 or 0.4, 1)
+  frame.icon:SetTexture(ICON)
+  frame.count:SetText(ready and L.MAELSTROM_READY:format(stacks) or "-")
+  if ready then frame.count:SetTextColor(0.3, 0.8, 1) else frame.count:SetTextColor(1, 1, 1) end
+  frame:EnableMouse(not d.lock)
+end
+
+-- /r2f debug maelstrom: what can be read right now (run it in a fight).
+function Maelstrom.Debug()
+  local stacks = Maelstrom.Stacks()
+  R2F.Print(L.MAELSTROM_DEBUG:format(tostring(InCombatLockdown and InCombatLockdown() or false),
+    stacks and tostring(stacks) or L.MAELSTROM_UNREADABLE))
+end
+
+-- PLAYER_LOGIN (Core.lua).
+function Maelstrom.Init()
+  if not Maelstrom.Applies() or frame then return end
+  frame = R2F.Reminders.NewIcon("R2FMaelstromFrame", db, "REM_DRAG_TIP")
+  frame:SetFrameStrata("HIGH")
+  frame.count:ClearAllPoints()
+  frame.count:SetPoint("TOP", frame, "BOTTOM", 0, -4)
+  frame.count:SetFontObject("GameFontNormalHuge")
+  frame.count:SetJustifyH("CENTER")
+  frame:Place()
+  local ev = CreateFrame("Frame")
+  ev:SetScript("OnEvent", function() Maelstrom.Update() end)
+  for _, e in ipairs({ "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_ENTERING_WORLD", "PLAYER_DEAD" }) do
+    pcall(ev.RegisterEvent, ev, e)
+  end
+  if not pcall(ev.RegisterUnitEvent, ev, "UNIT_AURA", "player") then pcall(ev.RegisterEvent, ev, "UNIT_AURA") end
+  Maelstrom.Update()
+end
+
+function Maelstrom.Apply()
+  if not frame then return end
+  frame:Place()
+  Maelstrom.Update()
+  R2F.Reminders.RefreshUI()
+end
+
+function Maelstrom.SetShown(on)
+  db().shown = on and true or false
+  Maelstrom.Apply()
+end
+
+function Maelstrom.SetLock(on)
+  db().lock = on and true or false
+  Maelstrom.Apply()
+end
+
+function Maelstrom.SetScale(v)
+  db().scale = R2F.Reminders.ClampScale(v)
+  Maelstrom.Apply()
+end
+
+function Maelstrom.SetSound(on)
+  db().sound = on and true or false
+  Maelstrom.Apply()
+end
+
+-- /r2f maelstrom, /r2f maelstrom lock
+function Maelstrom.ToggleShown()
+  if not Maelstrom.Applies() then R2F.Print(L.MAELSTROM_ONLY) return end
+  Maelstrom.SetShown(not db().shown)
+  R2F.Print(db().shown and L.MAELSTROM_ON or L.MAELSTROM_OFF)
+end
+
+function Maelstrom.ToggleLock()
+  if not Maelstrom.Applies() then R2F.Print(L.MAELSTROM_ONLY) return end
+  Maelstrom.SetLock(not db().lock)
+  R2F.Print(db().lock and L.MAELSTROM_LOCKED or L.MAELSTROM_UNLOCKED)
+end
+
+R2F.Reminders.Register({
+  key = "maelstrom", class = "SHAMAN", module = Maelstrom,
+  title = "REM_MAELSTROM_TITLE", show = "MAELSTROM_SHOW", lock = "MAELSTROM_LOCK", size = "MAELSTROM_SIZE",
+  checks = { { label = "MAELSTROM_SOUND", get = function() return db().sound end,
+               set = function(on) Maelstrom.SetSound(on) end } },
+})

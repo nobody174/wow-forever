@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-11-30 (addon, unreleased: Maelstrom Weapon warning)
+- Shaman: an on-screen warning and raid warning sound (can be unticked) at 5 stacks of Maelstrom Weapon (`Maelstrom.lua`, Tweaks > Class icons, on by default, `/r2f maelstrom`, `/r2f maelstrom lock`, `/r2f debug maelstrom`). Not yet tried in game: it is unconfirmed whether this client lets addons read buffs in combat (TESTING 5.104).
+
 ## 2026-11-22 (level 30 builds from RankedBoost: two applied)
 - Restoration Druid and Beast Mastery Hunter level 30 talent codes now follow RankedBoost (owner's choice); Arcane Mage, Fire Mage and Assassination Rogue left as they were. `builds_from_rankedboost.py` skips level 60 (Wowhead owns it) and takes `--only`. `TalentData.lua` regenerated. The rotation text of those two builds was not rewritten. `/wm` ground markers confirmed working by the owner (`/wm 8` = skull).
 

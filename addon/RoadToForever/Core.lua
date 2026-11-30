@@ -35,6 +35,7 @@ handlers.PLAYER_LOGIN = function()
   R2F.Repair.Init()
   R2F.Pet.Init()
   R2F.Aspect.Init()
+  R2F.Maelstrom.Init()
   R2F.Timers.Init()
   R2F.Recorder.Init()
   R2F.Rested.Init()
@@ -206,6 +207,8 @@ local COMMANDS = {
   ["pet lock"] = function() R2F.Pet.ToggleLock() end,
   aspect = function() R2F.Aspect.ToggleShown() end,
   ["aspect lock"] = function() R2F.Aspect.ToggleLock() end,
+  maelstrom = function() R2F.Maelstrom.ToggleShown() end,
+  ["maelstrom lock"] = function() R2F.Maelstrom.ToggleLock() end,
   rested = function() R2F.Rested.ToggleShown() end,
   update = function() R2F.Version.Report() end,
   minimap = function() R2F.Minimap.ToggleHidden() end,
@@ -239,6 +242,7 @@ local DEBUG = {
   traits = function() R2F.Talents.DebugTraits() end,
   talentdump = function() R2F.Diag.TalentDump() end,
   timers = function() R2F.Timers.Debug() end,
+  maelstrom = function() R2F.Maelstrom.Debug() end,
   recorder = function() R2F.Recorder.Debug() end,
   bars = function() R2F.ActionBars.Debug() end,
   corpse = function() R2F.Nav.DebugCorpse() end,

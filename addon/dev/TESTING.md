@@ -11,5 +11,7 @@ The looks (Home > Theme > "Open the gallery") were checked by the owner on 2026-
 
 - **5.103 Gear tab on each look (unreleased, pilot of the theme redesign, 2026-11-22):** open Gear (Mr.BiZ) and go through the looks in the gallery (Home > Theme). Frost & Void, Obsidian Night, Gnomish Workshop and Azeroth Reforged now draw a card behind the paper doll + filters and another behind the slot list on the right; Classic, Ember & Iron and Scribe's Tome stay as they were. Check for each look: do the cards sit behind the doll and the list (nothing sticks out of the window, no slot or text half outside a card), is the text readable on them, and do the Wishlist / Next upgrades / Set views still look fine. Send a screenshot of any look that is off, with its name.
 
+- **5.104 Maelstrom Weapon warning (unreleased):** on a Shaman with the talent, fight until the buff has 5 stacks: an icon with "MAELSTROM x5!" should appear above the middle of the screen, with one raid warning sound, and vanish when you cast Lightning Bolt. If nothing appears, type `/r2f debug maelstrom` while still in the fight with stacks up and send the line. Tweaks > Class icons (or `/r2f maelstrom lock`) unlocks it for moving.
+
 ## Cannot be tested yet (needs higher level / talents / release)
 4.13 group picks (needs an owner publish) · 13.9 Druid Starsurge / Sunfire / Starfall / Lacerate macros · 13.11 Dire Bear Form at 40 · 14.1 Hunter Strider Kick · 14.2 Paladin Twist of Light seal swap · 14.4 Shaman Elemental Mastery

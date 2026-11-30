@@ -39,6 +39,7 @@ Ammo.lua
 Repair.lua
 Pet.lua
 Aspect.lua
+Maelstrom.lua
 Timers.lua
 Recorder.lua
 Rested.lua

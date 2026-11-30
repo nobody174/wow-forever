@@ -200,6 +200,15 @@ function Library.Init()
   if type(ap.scale) ~= "number" or ap.scale < 0.5 or ap.scale > 3 then ap.scale = 1 end
   if type(ap.x) ~= "number" then ap.x = 238 end
   if type(ap.y) ~= "number" then ap.y = 472 end
+  -- Maelstrom Weapon warning (Maelstrom.lua).
+  if type(db.maelstrom) ~= "table" then db.maelstrom = {} end
+  local mw = db.maelstrom
+  if type(mw.shown) ~= "boolean" then mw.shown = true end
+  if type(mw.lock) ~= "boolean" then mw.lock = true end
+  if type(mw.sound) ~= "boolean" then mw.sound = true end
+  if type(mw.scale) ~= "number" or mw.scale < 0.5 or mw.scale > 3 then mw.scale = 1.5 end
+  if type(mw.x) ~= "number" then mw.x = 0 end
+  if type(mw.y) ~= "number" then mw.y = 150 end
   if db.newerVersion ~= nil and type(db.newerVersion) ~= "string" then db.newerVersion = nil end   -- Version.lua
   -- Rested XP reminder (Rested.lua).
   if type(db.rested) ~= "table" then db.rested = {} end

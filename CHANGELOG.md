@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-02 (addon, unreleased: Shaman combat fixes)
+- Maelstrom Weapon warning now also reads the buff in combat: when `C_UnitAuras.GetUnitAuras` is refused it falls back to `UnitBuff` and `AuraUtil.FindAuraByName`, and re-checks every 0.25 s in case aura events are not delivered in combat. If the game hides the buff completely, it stays silent.
+- New Shaman weapon imbue reminder (`Imbue.lua`, Reminders tab, `/r2f imbue`, `/r2f imbue lock`): a red "No imbue" icon when the main hand has no imbue, in or out of combat. Uses `GetWeaponEnchantInfo`; any imbue counts (Windfury, Rockbiter, Frostbrand, Flametongue). Main hand only. Not yet tried in game.
+
 ## 2026-11-30 (addon, unreleased: Maelstrom Weapon warning)
 - Shaman: an on-screen warning and raid warning sound (can be unticked) at 5 stacks of Maelstrom Weapon (`Maelstrom.lua`, Tweaks > Class icons, on by default, `/r2f maelstrom`, `/r2f maelstrom lock`, `/r2f debug maelstrom`). Not yet tried in game: it is unconfirmed whether this client lets addons read buffs in combat (TESTING 5.104).
 

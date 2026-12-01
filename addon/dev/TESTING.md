@@ -13,5 +13,9 @@ The looks (Home > Theme > "Open the gallery") were checked by the owner on 2026-
 
 - **5.104 Maelstrom Weapon warning (unreleased):** on a Shaman with the talent, fight until the buff has 5 stacks: an icon with "MAELSTROM x5!" should appear above the middle of the screen, with one raid warning sound, and vanish when you cast Lightning Bolt. If nothing appears, type `/r2f debug maelstrom` while still in the fight with stacks up and send the line. Tweaks > Class icons (or `/r2f maelstrom lock`) unlocks it for moving.
 
+- **5.105 Maelstrom Weapon in combat (unreleased, 2026-12-02):** the warning only appeared out of combat. A new build tries more ways to read the buff. In a fight with Maelstrom Weapon up, does the icon show now? If not, type `/r2f debug maelstrom` while the stacks are up and send all five lines (one per way of reading the buff).
+
+- **5.106 Weapon imbue reminder (unreleased, 2026-12-02):** on a Shaman with a weapon equipped, remove the imbue (or wait for it to run out): a red "No imbue" icon should appear above the screen centre, in and out of combat; cast Windfury / Rockbiter / Frostbrand / Flametongue Weapon and it disappears. It stays quiet when mounted or dead. Reminders tab (or `/r2f imbue lock`) unlocks it for moving. Main hand only.
+
 ## Cannot be tested yet (needs higher level / talents / release)
 4.13 group picks (needs an owner publish) · 13.9 Druid Starsurge / Sunfire / Starfall / Lacerate macros · 13.11 Dire Bear Form at 40 · 14.1 Hunter Strider Kick · 14.2 Paladin Twist of Light seal swap · 14.4 Shaman Elemental Mastery

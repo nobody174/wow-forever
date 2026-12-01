@@ -78,11 +78,39 @@ local function stacksByName()
   return count
 end
 
-function Maelstrom.Stacks()
-  local n = stacksFromList()
-  if n == nil then n = stacksByIndex() end
-  if n == nil then n = stacksByName() end
+-- By spell id: the one lookup the game most often leaves open in combat. The id comes from the spell book by name.
+local function stacksBySpellId()
+  local ns = _G.C_UnitAuras
+  local fn = ns and (ns.GetPlayerAuraBySpellID or ns.GetUnitAuraBySpellID)
+  if not fn then return nil end
+  local id
+  if _G.C_Spell and _G.C_Spell.GetSpellInfo then
+    local ok, info = pcall(_G.C_Spell.GetSpellInfo, AURA)
+    id = ok and type(info) == "table" and info.spellID or nil
+  elseif _G.GetSpellInfo then
+    local ok, _, _, _, _, _, _, spellId = pcall(_G.GetSpellInfo, AURA)
+    id = ok and spellId or nil
+  end
+  if not id then return nil end
+  local ok, aura
+  if ns.GetPlayerAuraBySpellID then ok, aura = pcall(ns.GetPlayerAuraBySpellID, id)
+  else ok, aura = pcall(ns.GetUnitAuraBySpellID, "player", id) end
+  if not ok then return nil end
+  if aura == nil then return nil end   -- not found is no proof here: stay quiet rather than guess
+  local n = type(aura) == "table" and aura.applications or nil
+  if isSecret(n) or type(n) ~= "number" then return nil end
   return n
+end
+
+local READERS = { { "list", stacksFromList }, { "index", stacksByIndex }, { "name", stacksByName },
+                  { "spell id", stacksBySpellId } }
+
+function Maelstrom.Stacks()
+  for _, r in ipairs(READERS) do
+    local n = r[2]()
+    if n ~= nil then return n end
+  end
+  return nil
 end
 
 local function playWarning()
@@ -107,11 +135,14 @@ function Maelstrom.Update()
   frame:EnableMouse(not d.lock)
 end
 
--- /r2f debug maelstrom: what can be read right now (run it in a fight).
+-- /r2f debug maelstrom: what each reader says right now (run it in a fight, with stacks up).
 function Maelstrom.Debug()
-  local stacks = Maelstrom.Stacks()
   R2F.Print(L.MAELSTROM_DEBUG:format(tostring(InCombatLockdown and InCombatLockdown() or false),
-    stacks and tostring(stacks) or L.MAELSTROM_UNREADABLE))
+    tostring(Maelstrom.Stacks() or L.MAELSTROM_UNREADABLE)))
+  for _, r in ipairs(READERS) do
+    local ok, n = pcall(r[2])
+    R2F.Print("  " .. r[1] .. ": " .. (ok and (n ~= nil and tostring(n) or L.MAELSTROM_UNREADABLE) or "error"))
+  end
 end
 
 -- PLAYER_LOGIN (Core.lua).

@@ -36,6 +36,7 @@ handlers.PLAYER_LOGIN = function()
   R2F.Pet.Init()
   R2F.Aspect.Init()
   R2F.Maelstrom.Init()
+  R2F.Imbue.Init()
   R2F.Timers.Init()
   R2F.Recorder.Init()
   R2F.Rested.Init()
@@ -209,6 +210,8 @@ local COMMANDS = {
   ["aspect lock"] = function() R2F.Aspect.ToggleLock() end,
   maelstrom = function() R2F.Maelstrom.ToggleShown() end,
   ["maelstrom lock"] = function() R2F.Maelstrom.ToggleLock() end,
+  imbue = function() R2F.Imbue.ToggleShown() end,
+  ["imbue lock"] = function() R2F.Imbue.ToggleLock() end,
   rested = function() R2F.Rested.ToggleShown() end,
   update = function() R2F.Version.Report() end,
   minimap = function() R2F.Minimap.ToggleHidden() end,

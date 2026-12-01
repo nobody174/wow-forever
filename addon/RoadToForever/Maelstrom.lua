@@ -34,7 +34,7 @@ end
 
 -- The stacks on you: 0 when the buff is not there, nil when the game will not say. A hidden aura elsewhere in the list
 -- is skipped, so ours is still found when it is readable.
-function Maelstrom.Stacks()
+local function stacksFromList()
   local ns = _G.C_UnitAuras
   if not (ns and ns.GetUnitAuras) then return nil end
   local ok, list = pcall(ns.GetUnitAuras, "player", "HELPFUL")
@@ -51,6 +51,38 @@ function Maelstrom.Stacks()
   end
   if hidden then return nil end
   return 0
+end
+
+-- The older readers (UnitBuff, then the name lookup) often still answer in combat when the list call is refused.
+local function stacksByIndex()
+  if type(_G.UnitBuff) ~= "function" then return nil end
+  for i = 1, 40 do
+    local ok, name, _, count = pcall(_G.UnitBuff, "player", i)
+    if not ok then return nil end
+    if name == nil then return 0 end
+    if isSecret(name) then return nil end
+    if name == AURA then
+      if isSecret(count) or type(count) ~= "number" then return nil end
+      return count
+    end
+  end
+  return 0
+end
+
+local function stacksByName()
+  local au = _G.AuraUtil
+  if not (au and au.FindAuraByName) then return nil end
+  local ok, name, _, count = pcall(au.FindAuraByName, AURA, "player", "HELPFUL")
+  if not ok or name == nil then return nil end   -- not found is no proof here: stay quiet rather than guess
+  if isSecret(count) or type(count) ~= "number" then return nil end
+  return count
+end
+
+function Maelstrom.Stacks()
+  local n = stacksFromList()
+  if n == nil then n = stacksByIndex() end
+  if n == nil then n = stacksByName() end
+  return n
 end
 
 local function playWarning()
@@ -94,6 +126,8 @@ function Maelstrom.Init()
   frame:Place()
   local ev = CreateFrame("Frame")
   ev:SetScript("OnEvent", function() Maelstrom.Update() end)
+  -- Backstop: some clients send no aura events to addons in combat, so look again a few times a second.
+  if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(0.25, function() Maelstrom.Update() end) end
   for _, e in ipairs({ "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_ENTERING_WORLD", "PLAYER_DEAD" }) do
     pcall(ev.RegisterEvent, ev, e)
   end

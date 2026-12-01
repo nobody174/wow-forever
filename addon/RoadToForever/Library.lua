@@ -209,6 +209,14 @@ function Library.Init()
   if type(mw.scale) ~= "number" or mw.scale < 0.5 or mw.scale > 3 then mw.scale = 1.5 end
   if type(mw.x) ~= "number" then mw.x = 0 end
   if type(mw.y) ~= "number" then mw.y = 150 end
+  -- Imbue reminder (Imbue.lua).
+  if type(db.imbue) ~= "table" then db.imbue = {} end
+  local ib = db.imbue
+  if type(ib.shown) ~= "boolean" then ib.shown = true end
+  if type(ib.lock) ~= "boolean" then ib.lock = true end
+  if type(ib.scale) ~= "number" or ib.scale < 0.5 or ib.scale > 3 then ib.scale = 1 end
+  if type(ib.x) ~= "number" then ib.x = 0 end
+  if type(ib.y) ~= "number" then ib.y = 230 end
   if db.newerVersion ~= nil and type(db.newerVersion) ~= "string" then db.newerVersion = nil end   -- Version.lua
   -- Rested XP reminder (Rested.lua).
   if type(db.rested) ~= "table" then db.rested = {} end

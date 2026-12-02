@@ -1,6 +1,6 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.89.1 (2026-12-02)
 
 - **Shaman:** new Clearcasting (Elemental Focus) warning, in and out of combat, with the raid warning sound (`Clearcasting.lua`, Reminders tab, `/r2f clearcasting`, `/r2f clearcasting lock`, `/r2f debug clearcasting`). Untested: written before the talent was available.
 

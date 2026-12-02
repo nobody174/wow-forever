@@ -3,6 +3,12 @@
   "news": [
     {
       "date": "2026-12-02",
+      "title": "Addon 0.89.1",
+      "text": "New release: a Shaman warning when Clearcasting (Elemental Focus) procs, in and out of combat. Not tested in game yet.",
+      "link": "addons.html"
+    },
+    {
+      "date": "2026-12-02",
       "title": "Addon 0.89.0",
       "text": "New release: the Shaman Maelstrom Weapon warning now also shows in combat, and a new reminder tells you when your weapon has no Windfury, Rockbiter, Frostbrand or Flametongue.",
       "link": "addons.html"

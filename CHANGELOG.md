@@ -5,7 +5,7 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
-## 2026-12-02 (addon, unreleased: Clearcasting warning)
+## 2026-12-02 (addon 0.89.1 released, tag r2f-v0.89.1: Clearcasting warning)
 - Shaman Clearcasting (Elemental Focus) warning (`Clearcasting.lua`): aura readers out of combat, and in combat a stand-in, since buffs are hidden there: Lightning Bolt's mana cost below 80% of the cost remembered while the buff was known absent. Untested (the owner does not have the talent yet); `/r2f debug clearcasting` lists each reader.
 
 ## 2026-12-02 (addon 0.89.0 released, tag r2f-v0.89.0)

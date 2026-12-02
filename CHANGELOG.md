@@ -5,8 +5,8 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
-## 2026-12-02 (addon, unreleased: Shaman combat fixes)
-- Maelstrom Weapon warning now also reads the buff in combat: when `C_UnitAuras.GetUnitAuras` is refused it falls back to `UnitBuff` and `AuraUtil.FindAuraByName`, and re-checks every 0.25 s in case aura events are not delivered in combat. If the game hides the buff completely, it stays silent.
+## 2026-12-02 (addon 0.89.0 released, tag r2f-v0.89.0)
+- Maelstrom Weapon warning works in combat (owner confirmed). Finding: in combat every aura reader (`GetUnitAuras`, `UnitBuff`, `AuraUtil.FindAuraByName`, by spell id) is hidden, but spell data is not: at 5 stacks Lightning Bolt is instant, so `Maelstrom.lua` reads its cast time (`/r2f debug maelstrom` lists each reader). Nature's Swiftness looks the same.
 - New Shaman weapon imbue reminder (`Imbue.lua`, Reminders tab, `/r2f imbue`, `/r2f imbue lock`): a red "No imbue" icon when the main hand has no imbue, in or out of combat. Uses `GetWeaponEnchantInfo`; any imbue counts (Windfury, Rockbiter, Frostbrand, Flametongue). Main hand only. Not yet tried in game.
 
 ## 2026-11-30 (addon, unreleased: Maelstrom Weapon warning)

@@ -1,10 +1,10 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.89.0 (2026-12-02)
 
 - **Theme redesign, pilot on the Gear tab:** Frost & Void, Obsidian Night, Gnomish Workshop and Azeroth Reforged draw their card art behind the paper doll and the slot list (`Deco.TabPanel`); the other looks are unchanged. If it works, the same helper goes onto Talents, Macros and Tweaks.
 
-- **Shaman:** the Maelstrom Weapon warning now also works in combat (older buff readers as a fallback, plus a quick re-check).
+- **Shaman:** the Maelstrom Weapon warning now also works in combat: the game hides buffs there, so at 5 stacks it is detected from Lightning Bolt turning instant (Nature's Swiftness looks the same).
 - **Shaman:** new weapon imbue reminder: a "No imbue" icon when your main hand has no Windfury, Rockbiter, Frostbrand or Flametongue (`/r2f imbue`, `/r2f imbue lock`, Reminders tab).
 
 ## 0.88.1 (2026-11-22)

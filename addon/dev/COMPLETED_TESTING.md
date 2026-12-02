@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-02 (owner, in chat)
+- 5.105 Maelstrom Weapon warning in combat: works (via Lightning Bolt cast time). 5.104 stays confirmed with it.
+
 ## 2026-11-22 (owner, in chat)
 - `/wm` ground markers: `/wm 8` (skull) and other numbers work in a group.
 

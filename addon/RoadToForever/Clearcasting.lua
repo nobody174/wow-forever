@@ -8,7 +8,7 @@
 -- mana cost of Lightning Bolt. Out of combat, while the buff is not there, the cost is remembered; in combat a cost clearly
 -- below that means Clearcasting is up. UNTESTED on a real client (written before the talent was available):
 -- /r2f debug clearcasting lists what each reader says, run it in a fight with the proc up.
--- Settings live in R2FDB.clearcasting: shown, lock, sound, scale, x, y. Changed from the Reminders tab or /r2f clearcasting [lock].
+-- Settings live in R2FDB.clearcasting: shown, lock, sound, scale, x, y. Set from the Reminders tab or /r2f clearcasting [lock].
 
 local _, R2F = ...
 local L = R2F.L

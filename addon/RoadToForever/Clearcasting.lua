@@ -5,7 +5,7 @@
 -- Shamans only; the frame is never made for other classes.
 --
 -- Read-only. The game hides your buffs in combat (see Maelstrom.lua), so besides the aura readers there is a stand-in: the
--- mana cost of Lightning Bolt. Out of combat, while the buff is not there, the cost is remembered; in combat a cost clearly
+-- mana cost of Earth Shock. Out of combat, while the buff is not there, the cost is remembered; in combat a cost clearly
 -- below that means Clearcasting is up. UNTESTED on a real client (written before the talent was available):
 -- /r2f debug clearcasting lists what each reader says, run it in a fight with the proc up.
 -- Settings live in R2FDB.clearcasting: shown, lock, sound, scale, x, y. Set from the Reminders tab or /r2f clearcasting [lock].
@@ -18,14 +18,16 @@ R2F.Clearcasting = Clearcasting
 
 local AURA = "Clearcasting"
 local ICON = "Interface\\Icons\\Spell_Shadow_ManaBurn"
-local COST_SPELL = "Lightning Bolt"
+-- Not Lightning Bolt: Maelstrom Weapon cuts its cost by 20% per stack (seen in game), which looked like Clearcasting.
+-- The shocks are not touched by Maelstrom Weapon.
+local COST_SPELLS = { "Earth Shock", "Flame Shock", "Frost Shock" }
 local COST_RATIO = 0.8        -- a cost under this share of the remembered one counts as Clearcasting
 
 Clearcasting.MIN_SCALE, Clearcasting.MAX_SCALE = R2F.Reminders.MIN_SCALE, R2F.Reminders.MAX_SCALE
 
 local frame
 local wasUp = false           -- the sound plays once, when the proc arrives
-local baseCost                -- Lightning Bolt's normal mana cost, learned while the buff is known to be absent
+local baseCost = {}           -- each shock's normal mana cost, learned while the buff is known to be absent
 local isSecret = R2F.Util.isSecret
 
 local function db()
@@ -75,11 +77,11 @@ local function byName()
   return nil   -- not found is no proof when the game may be hiding things
 end
 
--- Lightning Bolt's mana cost now, or nil.
-local function currentCost()
+-- The mana cost of a spell now, or nil.
+local function costOf(spell)
   local fn = (_G.C_Spell and _G.C_Spell.GetSpellPowerCost) or _G.GetSpellPowerCost
   if not fn then return nil end
-  local ok, costs = pcall(fn, COST_SPELL)
+  local ok, costs = pcall(fn, spell)
   if not ok or type(costs) ~= "table" then return nil end
   for _, c in ipairs(costs) do
     if type(c) == "table" and (c.type == 0 or c.type == nil) then
@@ -90,10 +92,20 @@ local function currentCost()
   return nil
 end
 
+-- The first shock you know: its name and cost now (nil when none can be read).
+local function currentCost()
+  for _, spell in ipairs(COST_SPELLS) do
+    local cost = costOf(spell)
+    if cost then return spell, cost end
+  end
+  return nil
+end
+
 local function byCost()
-  local cost = currentCost()
-  if not cost or not baseCost or baseCost <= 0 then return nil end
-  return cost < baseCost * COST_RATIO
+  local spell, cost = currentCost()
+  local base = spell and baseCost[spell]
+  if not base or base <= 0 then return nil end
+  return cost < base * COST_RATIO
 end
 
 local READERS = { { "list", byList }, { "index", byIndex }, { "name", byName }, { "mana cost", byCost } }
@@ -103,8 +115,8 @@ function Clearcasting.Up()
   local aura = byList()
   -- The aura list says "not up" for certain: that is the moment to learn the normal cost.
   if aura == false then
-    local cost = currentCost()
-    if cost and cost > 0 then baseCost = cost end
+    local spell, cost = currentCost()
+    if spell and cost > 0 then baseCost[spell] = cost end
     return false
   end
   if aura ~= nil then return aura end
@@ -146,8 +158,9 @@ function Clearcasting.Debug()
     local ok, v = pcall(r[2])
     R2F.Print("  " .. r[1] .. ": " .. (ok and show(v) or "error"))
   end
-  R2F.Print(("  Lightning Bolt cost now = %s, normal cost remembered = %s"):format(
-    tostring(currentCost()), tostring(baseCost)))
+  local spell, cost = currentCost()
+  R2F.Print(("  %s cost now = %s, normal cost remembered = %s"):format(
+    tostring(spell), tostring(cost), tostring(spell and baseCost[spell])))
 end
 
 -- PLAYER_LOGIN (Core.lua).
@@ -169,7 +182,7 @@ function Clearcasting.Init()
   if not pcall(ev.RegisterUnitEvent, ev, "UNIT_AURA", "player") then pcall(ev.RegisterEvent, ev, "UNIT_AURA") end
   -- A new spell rank or level changes the normal cost: learn it again.
   ev:HookScript("OnEvent", function(_, event)
-    if event == "SPELLS_CHANGED" or event == "PLAYER_LEVEL_UP" then baseCost = nil end
+    if event == "SPELLS_CHANGED" or event == "PLAYER_LEVEL_UP" then baseCost = {} end
   end)
   -- Backstop: some clients send no aura events to addons in combat.
   if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(0.25, function() Clearcasting.Update() end) end

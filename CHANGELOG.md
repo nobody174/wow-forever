@@ -6,7 +6,7 @@ history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
 ## 2026-12-02 (addon 0.89.1 released, tag r2f-v0.89.1: Clearcasting warning)
-- Shaman Clearcasting (Elemental Focus) warning (`Clearcasting.lua`): aura readers out of combat, and in combat a stand-in, since buffs are hidden there: Lightning Bolt's mana cost below 80% of the cost remembered while the buff was known absent. Untested (the owner does not have the talent yet); `/r2f debug clearcasting` lists each reader.
+- Shaman Clearcasting (Elemental Focus) warning (`Clearcasting.lua`): aura readers out of combat, and in combat a stand-in, since buffs are hidden there: a shock's mana cost (Earth Shock; not Lightning Bolt, Maelstrom Weapon cuts that by 20% per stack) below 80% of the cost remembered while the buff was known absent. Untested (the owner does not have the talent yet); `/r2f debug clearcasting` lists each reader.
 
 ## 2026-12-02 (addon 0.89.0 released, tag r2f-v0.89.0)
 - Maelstrom Weapon warning works in combat (owner confirmed). Finding: in combat every aura reader (`GetUnitAuras`, `UnitBuff`, `AuraUtil.FindAuraByName`, by spell id) is hidden, but spell data is not: at 5 stacks Lightning Bolt is instant, so `Maelstrom.lua` reads its cast time (`/r2f debug maelstrom` lists each reader). Nature's Swiftness looks the same.

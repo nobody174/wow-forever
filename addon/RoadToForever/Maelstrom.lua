@@ -102,8 +102,38 @@ local function stacksBySpellId()
   return n
 end
 
+-- The game hides your buffs in combat, but not spell data: at 5 stacks Lightning Bolt (or Chain Lightning, Healing Wave)
+-- is instant. Gives STACKS when it is instant, 0 when it has a cast time, nil when it cannot be read. It cannot tell
+-- the stacks apart below 5, and Nature's Swiftness looks the same, which is fine for a "ready" warning.
+local CAST_SPELLS = { "Lightning Bolt", "Chain Lightning", "Healing Wave" }
+
+local function castTimeOf(name)
+  if _G.C_Spell and _G.C_Spell.GetSpellInfo then
+    local ok, info = pcall(_G.C_Spell.GetSpellInfo, name)
+    if ok and type(info) == "table" then return info.castTime end
+    return nil
+  end
+  if _G.GetSpellInfo then
+    local ok, _, _, _, castTime = pcall(_G.GetSpellInfo, name)
+    if ok then return castTime end
+  end
+  return nil
+end
+
+local function stacksByCastTime()
+  for _, name in ipairs(CAST_SPELLS) do
+    local ct = castTimeOf(name)
+    if type(ct) == "number" and not isSecret(ct) then
+      if ct <= 0 then return Maelstrom.STACKS end
+      return 0
+    end
+  end
+  return nil
+end
+
 local READERS = { { "list", stacksFromList }, { "index", stacksByIndex }, { "name", stacksByName },
-                  { "spell id", stacksBySpellId } }
+                  { "spell id", stacksBySpellId },
+                  { "cast time", stacksByCastTime } }
 
 function Maelstrom.Stacks()
   for _, r in ipairs(READERS) do

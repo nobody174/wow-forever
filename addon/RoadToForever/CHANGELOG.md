@@ -1,5 +1,9 @@
 # Road to Forever changelog
 
+## Unreleased
+
+- **Shaman:** new Clearcasting (Elemental Focus) warning, in and out of combat, with the raid warning sound (`Clearcasting.lua`, Reminders tab, `/r2f clearcasting`, `/r2f clearcasting lock`, `/r2f debug clearcasting`). Untested: written before the talent was available.
+
 ## 0.89.0 (2026-12-02)
 
 - **Theme redesign, pilot on the Gear tab:** Frost & Void, Obsidian Night, Gnomish Workshop and Azeroth Reforged draw their card art behind the paper doll and the slot list (`Deco.TabPanel`); the other looks are unchanged. If it works, the same helper goes onto Talents, Macros and Tweaks.

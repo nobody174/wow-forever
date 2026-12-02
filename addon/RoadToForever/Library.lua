@@ -209,6 +209,15 @@ function Library.Init()
   if type(mw.scale) ~= "number" or mw.scale < 0.5 or mw.scale > 3 then mw.scale = 1.5 end
   if type(mw.x) ~= "number" then mw.x = 0 end
   if type(mw.y) ~= "number" then mw.y = 150 end
+  -- Clearcasting warning (Clearcasting.lua).
+  if type(db.clearcasting) ~= "table" then db.clearcasting = {} end
+  local cc = db.clearcasting
+  if type(cc.shown) ~= "boolean" then cc.shown = true end
+  if type(cc.lock) ~= "boolean" then cc.lock = true end
+  if type(cc.sound) ~= "boolean" then cc.sound = true end
+  if type(cc.scale) ~= "number" or cc.scale < 0.5 or cc.scale > 3 then cc.scale = 1.2 end
+  if type(cc.x) ~= "number" then cc.x = 0 end
+  if type(cc.y) ~= "number" then cc.y = 70 end
   -- Imbue reminder (Imbue.lua).
   if type(db.imbue) ~= "table" then db.imbue = {} end
   local ib = db.imbue

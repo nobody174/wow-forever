@@ -41,6 +41,7 @@ Pet.lua
 Aspect.lua
 Maelstrom.lua
 Imbue.lua
+Clearcasting.lua
 Timers.lua
 Recorder.lua
 Rested.lua

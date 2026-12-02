@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-02 (addon, unreleased: Clearcasting warning)
+- Shaman Clearcasting (Elemental Focus) warning (`Clearcasting.lua`): aura readers out of combat, and in combat a stand-in, since buffs are hidden there: Lightning Bolt's mana cost below 80% of the cost remembered while the buff was known absent. Untested (the owner does not have the talent yet); `/r2f debug clearcasting` lists each reader.
+
 ## 2026-12-02 (addon 0.89.0 released, tag r2f-v0.89.0)
 - Maelstrom Weapon warning works in combat (owner confirmed). Finding: in combat every aura reader (`GetUnitAuras`, `UnitBuff`, `AuraUtil.FindAuraByName`, by spell id) is hidden, but spell data is not: at 5 stacks Lightning Bolt is instant, so `Maelstrom.lua` reads its cast time (`/r2f debug maelstrom` lists each reader). Nature's Swiftness looks the same.
 - New Shaman weapon imbue reminder (`Imbue.lua`, Reminders tab, `/r2f imbue`, `/r2f imbue lock`): a red "No imbue" icon when the main hand has no imbue, in or out of combat. Uses `GetWeaponEnchantInfo`; any imbue counts (Windfury, Rockbiter, Frostbrand, Flametongue). Main hand only. Not yet tried in game.

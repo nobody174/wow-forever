@@ -37,6 +37,7 @@ handlers.PLAYER_LOGIN = function()
   R2F.Aspect.Init()
   R2F.Maelstrom.Init()
   R2F.Imbue.Init()
+  R2F.Clearcasting.Init()
   R2F.Timers.Init()
   R2F.Recorder.Init()
   R2F.Rested.Init()
@@ -210,6 +211,8 @@ local COMMANDS = {
   ["aspect lock"] = function() R2F.Aspect.ToggleLock() end,
   maelstrom = function() R2F.Maelstrom.ToggleShown() end,
   ["maelstrom lock"] = function() R2F.Maelstrom.ToggleLock() end,
+  clearcasting = function() R2F.Clearcasting.ToggleShown() end,
+  ["clearcasting lock"] = function() R2F.Clearcasting.ToggleLock() end,
   imbue = function() R2F.Imbue.ToggleShown() end,
   ["imbue lock"] = function() R2F.Imbue.ToggleLock() end,
   rested = function() R2F.Rested.ToggleShown() end,
@@ -246,6 +249,7 @@ local DEBUG = {
   talentdump = function() R2F.Diag.TalentDump() end,
   timers = function() R2F.Timers.Debug() end,
   maelstrom = function() R2F.Maelstrom.Debug() end,
+  clearcasting = function() R2F.Clearcasting.Debug() end,
   recorder = function() R2F.Recorder.Debug() end,
   bars = function() R2F.ActionBars.Debug() end,
   corpse = function() R2F.Nav.DebugCorpse() end,

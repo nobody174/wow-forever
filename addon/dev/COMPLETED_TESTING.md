@@ -5,6 +5,7 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 `section.item` numbers of TESTING.md at the time.
 
 ## 2026-12-02 (owner, in chat)
+- 5.106 Weapon imbue reminder (Shaman): working.
 - 5.105 Maelstrom Weapon warning in combat: works (via Lightning Bolt cast time). 5.104 stays confirmed with it.
 
 ## 2026-11-22 (owner, in chat)

@@ -58,7 +58,7 @@ def fetch():
 
 def builds():
     """Recommended builds from builds.html: (class id, level, role, title, code)."""
-    html = (ROOT / "builds.html").read_text(encoding="utf-8")
+    html = "".join((ROOT / f).read_text(encoding="utf-8") for f in ("addon/tools/level30_builds.js", "builds.html"))
     out = []
     for m in re.finditer(r'spec: "(.*?)", title: "(.*?)", code: "(.*?)"', html):
         spec, title, code = m.groups()

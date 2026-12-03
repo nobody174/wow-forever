@@ -217,13 +217,47 @@ function Calc.FromCode(classId, code)
   return calc, ok
 end
 
--- The level a build needs (Talents.LevelFor: talent points start at level 10, the Talented perk 5 earlier).
--- The points of a build in the order to take them (owner rule, 2026-10-15): get as deep into the tree as the build
--- goes as early as you can (the next row opens after 5 points in the rows above it), then fill in the rest. Walking
+-- ---- The order points are taken in -----------------------------------------------------------
+-- Wowhead's own order for the builds its guides give one for (TalentData.orders), else the rule below.
+local LETTERS = "abcdefghjkmnpqrstvwzxyilou468-~!"   -- Wowhead's alphabet: position = talent number (from 0)
+
+-- Wowhead's order for a build code -> { {tree, talent}, ... } or nil.
+function Calc.GuideOrder(code)
+  local text = R2F.TalentData and R2F.TalentData.orders and R2F.TalentData.orders[code]
+  if not text then return nil end
+  local out = {}
+  for tree, letter in text:gmatch("(%d)(.)") do
+    local at = LETTERS:find(letter, 1, true)
+    if not at then return nil end
+    out[#out + 1] = { tonumber(tree) + 1, at }
+  end
+  return out
+end
+
+-- The guide's order, only when replaying it is legal at every step and ends in exactly this build.
+local function guideOrderFor(calc)
+  local order = Calc.GuideOrder(Calc.Code(calc))
+  if not order or #order ~= Calc.Total(calc) then return nil end
+  local walk = Calc.New(calc.class)
+  for _, p in ipairs(order) do
+    local t, k = p[1], p[2]
+    if not (walk.ranks[t] and walk.ranks[t][k]) or walk.ranks[t][k] >= calc.ranks[t][k]
+        or Calc.AddBlock(walk, t, k) ~= nil then
+      return nil
+    end
+    walk.ranks[t][k] = walk.ranks[t][k] + 1
+  end
+  return order
+end
+
+-- The points of a build in the order to take them. Without a guide order (owner rule, 2026-10-15): get as deep into
+-- the tree as the build goes as early as you can (the next row opens after 5 points in the rows above it), then fill in the rest. Walking
 -- the build point by point: of the talents you may take right now, take the deepest one; at the same depth the
 -- tree with more points in the build (your main tree, so a dip into another tree comes last), then the left-most.
 -- Always legal (it only ever takes a point the game would allow). -> { {tree, talent}, ... }
 function Calc.Order(calc)
+  local guide = guideOrderFor(calc)
+  if guide then return guide end
   local trees = Calc.Trees(calc.class) or {}
   local walk = Calc.New(calc.class)
   local weight, total = {}, 0

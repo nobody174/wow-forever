@@ -102,6 +102,19 @@ def group_picks():
     return out
 
 
+def orders():
+    """Wowhead's point order for the builds that have one (talent-orders.js, tools/class_guides/orders.py):
+    [(code, pairs of tree digit + talent letter, one pair per point)]. Keyed by code alone, which no two classes share."""
+    all_ = js_value((ROOT / "talent-orders.js").read_text(encoding="utf-8"), "window.TALENT_ORDERS = ")
+    out = {}
+    for cls, _, _, _, code in builds():
+        entry = all_.get(cls, {}).get(code)
+        if entry:
+            assert out.get(code, entry[1]) == entry[1], "two classes share the code " + code
+            out[code] = entry[1]
+    return sorted(out.items())
+
+
 def trees_lua(raw, trees):
     """Lua lines for one class's trees: `trees` = [(tree id, name)], `raw` = Wowhead's {tree id: {talent id: talent}}.
     Also used by the tests to feed the addon a small fixture in the same format."""
@@ -146,6 +159,11 @@ def build_text(raw):
     for cls, lvl, role, name, code in builds():
         lines.append("    {%s,%d,%s,%s,%s}," % (lua_str(cls), lvl, lua_str(role), lua_str(name), lua_str(code)))
     lines.append("  },")
+    lines.append("  -- Wowhead's point order per build code (talent-orders.js): tree digit + talent letter, one pair per point.")
+    lines.append("  orders = {")
+    for code, order in orders():
+        lines.append("    [%s]=%s," % (lua_str(code), lua_str(order)))
+    lines.append("  },")
     lines.append("  -- Group picks: { class, name, by, code } (group-builds.json, the owner's picks from the site).")
     lines.append("  groupBuilds = {")
     for cls, name, by, code in group_picks():
@@ -163,6 +181,9 @@ def main():
         got = ["%s,%s,%s,%s,%s" % g for g in got]
         if want != got:
             print("TalentData.lua is out of date with builds.html: run python addon/tools/gen_talent_data.py")
+            return 1
+        if orders() != sorted(re.findall(r'\["([0-9-]+)"\]="(.*?)",', have)):
+            print("TalentData.lua is out of date with talent-orders.js: run python addon/tools/gen_talent_data.py")
             return 1
         wantg = ["%s,%s,%s,%s" % g for g in group_picks()]
         gotg = ["%s,%s,%s,%s" % g for g in re.findall(r'\{"(\w+)","(.*?)","(.*?)","(.*?)"\},', have.split("groupBuilds = {")[-1])]

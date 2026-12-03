@@ -7426,6 +7426,41 @@ def test_talent_calc():
         elif lua.eval("(function() local c = TC.FromCode(%r, %r) return TC.Code(c) end)()" % (cls, code)) != code:
             bad.append("%s %s: code does not round-trip" % (cls, name))
     check(not bad, "calc: every recommended build is valid and round-trips: %s" % bad)
+    # Wowhead's point order: every bundled one is followed, point for point, by the build order and by learning
+    # (from nothing, and from a half-learned character with only some points free).
+    lua.execute("""function GUIDECHECK(cls, code)
+      local calc = TC.FromCode(cls, code)
+      local guide, order = TC.GuideOrder(code), TC.Order(calc)
+      if #guide ~= TC.Total(calc) or #order ~= #guide then return "length" end
+      for i, p in ipairs(guide) do if order[i][1] ~= p[1] or order[i][2] ~= p[2] then return "build order " .. i end end
+      for _, have in ipairs({ 0, 7 }) do
+        local trees, codes = {}, {}
+        for t, tree in ipairs(TC.Trees(cls)) do
+          trees[t], codes[t] = {}, table.concat(calc.ranks[t])
+          for k, x in ipairs(tree.talents) do
+            trees[t][k] = { name = x.n, icon = x.i, tier = x.r + 1, column = x.c + 1, rank = 0, maxRank = x.m, index = k }
+          end
+        end
+        for i = 1, have do local e = trees[guide[i][1]][guide[i][2]] e.rank = e.rank + 1 end
+        local plan = R2F.Talents.Plan(trees, codes, 5)
+        local points = R2F.Talents.LearnPoints(plan)
+        if plan.learnNow ~= 5 or #points ~= 5 then return "count after " .. have end
+        for i, p in ipairs(points) do
+          if p.tab ~= guide[have + i][1] or p.index ~= guide[have + i][2] then return "learning " .. (have + i) end
+        end
+      end
+      return true
+    end""")
+    guided, wrong = 0, []
+    for i in range(1, builds + 1):
+        cls, code = lua.eval("TD.builds[%d][1]" % i), lua.eval("TD.builds[%d][5]" % i)
+        if lua.eval("TD.orders[%r] ~= nil" % code):
+            guided += 1
+            got = lua.eval("GUIDECHECK(%r, %r)" % (cls, code))
+            if got is not True:
+                wrong.append("%s %s: %s" % (cls, code, got))
+    check(guided >= 40, "calc: %d recommended builds carry Wowhead's order" % guided)
+    check(not wrong, "calc: Wowhead's order is legal and followed: %s" % wrong[:5])
     # Cap: filling greedily stops at exactly 51 and stays valid; then the reason is 'cap'.
     lua.execute("""G = TC.New('warrior')
       for _ = 1, 80 do
@@ -7722,9 +7757,9 @@ def test_talent_source_traits():
         for head in ("function Talents.LearnOrder(plan)", "local function verify(r, p)",
                      "function Talents.Encode(trees)", "function Talents.Hash(trees)"):
             check(fn(src, head) == fn(old, head), "unchanged since v0.10.5: %s" % head)
-        lp_old, lp_new = fn(old, "function Talents.LearnPoints(plan)"), fn(src, "function Talents.LearnPoints(plan)")
-        check(lp_new.replace(", nodeID = e.nodeID", "") == lp_old,
-              "LearnPoints: only the nodeID field added")
+        lp_new = fn(src, "function Talents.LearnPoints(plan)")
+        check("Talents.LearnList(plan)" in lp_new and "plan.learnNow" in lp_new,
+              "LearnPoints hands out the same list and the same count as the preview")
 
 
 def test_talent_source_writes():

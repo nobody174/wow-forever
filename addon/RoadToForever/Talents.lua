@@ -842,6 +842,38 @@ function Talents.LearnOrder(plan)
   return list
 end
 
+-- The points still to learn, one plan entry per point, in the order to take them: Wowhead's order when its guide
+-- has one for exactly this build, else Talents.LearnOrder. The guide's order stays legal for a half-learned build:
+-- at every step you have at least the points that come before it in the order.
+function Talents.LearnList(plan)
+  local codes = {}
+  for t, tree in ipairs(plan.trees) do
+    local d = {}
+    for k, e in ipairs(tree.talents) do d[k] = tostring(e.planned or 0) end
+    codes[t] = (table.concat(d):gsub("0+$", ""))
+  end
+  local code = (table.concat(codes, "-"):gsub("%-+$", ""))
+  local list, need = {}, 0
+  for _, e in ipairs(Talents.LearnOrder(plan)) do need = need + e.add end
+  local guide = R2F.TalentCalc and R2F.TalentCalc.GuideOrder(code)
+  if guide then
+    local seen = {}
+    for _, p in ipairs(guide) do
+      local e = plan.trees[p[1]] and plan.trees[p[1]].talents[p[2]]
+      if e then
+        seen[e] = (seen[e] or 0) + 1
+        if seen[e] > e.rank and seen[e] <= e.rank + (e.add or 0) then list[#list + 1] = e end
+      end
+    end
+    if #list == need then return list end
+    list = {}
+  end
+  for _, e in ipairs(Talents.LearnOrder(plan)) do
+    for _ = 1, e.add do list[#list + 1] = e end
+  end
+  return list
+end
+
 local function points(n)
   return n == 1 and L.TALENT_POINT_ONE or L.TALENT_POINTS:format(n)
 end
@@ -958,13 +990,12 @@ function Talents.Plan(trees, codes, free)
   for _, c in ipairs(unused) do plan.conflicts[#plan.conflicts + 1] = c end
 
   -- Now / later: hand out the free points in learning order.
-  local left = plan.free
-  plan.learnNow = 0
-  for _, e in ipairs(Talents.LearnOrder(plan)) do
-    e.now = math.min(e.add, left)
-    e.later = e.add - e.now
-    left = left - e.now
-    plan.learnNow = plan.learnNow + e.now
+  local list = Talents.LearnList(plan)
+  plan.learnNow = math.min(plan.free, #list)
+  for _, e in ipairs(list) do e.now, e.later = 0, e.add end
+  for i = 1, plan.learnNow do
+    local e = list[i]
+    e.now, e.later = e.now + 1, e.later - 1
   end
   plan.learnLater = plan.need - plan.learnNow
   for _, tree in ipairs(plan.trees) do
@@ -1194,17 +1225,17 @@ local function notify()
 end
 
 -- The points the confirm popup promises, one entry per point, in learning
--- order: Talents.LearnOrder, the very list the preview hands its "now" points
+-- order: Talents.LearnList, the very list the preview hands its "now" points
 -- out from, so the run learns exactly the gold +N cells, in that order.
 -- target = the talent's rank once this point has landed. nodeID = its trait
 -- node, the "traits" mode's address; the order is untouched.
 function Talents.LearnPoints(plan)
-  local out = {}
-  for _, e in ipairs(Talents.LearnOrder(plan)) do
-    for k = 1, e.now do
-      out[#out + 1] = { tab = e.tab, index = e.index, name = e.name, tier = e.tier,
-                        column = e.column, target = e.rank + k, nodeID = e.nodeID }
-    end
+  local out, taken = {}, {}
+  for i, e in ipairs(Talents.LearnList(plan)) do
+    if i > plan.learnNow then break end
+    taken[e] = (taken[e] or 0) + 1
+    out[#out + 1] = { tab = e.tab, index = e.index, name = e.name, tier = e.tier,
+                      column = e.column, target = e.rank + taken[e], nodeID = e.nodeID }
   end
   return out
 end
@@ -1921,12 +1952,14 @@ end
 function Talents.FillPreview(plan)
   if R2F.InCombat() then return 0 end
   local n = 0
-  for _, e in ipairs(Talents.LearnOrder(plan)) do
-    if e.now > 0 then
-      if not legacyMatches(e.tab, e.index, e.name) then break end
-      if not pcall(AddPreviewTalentPoints, e.tab, e.index, e.now) then break end
-      n = n + e.now
-    end
+  local list = Talents.LearnList(plan)
+  local i = 1
+  while i <= plan.learnNow do
+    local e, run = list[i], 1
+    while i + run <= plan.learnNow and list[i + run] == e do run = run + 1 end   -- points in a row go in one call
+    if not legacyMatches(e.tab, e.index, e.name) then break end
+    if not pcall(AddPreviewTalentPoints, e.tab, e.index, run) then break end
+    n, i = n + run, i + run
   end
   say(L.TALENT_PREVIEW_FILLED:format(n), "info")
   notify()

@@ -5,6 +5,8 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 
 ## Found 2026-12-03 (Shaman builds work)
 
+- Three Shaman Elemental codes keep one point in the talent that replaced a removed one (Call of Thunder, where Wowhead's older link had it): confirm that is wanted.
+
 - Class pages and addon macros: community macros not tested in game (addon test 5.108). Released in 0.90.0, awaiting in-game testing.
 - Cleanup: remove the dead `DATA60` / `GUIDES` code in builds.html and the obsolete `addon/tools/builds_*from_*.py` writers of it.
 - `check_macro_spells.py` warns about some new community macros (items, racials, Revive Pet, Tranquilizing Shot, Binding Heal): confirm in game.

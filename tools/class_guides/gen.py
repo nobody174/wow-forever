@@ -12,6 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 import data  # noqa: E402
+import orders  # noqa: E402  (same folder: reads Wowhead's talent links)
 
 UA = {"User-Agent": "Mozilla/5.0"}
 raw = json.load(open("all/raw.json", encoding="utf-8"))
@@ -93,7 +94,7 @@ def builds_of(cls, text):
         elif m.group(3):
             tab = ""
         else:
-            code = re.sub(r"^(v[a-z]{5}|v2)", "", re.sub(r"_.*$", "", m.group(4)))
+            code = orders.decode(cls, m.group(4), "")[0] or ""  # older tree layouts are translated
             split = split_of(cls, code)
             if not split:
                 print("   skipped (not legal today):", cls, heading, tab, code)

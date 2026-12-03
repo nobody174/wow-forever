@@ -179,6 +179,69 @@
     var g = el("div", "sg-grid"); w.append(g); root.append(w); return g;
   }
 
+  // --- Talent order: which talent to take at which level -----------------------
+  // Wowhead's own order where its guide gives one (talent-orders.js), else ours: of the talents the build still wants
+  // and the game allows, take the deepest one; at the same depth the main tree first (same rule as the addon).
+  var LETTERS = "abcdefghjkmnpqrstvwzxyilou468-~!";
+  function ownOrder(trees, code) {
+    var parts = code.split("-"), want = trees.map(function (t, i) { return t.talents.map(function (x, k) { return +(parts[i] || "").charAt(k) || 0; }); });
+    var weight = want.map(function (w) { return w.reduce(function (a, n) { return a + n; }, 0); });
+    var have = trees.map(function (t) { return t.talents.map(function () { return 0; }); }), out = [];
+    function allowed(i, k) {
+      var x = trees[i].talents[k];
+      var below = trees[i].talents.reduce(function (a, y, j) { return a + (y.row < x.row ? have[i][j] : 0); }, 0);
+      return below >= (x.requiredPoints || x.row * 5) && (x.requires || []).every(function (q) {
+        return trees[i].talents.some(function (y, j) { return y.id === q.id && have[i][j] >= q.qty; });
+      });
+    }
+    for (;;) {
+      var best = null;
+      trees.forEach(function (t, i) {
+        t.talents.forEach(function (x, k) {
+          if (have[i][k] >= want[i][k] || !allowed(i, k)) return;
+          var d = best && (x.row - best.row || weight[i] - weight[best.i] || best.i - i || best.col - x.col);
+          if (!best || d > 0) best = { i: i, k: k, row: x.row, col: x.col };
+        });
+      });
+      if (!best) return out;
+      have[best.i][best.k]++;
+      out.push([best.i, best.k]);
+    }
+  }
+  function orderBox(raw, cls, code) {
+    var d = el("details", "sg-order"), sum = el("summary", null, "Talent order: what to take, level by level"), body = el("div");
+    d.append(sum, body);
+    function draw() {
+      var trees = window.TalentCalc.sortedTrees(raw, cls.toLowerCase()), wh = ((window.TALENT_ORDERS || {})[cls.toLowerCase()] || {})[code];
+      var picks = wh ? wh[1].match(/../g).map(function (p) { return [+p[0], LETTERS.indexOf(p[1])]; }) : ownOrder(trees, code);
+      var why = el("p", "sg-why");
+      if (wh) why.append("Order from ", anchor("Wowhead's guide ↗", wh[0]), ".");
+      else why.textContent = "Our suggested order (reach the deepest talents first): no Wowhead order for this build.";
+      var list = el("ol", "sg-picks"), taken = {}, run = null;
+      picks.forEach(function (p, n) {
+        var x = trees[p[0]].talents[p[1]], key = p.join(":"), level = window.TalentCalc.levelFor(n + 1);
+        taken[key] = (taken[key] || 0) + 1;
+        if (!run || run.key !== key) {
+          run = { key: key, from: level, first: taken[key], lv: el("b"), rank: el("span", "sg-rank") };
+          var li = el("li"), pic = el("img"), name = el("span", null, x.name);
+          pic.src = window.TalentCalc.ICON + x.icon + ".jpg"; pic.alt = ""; pic.loading = "lazy";
+          li.title = (x.descriptions || {})[x.ranks.length] || "";
+          name.append(el("small", null, trees[p[0]].name));
+          li.append(run.lv, pic, name, run.rank);
+          list.append(li);
+        }
+        run.lv.textContent = "Level " + (level === run.from ? level : run.from + "–" + level);
+        run.rank.textContent = (taken[key] === run.first ? run.first : run.first + "–" + taken[key]) + "/" + x.ranks.length;
+      });
+      body.textContent = "";
+      body.append(why, list);
+    }
+    d.addEventListener("toggle", function () { if (d.open) draw(); });
+    // The "Talented" perk switch moves every level.
+    document.addEventListener("wf-talented", function () { if (d.open && d.isConnected) draw(); });
+    return d;
+  }
+
   // Sub pages have their own address: #ele/builds, #res/macros, #sources
   var current = null;
   function route() { if (current) current(); }
@@ -233,6 +296,7 @@
         if (m.done || m[0].closest("[hidden]")) return;
         m.done = true;
         window.TalentCalc.mountSync(m[0], talents, { cls: cls.toLowerCase(), compact: true, code: m[1][6], saveName: cls + " " + specName(m[1][0])[1] + ": " + m[1][1] });
+        m[0].after(orderBox(talents, cls, m[1][6]));
       });
     }
     SPECS.filter(function (s) { return s[0] !== "all"; }).forEach(function (s) {

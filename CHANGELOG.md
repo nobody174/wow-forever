@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-03 (site: talent order on every build)
+- builds.html: each build has a collapsed "Talent order" list (level, talent, rank). Wowhead's own order where its guide has one (`talent-orders.js`, made by `tools/class_guides/orders.py`), otherwise ours (deepest talents first, same rule as the addon).
+
 ## 2026-12-03 (addon 0.90.0 released, tag r2f-v0.90.0)
 - Macros split into General and one tab per spec, many more of them (community macros), level 60 recommended builds, the hotfix corrections below and the Clearcasting stand-in fix. Untested in game (TESTING 5.108).
 

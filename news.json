@@ -3,6 +3,12 @@
   "news": [
     {
       "date": "2026-12-03",
+      "title": "Talent order on every build",
+      "text": "Each build on the Builds page now has a list you can open: which talent to take at which level. It follows Wowhead's order where their guide gives one, and our suggested order otherwise.",
+      "link": "builds.html"
+    },
+    {
+      "date": "2026-12-03",
       "title": "Addon 0.90.0",
       "text": "New release: many more macros, sorted into General and one tab per spec, level 60 recommended talent builds, corrected Shaman, Warlock and Druid macros, and a fix for the Clearcasting warning. Not tested in game yet.",
       "link": "addons.html"

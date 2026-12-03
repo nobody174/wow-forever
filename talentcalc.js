@@ -455,6 +455,8 @@
     ICON: ICON,
     DATA_URL: DATA_URL,
     classById: classById,
+    sortedTrees: function (raw, clsId) { var c = classById(clsId); return c ? sortedTrees(raw, c) : []; },
+    levelFor: levelFor,
     load: load,
     mount: function (el, opts) { return load().then(function (raw) { return new Calc(el, raw, opts || {}); }); },
     mountSync: function (el, raw, opts) { return new Calc(el, raw, opts || {}); },

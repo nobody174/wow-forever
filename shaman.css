@@ -42,3 +42,10 @@
 .sg-tip[hidden]{display:none}
 .sg-tip b{display:block;margin-bottom:3px}.sg-tip p{margin:0;color:#ffd980}
 .sg-block{margin-top:16px}
+.sg-order{margin:10px 0;border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:0 12px}
+.sg-order summary{cursor:pointer;padding:9px 0;font-weight:600}
+.sg-picks{list-style:none;margin:0 0 10px;padding:0}
+.sg-picks li{display:grid;grid-template-columns:7.5em 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0;border-top:1px solid rgba(128,128,128,.2)}
+.sg-picks img{width:28px;height:28px;border-radius:5px}
+.sg-picks small{display:block;opacity:.65}
+.sg-rank{font-variant-numeric:tabular-nums;white-space:nowrap}

@@ -1955,11 +1955,11 @@ function Talents.FillPreview(plan)
   local list = Talents.LearnList(plan)
   local i = 1
   while i <= plan.learnNow do
-    local e, run = list[i], 1
-    while i + run <= plan.learnNow and list[i + run] == e do run = run + 1 end   -- points in a row go in one call
+    local e, count = list[i], 1
+    while i + count <= plan.learnNow and list[i + count] == e do count = count + 1 end   -- points in a row go in one call
     if not legacyMatches(e.tab, e.index, e.name) then break end
-    if not pcall(AddPreviewTalentPoints, e.tab, e.index, run) then break end
-    n, i = n + run, i + run
+    if not pcall(AddPreviewTalentPoints, e.tab, e.index, count) then break end
+    n, i = n + count, i + count
   end
   say(L.TALENT_PREVIEW_FILLED:format(n), "info")
   notify()

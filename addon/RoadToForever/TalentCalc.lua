@@ -251,7 +251,8 @@ local function guideOrderFor(calc)
 end
 
 -- The points of a build in the order to take them. Without a guide order (owner rule, 2026-10-15): get as deep into
--- the tree as the build goes as early as you can (the next row opens after 5 points in the rows above it), then fill in the rest. Walking
+-- the tree as the build goes as early as you can (the next row opens after 5 points in the rows above it), then fill in the rest.
+-- Walking
 -- the build point by point: of the talents you may take right now, take the deepest one; at the same depth the
 -- tree with more points in the build (your main tree, so a dip into another tree comes last), then the left-most.
 -- Always legal (it only ever takes a point the game would allow). -> { {tree, talent}, ... }

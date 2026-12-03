@@ -1,6 +1,9 @@
 # Road to Forever changelog
 
 ## Unreleased
+
+## 0.90.0 (2026-12-03)
+
 - Macros: Elemental Shaman macros use Lightning Mastery, the Lava Burst macro is gone; Windfury, Wrack and Wild Growth texts corrected.
 
 - **Macros:** many more per class (community macros from ForeverDB, 60.tools and foreverwow added to ours, repeats left out), and every class is now split into General plus one tab per spec.

@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-03 (addon 0.90.0 released, tag r2f-v0.90.0)
+- Macros split into General and one tab per spec, many more of them (community macros), level 60 recommended builds, the hotfix corrections below and the Clearcasting stand-in fix. Untested in game (TESTING 5.108).
+
 ## 2026-12-03 (macros checked against the hotfixes since launch)
 - All class macro texts compared with Blizzard's hotfix notes up to 2026-12-01. Fixed: Windfury Weapon and Windfury Totem stack (10 Nov); Wrack speeds up the dots; Wild Growth has a cast time ("Drop form and heal"). Elemental: "Flame Shock > Lava Burst" removed and "Elemental Mastery" macros now cast Lightning Mastery (2 Nov changes). Not tested in game.
 

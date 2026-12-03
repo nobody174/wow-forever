@@ -166,7 +166,7 @@ end
 
 local function exportThreeSlice() Deco.threeSlice = threeSlice end
 exportThreeSlice()
-local NAV_ICON = { home = "home", plan = "plan", talents = "talents", bis = "gear", training = "talents", macros = "macros",
+local NAV_ICON = { home = "home", plan = "plan", talents = "talents", training = "talents", macros = "macros",
   gameplay = "tweaks", setup = "gear" }
 Deco.NAV_ICON = NAV_ICON
 -- The group heading images (word baked in) and how wide the word is, so the fading line can start after it.

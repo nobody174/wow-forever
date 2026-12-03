@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["addons", "bis", "builds", "hunter", "index", "library-books", "news", "professions", "auction-house", "talents",
+PAGES = ["addons", "builds", "hunter", "index", "library-books", "news", "professions", "auction-house", "talents",
          "template", "macros"]  # macros.html is generated from template.html; kept in step here so a stale build shows up
 BEGIN, END = "/* topbar:begin */", "/* topbar:end */"
 
@@ -90,7 +90,7 @@ def main():
             bad.append(page)
             if not check:
                 open(path, "w", encoding="utf-8", newline="").write(new.replace("\n", "\r\n") if crlf else new)
-    ref = links["bis"]
+    ref = links[PAGES[0]]
     for page, l in links.items():
         if l != ref:
             bad.append(page + " (nav links differ)")

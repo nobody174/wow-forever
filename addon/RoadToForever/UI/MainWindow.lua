@@ -2,14 +2,12 @@
 --
 -- Flat 820 x 600 window (UI.FlatWindow): a top bar (logo + name, Size and
 -- Opacity sliders, Reload UI, close), a sidebar on the left (Home; Character:
--- Talents / BiZ; Tools: Macros / Gameplay) and the
+-- Talents; Tools: Macros / Gameplay) and the
 -- page on the right. Each tab is a page frame; the window shows one at a time:
 --   Home    -> UI/Home.lua builds into it
 --   Macros  -> UI/MacroBook.lua builds into it
 --   Talents -> UI/TalentPanel.lua builds into it (link, preview, Copy my build,
 --              Learn talents)
---   BiS     -> UI/BiZ.lua builds into it (Mr.BiZ: best in slot per class / spec
---              from the site's BiS data, item tooltips, the wishlist)
 --   Gameplay-> UI/Gameplay.lua builds into it (features that act for you or
 --              change the screen, plus the reminder icons' options)
 --   (Settings is part of Home since 0.32: UI/Settings.lua builds the game, minimap and bag
@@ -28,16 +26,16 @@ local UI = R2F.UI
 local MainWindow = {}
 R2F.MainWindow = MainWindow
 
-MainWindow.TABS = { "home", "macros", "talents", "bis", "gameplay", "training", "setup" }
-local TAB_INDEX = { home = 1, macros = 2, talents = 3, bis = 4, gameplay = 5, training = 6,
-                   setup = 7 }  -- membership check
+MainWindow.TABS = { "home", "macros", "talents", "gameplay", "training", "setup" }
+local TAB_INDEX = { home = 1, macros = 2, talents = 3, gameplay = 4, training = 5,
+                   setup = 6 }  -- membership check
 -- Tabs that were folded into another one (the Settings tab became part of Home).
 local ALIAS = { settings = "home" }
 local TITLES = { home = "TITLE_HOME", macros = "TITLE_MACROS", talents = "TITLE_TALENTS",
-                 bis = "TITLE_BIS", gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING",
+                 gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING",
                  setup = "TITLE_SETUP" }
 local LABELS = { home = "TAB_HOME", macros = "TAB_MACROS", talents = "TAB_TALENTS",
-                 bis = "TAB_BIS", gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING",
+                 gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING",
                  setup = "TAB_SETUP" }
 local LOGO = "Interface\\AddOns\\RoadToForever\\media\\logo128"
 
@@ -56,8 +54,6 @@ local function refreshPage(key)
     R2F.MacroBook.Refresh()
   elseif key == "talents" then
     R2F.TalentPanel.Refresh()
-  elseif key == "bis" then
-    R2F.BiZTab.Refresh()
   elseif key == "gameplay" then
     R2F.GameplayTab.Refresh()
   elseif key == "training" then
@@ -90,7 +86,7 @@ local curW = WIN_W          -- the window's width now: a theme can ask for a wid
 -- Sidebar order: a group heading (or none) and the tabs under it.
 MainWindow.NAV = {
   { tabs = { "home" } },
-  { heading = "NAV_CHARACTER", tabs = { "talents", "training", "bis", "setup" } },
+  { heading = "NAV_CHARACTER", tabs = { "talents", "training", "setup" } },
   { heading = "NAV_UI", tabs = { "macros", "gameplay" } },
 }
 
@@ -296,8 +292,8 @@ end
 -- The sidebar as a list of wide buttons (the usual look), as a 2 x 3 grid of 64 px tiles (Ember & Iron, "grid") or as a row
 -- of tabs under the top bar (Obsidian Night, "top"): the same buttons, moved. In the tab layout the window is 44 px taller
 -- and the pages move up and sideways into the space the sidebar left.
-local GRID_ORDER = { "home", "talents", "training", "bis", "setup", "macros", "gameplay" }
-local TOP_W = { home = 84, talents = 96, training = 88, bis = 84, setup = 70, macros = 92,
+local GRID_ORDER = { "home", "talents", "training", "setup", "macros", "gameplay" }
+local TOP_W = { home = 84, talents = 96, training = 88, setup = 70, macros = 92,
                  gameplay = 92 }
 local TOP_SEPARATORS_AFTER = { home = true, setup = true }
 local navSeps = {}
@@ -629,12 +625,12 @@ local function build()
 
   for _, key in ipairs(MainWindow.TABS) do
     local p = CreateFrame("Frame", nil, f)
-    local custom = (key == "bis" and R2F.BiZTab.PAGE) or (key == "home" and R2F.Home.PAGE)
+    local custom = (key == "home" and R2F.Home.PAGE)
       or (key == "talents" and R2F.TalentPanel.PAGE) or (key == "training" and R2F.TrainingTab.PAGE)
       or (key == "setup" and R2F.SetupTab.PAGE)
     pageCustom[key] = custom
     if custom then
-      -- Mr.BiZ and Home use the whole content area.
+      -- Home and some others use the whole content area.
       p:SetSize(custom.w, custom.h)
       p:SetPoint("TOPLEFT", f, "TOPLEFT", SIDE_W + 12, -(TOP_H + 4))
     else
@@ -647,7 +643,6 @@ local function build()
   R2F.Home.Build(pages.home)
   R2F.MacroBook.Build(pages.macros)
   R2F.TalentPanel.Build(pages.talents)
-  R2F.BiZTab.Build(pages.bis)
   R2F.GameplayTab.Build(pages.gameplay)
   R2F.TrainingTab.Build(pages.training)
   R2F.SetupTab.Build(pages.setup)

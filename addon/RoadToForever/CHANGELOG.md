@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.91.0 (2026-12-03)
+
+- **Talents:** learning and the preview now take points in Wowhead's order for the recommended builds whose guide gives one; other builds work as before (deepest talents first).
+- **Mr.BiZ is gone:** the Gear tab, upgrade arrows and item scores, the character-window panel and marks, the wishlist tracker and the loot recorder were removed; other addons do best-in-slot with better data. Your saved wishlists are left untouched. The waypoint arrow stays.
+
 ## 0.90.0 (2026-12-03)
 
 - Macros: Elemental Shaman macros use Lightning Mastery, the Lava Burst macro is gone; Windfury, Wrack and Wild Growth texts corrected.

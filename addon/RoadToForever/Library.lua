@@ -243,15 +243,6 @@ function Library.Init()
   if type(bn.lock) ~= "boolean" then bn.lock = true end
   if type(bn.scale) ~= "number" or bn.scale < 0.5 or bn.scale > 3 then bn.scale = 1 end
   if type(bn.x) ~= "number" then bn.x = 0 end
-  -- Recorder (Recorder.lua): what loot, vendor and quest windows showed, for Mr.BiZ's own item sources. On by default.
-  if type(db.recorder) ~= "table" then db.recorder = {} end
-  local rc = db.recorder
-  if type(rc.on) ~= "boolean" then rc.on = true end
-  for _, key in ipairs({ "drops", "objects", "vendors", "quests" }) do
-    if type(rc[key]) ~= "table" then rc[key] = {} end
-  end
-  rc.version = 1
-  rc.since = rc.since or (_G.date and _G.date("%Y-%m-%d") or nil)
   -- Buff countdown reminders (Timers.lua): one table per tracked buff.
   if type(db.timers) ~= "table" then db.timers = {} end
   for key, pos in pairs({ walkonair = { 2, 462 }, wellfed = { 230, 515 }, seal = { -2, 498 }, sliceanddice = { -2, 498 } }) do
@@ -312,18 +303,6 @@ function Library.Init()
   if type(cdb.bags.lock) ~= "boolean" then cdb.bags.lock = false end
   if type(cdb.bags.bags) ~= "table" then cdb.bags.bags = {} end
   if type(cdb.bags.combined) ~= "table" then cdb.bags.combined = nil end
-  -- Mr.BiZ tab (BiZ.lua): class / spec shown, source filters, the wishlist.
-  -- Per character: the wishlist is this character's gear goals.
-  if type(cdb.biz) ~= "table" then cdb.biz = {} end
-  local bz = cdb.biz
-  if type(bz.class) ~= "string" then bz.class = nil end
-  if type(bz.spec) ~= "table" then bz.spec = {} end
-  if type(bz.types) ~= "table" then bz.types = {} end
-  if type(bz.known) ~= "boolean" then bz.known = false end
-  if type(bz.wish) ~= "table" then bz.wish = {} end
-  for id, w in pairs(bz.wish) do
-    if type(id) ~= "number" or type(w) ~= "table" then bz.wish[id] = nil end
-  end
   _G.R2FCharDB = cdb
 
   Library.db, Library.cdb = db, cdb

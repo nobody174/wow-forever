@@ -232,7 +232,7 @@ print("built")
 import subprocess
 
 # =============================================================================
-# data-version.json: what provenance.js shows on the Mr.BiZ, Builds and Macros pages.
+# data-version.json: what provenance.js shows on the Builds and Macros pages.
 # CLIENT_VERSION is the one place the game client version is written down; change it when the release
 # client number is known.
 # =============================================================================
@@ -255,12 +255,6 @@ with open("data-version.json", "w", encoding="utf-8", newline="\n") as f:
     json.dump(_version, f, indent=2)
     f.write("\n")
 print("data-version.json written")
-
-# =============================================================================
-# Mr.BiZ (bis.html + the addon's BiS tab): bis/raw/*.json -> bis-data.json and
-# addon/RoadToForever/BiZData.lua. See bis/README.md.
-# =============================================================================
-subprocess.run([sys.executable, "bis/build_bis.py"], check=True)
 
 with open(MACRO_DATA_PATH, "w", encoding="utf-8", newline="\n") as f:
     f.write(macro_data_lua())

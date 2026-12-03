@@ -2,7 +2,7 @@
 
 Static site (GitHub Pages, `main` / root, https://nobody174.github.io/wow-forever/) plus the in-game addon
 `addon/RoadToForever/` for WoW Forever (Classic+, Interface 16001, vanilla spell names, level cap 60).
-Pages: `index` (countdown), `builds`, `talents` (+ Legacy), `bis` (Mr.BiZ), `professions`,
+Pages: `index` (countdown), `builds`, `talents` (+ Legacy), `professions`,
 `auction-house`, `macros` (generated), `addons`, `news`, `library-books`, `hunter`.
 
 General WoW knowledge (taint rules, macro patterns, data sources, addon checklist, roles) lives in the
@@ -14,10 +14,10 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 
 | Doc | Read when you touch |
 |---|---|
-| `docs/pipeline.md` | `data.py`, `build.py`, anything generated, `bis/`, addon art |
+| `docs/pipeline.md` | `data.py`, `build.py`, anything generated, addon art |
 | `docs/macro-rules.md` | macros, `data.py` structure and helpers |
 | `docs/site-pages.md` | index, news, builds, talents, saved builds, Legacy calc |
-| `docs/professions-bis.md` | `professions.html` (enchants, prices, Crafters) and `bis.html` |
+| `docs/professions-bis.md` | `professions.html` (enchants, prices, Crafters) |
 | `docs/addons-page.md` | `addons.html` (no version check: CurseForge addons are links) |
 | `docs/assets-and-meta.md` | images, link previews, manifest |
 | `addon/ARCHITECTURE.md` | any addon work (one page: layers, rules, how to add things); then `ADDON_PLAN.md` (history, by section) and `addon/HARDENING.md` |
@@ -27,9 +27,8 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 | `BACKLOG.md` / `ROADMAP.md` / `CHANGELOG.md` | todo / someday / shipped |
 
 ## Hard rules
-1. **Never hand-edit generated files**: `macros.html`, `wow-forever-macros.md`, `bis-data.json`, and the addon's
-   `MacroData.lua`, `BiZData.lua`, `TalentData.lua`. Edit the source, run `python build.py`
-   (it also runs `bis/build_bis.py`). Addon tests fail if generated files are stale.
+1. **Never hand-edit generated files**: `macros.html`, `wow-forever-macros.md`, and the addon's
+   `MacroData.lua`, `TalentData.lua`. Edit the source, run `python build.py`. Addon tests fail if generated files are stale.
 2. Macros: edit `data.py` only. Every macro <= 255 characters, no ranks, `/targetmarker` never `/tm`.
 3. The top bar CSS must stay identical on every page (hand-written pages each carry a copy between `/* topbar:begin */`
    and `/* topbar:end */`; `macros.html` gets it from `template.html`). Edit the CSS in `tools/sync_topbar.py`, run it, then
@@ -37,7 +36,7 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 4. Addon: never write into game-owned tables, hooks only, no writes in combat (WoW library: taint note).
 5. No secrets or personal data in the repo or commits: no tokens, real name, email, local paths. Git identity
    is the GitHub noreply address. `addon/tests/check_release_tree.py` guards the release zip.
-6. Credits stay: AHledger link wherever its prices show; ForeverDB + Wowhead under Mr.BiZ.
+6. Credits stay: AHledger link wherever its prices show.
 7. Bump the `?v=` query on `talentcalc.js` / `talentcalc.css` / `talentsaved.js` / `legacycalc.js` together.
 8. All code and comments in English.
 
@@ -53,10 +52,14 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 
 ## Project conventions
 - Class order everywhere: Priest, Warlock, Mage, Rogue, Druid, Shaman, Hunter, Paladin, Warrior.
-- Nav order follows the player's path: character (builds, talents, gear, professions), UI
+- Nav order follows the player's path: character (builds, talents, professions), UI
   (macros, addons). New pages go in their group and need the shared `<head>` block (meta, icons, manifest).
 - Launch was `2026-11-04T23:00:00Z` (index shows it); the home page switches to its live state by itself.
 - Sandbox cannot reach Wowhead, CurseForge or AHledger: use a browser or WebFetch and commit the result.
+
+## Parked
+Mr.BiZ (best in slot, site and addon) was parked on 2026-12-03: `archive/mr-biz/README.md`, git tag `archive/mr-biz`.
+Do not extend or ship anything from `archive/` unless the owner asks to bring it back.
 
 ## Planning files
 Planning files: Shape B. `BACKLOG.md` = active todo list, `ROADMAP.md` = someday ideas and locked decisions, `CHANGELOG.md` = shipped history. Move items to CHANGELOG the moment they are done.

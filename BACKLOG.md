@@ -12,6 +12,10 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 - `check_macro_spells.py` warns about some new community macros (items, racials, Revive Pet, Tranquilizing Shot, Binding Heal): confirm in game.
 
 
+## Mr.BiZ (parked 2026-12-03)
+- About 600 MB of cached downloads are still in the old `bis/` folder on the owner's PC (ignored by git, identical copy in `archive/mr-biz/bis/own/cache/`): delete after the owner says yes.
+- `/bizway` keeps its name (it is the waypoint arrow, not part of Mr.BiZ); rename if the owner wants.
+
 ## 0. Launch follow-ups (launch was 2026-11-04; open ones only)
 The one page to follow: [docs/launch-day.md](docs/launch-day.md).
 1. The launch-day data refresh did not happen: see section 5 (overdue since 2026-11-04). (Beta backup / Setup Hunter: done, owner is playing on the release client.)
@@ -19,7 +23,7 @@ The one page to follow: [docs/launch-day.md](docs/launch-day.md).
 4. **Ground markers (`/wm`)**: confirmed working by the owner 2026-11-22 (`/wm 8` = skull; other numbers too). Left: add macros/coordinates for the Hunter trainer and the general goods vendor in the Skyborne starting zone.
 
 ## 0b. Themes: follow-ups after the 0.76.0 test
-1. **Other tabs per theme** (Talents, Gear, Macros, Tweaks): pilot on Gear started 2026-11-22 (`Deco.TabPanel`, TESTING 5.103); Talents, Macros and Tweaks wait for the owner's feedback. Original note: they sit on each theme's page plate but are still the old layouts. Redesign each to match its theme's Home once the Home layouts are confirmed in game.
+1. **Other tabs per theme** (Talents, Macros, Tweaks): they sit on each theme's page plate but are still the old layouts. Redesign each to match its theme's Home once the Home layouts are confirmed in game.
 2. **Frost & Void**: the ring only shows the last 30 days; the "Your journey" checklist and extra sidebar entries (Professions, Reminders, Settings) of the mockups are not built (no matching pages). Theme settings panel (effects level, text size, high contrast, profiles, day / night) of theme_picker.png is not built either.
 3. **Hover preview** in the gallery (the mockup previews on hover; ours previews on click with Keep / Revert).
 
@@ -37,12 +41,6 @@ None else open (talent-tree drift fixed 2026-11-07; before each release run `pyt
 9. Releases: push tags ONE OR TWO at a time (GitHub starts no build for more than three).
 
 
-## 3. Mr.BiZ data
-0. **BiZMe! (personal mode) plan**: Phase 0 reports are in `addon/BiZMe/docs/` (inventory, plan review awaiting owner approval, addon audit, UI study, data research); the work list is `addon/BiZMe/BACKLOG.md`.
-1. **9 rank 2-3 items with no source** (`bis/sources.json`: 271911, 271920, 276631, 277219, 282283, 282653, 282658, 284399, 284401): checked 2026-10-15, ForeverDB's own item pages say "where it comes from isn't known yet" for all nine, so there is nothing to add; check again after launch. Two drop zones are Forever-new ids Wowhead didn't name (16611 Rath'mael, 16732 Shadetooth).
-2. **Own Mr.BiZ database** (owner, 2026-10-17: independent of ForeverDB, no credits or permission): research and plan done, `bis/OWN_DATABASE_PLAN.md` (item data from the game's DB2 tables + hotfix data, own weights and ranking, about 3-4 weeks; M0 item pool first, 3-5 days). M0 started 2026-10-17 (plan section 9): DB2 tables pulled, Wowhead tooltip pull for the legacy items running (about 85 minutes), `items_build.py` cross-check: quality/item level/required level 400 of 400. Route for legacy items: Wowhead tooltips (no action from the owner); the in-game dump stays an option. Bridge until then: `bis/tools/foreverdb_check.py` / `foreverdb_fetch.py` (data refreshed 2026-10-17).
-3. **ForeverChanges as a source**: compared only (`bis/foreverchanges-compare.md`); nothing imported.
-
 ## 4. Site: builds and macros
 1. **Marksmanship tree**: Mobalytics lists an Improved Serpent Sting that Wowhead's Forever data does not have yet; our code ends before it, but old share links could shift if it is added (check share links then). All level 30 builds are owner-confirmed (2026-10-15).
 1b. **Talent pick order**: owner rule (2026-10-15): reach the deepest talents the build asks for as early as possible (5 points per row), then fill the rest; done in 0.63.0 (`Calc.Order`, deepest first). Still open: one-click "learn next point" after TESTING 4.2 passes.
@@ -57,14 +55,13 @@ None else open (talent-tree drift fixed 2026-11-07; before each release run `pyt
 1. **Professions BiS**: re-scraped 2026-11-21 (ForeverChanges still has only level 30 lists, so nothing at 60 to scrape). Left: Wowhead Forever spell pages (blocked from the shell today) to double-check the changed Cloak Defense / Minor Stats values, and the faded PvP spec tags (FC dropped its PvP pages, cannot be re-verified).
 3. **Cheat sheets**: all level 30 and 60 sheets re-checked against Wowhead 2026-11-21. Left: level 30 stat orders (Icy Veins, October; Wowhead has no level 30 stat order and Icy Veins blocks the shell).
 
-4. **Mr.BiZ picks vs the live build** (ForeverDB lists refreshed to build 70959 on 2026-11-21; the WCLBox comparison below is older): WCLBox flags about 1,100 of 1,384 best picks as changed or new compared with ForeverDB's lists (build 70862); list in `bis/own/rerank-review.md`. Owner decision 2026-11-13: **Mr.BiZ keeps picking from ForeverDB** (no own ranker); when ForeverDB's lists move to a newer build, refresh with `bis/README.md` and use the review as a checklist of stale picks. Also: 595 items with Equip lines no rule maps (spell crit/hit, ranged attack power), and pull build 70938 (`wclbox_pull.py`, ~2.5 h).
 5. **Talent audit in game (Track B)**: read-only C_Traits dump command first, then `/r2f talentcheck`; see `docs/claude-code-wclbox-handoff.md`.
 
 ## 5b. Review findings still open (docs/reviews/2026-11, 2026-11-09)
-1. **Run the GitHub "Rehearsal" workflow once** (never run) and put a `--only pages,bis,a11y` subset on a weekly schedule.
+1. **Run the GitHub "Rehearsal" workflow once** (never run) and put a `--only pages,a11y` subset on a weekly schedule.
 2. **In-game tests**: close the open `addon/dev/TESTING.md` items (16 at the review); the themes were confirmed good by the owner on 2026-11-09.
 3. **Macros marked "Test in beta"** (about 40): decide each in the live game; Paladin Blessing of Salvation / Light / Sanctuary are not in the current data and probably cannot work.
-4. **Mr.BiZ refresh after the next game patch**: `bis/README.md` (about 25 + 20 + 20 minutes of polite downloads: pages, item sources, item rarity). The Professions page's enchant list is still the ForeverChanges level 30 list; level 60 enchants show per slot in Mr.BiZ (ForeverDB's own text). If ForeverChanges publishes level 60 BiS pages, re-scrape them (they render by script, a browser is needed).
+4. **Professions enchant list**: still the ForeverChanges level 30 list. If ForeverChanges publishes level 60 BiS pages, re-scrape them (they render by script, a browser is needed).
 5. **Trainer list**: decide whether to include quest-given spells (Bear Form, Berserker Stance, Felhunter) as "quest" rows without a price.
 6. **Maintenance**: `R2F.Util` now has `isSecret` (done 2026-11-21); `safe` / throttle still duplicated and differ per file; split `addon/tests/run_tests.py`; a SavedVariables migration test with a frozen old `R2FDB`; `addon/ARCHITECTURE.md` (150 lines) and `docs/maintainers.md`.
 7. **TomTom stand-in** (`Nav.lua`): other addons may call methods it lacks; decide whether to add safe no-ops.

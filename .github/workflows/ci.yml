@@ -8,15 +8,11 @@ on:
     branches: [main]
     paths:
       - "addon/**"
-      - "bis/**"
-      - "bis-data.json"
       - "talentcalc.js"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "addon/**"
-      - "bis/**"
-      - "bis-data.json"
       - "talentcalc.js"
       - ".github/workflows/ci.yml"
   workflow_call:

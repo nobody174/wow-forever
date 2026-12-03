@@ -3,6 +3,12 @@
   "news": [
     {
       "date": "2026-12-03",
+      "title": "Addon 0.91.0, and goodbye to Mr.BiZ",
+      "text": "The addon now learns talents in Wowhead's order where their guide gives one. We have also taken Mr.BiZ (best in slot) off the site and out of the addon: we do not have good enough item data, and other addons do it better.",
+      "link": "addons.html"
+    },
+    {
+      "date": "2026-12-03",
       "title": "Talent order on every build",
       "text": "Each build on the Builds page now has a list you can open: which talent to take at which level. It follows Wowhead's order where their guide gives one, and our suggested order otherwise.",
       "link": "builds.html"

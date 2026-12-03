@@ -777,7 +777,7 @@ def test_settings_tab(templates, fx):
     # --- Home: headline, the plan entry, the options, share card ---------------------
     lua.execute("R2F.MainWindow.SelectTab('home')")
     find_frames(lua, "f.__kind == 'Button' and f.tab ~= nil and f.sub ~= nil", "HOME")
-    check(lua.eval("#HOME") == 1 and lua.eval("HOME[1].tab") == "bis", "%s: Home has the one gear entry" % tag)
+    check(lua.eval("#HOME") == 1 and lua.eval("HOME[1].tab") == "macros", "%s: Home has the one Macro Book entry" % tag)
     check(font_text(lua, "^Road to Forever$") == "Road to Forever" and font_text(lua, "^" + lua.eval("R2F.L.HOME_TAGLINE") + "$") is not None,
           "Home headline and tagline")
     acc_n, acc_max, char_n, char_max = lua.eval("R2F.Macros.Counts()")
@@ -1224,42 +1224,6 @@ def test_dungeon_entrances():
           "entrance: without the API the point stays 'position not known yet'")
 
 
-def test_worn_enchant():
-    """Mr.BiZ says which enchant you wear in a slot (from the item link) against the slot's list, and lists the 2nd / 3rd best."""
-    lua = new_runtime()
-    lua.execute("R2FDB = nil R2FCharDB = nil R2F.Library.Init()")
-    lua.execute("TEST.level = 30")       # the Professions page's enchant list is the level 30 list (BiZ.ENCHANT_LIST_MAX)
-    lua.execute("BZ = R2F.BiZ ROWS = BZ.Enchants('hunter/beast-mastery', 'chest')")
-    check(lua.eval("#ROWS") >= 1 and lua.eval("ROWS[1].ids ~= nil and #ROWS[1].ids") >= 1, "worn enchant: the best chest enchant carries its enchantment id")
-    check(lua.eval("ROWS[1].alts ~= nil and #ROWS[1].alts") >= 1 and lua.eval("ROWS[1].alts[1].ids ~= nil"), "worn enchant: the 2nd best is listed with its id")
-    lua.execute("BEST, ALT = ROWS[1].ids[1], ROWS[1].alts[1].ids[1]")
-    check(lua.eval("(BZ.EnchantState(ROWS, BEST))") == "best", "worn enchant: the id of the best enchant = best")
-    check(lua.eval("(select(3, BZ.EnchantState(ROWS, ALT)))") == 2 and lua.eval("(BZ.EnchantState(ROWS, ALT))") == "alt", "worn enchant: the 2nd best's id = #2")
-    check(lua.eval("(BZ.EnchantState(ROWS, 99999))") == "other" and lua.eval("(BZ.EnchantState(ROWS, 0))") == "none" and lua.eval("(BZ.EnchantState(ROWS, nil))") is None,
-          "worn enchant: another id = other, 0 = none, nothing worn = nil")
-    lua.execute("""
-      TEST.worn = {}
-      GetInventoryItemLink = function(unit, slot) return TEST.worn[slot] end
-    """)
-    check(lua.eval("BZ.WornEnchant('chest')") is None, "worn enchant: an empty slot gives nil")
-    lua.execute("TEST.worn[5] = '|cff1eff00|Hitem:1488:' .. BEST .. ':0:0:0:0:0:0:0:0|h[Avenger]|h|r'")
-    check(lua.eval("BZ.WornEnchant('chest')") == lua.eval("BEST"), "worn enchant: the enchant id is read from the item link")
-    lua.execute("TEST.worn[5] = '|Hitem:1488::0:0|h[Avenger]|h'")
-    check(lua.eval("BZ.WornEnchant('chest')") == 0, "worn enchant: a link with no enchant = 0")
-    check(lua.eval("BZ.WornEnchant('nonsense')") is None, "worn enchant: an unknown slot gives nil")
-    # In the panel: the lines show up for the selected slot.
-    lua.execute("BZ.SetSpec('hunter/beast-mastery') R2F.MainWindow.Show('bis') R2F.BiZTab.Refresh()")
-    lua.execute("TEST.worn[5] = '|Hitem:1488:' .. ALT .. ':0:0|h[Avenger]|h'")
-    lua.execute("for _, b in ipairs(DOLL or {}) do end")
-    find_frames(lua, "f.__kind == 'Button' and f.slotKey == 'chest'", "CHESTBTN")
-    lua.execute("CHESTBTN[1]:Click()")
-    check(font_text(lua, "^Enchant: ") is not None, "worn enchant: the panel lists the best enchant")
-    check(font_text(lua, "^#2: ") is not None, "worn enchant: and the 2nd best under it")
-    check(font_text(lua, "^Your chest has the #2 enchant") is not None, "worn enchant: and says you wear the #2 enchant")
-    lua.execute("TEST.worn[5] = '|Hitem:1488:' .. BEST .. ':0:0|h[Avenger]|h' R2F.BiZTab.Refresh()")
-    check(font_text(lua, "^Your chest has the best enchant") is not None, "worn enchant: the best one is recognised")
-
-
 def test_corpse_arrow():
     """On death the arrow points at the corpse; alive again, the arrow from before comes back."""
     lua, T = waypoint_runtime(True, True, True)
@@ -1698,8 +1662,8 @@ def test_reminders():
     # --- Tabs and class filter ------------------------------------------------------
     lua, T = reminder_runtime("WARRIOR")
     MW = lua.eval("R2F.MainWindow")
-    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 8)]
-    check(keys == ["home", "macros", "talents", "bis", "gameplay", "training", "setup"], "15.4/15.5/19 tab order: %s" % keys)
+    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 7)]
+    check(keys == ["home", "macros", "talents", "gameplay", "training", "setup"], "15.4/15.5/19 tab order: %s" % keys)
     lua.execute('SlashCmdList.R2F("reminders")')
     lua.execute('R2F.GameplayTab.ShowPage("icons")')
     check(MW.CurrentTab() == "gameplay", "15.4 /r2f reminders (the old name) opens the Gameplay tab")
@@ -3296,465 +3260,6 @@ def test_aura_probe():
 
 
 # ---------------------------------------------------------------------------
-BIZ_STUBS = """
-BIZ_Q = { [252512] = 2, [7374] = 3, [6720] = 2 }
-C_Item = C_Item or {}
-C_Item.GetItemQualityByID = function(id) return BIZ_Q[id] end
-C_Item.GetItemIconByID = function(id) if BIZ_Q[id] then return 'Interface\\\\Icons\\\\INV_Helmet_' .. id end end
-BIZ_REQUESTED = {}
-C_Item.RequestLoadItemDataByID = function(id) BIZ_REQUESTED[id] = true end
-function GetItemInfo(id)
-  if BIZ_Q[id] then return 'Item ' .. id, '|cff1eff00|Hitem:' .. id .. '::::::::|h[Item ' .. id .. ']|h|r', BIZ_Q[id] end
-end
-BIZ_FACTION = 'Alliance'
-function UnitFactionGroup() return BIZ_FACTION end
-function GameTooltip:SetItemByID(id) self.itemArgs = { id }; table.insert(self.lines, 'ITEM ' .. id) end
-function GameTooltip:Show() self.__shown = true end
-function GameTooltip:Hide() self.__shown = false end
-"""
-
-
-def biz_runtime(templates=True, token="HUNTER", preset=None):
-    lua = new_runtime(templates, before_load=BIZ_STUBS)
-    lua.execute("TEST.reset()")
-    lua.execute("TEST.classToken = '%s'" % token)
-    if not templates:
-        lua.execute("TEST.templates.UIPanelScrollFrameTemplate = nil")
-    if preset:
-        lua.execute("R2FCharDB = %s" % preset)
-    T = lua.eval("TEST")
-    T.fire("ADDON_LOADED", "RoadToForever")
-    T.fire("PLAYER_LOGIN")
-    return lua, T
-
-
-def test_bizme():
-    """BiZMe: worn vs BiZ, reachable now, the carry rule, the ranked upgrade list (BiZMe.lua)."""
-    tag = "bizme"
-    lua, T = biz_runtime(True)
-    lua.execute("""
-      R2F.GearScore.Score = function(link, spec) return TEST.scores and TEST.scores[link] end
-      GetItemCount = function(id) return (TEST.owned and TEST.owned[id]) and 1 or 0 end
-      GetInventoryItemLink = function(unit, slot) return TEST.worn[slot] end
-      TEST.worn = {}
-    """)
-    M = "R2F.BiZMe"
-    sp = lua.eval("R2F.BiZData.specs['hunter/beast-mastery']")
-    ups = lua.eval("(function() local u = %s.Upgrades('hunter/beast-mastery', 30, { faction = 'alliance' }) TEST.ups = u return #u end)()" % M)
-    check(ups > 5, "%s: an empty character gets a list of upgrades (%d)" % (tag, ups))
-    check(lua.eval("(function() for _, u in ipairs(TEST.ups) do if u.row.type == 'unknown' or u.row.type == 'pvp' then return false end end return true end)()"),
-          "%s: unknown and PvP sources are never offered" % tag)
-    check(lua.eval("(function() local last = 1e9 for _, u in ipairs(TEST.ups) do if u.gain > last then return false end last = u.gain end return true end)()"),
-          "%s: ranked by gain" % tag)
-    check(lua.eval("(function() for _, u in ipairs(TEST.ups) do if u.row.faction == 'horde' then return false end end return true end)()"),
-          "%s: another faction's quest is left out" % tag)
-    # a slot you already fill better than the pick gets no upgrade
-    head = lua.eval("(function() for _, u in ipairs(TEST.ups) do if u.slot == 'head' then return u.row.id end end end)()")
-    lua.execute("TEST.worn[1] = '|cff1eff00|Hitem:111::::::::|h[Worn]|h|r' TEST.scores = { [TEST.worn[1]] = 100000 }")
-    check(lua.eval("(function() for _, u in ipairs(%s.Upgrades('hunter/beast-mastery', 30, { faction = 'alliance' })) do if u.slot == 'head' then return false end end return true end)()" % M),
-          "%s: a better worn item means no upgrade for that slot" % tag)
-    lua.execute("TEST.worn[1] = nil TEST.scores = nil")
-    # already owning the pick removes it from the list
-    if head:
-        lua.execute("TEST.owned = { [%d] = true }" % head)
-        check(lua.eval("(function() for _, u in ipairs(%s.Upgrades('hunter/beast-mastery', 30, { faction = 'alliance' })) do if u.slot == 'head' and u.row.id == %d then return false end end return true end)()" % (M, head)),
-              "%s: an item you own is not offered" % tag)
-        lua.execute("TEST.owned = nil")
-    # spans: how long a pick stays on the list (the carry rule)
-    check(lua.eval("%s.Span(R2F.BiZData.specs['hunter/beast-mastery'], %s.SlotIndex('head'), %d, 30, false)" % (M, M, head or 0)) >= 1 if head else True,
-          "%s: a pick on the list at the level has a span" % tag)
-    check(lua.eval("%s.Span(R2F.BiZData.specs['hunter/beast-mastery'], %s.SlotIndex('head'), 1, 30, false)" % (M, M)) == 0, "%s: an item not on the list has span 0" % tag)
-    # the carry rule: a pick replaced within CARRY_TRIP levels is not offered when it needs a trip, but a pick with no trip still is
-    lua.execute("TEST.realSpan = R2F.BiZMe.Span R2F.BiZMe.Span = function() return 2 end")
-    check(lua.eval("(function() local u = %s.Upgrades('hunter/beast-mastery', 30, { faction = 'alliance' }) for _, x in ipairs(u) do if x.trip then return false end end return #u end)()" % M) is not False,
-          "%s: replaced-soon picks that need a trip are not offered" % tag)
-    lua.execute("R2F.BiZMe.Span = function() return 50 end")
-    check(lua.eval("(function() local u = %s.Upgrades('hunter/beast-mastery', 30, { faction = 'alliance' }) for _, x in ipairs(u) do if x.trip then return true end end return false end)()" % M),
-          "%s: the same trips are offered when the pick carries many levels" % tag)
-    lua.execute("R2F.BiZMe.Span = TEST.realSpan")
-    # reachable now
-    check(lua.eval("(select(2, %s.Reachable({ type = 'unknown' }, { level = 30, faction = 'alliance' })))" % M) == "unknown", "%s: unknown source is not reachable" % tag)
-    check(lua.eval("(select(2, %s.Reachable({ type = 'quest', qlevel = 50 }, { level = 30, faction = 'alliance' })))" % M) == "level", "%s: a quest far above your level is not reachable" % tag)
-    check(lua.eval("%s.Reachable({ type = 'quest', qlevel = 31 }, { level = 30, faction = 'alliance' })" % M), "%s: a quest one level above is" % tag)
-    check(lua.eval("(select(2, %s.Reachable({ type = 'vendor', faction = 'horde' }, { level = 30, faction = 'alliance' })))" % M) == "faction", "%s: the other faction's vendor is not" % tag)
-    check(lua.eval("(select(2, %s.Reachable({ type = 'reputation' }, { level = 30, faction = 'alliance' })))" % M) == "rep", "%s: reputation is flagged as maybe" % tag)
-    lua.execute("GetNumSkillLines = function() return 2 end GetSkillLineInfo = function(i) if i == 1 then return 'Tailoring', false, false, 150 end return 'Other', true end")
-    check(lua.eval("(select(2, %s.Reachable({ type = 'crafted', prof = 'Tailoring', skill = 200 }, { level = 40, faction = 'alliance' })))" % M) == "skill", "%s: a recipe above your skill is not" % tag)
-    check(lua.eval("(select(2, %s.Reachable({ type = 'crafted', prof = 'Leatherworking', skill = 10 }, { level = 40, faction = 'alliance' })))" % M) == "profession", "%s: a profession you do not have is not" % tag)
-    check(lua.eval("%s.Reachable({ type = 'crafted', prof = 'Tailoring', skill = 100 }, { level = 40, faction = 'alliance' })" % M), "%s: a recipe within your skill is" % tag)
-    # the tooltip rank line for any item
-    rid = lua.eval("R2F.BiZ.SlotsAt(R2F.BiZ.Spec('hunter/beast-mastery'), 30)[1].best.id")
-    line = lua.eval("(R2F.BiZMe.RankLine(%d, 'hunter/beast-mastery', 30))" % rid)
-    check(line is not None and "Bizzest" in line and "Beast Mastery" in line, "%s: an item's tooltip says where it ranks: %s" % (tag, line))
-    check(lua.eval("(R2F.BiZMe.RankLine(1, 'hunter/beast-mastery', 30))") is None, "%s: no line for an item on no list" % tag)
-
-    # BiZ code: spec, level and wishlist in one string
-    lua.execute("R2F.BiZ.SetSpec('hunter/marksmanship') R2F.BiZ.SetLevel(38) R2FCharDB.biz.wish = { [4224] = { spec = 'hunter/marksmanship', slot = 'head' } }")
-    code = lua.eval("R2F.BiZ.ExportCode()")
-    check(code == "R2FB1:hunter/marksmanship:38:4224:hunter/marksmanship:head", "%s: BiZ code: %s" % (tag, code))
-    lua.execute("R2FCharDB.biz.wish = {} R2F.BiZ.SetSpec('hunter/beast-mastery') R2F.BiZ.SetLevel(20)")
-    check(lua.eval("select(3, R2F.BiZ.ImportCode(%r))" % code) == 1 and lua.eval("R2F.BiZ.SpecId()") == "hunter/marksmanship" and lua.eval("R2F.BiZ.Level()") == 38,
-          "%s: importing a BiZ code shows the spec and level and adds the wishlist" % tag)
-    check(lua.eval("(R2F.BiZ.ImportCode('R2FB1:nonsense'))") is None, "%s: a bad code is refused" % tag)
-    lua.execute("R2FCharDB.biz.wish = {} R2F.BiZ.SetLevel(nil)")
-
-    # the route: the arrow goes to the upgrades with a place, one after the other
-    lua.execute("TEST.goes = {} R2F.BiZ.Go = function(key) table.insert(TEST.goes, key) return 'arrow' end R2F.BiZMe.ResetRoute()")
-    first = lua.eval("(function() local l = R2F.BiZMe.Upgrades('hunter/beast-mastery', 30, { faction = 'alliance' }) TEST.routeList = l local u, more = R2F.BiZMe.GuideNext(l) return u and u.placeKey end)()")
-    second = lua.eval("(function() local u = R2F.BiZMe.GuideNext(TEST.routeList) return u and u.placeKey end)()")
-    check(first is not None and lua.eval("#TEST.goes") == 2, "%s: Guide me points the arrow (%s, then %s)" % (tag, first, second))
-    check(lua.eval("(function() for _, u in ipairs(TEST.routeList) do if u.placeKey == nil then return true end end return true end)()"), "%s: entries carry their place key" % tag)
-
-    # character slot marks: a rank mark on the slot you fill with a pick, an arrow where an upgrade waits
-    lua.execute("""
-      CharacterHeadSlot = CreateFrame('Button', 'CharacterHeadSlot') CharacterNeckSlot = CreateFrame('Button', 'CharacterNeckSlot')
-      TEST.worn = {}
-      local pick = R2F.BiZ.SlotsAt(R2F.BiZ.Spec('hunter/beast-mastery'), 30)[1].best.id
-      TEST.worn[1] = '|cff1eff00|Hitem:' .. pick .. '::::::::|h[Pick]|h|r'
-      R2F.BiZ.SetSpec('hunter/beast-mastery') R2F.BiZ.SetLevel(nil) UnitLevel = function() return 30 end
-      R2F.Gameplay.SetOn('charmarks', true) R2F.CharMarks.Update()
-    """)
-    check(lua.eval("R2F.CharMarks.RankOf(R2F.BiZ.Spec('hunter/beast-mastery'), 30, 'head', R2F.BiZ.SlotsAt(R2F.BiZ.Spec('hunter/beast-mastery'), 30)[1].best.id)") == 1,
-          "%s: the best pick has rank 1 for its slot" % tag)
-    check(lua.eval("(R2F.CharMarks.RankOf(R2F.BiZ.Spec('hunter/beast-mastery'), 30, 'head', 1))") is None, "%s: an item on no list has no rank" % tag)
-    lua.execute("R2F.Gameplay.SetOn('charmarks', false) R2F.CharMarks.Update() TEST.worn = {}")
-
-    # docked Character window panel: the upgrades list beside the Character window, only while it is open and the tweak is on
-    lua.execute("""
-      CharacterFrame = CharacterFrame or CreateFrame('Frame', 'CharacterFrame') CharacterFrame:Show()
-      R2F.BiZ.SetSpec('hunter/beast-mastery') R2F.BiZ.SetLevel(30) TEST.worn = {}
-      R2F.Gameplay.SetOn('charpanel', true) R2F.CharPanel.Update()
-    """)
-    check(lua.eval("#R2F.CharPanel.Rows()") >= 1, "%s: the Character panel lists upgrades" % tag)
-    check(lua.eval("R2FCharPanelFrame ~= nil and R2FCharPanelFrame:IsShown()"), "%s: the Character panel shows beside the open Character window" % tag)
-    lua.execute("CharacterFrame:Hide() R2F.CharPanel.Update()")
-    check(not lua.eval("R2FCharPanelFrame:IsShown()"), "%s: the Character panel hides with the Character window" % tag)
-    lua.execute("R2F.Gameplay.SetOn('charpanel', false) R2F.CharPanel.Update() R2F.BiZ.SetLevel(nil)")
-
-    # wishlist tracker: unowned wished items, grouped, a click points the arrow
-    lua.execute("""
-      R2FCharDB.biz.wish = {}
-      TEST.wid = R2F.BiZ.SlotsAt(R2F.BiZ.Spec('hunter/beast-mastery'), 30)[1].best.id
-      R2F.BiZ.ToggleWish(TEST.wid, 'hunter/beast-mastery', 'head')
-      TEST.goes = {} R2F.BiZ.Go = function(key) table.insert(TEST.goes, key) return 'arrow' end
-      R2F.BiZMe.Owns = function(id) return false end
-      R2F.Gameplay.SetOn('wishtracker', true) R2F.WishTracker.Update()
-    """)
-    check(lua.eval("#R2F.WishTracker.Rows()") == 1, "%s: the tracker lists a wished item" % tag)
-    check(lua.eval("R2FWishTrackerFrame ~= nil and R2FWishTrackerFrame:IsShown()"), "%s: the tracker frame shows" % tag)
-    lua.execute("R2F.BiZMe.Owns = function(id) return id == TEST.wid end")
-    check(lua.eval("#R2F.WishTracker.Rows()") == 0, "%s: an owned wished item is left out" % tag)
-    lua.execute("R2F.WishTracker.Update()")
-    check(not lua.eval("R2FWishTrackerFrame:IsShown()"), "%s: the tracker hides when nothing is left" % tag)
-    lua.execute("R2F.Gameplay.SetOn('wishtracker', false) R2F.WishTracker.Update() R2FCharDB.biz.wish = {}")
-
-    # the recorder notes where you stood at a vendor, so Forever-new vendors can be placed
-    lua.execute("""
-      R2F.Library.db.recorder = R2F.Library.db.recorder or {} R2F.Library.db.recorder.on = true
-      R2F.Library.db.recorder.vendors = {} R2F.Library.db.recorder.drops = R2F.Library.db.recorder.drops or {}
-      R2F.Library.db.recorder.objects = R2F.Library.db.recorder.objects or {} R2F.Library.db.recorder.quests = R2F.Library.db.recorder.quests or {}
-      UnitGUID = function() return 'Creature-0-1465-0-4-227853-000012AB34' end
-      GetMerchantNumItems = function() return 1 end GetMerchantItemLink = function() return '|Hitem:228175::::|h[Lib]|h' end
-      GetMerchantItemInfo = function() return 'x', 1, 100, 1 end
-      C_Map = { GetBestMapForUnit = function() return 1434 end,
-                GetPlayerMapPosition = function() return { GetXY = function() return 0.285, 0.7586 end } end }
-      R2F.Recorder.OnMerchant()
-    """)
-    check(lua.eval("R2F.Library.db.recorder.vendors[227853].pos.m") == 1434 and lua.eval("R2F.Library.db.recorder.vendors[227853].pos.x") == 28.5
-          and lua.eval("R2F.Library.db.recorder.vendors[227853].pos.y") == 75.9, "%s: the recorder notes where you stood at a vendor" % tag)
-
-    # viewing as another character: saved profile, gear read from it, inspect flow
-    lua.execute("R2F.BiZMe.SaveProfile('Friend', { class = 'mage', spec = 'mage/frost', level = 30, faction = 'alliance' }, "
-                "{ [1] = '|cff1eff00|Hitem:777::::::::|h[Hat]|h|r' })")
-    check(lua.eval("R2F.BiZMe.Profiles()[1]") == "Friend" and lua.eval("R2F.Library.db.bizProfiles.Friend.gear.head") == 777, "%s: a profile keeps the gear by slot" % tag)
-    lua.execute("R2F.BiZMe.View('Friend')")
-    check(lua.eval("R2F.BiZ.Class()") == "mage" and lua.eval("R2F.BiZ.SpecId()") == "mage/frost" and lua.eval("R2F.BiZ.Level()") == 30,
-          "%s: viewing as sets class, spec and level" % tag)
-    check(lua.eval("select(2, R2F.BiZMe.Worn('head', 'mage/frost'))") == "item:777", "%s: worn comes from the profile" % tag)
-    lua.execute("R2F.BiZMe.Forget('Friend')")
-    check(lua.eval("R2F.BiZMe.Viewing()") is None and lua.eval("R2FCharDB.biz.level") is None, "%s: forgetting goes back to you" % tag)
-    lua.execute("""
-      UnitExists = function() return true end UnitIsPlayer = function() return true end
-      CanInspect = function() return true end NotifyInspect = function() TEST.notified = true end
-      GetUnitName = function() return 'Pal-Realm' end UnitClass = function() return 'Warrior', 'WARRIOR' end
-      UnitLevel = function() return 41 end
-      TEST.worn = { [1] = '|Hitem:888::::|h[Helm]|h', [16] = '|Hitem:999::::|h[Axe]|h' }
-      TEST.inspected = nil
-      R2F.BiZMe.Inspect(function(name, why) TEST.inspected = name or ('fail ' .. tostring(why)) end)
-    """)
-    check(lua.eval("TEST.notified") is True and lua.eval("TEST.inspected") is None, "%s: inspect asks the game and waits" % tag)
-    T.fire("INSPECT_READY")
-    check(lua.eval("TEST.inspected") == "Pal-Realm", "%s: inspect saves the target: %s" % (tag, lua.eval("TEST.inspected")))
-    check(lua.eval("R2F.Library.db.bizProfiles['Pal-Realm'].gear.mainhand") == 999 and lua.eval("R2F.Library.db.bizProfiles['Pal-Realm'].class") == "warrior",
-          "%s: with their class and gear" % tag)
-    lua.execute("UnitExists = function() return false end R2F.BiZMe.Inspect(function(name, why) TEST.inspected = 'fail ' .. tostring(why) end)")
-    check(lua.eval("TEST.inspected") == "fail target", "%s: no target says so" % tag)
-
-    # the Next upgrades view (BiZMe.lua) draws its list from the data for your level
-    lua.execute("R2F.BiZ.SetSpec('hunter/beast-mastery') R2F.BiZ.SetLevel(30) R2F.BiZTab.Show('up')")
-    check(font_text(lua, "^Get these now") is not None, "%s: Next upgrades view lists upgrades for an empty character" % tag)
-    check(font_text(lua, "upgrades at level 30") is not None, "%s: and says how many" % tag)
-
-
-def test_biz(templates=True):
-    """ADDON_PLAN 19: Mr.BiZ tab: data, spec choice, filters, wishlist, tooltips, quality, site string."""
-    import subprocess
-    tag = "biz " + ("templates" if templates else "fallbacks")
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "bis", "build_bis.py"), "--check"], capture_output=True, text=True)
-    check(r.returncode == 0, "BiZData.lua and bis-data.json match bis/raw (run python bis/build_bis.py): %s" % r.stdout.strip())
-    site = json.load(open(os.path.join(ROOT, "bis-data.json"), encoding="utf-8"))
-
-    lua, T = biz_runtime(templates)
-    BiZ = lua.eval("R2F.BiZ")
-    D = lua.eval("R2F.BiZData")
-    check(len(site["specs"]) == 27 and lua.eval("(function() local n = 0 for _ in pairs(R2F.BiZData.specs) do n = n + 1 end return n end)()") == 27,
-          "%s: 27 specs in the addon and on the site" % tag)
-    # every spec, slot and a spread of levels: the addon resolves the same pick (best and next picks) as the site's runs
-    same, probes = True, 0
-    for lvl in (10, 19, 20, 30, 39, 40, 45, 55, 60):
-        for sid, sp in site["specs"].items():
-            got = lua.eval("R2F.BiZ.SlotsAt(R2F.BiZData.specs[%r], %d)" % (sid, lvl))
-            for i, runs in enumerate(sp["runs"], 1):
-                cur = [r for r in runs if r[0] <= lvl][-1]
-                probes += 1
-                lb = got[i].best
-                if cur[1] < 0:
-                    if lb is not None or not got[i].note:
-                        same = False
-                    continue
-                want = site["rows"][cur[1]]
-                nxt = [site["rows"][k] for k in cur[2]]
-                if lb is None or lb.id != want["id"] or lb.type != want["type"] or len(got[i].next) != len(nxt) \
-                        or any(got[i].next[j + 1].id != n["id"] for j, n in enumerate(nxt)) \
-                        or (got[i].ench or "") != (cur[3] if len(cur) > 3 else ""):
-                    same = False
-    check(same and probes == 9 * 27 * 17, "%s: addon data = site data for every spec and slot at 9 levels (%d probes)" % (tag, probes))
-    lo, hi = lua.eval("R2F.BiZ.Levels()")
-    check((lo, hi) == (10, 60) and site["levels"] == {"min": 10, "max": 60}, "%s: levels 10 to 60 in the data" % tag)
-    # level: your own until stepped; clamped; spec.slots follows it
-    check(BiZ.Level() == 60 and BiZ.LevelIsOwn(), "%s: the tab starts at your own level" % tag)
-    lua.execute("TEST.level = 5")
-    check(BiZ.Level() == 10, "%s: a level below the data clamps to 10" % tag)
-    lua.execute("TEST.level = 39")
-    check(BiZ.Level() == 39, "%s: follows your own level (39)" % tag)
-    BiZ.SetLevel(30)
-    check(BiZ.Level() == 30 and not BiZ.LevelIsOwn() and lua.eval("R2FCharDB.biz.level") == 30, "%s: stepped level is kept per character" % tag)
-    BiZ.SetLevel(99)
-    check(BiZ.Level() == 60, "%s: a level above the data clamps to 60" % tag)
-    BiZ.SetLevel(None)
-    check(BiZ.Level() == 39 and BiZ.LevelIsOwn() and lua.eval("R2FCharDB.biz.level") is None, "%s: back to your own level" % tag)
-    at30 = lua.eval("R2F.BiZData.specs['hunter/beast-mastery'].slots[1].best.id")
-    BiZ.SetLevel(60)
-    at60 = lua.eval("R2F.BiZData.specs['hunter/beast-mastery'].slots[1].best.id")
-    check(at30 != at60, "%s: spec.slots follows the level (head pick differs between 39 and 60)" % tag)
-    BiZ.SetLevel(None)
-    lua.execute("TEST.level = 60")
-    check(lua.eval("#R2F.BiZ.Enchants('hunter/beast-mastery', 'neck')") == 0, "%s: above level 39 the level 30 enchant list is not shown" % tag)
-    note = lua.eval("(function() for _, sp in pairs(R2F.BiZData.specs) do local s = R2F.BiZ.SlotsAt(sp, 10) for i = 1, #s do if s[i].note then return s[i].note end end end end)()")
-    check(note and "level 10" in note, "%s: an empty slot says why and when the first pick comes: %s" % (tag, note))
-
-    BiZ.SetLevel(30)       # the checks below look at the level 30 picks
-    # default class = the player's, first spec; choice remembered per class
-    check(BiZ.Class() == "hunter" and BiZ.SpecId() == "hunter/beast-mastery", "%s: opens on your class, first spec" % tag)
-    BiZ.SetSpec("hunter/survival")
-    BiZ.SetClass("mage")
-    check(BiZ.SpecId() == "mage/arcane", "%s: another class shows its first spec" % tag)
-    BiZ.SetClass("hunter")
-    check(BiZ.SpecId() == "hunter/survival", "%s: the spec picked for a class is remembered" % tag)
-    BiZ.SetSpec("hunter/beast-mastery")
-    check(lua.eval("R2FCharDB.biz.spec.hunter") == "hunter/beast-mastery", "%s: spec saved per character" % tag)
-    roles = [lua.eval("R2F.BiZ.Spec(R2F.BiZ.SpecsOf('warrior')[1]).role")]
-    check(roles == ["tank"], "%s: Warrior lists Protection (tank) first" % tag)
-
-    # filters
-    types = [lua.eval("R2F.BiZ.Types()[%d]" % i) for i in range(1, lua.eval("#R2F.BiZ.Types()") + 1)]
-    check("raid" not in types and "quest" in types and "dungeon" in types, "%s: filter chips only for types in the data: %s" % (tag, types))
-    legs = lua.eval("R2F.BiZData.specs['hunter/beast-mastery'].slots[9].best")
-    check(legs.type == "quest" and BiZ.Passes(legs), "%s: quest pick passes by default" % tag)
-    BiZ.SetTypeOn("quest", False)
-    check(not BiZ.Passes(legs) and lua.eval("R2FCharDB.biz.types.quest") is False, "%s: quest filter off hides it (saved)" % tag)
-    BiZ.SetTypeOn("quest", True)
-    check(lua.eval("R2FCharDB.biz.types.quest") is None, "%s: back on clears the saved flag" % tag)
-    # any pick whose source is still unknown (more sources get found over time, so no fixed slot)
-    unk = lua.eval("(function() for _, sp in pairs(R2F.BiZData.specs) do for _, sl in ipairs(sp.slots) do "
-                   "if sl.best and sl.best.type == 'unknown' then return sl.best end end end end)()")
-    check(unk.type == "unknown" and BiZ.Passes(unk), "%s: unknown source shows by default" % tag)
-    BiZ.SetKnownOnly(True)
-    check(not BiZ.Passes(unk), "%s: Known sources hides it" % tag)
-    BiZ.SetKnownOnly(False)
-    check(BiZ.FactionNote(legs) == lua.eval("R2F.L.BIZ_HORDE_ONLY"), "%s: Horde quest flagged for an Alliance player" % tag)
-    lua.execute("BIZ_FACTION = 'Horde'")
-    check(BiZ.FactionNote(legs) is None, "%s: no flag for a Horde player" % tag)
-    lua.execute("BIZ_FACTION = 'Alliance'")
-
-    # quality colour and icon from the game, white + request while unknown
-    check(BiZ.ColoredName(252512, "Brawler's Leather Helm").startswith("|cff1eff00"), "%s: uncommon item in green" % tag)
-    check(BiZ.ColoredName(7374, "Dusky Leather Armor").startswith("|cff0070dd"), "%s: rare item in blue" % tag)
-    check(BiZ.ColoredName(999999, "X").startswith("|cffffffff") and lua.eval("BIZ_REQUESTED[999999]") is True,
-          "%s: unknown item white, and the client is asked to load it" % tag)
-
-    # wishlist + the site's string
-    BiZ.ToggleWish(252512, "hunter/beast-mastery", "head")
-    BiZ.ToggleWish(7374, "hunter/beast-mastery", "chest")
-    BiZ.ToggleWish(6720, "hunter/beast-mastery", "head")
-    check(BiZ.WishCount() == 3, "%s: three items wished" % tag)
-    exp = BiZ.Export()
-    check(exp == "R2FW1:6720:hunter/beast-mastery:head,7374:hunter/beast-mastery:chest,252512:hunter/beast-mastery:head",
-          "%s: export string: %s" % (tag, exp))
-    groups = lua.eval("R2F.BiZ.WishGroups()")
-    gnames = [groups[i].name for i in range(1, len(groups) + 1)]
-    check(gnames == ["Leatherworking", lua.eval("R2F.L.BIZ_GROUP_NEXT")], "%s: grouped by source, next-best picks last: %s" % (tag, gnames))
-    BiZ.ToggleWish(6720, "hunter/beast-mastery", "head")
-    check(not BiZ.IsWished(6720), "%s: toggling again removes it" % tag)
-    bad = BiZ.Import("junk")
-    check(isinstance(bad, tuple) and bad[0] is None and "R2FW1" in bad[1], "%s: a non-wishlist string is refused: %r" % (tag, bad))
-    site_string = "R2FW1:252512:hunter/beast-mastery:head,2721:priest/holy:head,123:nope/nope:head,x:priest/holy:head"
-    n = BiZ.Import("  " + site_string + "\\n")
-    check(n == 1 and BiZ.IsWished(2721) and not BiZ.IsWished(123), "%s: import adds new valid items only (%s)" % (tag, n))
-    check(lua.eval("R2FCharDB.biz.wish[2721].spec") == "priest/holy", "%s: imported item keeps its spec" % tag)
-
-    # the tab
-    lua.execute("R2F.MainWindow.Show('bis')")
-    win = "R2FMain"
-    title = lua.eval("R2F.MainWindow.Title()")
-    check(title == "Road to Forever: Mr.BiZ", "%s: tab title %r" % (tag, title))
-    # Paper doll: one button per gear slot; the head is selected first and its options are listed.
-    n = find_frames(lua, "f.__kind == 'Button' and f.slotKey ~= nil and f.__shown", "DOLL")
-    check(n == 17, "%s: 17 gear slots on the doll (%d)" % (tag, n))
-    find_frames(lua, "f.__kind == 'Button' and f.slotKey == 'head'", "HEADBTN")
-    check(lua.eval("HEADBTN[1].itemId") == 252512 and lua.eval("HEADBTN[1].sel.__shown") is True,
-          "%s: head slot shows its best pick and is selected" % tag)
-    find_frames(lua, "f.__kind == 'Button' and f.optRank == 1 and f.itemId == 252512 and f.__shown", "HELM")
-    check(lua.eval("#HELM") == 1, "%s: Brawler's Leather Helm is option 1 of the head panel" % tag)
-    txt = lua.eval("HELM[1].fs.__text")
-    check(txt.startswith("|cff1eff00Brawler's Leather Helm"), "%s: name in its quality colour: %r" % (tag, txt))
-    check(lua.eval("HEADBTN[1].border.__ctex[2]") == 1 and lua.eval("HEADBTN[1].border.__ctex[1]") < 0.2,
-          "%s: the slot frame has the item's quality colour (green)" % tag)
-    lua.execute("HELM[1]:Fire('OnEnter')")
-    lines = lua_table_to_list(lua.eval("GameTooltip.lines"))
-    check(lua.eval("GameTooltip.itemArgs[1]") == 252512 and lines[0] == "ITEM 252512", "%s: mouseover shows the game's item tooltip" % tag)
-    check(any("Bizzest for Beast Mastery" in (l or "") for l in lines), "%s: tooltip adds the Mr.BiZ rank line: %s" % (tag, lines))
-    check(lua.eval("R2F.BiZ.RankName(2)") == "Bizzer" and lua.eval("R2F.BiZ.RankName(3)") == "Biz" and lua.eval("R2F.BiZ.RankName(5)") == "Almost biz", "%s: biz rank names" % tag)
-    check(lua.eval("R2F.BiZ.IsTheBizz({ next = { { delta = -25 } } })") is True and lua.eval("R2F.BiZ.IsTheBizz({ next = { { delta = -12 } } })") is False and lua.eval("R2F.BiZ.IsTheBizz({ next = {} })") is False, "%s: The Bizz needs a 20%% lead" % tag)
-    lua.execute("HELM[1]:Fire('OnLeave')")
-    check(lua.eval("GameTooltip.__shown") is False, "%s: leaving hides the tooltip" % tag)
-    # the other ranked picks are listed right under it
-    find_frames(lua, "f.__kind == 'Button' and f.optRank == 2 and f.itemId == 6204 and f.__shown", "NEXT2")
-    check(lua.eval("#NEXT2") == 1, "%s: rank 2 (Tribal Worg Helm) is listed too" % tag)
-    lua.execute("NEXT2[1]:Fire('OnEnter')")
-    lines = lua_table_to_list(lua.eval("GameTooltip.lines"))
-    check(any("Bizzer for Beast Mastery, 17% behind" in (l or "") for l in lines), "%s: rank 2 tooltip says how far behind: %s" % (tag, lines))
-
-    # Enchants from the Professions page, per spec and slot.
-    if templates:
-        check(all(len(sp.get("enchants", {})) >= 3 for sp in site["specs"].values()),
-              "%s: every spec has BiS enchants for several slots" % tag)
-        check(site["specs"]["druid/feral"]["enchantPage"] == "Druid Tank", "%s: Feral (bear) uses the tank enchant page" % tag)
-        check(lua.eval("R2F.BiZ.Enchants('hunter/beast-mastery', 'neck')[1].name") == "Enchant Necklace - Agility",
-              "%s: Hunter neck = Enchant Necklace - Agility" % tag)
-        check(lua.eval("#R2F.BiZ.Enchants('hunter/beast-mastery', 'trinket1')") == 0, "%s: no enchant for trinkets" % tag)
-        lua.execute("R2F.BiZ.SetSpec('hunter/beast-mastery') for _, b in ipairs(DOLL) do if b.slotKey == 'neck' then b:Click() end end")
-        check(font_text(lua, "^Enchant: Enchant Necklace %- Agility") is not None, "%s: the neck panel shows its enchant" % tag)
-        check(font_text(lua, "^Agility %+5 .+ Enchanting 210") is not None, "%s: with effect, profession and skill" % tag)
-        lua.execute("for _, b in ipairs(DOLL) do if b.slotKey == 'head' then b:Click() end end")
-
-    # BiZNav: rows whose source has a place (bis/places.json) get a tooltip line and Alt + click.
-    if templates:
-        places = site["places"]
-        check(len(places) >= 9 and all(lua.eval("R2F.BiZ.Place(%r).label" % k) == v["label"] for k, v in places.items()),
-              "%s: every place from bis/places.json is in the addon" % tag)
-        tagged = [r for r in site["rows"] if "place" in r]
-        check(len(tagged) > 300 and all(r["place"] in places or r["place"] + ":alliance" in places for r in tagged), "%s: %d rows point at a known place" % (tag, len(tagged)))
-        check(lua.eval("R2F.BiZ.PlaceOfItem(7684)") == "Scarlet Monastery" and lua.eval("R2F.BiZ.PlaceOfItem(9509)") is None,
-              "%s: an item's place comes from its source (dungeon yes, a world drop no)" % tag)
-        # crafted picks point at the profession trainer of your faction
-        lua.execute("BIZ_FACTION = 'Alliance'")
-        check(lua.eval("R2F.BiZ.Place('trade:Tailoring').label").startswith("Tailoring trainer") and lua.eval("R2F.BiZ.Place('trade:Tailoring').zone") == "Stormwind City",
-              "%s: crafted picks point at the Alliance trainer" % tag)
-        lua.execute("BIZ_FACTION = 'Horde'")
-        check(lua.eval("R2F.BiZ.Place('trade:Tailoring').zone") == "Undercity", "%s: and at the Horde one" % tag)
-        lua.execute("BIZ_FACTION = 'Alliance'")
-        check(lua.eval("R2F.BiZ.PlaceOfItem(2580)") == "trade:Tailoring", "%s: a Tailoring pick has the trade place" % tag)
-        lua.execute("for _, b in ipairs(DOLL) do if b.slotKey == 'shoulder' then b:Click() end end")
-        find_frames(lua, "f.__kind == 'Button' and f.optRank ~= nil and f.place ~= nil and f.__shown", "PLACED")
-        check(lua.eval("#PLACED") >= 1, "%s: the shoulder list has a row with a place" % tag)
-        lua.execute("PLACED[1]:Fire('OnEnter')")
-        lines = lua_table_to_list(lua.eval("GameTooltip.lines"))
-        want = lua.eval("R2F.BiZ.Place(PLACED[1].place).label")
-        check(any(("Alt + click: arrow to " + want) in (l or "") for l in lines), "%s: tooltip offers the arrow: %s" % (tag, lines))
-        T.chat = lua.table()
-        lua.execute("TEST.alt = true PLACED[1]:Click() TEST.alt = false")
-        check("/way " in chat_all(lua), "%s: Alt + click without an arrow-capable map prints the /way line: %r" % (tag, chat_all(lua)))
-        lua.execute(PLAN_MAPS_LUA)
-        lua.execute(NAV_WORLD_LUA)
-        lua.execute("R2F.Waypoint.ResetMapCache()")
-        check(lua.eval("R2F.BiZ.Go('Gnomeregan')") == "arrow" and lua.eval("R2F.Nav.Target().label") == "Gnomeregan entrance",
-              "%s: BiZ.Go points the arrow at the dungeon entrance" % tag)
-        lua.execute("for _, b in ipairs(DOLL) do if b.slotKey == 'head' then b:Click() end end")
-
-    # shift-click = link in chat
-    lua.execute("TEST.shift = true; HELM[1]:Click(); TEST.shift = false")
-    check("Hitem:252512" in (lua.eval("TEST.chatInsert") or ""), "%s: shift-click links the item in chat" % tag)
-    lua.execute('R2F.BiZ.LinkInChat(999999, "Unknown Thing")')
-    ins = lua.eval("TEST.chatInsert") or ""
-    check("Hitem:999999" in ins and "[Unknown Thing]" in ins, "%s: an item the client doesn't know still gets a chat link: %r" % (tag, ins))
-    # clicking another slot selects it and shows its options
-    find_frames(lua, "f.__kind == 'Button' and f.slotKey == 'chest'", "CHESTBTN")
-    lua.execute("CHESTBTN[1]:Click()")
-    check(lua.eval("CHESTBTN[1].sel.__shown") is True and lua.eval("HEADBTN[1].sel.__shown") is False,
-          "%s: clicking a slot selects it" % tag)
-    find_frames(lua, "f.__kind == 'Button' and f.optRank == 1 and f.itemId == 7374 and f.__shown", "CHEST1")
-    check(lua.eval("#CHEST1") == 1, "%s: the chest panel lists Chest's best pick" % tag)
-    lua.execute("HEADBTN[1]:Click()")
-    # wishlist switch on the helm option is on
-    find_frames(lua, "f.__kind == 'CheckButton' and f.itemId == 252512 and f.__shown", "HBOX")
-    check(lua.eval("#HBOX") >= 1 and lua.eval("HBOX[1]:GetChecked()") is True, "%s: wished item's switch is on" % tag)
-    lua.execute("HBOX[1]:Click()")
-    check(not BiZ.IsWished(252512), "%s: switching it off removes it from the wishlist" % tag)
-    # filters on the tab
-    find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.BIZ_TYPE_QUEST", "QBOX")
-    lua.execute("QBOX[1]:SetChecked(false); QBOX[1]:Fire('OnClick')")
-    find_frames(lua, "f.__kind == 'Button' and f.slotKey == 'legs'", "LEGSBTN")
-    check(lua.eval("LEGSBTN[1].itemId") == 6690, "%s: Legs falls back to the rank 2 dungeon pick (Ferine Leggings)" % tag)
-    lua.execute("LEGSBTN[1]:Click()")
-    find_frames(lua, "f.__kind == 'Button' and f.optRank == 2 and f.itemId == 6690 and f.__shown", "STAND")
-    check(lua.eval("#STAND") == 1, "%s: the legs panel lists the stand-in" % tag)
-    lua.execute("STAND[1]:Fire('OnEnter')")
-    lines = lua_table_to_list(lua.eval("GameTooltip.lines"))
-    check(any("From: Razorfen Kraul" in (l or "") for l in lines), "%s: tooltip says where it comes from: %s" % (tag, lines))
-    lua.execute("QBOX[1]:SetChecked(true); QBOX[1]:Fire('OnClick')")
-    # wishlist view
-    find_frames(lua, "f.__kind == 'Button' and f.__text and f.__text:find('Wishlist', 1, true)", "WBTN")
-    lua.execute("WBTN[1]:Click()")
-    find_frames(lua, "f.__kind == 'Button' and f.itemId == 2721 and f.__shown", "WROW")
-    check(lua.eval("#WROW") == 1, "%s: wishlist view lists the imported Holy Shroud" % tag)
-    find_frames(lua, "f.__kind == 'Button' and f.__text == R2F.L.BIZ_EXPORT and f.__shown", "EXP")
-    check(lua.eval("#EXP") == 1, "%s: Export button in the wishlist view" % tag)
-    lua.execute("EXP[1]:Click()")
-    check(lua.eval("R2FCopy:IsShown()") is True and lua.eval("R2FCopy.text") == BiZ.Export(), "%s: Export opens the copy box" % tag)
-    find_frames(lua, "f.__kind == 'Button' and f.__text == R2F.L.BIZ_IMPORT and f.__shown", "IMP")
-    lua.execute("IMP[1]:Click()")
-    check(lua.eval("R2FBiZImport:IsShown()") is True, "%s: Import opens the paste box" % tag)
-    # item info arriving redraws (no error)
-    T.fire("GET_ITEM_INFO_RECEIVED", 999999, True)
-    # slash commands
-    lua.execute("R2F.MainWindow.Hide(); SlashCmdList.R2FBIZ('')")
-    check(lua.eval("R2F.MainWindow.CurrentTab()") == "bis" and lua.eval("SLASH_R2FBIZ1") == "/biz" and lua.eval("SLASH_R2FBIZ2") == "/mrbiz",
-          "%s: /biz opens the BiS tab" % tag)
-    lua.execute("R2F.MainWindow.Hide(); SlashCmdList.R2F('bis')")
-    check(lua.eval("R2F.MainWindow.CurrentTab()") == "bis", "%s: /r2f bis opens it too" % tag)
-
-    # bad saved data is cleaned
-    lua2, _ = biz_runtime(templates, preset="{ biz = { spec = 5, wish = { [1] = 'x', abc = {} , [7374] = { spec = 'hunter/survival' } } } }")
-    check(lua2.eval("type(R2FCharDB.biz.spec)") == "table" and lua2.eval("R2FCharDB.biz.wish[1]") is None
-          and lua2.eval("R2FCharDB.biz.wish.abc") is None and lua2.eval("R2FCharDB.biz.wish[7374].spec") == "hunter/survival",
-          "%s: bad saved data cleaned, good entries kept" % tag)
-    lua3, _ = biz_runtime(templates, token="DRUID")
-    check(lua3.eval("R2F.BiZ.SpecId()") == "druid/feral" and lua3.eval("R2F.BiZ.Spec('druid/feral').name") == "Feral (Bear)",
-          "%s: Druid opens on Feral (Bear)" % tag)
-
-
-
 def test_ui_updates(fx):
     """Step 4 through the UI: preview line, green arrow on the slot, cleared by the first tooltip."""
     lua = new_runtime()
@@ -3977,7 +3482,7 @@ def test_ui_smoke(templates, fx):
       local out = {}
       for k in pairs(_G) do if not BEFORE[k] then table.insert(out, k) end end
       table.sort(out) return table.concat(out, ",") end)()""").split(",")
-    allowed_exact = {"R2F", "R2FDB", "R2FCharDB", "SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FBIZ1", "SLASH_R2FBIZ2", "SLASH_R2FWAY1", "SLASH_R2FWAY2",
+    allowed_exact = {"R2F", "R2FDB", "R2FCharDB", "SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FWAY1", "SLASH_R2FWAY2",
                      "TomTom"} | BINDING_GLOBALS  # TomTom = BiZNav's stand-in for Questie
     test_vars = {"EDIT", "PREVIEW", "IMPORTBTN", "BADTEXT", "TABS", "SLOTS", "PAGETEXT", "TIDY", "BOOKIMPORT",
                  "COMBATTEXT", "OTHER", "NS"}
@@ -4217,7 +3722,7 @@ def test_step5_ui(templates, fx):
       table.sort(out) return table.concat(out, ",") end)()""").split(",")
     test_vars = {"SETBTN", "CHECKS", "REMOVEALL", "L", "APPLIED", "NS", "REAL_MM"}
     bad = [g for g in new_globals if g and g not in test_vars and g not in BINDING_GLOBALS
-           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FBIZ1", "SLASH_R2FBIZ2", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
+           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
     check(not bad, "%s: step 5 adds no globals besides R2F* frames and the binding labels: %s" % (tag, bad))
 
 
@@ -4458,14 +3963,14 @@ def test_step6_ui(templates, fx):
 
     # ---- Main window tabs ----------------------------------------------------
     n = find_frames(lua, "f.r2fKey ~= nil", "MTABS")
-    check(n == 7, "seven sidebar entries")
+    check(n == 6, "six sidebar entries")
     lua.execute("NAV = {} for _, f in ipairs(MTABS) do NAV[f.r2fKey] = f end "
-                "MTABS = {NAV.home, NAV.macros, NAV.talents, NAV.bis, NAV.gameplay, NAV.training}")
-    labels = [lua.eval("MTABS[%d].r2fText.__text" % i) for i in range(1, 7)]
-    check(labels == ["Home", "Macros", "Builds & talents", "Gear (Mr.BiZ)", "Tweaks", "Training"],
+                "MTABS = {NAV.home, NAV.macros, NAV.talents, NAV.gameplay, NAV.training}")
+    labels = [lua.eval("MTABS[%d].r2fText.__text" % i) for i in range(1, 6)]
+    check(labels == ["Home", "Macros", "Builds & talents", "Tweaks", "Training"],
           "sidebar labels %s" % labels)
-    order = [lua.eval("R2F.MainWindow.NAV[%d].tabs[%d]" % (g, t)) for g, t in ((1, 1), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2))]
-    check(order == ["home", "talents", "training", "bis", "macros", "gameplay"], "sidebar order %s" % order)
+    order = [lua.eval("R2F.MainWindow.NAV[%d].tabs[%d]" % (g, t)) for g, t in ((1, 1), (2, 1), (2, 2), (3, 1), (3, 2))]
+    check(order == ["home", "talents", "training", "macros", "gameplay"], "sidebar order %s" % order)
     heads = [lua.eval("R2F.MainWindow.NAV[%d].heading" % g) for g in (2, 3)]
     check(heads == ["NAV_CHARACTER", "NAV_UI"], "sidebar groups: character, UI: %s" % heads)
     # The launch countdown on Home.
@@ -4580,7 +4085,7 @@ def test_step6_ui(templates, fx):
           and lua.eval("%s.gems[1].gem:IsShown()" % D) is True and lua.eval("%s.frameInner[1]:IsShown()" % D) is True,
           "azeroth: panel, banner, corner gems and the inner frame line are drawn")
     check(lua.eval("R2FMain.r2fBgTex:IsShown()") is False, "azeroth: the flat panel colour is replaced by the gradient panel")
-    check(all(lua.eval("%s.nav.%s.grad:IsShown()" % (D, k)) is True for k in ("home", "talents", "training", "bis", "macros", "gameplay")),
+    check(all(lua.eval("%s.nav.%s.grad:IsShown()" % (D, k)) is True for k in ("home", "talents", "training", "macros", "gameplay")),
           "azeroth: every navigation button has its stone gradient")
     check(lua.eval("R2FMain.r2fTitle.__point[2] == %s.bannerEdge" % D) is True, "azeroth: the title sits on the banner")
     # Then the image look: the exported slices (media/azeroth) replace the rectangles.
@@ -4600,7 +4105,7 @@ def test_step6_ui(templates, fx):
           and "btn_normal" in lua.eval("%s.nav.%s.bar.parts[2].__tex" % (IM, other)) and "gem_off" in lua.eval("%s.nav.%s.gem.__tex" % (IM, other)),
           "azeroth with images: the selected sidebar button (%s) and its gem are lit, the others are not" % cur)
     check(len(lua_table_to_list(lua.eval("R2FMain.r2fDeco.img.sliders"))) == 2, "azeroth with images: both top-bar sliders are re-skinned")
-    check(all(lua.eval("%s.nav.%s.icon:IsShown()" % (IM, k)) is True for k in ("home", "talents", "training", "bis", "macros", "gameplay")),
+    check(all(lua.eval("%s.nav.%s.icon:IsShown()" % (IM, k)) is True for k in ("home", "talents", "training", "macros", "gameplay")),
           "azeroth with images: every sidebar button has its icon")
     check(all(lua.eval("%s.heads[%d].word:IsShown()" % (IM, k)) is True for k in (1, 2)),
           "azeroth with images: the two group headings are the letter-spaced images")
@@ -4625,9 +4130,9 @@ def test_step6_ui(templates, fx):
           "ember: panel, heat strip, eight frame pieces and four rivets are drawn")
     check(lua.eval("R2FMain.r2fDeco.img.banner:IsShown()") is False and lua.eval("%s.panel:IsShown()" % D) is False,
           "ember: none of the Azeroth pieces show")
-    check(all(lua.eval("%s.nav.%s.slot:IsShown()" % (EMI, k)) is True for k in ("home", "talents", "training", "bis", "macros", "gameplay")),
+    check(all(lua.eval("%s.nav.%s.slot:IsShown()" % (EMI, k)) is True for k in ("home", "talents", "training", "macros", "gameplay")),
           "ember: every sidebar button is an icon tile")
-    check(lua.eval("NAV.talents.r2fText.__text") == "TALENTS" and lua.eval("NAV.bis.r2fText.__text") == "GEAR",
+    check(lua.eval("NAV.talents.r2fText.__text") == "TALENTS" and lua.eval("NAV.macros.r2fText.__text") == "MACROS",
           "ember: the tiles carry the short upper-case labels")
     check(lua.eval("R2F.Theme.Get().deco") == "ember" and "BarlowCondensed" in lua.eval("R2F.Theme.Get().font.heading"),
           "ember: Barlow Condensed for headings")
@@ -4636,8 +4141,8 @@ def test_step6_ui(templates, fx):
           and lua.eval("%s.card.parts[1]:IsShown()" % EMI) is True and lua.eval("%s.gaugeHead:IsShown()" % EMI) is True,
           "ember: a wide window, our own close button, the title card and the gauge panel, sliders without tick marks")
     check(lua.eval("R2FMain.r2fSide:GetWidth()") == 300, "ember: the sidebar is 300 px wide")
-    lua.execute("R2F.MainWindow.SelectTab('bis')")
-    check("GEAR" in lua.eval("%s.cardTitle.__text" % EMI).upper() and "mr.biz" in lua.eval("%s.cardDesc.__text" % EMI).lower(),
+    lua.execute("R2F.MainWindow.SelectTab('macros')")
+    check("MACRO" in lua.eval("%s.cardTitle.__text" % EMI).upper(),
           "ember: the title card follows the page")
     lua.execute("R2F.Theme.Set('azeroth')")
     check(lua.eval("%s.panel:IsShown()" % EMI) is False and lua.eval("NAV.talents.r2fText.__text") == "Builds & talents",
@@ -4666,9 +4171,9 @@ def test_step6_ui(templates, fx):
           and lua.eval("%s.rule:IsShown()" % OBI) is True, "obsidian: rounded frame, card behind the pages and the line under the tabs are drawn")
     check(lua.eval("R2FMain.r2fBgTex:IsShown()") is True, "obsidian: the flat window colour stays (the frame art is border only)")
     check(lua.eval("R2FMain.r2fSide:IsShown()") is False, "obsidian: no sidebar background")
-    check(lua.eval("NAV.bis.r2fText.__text") == "Gear" and lua.eval("NAV.talents.r2fText.__text") == "Builds",
+    check(lua.eval("NAV.macros.r2fText.__text") == "Macros" and lua.eval("NAV.talents.r2fText.__text") == "Builds",
           "obsidian: tab names")
-    check(all(lua.eval("%s.nav.%s.icon:IsShown()" % (OBI, k)) is True for k in ("home", "talents", "training", "bis", "macros", "gameplay")),
+    check(all(lua.eval("%s.nav.%s.icon:IsShown()" % (OBI, k)) is True for k in ("home", "talents", "training", "macros", "gameplay")),
           "obsidian: every tab has its icon")
     check(len(lua_table_to_list(lua.eval("R2F.MainWindow.NavSeparators()"))) == 2, "obsidian: two separators between the tab groups")
     check(lua.eval("R2FMain.r2fDeco.img.banner:IsShown()") is False and lua.eval("%s.panel:IsShown()" % EMI) is False,
@@ -4696,9 +4201,9 @@ def test_step6_ui(templates, fx):
           and all(lua.eval("%s.frame.parts[%d]:IsShown()" % (FRI, k)) is True for k in range(1, 9))
           and all(lua.eval("%s.glass.parts[%d]:IsShown()" % (FRI, k)) is True for k in range(1, 10)),
           "frost: starfield, shade, both glows, the rounded frame and the glass panel are drawn")
-    check(all(lua.eval("%s.nav.%s.orb:IsShown()" % (FRI, k)) is True for k in ("home", "talents", "training", "bis", "macros", "gameplay"))
+    check(all(lua.eval("%s.nav.%s.orb:IsShown()" % (FRI, k)) is True for k in ("home", "talents", "training", "macros", "gameplay"))
           and lua.eval("%s.link:IsShown()" % FRI) is True, "frost: every sidebar button is an orb on the chain")
-    check(lua.eval("NAV.bis.r2fText.__text") == "Gear (Mr.BiZ)" and lua.eval("R2FMain.r2fSide:IsShown()") is False,
+    check(lua.eval("NAV.talents.r2fText.__text") == "Builds & talents" and lua.eval("R2FMain.r2fSide:IsShown()") is False,
           "frost: the names stay, the sidebar background is gone")
     check(lua.eval("R2F.Theme.PanelAlpha(R2F.Theme.Get('arcane'), 0.3)") >= 0.85, "frost: stays nearly opaque at the lowest opacity")
     check(lua.eval("%s.panel:IsShown()" % EMI) is False and lua.eval("R2FMain.r2fDeco.img.banner:IsShown()") is False,
@@ -4733,7 +4238,7 @@ def test_step6_ui(templates, fx):
           and lua.eval("%s.spine:IsShown()" % SCI) is True and lua.eval("%s.contents:IsShown()" % SCI) is True,
           "scribe: cover, both pages, spine and the Contents heading are drawn")
     check(all(lua.eval("%s.nav.%s.leader:IsShown()" % (SCI, k)) is True and lua.eval("%s.nav.%s.num:IsShown()" % (SCI, k)) is True
-              for k in ("home", "talents", "training", "bis", "macros", "gameplay")), "scribe: every contents line has a leader and a page number")
+              for k in ("home", "talents", "training", "macros", "gameplay")), "scribe: every contents line has a leader and a page number")
     check(lua.eval("%s.nav.home.marker:IsShown()" % SCI) is not lua.eval("%s.nav.talents.marker:IsShown()" % SCI),
           "scribe: only the open page has the bookmark")
     check(lua.eval("R2FMain.r2fClose:IsShown()") is True, "scribe: our own close button")
@@ -4748,8 +4253,8 @@ def test_step6_ui(templates, fx):
           and all(lua.eval("%s.frame.parts[%d]:IsShown()" % (GNI, k)) is True for k in range(1, 10))
           and all(lua.eval("%s.plate.parts[%d]:IsShown()" % (GNI, k)) is True for k in range(1, 10)),
           "gnomish: a cream window with the page the tabs sit on")
-    lua.execute("R2F.MainWindow.SelectTab('bis')")
-    check(lua.eval("%s.nav.bis.bg.parts[1].__tex" % GNI).endswith("gnomish_tab_active")
+    lua.execute("R2F.MainWindow.SelectTab('macros')")
+    check(lua.eval("%s.nav.macros.bg.parts[1].__tex" % GNI).endswith("gnomish_tab_active")
           and lua.eval("%s.nav.talents.bg.parts[1].__tex" % GNI).endswith("gnomish_tab_coral")
           and lua.eval("%s.nav.home.bg.parts[1].__tex" % GNI).endswith("gnomish_tab_cyan"),
           "gnomish: the open tab is cream, the others keep their colours")
@@ -4891,7 +4396,7 @@ def test_step6_ui(templates, fx):
     check((inlib, onbars) == (total, 2), "Home counts: whole library, our macros on bars only (%s, %s)" % (inlib, onbars))
     lua.execute("R2F.MainWindow.Show('home')")
     find_frames(lua, "f.__kind == 'Button' and f.tab ~= nil and f.sub ~= nil", "HOME")
-    check(lua.eval("#HOME") == 1 and lua.eval("HOME[1].tab") == "bis", "Home has one entry: the gear card")
+    check(lua.eval("#HOME") == 1 and lua.eval("HOME[1].tab") == "macros", "Home has one entry: the Macro Book card")
     check(lua.eval("R2F.Home.MacroLine()") == "%d macros in your library, 2 on your bars" % total,
           "Home macro line: %r" % lua.eval("R2F.Home.MacroLine()"))
     TL = lua.eval("R2F.Home.TalentLine")
@@ -4913,7 +4418,7 @@ def test_step6_ui(templates, fx):
     check(lua.eval("R2F.Home.MacroLine()").startswith("1 macro in your library"), "singular wording for 1 macro")
     lua.eval("R2F.Library.Apply")(res.records, 1)
     lua.execute("R2F.MainWindow.SelectTab('home') HOME[1]:Click()")
-    check(MW.CurrentTab() == "bis", "clicking the gear entry switches to the Gear tab")
+    check(MW.CurrentTab() == "macros", "clicking the Macro Book entry switches to the Macros tab")
 
     # ---- Home footer: version/author (12.4.2) ----------------------------------
     # The footer is built once with the page (same as every other Home widget),
@@ -5661,7 +5166,7 @@ def test_talent_preview(templates):
       table.sort(out) return table.concat(out, ",") end)()""").split(",")
     test_vars = {"NS", "TBTN", "PH", "SUM1", "S21", "CON", "BAD", "ERR", "INV", "PO"}
     bad = [g for g in new_globals if g and g not in test_vars and g not in BINDING_GLOBALS
-           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FBIZ1", "SLASH_R2FBIZ2", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
+           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
     check(not bad, "%s: step 9 adds no globals besides R2F* frames: %s" % (tag, bad))
 
     # ---- The last board comes back in a new session (lastTalentLink) -------------------
@@ -6208,7 +5713,7 @@ def test_talent_learning(templates):
     bad = [g for g in new_globals if g and g not in ("NS", "LBTN", "LHINT", "LST", "NOTE", "BZ", "PREV", "GetCVarBool")
            and not g.startswith("TalentFrame")
            and g not in BINDING_GLOBALS
-           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FBIZ1", "SLASH_R2FBIZ2", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
+           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
     check(not bad, "%s: step 10 adds no globals of its own: %s" % (tag, bad))
 
 
@@ -6376,18 +5881,6 @@ def test_talent_dump(templates):
                    "GetNodeInfo = function() return { ID = 5, label = 'SECRETSPELL', maxRanks = 3, entryIDs = {}, conditionIDs = {} } end }, 9).nodes[1].label") is None,
           "%s: a secret value is not copied" % tag)
     lua.execute("issecretvalue = nil")
-    # Encounter Journal probe (BiZMe): counts instances, encounters and loot from the functions it is given; missing ones are reported
-    lua.execute("TEST.ej = R2F.Diag.BuildEJDump({ GetNumTiers = function() return 1 end, SelectTier = function() end, "
-                "GetInstanceByIndex = function(i) if i <= 2 then return 100 + i, 'Dungeon' .. i end end, "
-                "SelectInstance = function() end, "
-                "GetEncounterInfoByIndex = function(e) if e <= 3 then return 'Boss' .. e, '', e end end, "
-                "SelectEncounter = function() end, GetNumLoot = function() return 4 end, "
-                "GetLootInfoByIndex = function() return nil, nil, nil, nil, 555 end }, 200)")
-    check(lua.eval("TEST.ej.total == 2 and TEST.ej.instances[1].encounters == 3 and TEST.ej.instances[1].loot == 12 "
-                   "and TEST.ej.have.GetNumLoot == true and TEST.ej.have.GetDungeonEntrancesForMap == nil"),
-          "%s: Encounter Journal probe counts instances, encounters and loot" % tag)
-    lua.execute("TEST.ej2 = R2F.Diag.BuildEJDump({ GetInstanceByIndex = function() return nil end }, 200)")
-    check(lua.eval("TEST.ej2.total == 0 and TEST.ej2.have.GetNumLoot == nil"), "%s: Encounter Journal probe with no loot functions" % tag)
 
 
 def test_talent_traits(templates):
@@ -7232,7 +6725,7 @@ def test_talent_traits_learning(templates):
       table.sort(out) return table.concat(out, ",") end)()""").split(",")
     bad = [g for g in new_globals if g and g not in ("NS", "LBTN", "LHINT", "LST")
            and not g.startswith("TalentFrame") and g not in BINDING_GLOBALS
-           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FBIZ1", "SLASH_R2FBIZ2", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
+           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and not g.startswith("R2F")]
     check(not bad, "%s: traits mode adds no globals: %s" % (tag, bad))
 
 
@@ -7618,34 +7111,6 @@ def test_talent_data_fresh():
     r = subprocess.run([sys.executable, os.path.join(ROOT, "addon", "tools", "gen_talent_data.py"), "--check"],
                        capture_output=True, cwd=ROOT)
     check(r.returncode == 0, "TalentData.lua is current with builds.html: %s" % r.stdout.decode("utf-8", "replace").strip())
-
-
-def test_enchant_tooltip():
-    """The item tooltip's Mr.BiZ enchant line (green), from the real BiZData."""
-    lua = new_runtime()
-    T = lua.eval("TEST")
-    T.fire("ADDON_LOADED", "RoadToForever")
-    T.fire("PLAYER_LOGIN")
-    lua.execute("TEST.level = 30")       # the enchant list is the level 30 list
-    found = lua.eval("""(function()
-      for id, sp in pairs(R2F.BiZData.specs) do
-        local rows = sp.enchants and sp.enchants.chest
-        if rows and rows[1] and rows[1].ids and rows[1].alts and rows[1].alts[1] then
-          return { id, rows[1].ids[1], rows[1].alts[1].ids[1], rows[1].name } end
-      end end)()""")
-    check(found is not None, "enchant tip: a spec with a best and a stand-in chest enchant exists")
-    spec, best_id, alt_id, best_name = found[1], found[2], found[3], found[4]
-    fn = lua.eval("function(link, loc, spec) return R2F.BiZ.EnchantTipLine(link, loc, spec) end")
-    text, r, g, b = fn("item:1000:0:0:0", "INVTYPE_CHEST", spec)
-    check(text.startswith("Mr.BiZ enchant: " + best_name) and (r, g, b) == (1, 0.5, 0.85), "enchant tip: no enchant -> the BiZ pick, pink: %s" % text)
-    text, r, g, b = fn("item:1000:%d:0:0" % best_id, "INVTYPE_CHEST", spec)
-    check(text == "Mr.BiZ enchant in place: " + best_name and r == 1 and b == 0.85, "enchant tip: the best enchant already on -> 'in place': %s" % text)
-    text, r, g, b = fn("item:1000:%d:0:0" % alt_id, "INVTYPE_CHEST", spec)
-    check(text.startswith("Enchant: the #2 pick. Mr.BiZ best: ") and r == 1 and g == 0.82, "enchant tip: a stand-in -> gold, names the best: %s" % text)
-    check(fn("item:1000:0:0:0", "INVTYPE_FINGER", spec) is None, "enchant tip: rings have no enchant line")
-    check(fn("item:1000:0:0:0", "INVTYPE_CHEST", "nope/nope") is None, "enchant tip: unknown spec -> nothing")
-    check(fn(None, "INVTYPE_CHEST", spec) is None, "enchant tip: no link -> nothing")
-    check(fn("item:1000:0:0:0", "INVTYPE_ROBE", spec) is not None, "enchant tip: a robe counts as chest")
 
 
 def test_open_command():
@@ -8378,7 +7843,7 @@ def test_class_picker(templates, fx):
     lua.execute("NEWG = {} for k in pairs(_G) do if not BEFORE[k] then NEWG[#NEWG + 1] = k end end")
     test_vars = {"EDIT", "IMPORTBTN", "BTABS", "PICKS", "BSLOTS", "FT", "NS", "NEWG", "CONFIRMSHOWN", "ENSURES"}
     bad = [g for g in lua_table_to_list(lua.eval("NEWG")) if g not in test_vars and not g.startswith("R2F")
-           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FBIZ1", "SLASH_R2FBIZ2", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and g not in BINDING_GLOBALS]
+           and g not in ("SLASH_R2F1", "SLASH_R2FT1", "SLASH_R2FWAY1", "SLASH_R2FWAY2", "TomTom") and g not in BINDING_GLOBALS]
     check(not bad, "%s: the class picker adds no globals: %s" % (tag, bad))
 
 
@@ -8506,20 +7971,15 @@ def main():
     test_talent_cache_and_clear()
     test_waypoint()
     test_dungeon_entrances()
-    test_worn_enchant()
     test_corpse_arrow()
     test_arrow_3d()
     test_talented_perk()
     test_bags()
     test_reminders()
-    test_biz(True)
-    test_biz(False)
-    test_bizme()
     test_ranks()
     test_gameplay()
     test_gameplay_extras()
     test_combat_banner()
-    test_recorder()
     test_setup()
     test_general()
     test_action_bars()
@@ -8546,7 +8006,6 @@ def main():
     test_talent_preview(False)
     test_talent_calc()
     test_talent_data_fresh()
-    test_enchant_tooltip()
     test_open_command()
     test_sell_batches_and_chat_secret()
     test_talent_sandbox_ui(True)
@@ -8573,7 +8032,6 @@ def main():
     test_class_picker(False, fx)
     test_remove_from_library(True, fx)
     test_remove_from_library(False, fx)
-    test_gearscore()
     test_training()
     test_training_tab()
     test_training_shipped()
@@ -8585,159 +8043,8 @@ def main():
     test_timers_in_combat()
     test_training_forever_shape()
     test_item_api_modern()
-    test_own_spec()
     print("%d checks passed, %d failed" % (PASSES, len(FAILS)))
     sys.exit(1 if FAILS else 0)
-
-
-GS_LUA = """
-  -- Items by link: stats, equip location, armor class / subclass.
-  TEST.gsItems = {
-    helmA = { stats = { ITEM_MOD_AGILITY_SHORT = 10, ITEM_MOD_STAMINA_SHORT = 10 }, loc = 'INVTYPE_HEAD', cls = 4, sub = 2 },
-    helmB = { stats = { ITEM_MOD_AGILITY_SHORT = 4, ITEM_MOD_STAMINA_SHORT = 6 }, loc = 'INVTYPE_HEAD', cls = 4, sub = 2 },
-    plate = { stats = { ITEM_MOD_AGILITY_SHORT = 30 }, loc = 'INVTYPE_CHEST', cls = 4, sub = 4 },
-    mail = { stats = { ITEM_MOD_AGILITY_SHORT = 30 }, loc = 'INVTYPE_CHEST', cls = 4, sub = 3 },
-    ringA = { stats = { ITEM_MOD_AGILITY_SHORT = 8 }, loc = 'INVTYPE_FINGER', cls = 4, sub = 0 },
-    ringLo = { stats = { ITEM_MOD_AGILITY_SHORT = 2 }, loc = 'INVTYPE_FINGER', cls = 4, sub = 0 },
-    ringHi = { stats = { ITEM_MOD_AGILITY_SHORT = 20 }, loc = 'INVTYPE_FINGER', cls = 4, sub = 0 },
-    odd = { stats = { ITEM_MOD_NEW_THING = 5 }, loc = 'INVTYPE_NECK', cls = 4, sub = 0 },
-    potion = { stats = {}, loc = '', cls = 0, sub = 1 },
-    helmNotLoaded = { loc = 'INVTYPE_HEAD', cls = 4, sub = 2 },
-  }
-  TEST.worn = {}
-  GetItemStats = function(link) local it = TEST.gsItems[link] return it and it.stats end
-  GetItemInfoInstant = function(link) local it = TEST.gsItems[link]
-    if it then return 1, '', '', it.loc, '', it.cls, it.sub end end
-  GetInventoryItemLink = function(unit, slot) return TEST.worn[slot] end
-  ITEM_MOD_NEW_THING = 'Agility'
-  TEST.className, TEST.classToken = 'Hunter', 'HUNTER'
-"""
-
-
-def test_gearscore():
-    """GearScore (BiZ score): weights, scoring, equipped comparison, armor rules, tooltip line, bag markers."""
-    lua = new_runtime(True)
-    lua.execute("TEST.reset()")
-    lua.execute(GS_LUA)
-    T = lua.eval("TEST")
-    T.fire("ADDON_LOADED", "RoadToForever")
-    T.fire("PLAYER_LOGIN")
-    GS = lua.eval("R2F.GearScore")
-    w = lua.eval("R2F.GearScore.ParseWeights('hit 1.2, mana per 5 sec 1.8, Agility 1')")
-    check(w["hit"] == 1.2 and w["mana per 5 sec"] == 1.8 and w["Agility"] == 1, "gs: weights parsed from ForeverDB's line")
-    names = set()
-    for sp in json.load(open(os.path.join(ROOT, "bis-data.json"), encoding="utf-8"))["specs"].values():
-        for part in sp["weights"].split(", "):
-            names.add(part.rsplit(" ", 1)[0])
-    school = {n for n in names if n.endswith("Damage Done")}
-    missing = sorted(n for n in names - school if lua.eval("R2F.GearScore.KEYS[%r]" % n) is None)
-    check(not missing, "gs: every weight name in the data has stat keys (school damage uses the label fallback): %s" % missing)
-
-    spec = lua.eval("R2F.GearScore.SpecId()")
-    check(spec == "hunter/beast-mastery", "gs: scores with your class's spec from Mr.BiZ (first until picked): %s" % spec)
-    lua.execute("R2F.BiZ.SetSpec('hunter/marksmanship') R2F.BiZ.SetClass('mage')")
-    check(lua.eval("R2F.GearScore.SpecId()") == "hunter/marksmanship", "gs: browsing another class in Mr.BiZ doesn't change it")
-    wts = lua.eval("R2F.GearScore.ParseWeights(R2F.BiZData.specs['hunter/marksmanship'].weights)")
-    agi, sta = wts["Agility"] or 0, wts["Stamina"] or 0
-    want = round(10 * agi + 10 * sta, 1)
-    check(abs(lua.eval("R2F.GearScore.Score('helmA')") - want) < 0.051, "gs: score = stats x weights (%s)" % want)
-    check(abs(lua.eval("R2F.GearScore.Score('odd')") - round(5 * agi, 1)) < 0.051,
-          "gs: an unknown stat key whose label is a weight name still counts")
-    check(lua.eval("R2F.GearScore.Score('nothing')") is None, "gs: no stats from the game = no score")
-
-    # Equipped comparison
-    lua.execute("TEST.worn[1] = 'helmB'")
-    s, d = lua.eval("R2F.GearScore.Compare('helmA')")
-    check(d is not None and d > 0 and lua.eval("R2F.GearScore.Direction('helmA')") == 1, "gs: better than the worn head = upgrade (+%s)" % d)
-    check(lua.eval("R2F.GearScore.Direction('helmB')") is None, "gs: the same item as worn = no marker")
-    lua.execute("TEST.worn[11] = 'ringHi' TEST.worn[12] = 'ringLo'")
-    check(lua.eval("R2F.GearScore.Direction('ringA')") == 1, "gs: rings compare with the weaker of the two")
-    lua.execute("TEST.worn[11] = nil TEST.worn[12] = nil")
-    check(lua.eval("R2F.GearScore.Direction('ringLo')") == 1, "gs: an empty slot counts as 0, so anything is an upgrade")
-    lua.execute("TEST.worn[1] = 'helmA'")
-    check(lua.eval("R2F.GearScore.Direction('helmB')") == -1, "gs: worse than worn = downgrade")
-
-    check(lua.eval("R2F.GearScore.Compare('potion')") is None, "gs: a potion (no gear slot) gets no score")
-    lua.execute("TEST.worn[1] = 'helmNotLoaded'")
-    s2, d2 = lua.eval("R2F.GearScore.Compare('helmA')")
-    check(s2 is not None and d2 is None and lua.eval("R2F.GearScore.Direction('helmA')") is None,
-          "gs: a worn item the game hasn't loaded yet = no comparison, no arrow")
-    lua.execute("TEST.worn[1] = 'helmA'")
-
-    # Armor rules
-    lua.execute("TEST.level = 30")
-    check(lua.eval("R2F.GearScore.CanWear('mail')") is False and lua.eval("R2F.GearScore.CanWear('plate')") is False
-          and lua.eval("R2F.GearScore.Direction('mail')") is None, "gs: a level 30 Hunter gets no marker on mail or plate")
-    lua.execute("TEST.level = 40")
-    check(lua.eval("R2F.GearScore.CanWear('mail')") is True and lua.eval("R2F.GearScore.CanWear('plate')") is False,
-          "gs: from 40 a Hunter wears mail, never plate")
-    check(lua.eval("R2F.GearScore.CanWear('ringA')") is True, "gs: rings / necks are for everyone")
-
-    # Tooltip line (only with the switch on)
-    lua.execute("TIP = { lines = {}, GetItem = function() return 'Helm', 'helmB' end, "
-                "AddLine = function(self, t, r, g, b) table.insert(self.lines, { t, r, g, b }) end, Show = function() end }")
-    lua.execute("R2F.GearScore.OnTooltip(TIP)")
-    check(lua.eval("#TIP.lines") == 0, "gs: no tooltip line while Upgrade arrows is off")
-    lua.execute("R2F.Gameplay.SetOn('upgrades', true) R2F.GearScore.OnTooltip(TIP)")
-    line = lua.eval("TIP.lines[1] and TIP.lines[1][1]") or ""
-    check(line.startswith("BiZ score ") and "Marksmanship" in line and "vs equipped" in line and lua.eval("TIP.lines[1][2]") > 0.9,
-          "gs: tooltip line with the score, the spec and a red 'vs equipped': %r" % line)
-
-    # Bag markers on a classic bag window
-    lua.execute("""
-      ContainerFrame1 = CreateFrame('Frame', 'ContainerFrame1', UIParent)
-      ContainerFrame1.GetID = function() return 0 end
-      for j = 1, 3 do
-        local b = CreateFrame('Button', 'ContainerFrame1Item' .. j, ContainerFrame1)
-        b.GetID = function() return j end
-      end
-      ContainerFrame1Item3:Hide()
-      TEST.bagLinks = { [0] = { 'helmA', 'mail', 'ringLo' } }
-      C_Container = C_Container or {}
-      C_Container.GetContainerItemLink = function(bag, slot) return TEST.bagLinks[bag] and TEST.bagLinks[bag][slot] end
-      TEST.worn[1] = 'helmB' TEST.level = 30
-    """)
-    n = len(lua_table_to_list(lua.eval("R2F.GearScore.BagButtons()")))
-    check(n == 2, "gs: only shown item buttons are scanned (%d)" % n)
-    lua.execute("R2F.GearScore.UpdateBags()")
-    def shown(j):
-        return lua.eval("(function() local m = R2F.GearScore.MarkerOf(ContainerFrame1Item%d) return m and m:IsShown() end)()" % j)
-    check(shown(1) is True, "gs: the better helm gets a marker")
-    check(shown(2) in (None, False), "gs: mail a level 30 Hunter can't wear gets none")
-    check(lua.eval("R2F.GearScore.MarkerOf(ContainerFrame1Item3)") is None, "gs: a hidden button gets nothing")
-    lua.execute("R2F.Gameplay.SetOn('upgrades', false) R2F.GearScore.UpdateBags()")
-    check(shown(1) is False, "gs: switching Upgrade arrows off hides the markers")
-    find = lua.eval("(function() for _, p in ipairs(R2F.GameplayTab.PAGES) do if p.key == 'bags' then for _, k in ipairs(p.features) do if k == 'upgrades' then return true end end end end end)()")
-    check(find is True, "gs: the switch is on Tweaks > Bags")
-    check(lua.eval("R2F.Library.db.gameplay.upgrades") is False, "gs: off by default (like every Tweaks feature)")
-
-
-def test_own_spec():
-    """The spec the arrows, the tooltip score and Mr.BiZ's first view use is the one you play (your most-spent
-    talent tree), not the first spec in the Mr.BiZ list (Warrior: Protection)."""
-    lua = new_runtime()
-    lua.execute("R2FDB = nil R2FCharDB = nil R2F.Library.Init() R2F.playerClass = 'WARRIOR'")
-    def trees(a, b, c):
-        return ("R2F.Talents.ReadTrees = function() return { { {rank=%d} }, { {rank=%d} }, { {rank=%d} } } end "
-                "R2F.BiZ.ForgetOwnSpec()") % (a, b, c)
-    lua.execute(trees(0, 0, 0))
-    check(lua.eval("R2F.BiZ.OwnSpec()") is None and lua.eval("R2F.GearScore.SpecId()") == "warrior/protection",
-          "own spec: with no talent points it falls back to the list's first spec")
-    lua.execute(trees(21, 3, 0))
-    check(lua.eval("R2F.BiZ.OwnSpec()") == "warrior/arms", "own spec: most points in the first tree = Arms")
-    check(lua.eval("R2F.GearScore.SpecId()") == "warrior/arms", "own spec: the upgrade arrows compare against Arms")
-    check(lua.eval("R2F.BiZ.SpecId()") == "warrior/arms", "own spec: Mr.BiZ opens on Arms for an Arms warrior")
-    lua.execute("R2F.BiZ.SetSpec('warrior/protection')")
-    check(lua.eval("R2F.BiZ.SpecId()") == "warrior/protection" and lua.eval("R2F.GearScore.SpecId()") == "warrior/arms",
-          "own spec: browsing Protection in Mr.BiZ does not change what the arrows use")
-    lua.execute(trees(0, 26, 0))
-    check(lua.eval("R2F.GearScore.SpecId()") == "warrior/fury", "own spec: points change -> Fury once the cache is dropped")
-    lua.execute("R2F.playerClass = 'DRUID'")
-    lua.execute(trees(0, 9, 3))
-    check(lua.eval("R2F.BiZ.OwnSpec()") == "druid/feral", "own spec: 'Feral Combat' maps to druid/feral")
-    lua.execute("R2F.playerClass = 'HUNTER'")
-    lua.execute(trees(4, 0, 0))
-    check(lua.eval("R2F.BiZ.OwnSpec()") == "hunter/beast-mastery", "own spec: 'Beast Mastery' maps to hunter/beast-mastery")
 
 
 def test_training_forever_shape():
@@ -8885,58 +8192,6 @@ def test_timers_in_combat():
     T2.chat = lua2.table()
     lua2.execute("R2F.DEBUG.timers()")
     check("1 hidden by the game" in chat_all(lua2) or "hidden by the game" in chat_all(lua2), "combat timer: /r2f debug timers prints the hidden count")
-
-
-def test_recorder():
-    """The recorder writes down what loot, vendor and quest windows show (R2FDB.recorder), counts a corpse once, ignores players,
-    can be switched off, and never raises when the game gives something odd."""
-    lua, T = reminder_runtime("MAGE")
-    lua.execute("""
-      LOOT = { { link = '|cff1eff00|Hitem:7684::::|h[Bloodmage Mantle]|h|r', src = { 'Creature-0-1465-0-4-4278-0000AAAA11', 1 } },
-               { link = '|Hitem:159::::|h[Water]|h', src = { 'Creature-0-1465-0-4-4278-0000AAAA11', 1 } },
-               { link = nil, src = { 'Creature-0-1465-0-4-4278-0000AAAA11', 1 } } }
-      GetNumLootItems = function() return #LOOT end
-      GetLootSlotLink = function(i) return LOOT[i].link end
-      GetLootSourceInfo = function(i) return unpack(LOOT[i].src) end
-      GetRealZoneText = function() return 'Shadowfang Keep' end
-      UnitGUID = function(u) if u == 'target' then return 'Creature-0-1465-0-4-4278-0000AAAA11' end if u == 'npc' then return 'Creature-0-1-0-4-8128-0000BBBB22' end end
-      UnitLevel = function() return 24 end""")
-    T.fire("LOOT_OPENED")
-    check(lua.eval("R2FDB.recorder.drops[4278].k") == 1 and lua.eval("R2FDB.recorder.drops[4278].i[7684]") == 1
-          and lua.eval("R2FDB.recorder.drops[4278].z") == "Shadowfang Keep" and lua.eval("R2FDB.recorder.drops[4278].lv") == 24,
-          "recorder: a looted creature is written down with its item, zone and level")
-    T.fire("LOOT_OPENED")
-    check(lua.eval("R2FDB.recorder.drops[4278].k") == 1 and lua.eval("R2FDB.recorder.drops[4278].i[7684]") == 2,
-          "recorder: the same corpse opened again is one kill (the item is seen again)")
-    lua.execute("LOOT = { { link = '|Hitem:5::|h[x]|h', src = { 'Player-1-00000001', 1 } } }")
-    T.fire("LOOT_OPENED")
-    check(lua.eval("R2FDB.recorder.drops[5]") is None, "recorder: players are not recorded")
-    lua.execute("""LOOT = { { link = '|Hitem:9::|h[x]|h', src = { 'GameObject-0-1-0-4-2843-0000CCCC33', 1 } } }""")
-    T.fire("LOOT_OPENED")
-    check(lua.eval("R2FDB.recorder.objects[2843].i[9]") == 1, "recorder: chests and nodes go to their own table")
-    lua.execute("""GetMerchantNumItems = function() return 2 end
-      GetMerchantItemLink = function(i) return ({ '|Hitem:1000::|h[A]|h', '|Hitem:2000::|h[B]|h' })[i] end
-      GetMerchantItemInfo = function(i) if i == 1 then return 'A', 1, 1250, 1, -1, true, false end return 'B', 2, 0, 5, -1, true, true end""")
-    T.fire("MERCHANT_SHOW")
-    check(lua.eval("R2FDB.recorder.vendors[8128].i[1000].p") == 1250 and lua.eval("R2FDB.recorder.vendors[8128].i[2000].e") == 1,
-          "recorder: a vendor's items, prices and extended costs")
-    lua.execute("""GetQuestID = function() return 747 end GetTitleText = function() return 'The Hunt Begins' end
-      GetNumQuestChoices = function() return 2 end GetNumQuestRewards = function() return 1 end
-      GetQuestItemLink = function(kind, i) if kind == 'choice' then return '|Hitem:' .. (100 + i) .. '::|h[c]|h' end return '|Hitem:300::|h[r]|h' end""")
-    T.fire("QUEST_COMPLETE")
-    check(lua.eval("R2FDB.recorder.quests[747].c[2]") == 102 and lua.eval("R2FDB.recorder.quests[747].r[1]") == 300
-          and lua.eval("R2FDB.recorder.quests[747].t") == "The Hunt Begins" and lua.eval("R2FDB.recorder.quests[747].n") == 8128,
-          "recorder: a quest's choices and rewards with the title and the NPC")
-    lua.execute("R2F.Recorder.SetOn(false) LOOT = { { link = '|Hitem:77::|h[x]|h', src = { 'Creature-0-1-0-4-999-0000DDDD44', 1 } } }")
-    T.fire("LOOT_OPENED")
-    check(lua.eval("R2FDB.recorder.drops[999]") is None, "recorder: switched off, nothing new is written")
-    lua.execute("R2F.Recorder.SetOn(true) GetLootSourceInfo = function() error('boom') end")
-    T.fire("LOOT_OPENED")
-    check(True, "recorder: an error inside a getter never reaches the player")
-    T2 = lua.eval("TEST")
-    T2.chat = lua.table()
-    lua.execute("R2F.DEBUG.recorder()")
-    check("1 creatures looted" in chat_all(lua) and "vendors" in chat_all(lua), "recorder: /r2f debug recorder prints the counts")
 
 
 def test_general():
@@ -9370,9 +8625,6 @@ def test_item_api_modern():
     T.fire("PLAYER_LOGIN")
     check(lua.eval("R2F.Item.Available()") is True, "item api: available through C_Item alone")
     check(lua.eval("(select(5, R2F.Item.Info(252512)))") == 40, "item api: the required level comes from C_Item.GetItemInfo")
-    lua.execute("R2F.playerClass = 'MAGE' TEST.level = 30")
-    check(lua.eval("R2F.GearScore.CanWear(777)") is False and lua.eval("R2F.GearScore.CanWear(778)") is True,
-          "item api: upgrade arrows know a Mage can't wear plate, from C_Item.GetItemInfoInstant alone")
     check(lua.eval("(select(4, R2F.Item.Instant(777)))") == "INVTYPE_CHEST", "item api: the equip slot comes from C_Item.GetItemInfoInstant")
 
 

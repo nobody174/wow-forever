@@ -1,5 +1,8 @@
 # Claude Code handoff: WCLBox item data, live Auction House data, talent audit
 
+> **2026-12-03:** the best-in-slot parts of this are parked with Mr.BiZ; `bis/...` paths now live under `archive/mr-biz/bis/`
+> and the pull script is `tools/wclbox_pull.py`. The talent audit (Track B) is still open.
+
 Written 2026-11-13 in Claude chat, for Claude Code on the owner's PC. Background and evidence: `docs/wclbox-migration-plan.md` (read it first),
 `bis/DATA_SOURCES.md` ("Decision, revised 2026-11-13"). Workflow reminder: chat scoped this, **you implement**; follow `CLAUDE.md` (hard rules,
 `python build.py`, addon tests, commit to `main`, changelog + `news.json` when something ships). Reports go in `.md` files in the repo; tell the owner

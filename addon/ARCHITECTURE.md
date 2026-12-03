@@ -14,14 +14,13 @@ It sits outside `RoadToForever/`, so it never ships.
 
 ## Layers (load order)
 1. **Plumbing**: `Locale`, `Util` (shared helpers such as `isSecret`), `ItemApi`, `Base64`, `Library` (DB, macro library), `Import`.
-2. **Data**: generated, never hand-edit (see `docs/pipeline.md`): `MacroData`, `BiZData`, `TalentData`, `TrainingData`. Hand-kept: `FlightData` (flight times learned by the flight timer, shipped as a fallback).
-3. **Features**: macros (`Ranks`, `Macros`, `Setup`, `General`, `Bundle`), talents (`Talents`, `TalentCalc`), `Professions`, waypoints (`Waypoint`, `Nav`),
-   Mr.BiZ (`BiZ`, `GearScore`, `BiZMe` = worn vs best, Next upgrades, Viewing as; `CharMarks`, `CharPanel`, `WishTracker` on the Character window and screen), `Training`.
+2. **Data**: generated, never hand-edit (see `docs/pipeline.md`): `MacroData`, `TalentData`, `TrainingData`. Hand-kept: `FlightData` (flight times learned by the flight timer, shipped as a fallback).
+3. **Features**: macros (`Ranks`, `Macros`, `Setup`, `General`, `Bundle`), talents (`Talents`, `TalentCalc`), `Professions`, waypoints (`Waypoint`, `Nav`), `Training`.
 4. **Tweaks and reminders**: `Gameplay` (the registry: `R2F.Gameplay.Register{key, group, title, tip}`), `GameplayExtras/Quests/Chat`, `ActionBars`, `Bags`,
    and the reminder family on `R2F.Reminders.NewIcon` (`Stance`, `Ammo`, `Repair`, `Pet`, `Aspect`, `Timers`, `Rested`, `CombatBanner`, `Tracking`, `Buffs`);
    `QuickSettings` holds every CVar read and write.
-5. **Observation**: `Recorder`, `Diagnostics`, `Version` (addon-message version check).
-6. **UI**: `UI/Widgets`, one file per tab (`BiZ`, `Gameplay`, `Training`, `Settings`, `MacroBook`, `Home`, `TalentPanel`), the theme system
+5. **Observation**: `Diagnostics`, `Version` (addon-message version check).
+6. **UI**: `UI/Widgets`, one file per tab (`Gameplay`, `Training`, `Settings`, `MacroBook`, `Home`, `TalentPanel`), the theme system
    (`Images`, `UI/Deco`, `DecoBook`, `DecoToy`, `ThemePicker`), then `MainWindow`.
 
 ## Rules that hold everywhere

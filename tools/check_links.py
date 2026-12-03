@@ -6,8 +6,7 @@
 
 What it checks, per page (*.html):
   * href / src / content / fetch() targets that are local files: the file exists (query strings ignored).
-  * "#id" links: the id exists on that page, or the fragment is a route the page itself understands (bis.html#hunter/survival,
-    professions.html#bis/hunter, talents.html#legacy ...); routes are validated against the data behind them.
+  * "#id" links: the id exists on that page, or the fragment is a route the page itself understands (professions.html#bis/hunter, talents.html#legacy ...); routes are validated against the data behind them.
   * no page reads a query string: a link with one is reported.
   * duplicate ids within one page, and manifest.webmanifest icon files.
 Standard library only.
@@ -50,7 +49,6 @@ def block_keys(src, var):
     return re.findall(r"^    (\w+):", m.group(1), flags=re.M)
 
 
-BIS_SPECS = set(json.loads(read("bis-data.json"))["specs"])
 PROF_VIEWS = re.search(r"var VIEWS = \[([^\]]*)\]", SOURCES["professions.html"])
 PROF_VIEWS = re.findall(r'"([^"]+)"', PROF_VIEWS.group(1)) if PROF_VIEWS else []
 
@@ -58,8 +56,6 @@ PROF_VIEWS = re.findall(r'"([^"]+)"', PROF_VIEWS.group(1)) if PROF_VIEWS else []
 def route_ok(page, frag):
     """True/False when the page has a hash route for this fragment, None when the page has none."""
     f = unquote(frag).lower()
-    if page == "bis.html":
-        return f in BIS_SPECS
     if page == "professions.html":
         parts = f.split("/")
         if parts[0] not in PROF_VIEWS and parts[0] != "list":

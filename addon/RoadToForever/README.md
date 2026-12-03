@@ -2,8 +2,8 @@
 
 A companion addon for **WoW Forever** (Classic+). It works together with the free
 [Road to Forever website](https://nobody174.github.io/wow-forever/): copy your macros and
-talent builds from the site into the game, send your talents and professions back to the
-site, and see best in slot gear without leaving the game.
+talent builds from the site into the game, and send your talents and professions back to the
+site.
 
 Made by nobody174. All Rights Reserved (see `LICENSE`).
 
@@ -11,7 +11,7 @@ Made by nobody174. All Rights Reserved (see `LICENSE`).
 
 Open it with `/r2f` (or the minimap button). It has these pages:
 
-- **Home**: the countdown to launch, a shortcut to Mr.BiZ, what to train next,
+- **Home**: the countdown to launch, a shortcut to the Macro Book, what to train next,
   a share card for your professions, and the quick settings (a few game options, the minimap
   button). The **Theme** button opens the "Choose a look" gallery (see Looks below).
 - **Builds & talents**: a talent calculator for every class. Click freely without spending
@@ -23,14 +23,10 @@ Open it with `/r2f` (or the minimap button). It has these pages:
   cost: what to train now, at the next level, and later. It is filled from a list that ships with the addon, so it
   works before your first trainer visit (prices marked ~ are estimates until you visit the trainer). Hover for the
   game's own spell tooltip.
-- **Gear (Mr.BiZ)**: best in slot gear for every class and spec **at your level** (10 to 60; the
-  - / + buttons step to another level, the number takes you back to your own), with where it drops,
-  how sure the source is, and a per-character wishlist.
 - **Macros**: a spellbook-style book of every macro on the site, built into the addon. Drag
   one to your bars to create the real game macro. New addon versions update the macros the
   addon made, but never one you edited yourself. The Options button holds which slots new
   macros use, Import (for a custom pick from the site) and Remove all.
-- **Mr.BiZ upgrades (BiZMe)**: the Gear tab also shows your next upgrades (worn vs best, where each comes from), can view another character's gear, and marks slots on the Character window.
 - **Tweaks**: small optional helpers, grouped on eight pages (Quests, Vendors & loot,
   Chat & screen, Bags, Alerts, Waypoint arrow, Class icons, Action bars), all **off until you tick them**:
   auto-repair, sell grey items, quest auto-accept and turn-in, fast looting, free bag slots,
@@ -47,12 +43,6 @@ Ember & Iron, Frost & Void, Scribe's Tome and Gnomish Workshop. The Theme button
 a gallery: click a card to try that look on your window, then **Keep this look** or
 **Revert** (it also goes back by itself after eight seconds). "Surprise me" tries a random one.
 The size and opacity of the window are set at the top (or in the sidebar, in Ember & Iron).
-
-### The recorder
-
-On by default, it writes down in your own saved variables what loot windows, vendors and quest
-reward windows showed (`/r2f record` says how much; `/r2f record off` stops it). It is for
-building Mr.BiZ's own item database. Nothing is sent anywhere unless you send the file yourself.
 
 It also keeps spell ranks right in the macros it makes: on WoW Forever a plain spell name can
 resolve to a rank you haven't learned, so the addon writes in the highest rank you know.
@@ -87,14 +77,12 @@ screen). It sends nothing else about you.
 | `/r2f` | open or close the window (`/r2f open` only opens it) |
 | `/bizway <x> <y> [label]`, `/r2f way`, `/r2f clear` | point the arrow at a spot; clear it (`/bizway size large` resizes) |
 | `/r2f macros`, `/r2f talents` (`/r2ft`), `/r2f gameplay`, `/r2f settings` | open that tab (`gameplay` = Tweaks, `settings` = Home) |
-| `/biz`, `/mrbiz`, `/r2f bis` | best in slot (`/biz wish` opens the wishlist) |
 | `/r2f import` | paste a macro import string from the site |
 | `/r2f copybuild` | your talents as a link for the site |
 | `/r2f profs` | your professions for the site |
 | `/r2f copychat [window]` | a box with chat text you can select and copy |
 | `/r2f stance`, `/r2f ammo`, `/r2f repair`, `/r2f pet`, `/r2f aspect`, `/r2f rested` | show or hide that icon (add `lock` to lock it, except rested) |
 | `/r2f reminders` | the reminders settings |
-| `/r2f record`, `/r2f record on` / `off` | what the recorder has seen; switch it |
 | `/r2f update` | is there a newer version (as heard from guild and group) |
 | `/r2f minimap` | show or hide the minimap button |
 | `/r2f debug` | troubleshooting tools; paste what they print into a report |
@@ -135,9 +123,8 @@ your report. `/r2f copychat` is handy for copying Lua errors out of chat.
 
 ## Credits
 
-Best in slot data comes from [ForeverDB](https://foreverdb.net/) and Wowhead; the addon
-shows the source next to each pick. Many macros are community macros from [ForeverDB](https://foreverdb.net/),
-[60.tools](https://www.60.tools/) and [foreverwow](https://foreverwow.com/). The item rarity colours come from [Wowhead](https://www.wowhead.com/forever)'s Forever item data.
+Many macros are community macros from [ForeverDB](https://foreverdb.net/),
+[60.tools](https://www.60.tools/) and [foreverwow](https://foreverwow.com/).
 
 The window looks use free fonts bundled with the addon (each with its licence file in
 `media/fonts`): Cinzel, Alegreya Sans, Barlow, Barlow Condensed, Chakra Petch, Space Grotesk,

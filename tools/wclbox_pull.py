@@ -22,8 +22,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / "bis" / "own" / "cache" / "wclbox"
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / "tools" / "cache" / "wclbox"
 UA = {"User-Agent": "RoadToForever-data-pull (https://github.com/nobody174/wow-forever)", "Accept": "application/json"}
 GAP = 0.34            # seconds between requests, about 3 per second
 GEAR = (2, 4)         # classId: weapon, armor

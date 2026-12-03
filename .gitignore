@@ -1,7 +1,8 @@
 __pycache__/
 assets/drafts/
 .claude/
-bis/own/cache/
+tools/cache/
+archive/mr-biz/bis/own/cache/
 
 # Editor workspace files
 *.code-workspace
@@ -10,3 +11,6 @@ bis/own/cache/
 .env
 .env.*
 !.env.example
+
+# left over from moving the gear pipeline download cache into archive/mr-biz
+/bis/

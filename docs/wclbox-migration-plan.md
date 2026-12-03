@@ -1,5 +1,8 @@
 # Moving item data from Wowhead to WCLBox (plan, 2026-11-13)
 
+> **2026-12-03:** the best-in-slot parts of this are parked with Mr.BiZ; `bis/...` paths now live under `archive/mr-biz/bis/`
+> and the pull script is `tools/wclbox_pull.py`. The talent audit (Track B) is still open.
+
 Status: **items done 2026-11-13** (pull, diff, items table, runtime lookups, ah-items; see CHANGELOG and `bis/own/wclbox-diff.md`, `bis/own/rerank-review.md`). Mr.BiZ picks still come from ForeverDB. Talent audit (Track B) open (Hunter dump done 2026-11-13, other classes still to dump; BACKLOG 5.5). Decision behind it: `bis/DATA_SOURCES.md` ("Decision, revised 2026-11-13").
 
 ## TL;DR

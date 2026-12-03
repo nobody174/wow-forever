@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-03 (addon 0.91.0: Wowhead talent order; Mr.BiZ parked)
+- Addon: recommended builds with a Wowhead guide order are learned and previewed in that order (`TalentData.orders`, `Calc.GuideOrder`, `Talents.LearnList`).
+- Mr.BiZ parked in `archive/mr-biz/` (tag `archive/mr-biz` = last commit with it wired in): `bis.html`, its data pipeline, the Gear tab, upgrade arrows and score, character panel and marks, wishlist tracker, recorder, BiZMe research and their tests. Our item data was not good enough and other addons do this better. Kept: the waypoint arrow, Professions BiS enchants, the Auction House search (`tools/wclbox_pull.py`). Not tested in game.
+
 ## 2026-12-03 (site: talent order on every build)
 - builds.html: each build has a collapsed "Talent order" list (level, talent, rank). Wowhead's own order where its guide has one (`talent-orders.js`, made by `tools/class_guides/orders.py`), otherwise ours (deepest talents first, same rule as the addon).
 

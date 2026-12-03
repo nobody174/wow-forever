@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: |cffffd100Road to Forever|r
-## Notes: Import macros and talent builds from the Road to Forever site, export your professions to it, and see best in slot gear (Mr.BiZ).
+## Notes: Import macros and talent builds from the Road to Forever site and export your professions to it.
 ## Author: nobody174
-## Version: 0.90.0
+## Version: 0.91.0
 ## X-Website: https://nobody174.github.io/wow-forever/
 ## X-License: All Rights Reserved
 ## IconTexture: Interface\AddOns\RoadToForever\media\logo64
@@ -43,7 +43,6 @@ Maelstrom.lua
 Imbue.lua
 Clearcasting.lua
 Timers.lua
-Recorder.lua
 Rested.lua
 CombatBanner.lua
 Tracking.lua
@@ -60,19 +59,11 @@ Version.lua
 Bags.lua
 Waypoint.lua
 Nav.lua
-BiZData.lua
-BiZ.lua
-GearScore.lua
-BiZMe.lua
-CharMarks.lua
-CharPanel.lua
-WishTracker.lua
 TrainingData.lua
 Training.lua
 Theme.lua
 UI\Widgets.lua
 UI\ImportFrame.lua
-UI\BiZ.lua
 UI\Reminders.lua
 UI\Gameplay.lua
 UI\Training.lua

@@ -8,7 +8,7 @@ The order matters: settings first, then the addon, then the walk. Everything her
    into the release client's `WTF` (same places; do not overwrite `Config.wtf` unless you meant to).
 3. **Tag the addon** when every check is green: `python build.py`, `python addon/tests/run_tests.py`, luacheck (see below), then
    `git tag r2f-vX.Y.Z` and push the tag (one or two tags at a time). Install the zip from the release.
-4. **Data refresh**: BiS and items (`python build.py` re-reads `bis/`), AH prices (`prices.json`), then push.
+4. **Data refresh**: AH prices (`prices.json`), then push.
 5. **Rehearse**: `python tools/check_links.py` and `node tools/rehearse.js` (or run "Rehearsal" in the GitHub Actions tab) both pass. The Beta ribbon block was removed from `index.html` after launch (done 2026-11-09), and the home page hides the launch date and the launch-night link by itself once the countdown ends.
 
 ## On the first Skyborne Hunter

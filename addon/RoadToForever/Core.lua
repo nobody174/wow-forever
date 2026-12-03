@@ -39,7 +39,6 @@ handlers.PLAYER_LOGIN = function()
   R2F.Imbue.Init()
   R2F.Clearcasting.Init()
   R2F.Timers.Init()
-  R2F.Recorder.Init()
   R2F.Rested.Init()
   R2F.CombatBanner.Init()
   R2F.Version.Init()
@@ -100,8 +99,6 @@ handlers.SPELLS_CHANGED = function() R2F.Ranks.OnLearned() end
 -- (or the player's click in Blizzard's window); the engine checks it first, then
 -- the tab redraws.
 handlers.CHARACTER_POINTS_CHANGED = function()
-  R2F.BiZ.ForgetOwnSpec()
-  if R2F.GearScore and R2F.GearScore.Soon then R2F.GearScore.Soon() end
   R2F.Talents.OnPointsChanged()
   R2F.MainWindow.RequestRefresh()
 end
@@ -124,8 +121,6 @@ end
 handlers.PLAYER_LEVEL_UP = function()
   R2F.MainWindow.RequestRefresh()
 end
--- Mr.BiZ: an item the tab asked the client for has loaded (quality, icon).
-handlers.GET_ITEM_INFO_RECEIVED = function() R2F.BiZTab.OnItemInfo() end
 -- Professions: the game only lists recipes while a profession window
 -- is open. Most professions use the trade skill window; Enchanting (and Beast
 -- Training) used the older "craft" window in Classic. Both are read.
@@ -187,9 +182,6 @@ end
 local COMMANDS = {
   [""] = function() R2F.MainWindow.Toggle() end,
   open = function() R2F.MainWindow.Show() end,
-  record = function() R2F.Recorder.Debug() end,
-  ["record on"] = function() R2F.Recorder.SetOn(true) end,
-  ["record off"] = function() R2F.Recorder.SetOn(false) end,
   macros = function() R2F.MainWindow.Show("macros") end,
   talents = function() R2F.MainWindow.Show("talents") end,
   settings = function() R2F.MainWindow.Show("settings") end,
@@ -198,8 +190,6 @@ local COMMANDS = {
   -- BiZNav arrow
   way = function() R2F.Print(L.NAV_WAY_USAGE) end,
   clear = function() if not R2F.Nav.Clear() then R2F.Print(L.NAV_NONE) end end,
-  bis = function() R2F.MainWindow.Show("bis") end,
-  biz = function() R2F.MainWindow.Show("bis") end,
   copychat = function() R2F.CopyChat.Command() end,
   ammo = function() R2F.Ammo.ToggleShown() end,
   ["ammo lock"] = function() R2F.Ammo.ToggleLock() end,
@@ -244,18 +234,13 @@ local DEBUG = {
   gossip = function() R2F.Gameplay.PrintGossip() end,
   who = function() R2F.Gameplay.PrintWho() end,
   here = function() R2F.Waypoint.Here() end,
-  gear = function() R2F.GearScore.Debug() end,
   traits = function() R2F.Talents.DebugTraits() end,
   talentdump = function() R2F.Diag.TalentDump() end,
   timers = function() R2F.Timers.Debug() end,
   maelstrom = function() R2F.Maelstrom.Debug() end,
   clearcasting = function() R2F.Clearcasting.Debug() end,
-  recorder = function() R2F.Recorder.Debug() end,
   bars = function() R2F.ActionBars.Debug() end,
   corpse = function() R2F.Nav.DebugCorpse() end,
-  ej = function(arg) R2F.Diag.EJ(arg) end,
-  mem = function() R2F.Diag.Mem() end,
-  inspect = function() R2F.Diag.Inspect() end,
 }
 local DEBUG_ALIASES = { rankdebug = "rank", profdebug = "profs" }
 R2F.DEBUG = DEBUG
@@ -332,12 +317,3 @@ end
 
 _G.SLASH_R2FT1 = "/r2ft"
 SlashCmdList.R2FT = function() R2F.MainWindow.Show("talents") end
-
--- Mr.BiZ: /biz and /mrbiz open the BiS tab (/bis is taken by several BiS
--- addons, so it is left to them). "/biz wish" opens the wishlist.
-_G.SLASH_R2FBIZ1 = "/biz"
-_G.SLASH_R2FBIZ2 = "/mrbiz"
-SlashCmdList.R2FBIZ = function(msg)
-  msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
-  R2F.BiZTab.Show((msg == "wish" or msg == "wishlist") and "wish" or nil)
-end

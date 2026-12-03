@@ -1,6 +1,6 @@
-# Professions page, Crafters and Mr.BiZ page
+# Professions page and Crafters
 
-Notes for professions.html (enchants, costs, live prices, Crafters) and bis.html. Moved out of CLAUDE.md 2026-10-16.
+Notes for professions.html (enchants, costs, live prices, Crafters). Moved out of CLAUDE.md 2026-10-16.
 
 - `professions.html` — hand-written page with a four-way switch (`.pf-mode`): **BiS enchants**
   (default), **Our crafts**, **Enchanting costs**, **Leatherworking costs**. Hash links:
@@ -89,31 +89,3 @@ Notes for professions.html (enchants, costs, live prices, Crafters) and bis.html
   Recipe names are Wowhead links (`/forever/item=` for k "i", `/forever/spell=` for k "s",
   `data-wowhead="...&domain=forever"`); Wowhead's `tooltips.js` (zamimg) gives hover
   tooltips with icon and stats; `refreshTooltips()` re-scans after each render.
-- `bis.html` — **Mr.BiZ**, hand-written, JS-rendered from `bis-data.json` (GENERATED: never hand-edit). Pickers are custom
-  dropdowns (`Drop(id, onPick)`: button + `role="listbox"`, arrow keys / Enter / Esc / type a letter), because native
-  `<select>` can't show icons or colours everywhere: Class (WoW class colours `CLASS_COLOR` + class icons), Spec (class
-  colour, grouped Tank / DPS / Healer with role icons), Faction (Alliance blue / Horde red + banner icons; Alliance
-  default; flags faction-only quest rewards "Horde only"), Level (30 "beta cap"; 60 "in the works" is pickable and
-  shows what's coming, never saved, so every visit starts at 30; add real 60 data as its own level when it exists).
-  Source chips and row source lines carry small inline SVG icons (`TYPE_ICON`: "?" quest, hammer crafted, crossed
-  swords PvP...); crafted rows and the Profession dropdown use the profession's game icon (`PROF_ICON`, zamimg).
-  Biz ranks (owner's group joke, keep them): #1 Bizzest, #2 Bizzer, #3 Biz, 4th+ Almost biz, and "The Bizz" tag when
-  the next pick is `THE_BIZZ_GAP` (20) % or more behind; delta 0 = "just as biz". The addon uses the same names.
-  Every rank has a source (best picks from raw/, ranks 2-3 from `bis/sources.json` when they aren't a best pick
-  anywhere), shown as a line under each rank in the open list. Filters: when the best is filtered out the row shows
-  the first rank that passes (stand-in, `.row.standin`, its rank name as tag, % behind instead of the score);
-  "Hidden by your filters" only when no rank passes. Source icons are coloured per type (`.ti-<type>`), text isn't.
-  Each known source carries `via` (the site it was read from: ForeverDB for best picks, ForeverDB or Wowhead per
-  entry in sources.json), shown as small grey "· ForeverDB" after the source line (`viaTag`) and in the addon tooltip. Filters: one chip per source
-  type in the data (`types`; Raid is greyed until a raid item exists), Profession (crafted items only), Show = all /
-  known sources / Forever data only (conf seen + client). A slot whose best pick is filtered out stays as "Hidden by
-  your filters" (ranks 2-3 have no source in the data, so it can't fall back to them). Each row: slot, item name =
-  Wowhead link `/forever/item=<id>` with `data-wowhead="item=<id>&domain=forever"` (tooltips.js, `iconizeLinks`,
-  `refreshTooltips()` after each render), coloured by quality (`.q0`–`.q5`) from
-  WCLBox's open API (`.../items?limit=100&ids=`, up to 100 ids per request, cached in localStorage `wf-bis-quality-v1`, same
-  approach as the Crafters view; the baked `quality` from `bis/quality.json` comes first), source label, score, confidence badge, chevron (ranks 2-3 with % behind, Wowhead /
-  ForeverDB links, stats), wishlist star. Wishlist aside: per character name (select + New; localStorage
-  `wf-bis-wish-v1` = `{current, chars: {name: {items: {id: {name, spec, slot}}}}}`), grouped by the best pick's
-  `group` (dungeon / profession / vendor...), biggest first. "Copy for the addon" / "Paste from game" use the addon's
-  string `R2FW1:<id>:<class/spec>:<slot>,...`. Prefs in `wf-bis-v1`; `bis.html#<class>/<spec>` opens a spec (shareable).
-  Credit line (ForeverDB + Wowhead) under the list: keep it.

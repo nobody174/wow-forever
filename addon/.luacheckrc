@@ -9,7 +9,6 @@ globals = {
   "R2F",                    -- the addon's one namespace table
   "R2FDB", "R2FCharDB",     -- SavedVariables (the TOC makes them global)
   "SLASH_R2F1", "SLASH_R2FT1", -- slash command registration (/r2f, /r2ft)
-  "SLASH_R2FBIZ1", "SLASH_R2FBIZ2", -- /biz, /mrbiz (Mr.BiZ)
   "SlashCmdList",           -- .R2F field
   "UISpecialFrames",        -- Esc-to-close (append only)
   -- Key Bindings menu labels for Bindings.xml (names fixed by Blizzard)

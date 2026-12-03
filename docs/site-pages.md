@@ -8,7 +8,7 @@ Per-page notes for the hand-written pages. Moved out of CLAUDE.md 2026-10-16.
   (`.side-links`) has a `.plaque-row` on top with two featured cards side by side
   (Cozy Sleeping Bag, external; Library Books, links to `library-books.html`), then two side-by-side
   boxed columns (`.link-cols`): "General Resources" (Zockify, Wowhead, Icy Veins,
-  Warcraft Tavern, Mobalytics, ForeverChanges) and "Tools" (BiS Enchants = our own `professions.html#bis`, Mr.BiZ BiS Gear = our own `bis.html` (replaced the external ForeverChanges link 2026-10-13), Dungeon Loot Tables, Hunter Pet Database, DPS Tier List (Lvl 60) = MythicSim).
+  Warcraft Tavern, Mobalytics, ForeverChanges) and "Tools" (BiS Enchants = our own `professions.html#bis`, Dungeon Loot Tables, Hunter Pet Database, DPS Tier List (Lvl 60) = MythicSim).
   The Tools column is `.link-group.tools` (`flex:1.3`, wider than General
   Resources) so every title fits on one line; keep titles short enough for that.
   No external talent or Legacy calculators here — our own `talents.html` (top bar) replaces them.
@@ -125,7 +125,7 @@ Per-page notes for the hand-written pages. Moved out of CLAUDE.md 2026-10-16.
   same `WH.setPageData(...)` format (the cloud session can't reach Wowhead).
 
 ## Hunter hub (`hunter.html`)
-A page of cards that only link to the pages that hold the data (`builds.html`, `talents.html#hunter`, `bis.html#hunter/<spec>`, `professions.html#bis/hunter`, `macros.html`, the external pet database, `addons.html`). No Hunter facts are repeated on it, so nothing can drift. It is in `tools/sync_topbar.py`'s page list; it has no top bar entry (class pages do not belong in the shared nav), the Home page's Tools list links to it.
+A page of cards that only link to the pages that hold the data (`builds.html`, `talents.html#hunter`, `professions.html#bis/hunter`, `macros.html`, the external pet database, `addons.html`). No Hunter facts are repeated on it, so nothing can drift. It is in `tools/sync_topbar.py`'s page list; it has no top bar entry (class pages do not belong in the shared nav), the Home page's Tools list links to it.
 
 ## Home start-here strip
 `index.html` has a `.start` section in `.hero-content`: two step cards (builds, addons). The launch plan page and its "Continue your plan" / launch-night links were removed on 2026-11-17.

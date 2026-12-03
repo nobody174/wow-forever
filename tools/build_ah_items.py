@@ -2,7 +2,7 @@
 """Builds ah-items.json, the name -> item id index behind auction-house.html. GENERATED: never hand-edit.
 
 AHledger's API only takes item ids, so the page needs its own list of names to search. It is only the fallback for when WCLBox
-cannot be reached. Source: the full WCLBox item list (bis/own/cache/wclbox/list.jsonl, filled by bis/tools/wclbox_pull.py; every
+cannot be reached. Source: the full WCLBox item list (tools/cache/wclbox/list.jsonl, filled by tools/wclbox_pull.py; every
 Forever item, English names). If that cache is missing the existing ah-items.json is left untouched (nothing is rebuilt from the
 narrow repo sources any more). Item names and rarity: 新手盒子·魔兽世界无限数据库 (WCLBox).
 Output: {"build": ..., "items": [[id, "name", quality], ...]} sorted by id.
@@ -18,10 +18,10 @@ def load(name):
 
 
 def main():
-    src = os.path.join(ROOT, "bis", "own", "cache", "wclbox", "list.jsonl")
-    meta = os.path.join(ROOT, "bis", "own", "cache", "wclbox", "meta.json")
+    src = os.path.join(ROOT, "tools", "cache", "wclbox", "list.jsonl")
+    meta = os.path.join(ROOT, "tools", "cache", "wclbox", "meta.json")
     if not os.path.exists(src):
-        print("ah-items.json: no WCLBox cache (bis/own/cache/wclbox/list.jsonl), left untouched")
+        print("ah-items.json: no WCLBox cache (tools/cache/wclbox/list.jsonl), left untouched")
         return
     items = {}
     for line in open(src, encoding="utf-8"):

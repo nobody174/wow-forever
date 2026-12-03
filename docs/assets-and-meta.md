@@ -29,6 +29,6 @@ Images, link previews, installable-app meta. Moved out of CLAUDE.md 2026-10-16.
   intermediates (hero and icon art both land here). Not part of the deployed site.
 
 ## Provenance strip
-`provenance.js` fills `<div id="provenance"></div>` on Mr.BiZ, Builds and Macros (`template.html`)
+`provenance.js` fills `<div id="provenance"></div>` on Builds and Macros (`template.html`)
 with "Client, updated date, beta data" from `data-version.json`. `build.py` writes that file: `CLIENT_VERSION` / `DATA_STATE` are the
 two constants to edit when the release client number is known; the date is the build day. A new page gets the strip by adding the div and `<script src="provenance.js" defer></script>`.

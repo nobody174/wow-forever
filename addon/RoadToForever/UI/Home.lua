@@ -1,8 +1,8 @@
 -- UI/Home.lua: the Home tab of the main window.
 --
--- A headline (name + one line), a Mr.BiZ card as one large entry (spellbook-slot
+-- A headline (name + one line), a Macro Book card as one large entry (spellbook-slot
 -- style: big icon in the quick-slot border, gold name, white line under it; click opens the
--- Gear tab), then the game and minimap options (UI/Settings.lua builds them into this page)
+-- Macros tab), then the game and minimap options (UI/Settings.lua builds them into this page)
 -- and a "Share with the site" card (Export professions). Macro import, slots and Remove all
 -- live on the Macros page; the free talent points on the Talents page.
 -- At the very bottom, a version/author footer, so the addon's version and
@@ -175,7 +175,7 @@ local function build(f)
     Home.UpdateCountdown()
   end)
 
-  ui.plan = entry(f, -52, "INV_Misc_Gem_01", L.HOME_BIZ_CARD, "bis", 420)
+  ui.plan = entry(f, -52, "INV_Misc_Book_09", L.HOME_MACRO_CARD, "macros", 420)
 
   -- What to train next (Training.lua), right column.
   ui.trainHead = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
@@ -343,7 +343,7 @@ local function buildEmber()
   em.head = page:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
   em.head:SetText(L.HOME_WORK_ORDERS)
   R2F.Theme.PaintText(em.head, "heading")
-  local titles = { L.HOME_BIZ_CARD, L.TRAIN_HEAD, L.HOME_NEXT_TALENT, L.HOME_SHARE }
+  local titles = { L.HOME_MACRO_CARD, L.TRAIN_HEAD, L.HOME_NEXT_TALENT, L.HOME_SHARE }
   for i = 1, EMBER_ROWS do
     local row = CreateFrame("Button", nil, page)
     row:SetSize(690, ROW_H)
@@ -367,7 +367,7 @@ local function buildEmber()
     row:Hide()
     em.rows[i] = row
   end
-  em.rows[1]:SetScript("OnClick", function() R2F.MainWindow.SelectTab("bis") end)
+  em.rows[1]:SetScript("OnClick", function() R2F.MainWindow.SelectTab("macros") end)
   em.rows[1]:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
   return em
 end
@@ -814,7 +814,7 @@ end
 
 function Home.Refresh()
   if not page or not page:IsVisible() then return end
-  ui.plan.sub:SetText(L.HOME_BIZ_CARD_SUB)
+  ui.plan.sub:SetText(L.HOME_MACRO_CARD_SUB)
   local now, nxt = R2F.Training.Lines()
   ui.trainNow:SetText(now)
   ui.trainNext:SetText(nxt or "")

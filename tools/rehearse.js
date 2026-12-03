@@ -3,7 +3,7 @@
 //
 //   node tools/rehearse.js              everything (about 3 minutes)
 //   node tools/rehearse.js --quick      pages and countdown only
-//   node tools/rehearse.js --only home (pages | countdown | bis | home | a11y)
+//   node tools/rehearse.js --only home (pages | countdown | home | a11y)
 //   CHROME=/path/to/chrome node tools/rehearse.js     when Chrome is not found in the usual places
 //
 // How: a tiny local server serves this folder and, for HTML pages only, injects a script before the page's own scripts. The
@@ -14,7 +14,6 @@
 // Checks (each names the page / plan that failed):
 //   pages      every page loads, no script error, has a title, and the same top bar links
 //   countdown  index.html at T-2d3h4m5s, T-1s, T+0 and T+1h shows the right tiles and then "live"
-//   bis        Mr.BiZ: every one of the 27 specs draws rows and the new panels
 //   home       Home: the start-here steps, no overlap from 800px to 1920px
 //   a11y       accessibility audit of every page on desktop and phone (names, labels, alt, contrast, tap size, landmarks);
 //              add --report to list every finding instead of failing on them
@@ -266,7 +265,7 @@ async function main() {
   const base = "http://127.0.0.1:" + srv.address().port + "/";
   console.log("Chrome: " + CHROME + " | " + CONCURRENCY + " at a time | server " + base);
   if (args.includes("--eval")) {
-    // node tools/rehearse.js --eval "bis.html#hunter/survival" "function(){ return document.title; }" [--mobile]
+    // node tools/rehearse.js --eval "talents.html#hunter" "function(){ return document.title; }" [--mobile]
     const i = args.indexOf("--eval"), target = args[i + 1], js = args[i + 2];
     const [pg, hash] = target.split("#");
     const r = await runPage(base, pg + (pg.includes("?") ? "&" : "?") + "__js=" + encodeURIComponent(js) + (hash ? "#" + hash : ""), { mobile: args.includes("--mobile") });
@@ -359,20 +358,6 @@ async function main() {
         if (args.includes("--report")) list.forEach((x) => console.log("      " + label + " " + k + ": " + x));
         else check(list.length === 0, label + ": " + k + " | " + list.slice(0, 4).join(" ; ") + (list.length > 4 ? " ... +" + (list.length - 4) : ""));
       }
-    });
-  }
-
-  if (want("bis")) {
-    section("Mr.BiZ: every spec");
-    const specs = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "bis-data.json"), "utf8")).specs);
-    const list = QUICK ? specs.slice(0, 3) : specs;
-    const rs = await pool(list.map((s) => () => runPage(base, "bis.html?__probe=bis#" + s)));
-    list.forEach((s, i) => {
-      const r = rs[i], p = r.probe || {};
-      noErrors(r, "bis " + s);
-      check(p.rows >= 15, "bis " + s + ": draws the slot rows (" + p.rows + ")");
-      check(p.weightsHidden === false && p.chips > 0, "bis " + s + ": stat weights panel shows");
-      check(!!p.firstItem, "bis " + s + ": the first row names an item");
     });
   }
 

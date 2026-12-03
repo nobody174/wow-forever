@@ -44,15 +44,15 @@ local DB_VERSION = 1
 -- data.py so it can't silently drift.
 Library.SECTION_ORDER = {
   ANY     = { "Universal" },
-  PRIEST  = { "Shared", "Shadow", "Holy", "Discipline" },
-  WARLOCK = { "Shared", "Affliction", "Demonology", "Destruction" },
-  MAGE    = { "Shared", "Arcane" },
-  ROGUE   = { "Shared", "Assassination", "Subtlety" },
-  DRUID   = { "Shared", "Balance", "Feral", "Restoration" },
-  SHAMAN  = { "Shared", "Elemental", "Enhancement" },
-  HUNTER  = { "Shared", "Beast Mastery", "Marksmanship", "Survival" },
-  PALADIN = { "General", "Tank", "DPS", "Healer" },
-  WARRIOR = { "General", "Tank", "DPS" },
+  PRIEST  = { "General", "Discipline", "Holy", "Shadow" },
+  WARLOCK = { "General", "Affliction", "Demonology", "Destruction" },
+  MAGE    = { "General", "Arcane", "Fire", "Frost" },
+  ROGUE   = { "General", "Assassination", "Combat", "Subtlety" },
+  DRUID   = { "General", "Balance", "Feral", "Restoration" },
+  SHAMAN  = { "General", "Elemental", "Enhancement", "Restoration" },
+  HUNTER  = { "General", "Beast Mastery", "Marksmanship", "Survival" },
+  PALADIN = { "General", "Holy", "Protection", "Retribution" },
+  WARRIOR = { "General", "Arms", "Fury", "Protection" },
 }
 
 -- Group order inside a section = data.py's ORDER (build.py). Same drift check.

@@ -6,17 +6,41 @@ the owner's targeting style. The dropped macro's description moves over to it.
 """
 import re
 
-# data.py section name -> spec ids on builds.html ("all" = the General tab).
-SECTION_SPEC = {
-    "Shaman": {"Elemental": "ele", "Enhancement": "enh", "Restoration": "res"},
-    "Druid": {"Feral": "feral-dps"},
-    "Hunter": {"Beast Mastery": "beast-mastery"},
-    "Paladin": {"Tank": "protection", "Healer": "holy", "DPS": "retribution"},
-    "Warrior": {"Tank": "protection", "DPS": "all"},
+# Sections per class, in talent tree order, after "General".
+SPECS = {
+    "Priest": ("Discipline", "Holy", "Shadow"), "Warlock": ("Affliction", "Demonology", "Destruction"),
+    "Mage": ("Arcane", "Fire", "Frost"), "Rogue": ("Assassination", "Combat", "Subtlety"),
+    "Druid": ("Balance", "Feral", "Restoration"), "Shaman": ("Elemental", "Enhancement", "Restoration"),
+    "Hunter": ("Beast Mastery", "Marksmanship", "Survival"), "Paladin": ("Holy", "Protection", "Retribution"),
+    "Warrior": ("Arms", "Fury", "Protection"),
 }
-# Feral is one section in data.py but two tabs on the page: these go under Feral (Tank).
-BEAR = {"Maul", "Swipe", "Lacerate", "Demoralizing Roar", "Bash", "Growl", "Challenging Roar", "Frenzied Regeneration", "Enrage",
-        "Primal Bite"}
+# data.py's own section names that are not spec names.
+RENAME = {"Shared": "General", ("Paladin", "Tank"): "Protection", ("Paladin", "Healer"): "Holy",
+          ("Paladin", "DPS"): "Retribution", ("Warrior", "Tank"): "Protection"}
+# Single macros that belong to one spec although data.py lists them under a wider section.
+MOVE = {
+    ("Mage", "Ice Block (press again to cancel)"): "Frost", ("Shaman", "Riptide"): "Restoration",
+    ("Warrior", "Mortal Strike"): "Arms", ("Warrior", "Sweeping Strikes (to Battle)"): "Arms",
+    ("Warrior", "Bloodthirst"): "Fury", ("Warrior", "Whirlwind (to Berserker)"): "Fury",
+}
+# Section name -> spec id on builds.html where it isn't the lower-cased name ("all" = the General tab).
+TAB = {"General": "all", ("Shaman", "Elemental"): "ele", ("Shaman", "Enhancement"): "enh", ("Shaman", "Restoration"): "res",
+       ("Druid", "Feral"): "feral-dps", ("Hunter", "Beast Mastery"): "beast-mastery"}
+# Feral is one section here but two tabs on the page: these go under Feral (Tank).
+BEAR = {"Maul", "Swipe", "Lacerate", "Demoralizing Roar", "Bash", "Growl", "Challenging Roar", "Frenzied Regeneration",
+        "Enrage", "Primal Bite"}
+
+
+def tab_of(cls, section):
+    return TAB.get((cls, section)) or TAB.get(section) or section.lower()
+
+
+def section_of(cls, tab):
+    for name in ("General",) + SPECS[cls]:
+        if tab_of(cls, name) == tab or (tab == "feral-tank" and name == "Feral"):
+            return name
+    raise KeyError("macro_merge: %s has no spec tab %s" % (cls, tab))
+
 
 COMMAND = re.compile(r"/(cast|castsequence|use|equip|equipslot|target\w*|pet\w+|cancelaura|cancelform)\b\s*(.*)")
 
@@ -66,25 +90,37 @@ def kind(label):
     raise KeyError("macro_merge: unknown macro group " + label)
 
 
-def merge(cls, own_sections, page_macros):
-    """Page tuples for one class: (spec, type, name, line, why, warning, code, sources, spell icons)."""
-    kept, by_spells = [], {}
+def regroup(cls, own_sections):
+    """{section name: {type: [macro]}} for data.py's own macros."""
+    out = {}
     for section in own_sections:
-        spec = SECTION_SPEC.get(cls, {}).get(section["spec"], section["spec"].lower())
-        if section["spec"] in ("Shared", "General"):
-            spec = "all"
         for group in section["groups"]:
             for m in group["macros"]:
+                name = MOVE.get((cls, m["name"])) or RENAME.get((cls, section["spec"])) or RENAME.get(section["spec"]) or section["spec"]
+                if name not in ("General",) + SPECS[cls]:
+                    raise KeyError("macro_merge: %s: unsorted macro %s in %s" % (cls, m["name"], name))
+                out.setdefault(name, {}).setdefault(group["type"], []).append(m)
+    return out
+
+
+def merge(cls, own, page_macros):
+    """Page tuples for one class: (spec, type, name, line, why, warning, code, sources, spell icons)."""
+    kept, by_spells = [], {}
+    for section, groups in own.items():
+        for group, macros in groups.items():
+            for m in macros:
                 if not m.get("code"):
                     continue
-                tab = "feral-tank" if spec == "feral-dps" and (spells(m["code"]) & BEAR or "Bear" in m["name"]) else spec
-                item = {"own": True, "t": [tab, group["type"], m["name"], "", "", m.get("note") or "", m["code"], [],
-                                           sorted(spells(m["code"]) - {s for s in spells(m["code"]) if s[0] == "/"})]}
+                tab = tab_of(cls, section)
+                if tab == "feral-dps" and (spells(m["code"]) & BEAR or "Bear" in m["name"]):
+                    tab = "feral-tank"
+                item = {"own": True, "t": [tab, group, m["name"], "", "", m.get("note") or "", m["code"], [],
+                                           sorted(s for s in spells(m["code"]) if s[0] != "/")]}
                 kept.append(item)
                 by_spells.setdefault(spells(m["code"]), []).append(item)
     dropped = []
-    for t in page_macros:
-        t = list(t[:9])
+    for full in page_macros:
+        t, short = list(full[:9]), full[9]
         t[1] = kind(t[1])
         key = spells(t[6])
         same = by_spells.get(key, [])
@@ -95,7 +131,29 @@ def merge(cls, own_sections, page_macros):
                 best["t"][3], best["t"][4] = t[3], t[4]
                 best["t"][8] = t[8] or best["t"][8]
             continue
-        item = {"own": False, "t": t}
+        item = {"own": False, "t": t, "short": short}
         kept.append(item)
         by_spells.setdefault(key, []).append(item)
-    return sorted((x["t"] for x in kept), key=lambda t: ORDER.index(t[1])), dropped
+    return sorted(kept, key=lambda x: ORDER.index(x["t"][1])), dropped
+
+
+def apply(classes, pages, M, G):
+    """Rewrites every class's sections in place (our macros + the new page macros); returns builds.html's tuples."""
+    result = {}
+    for c in classes:
+        cls = c["name"]
+        own = regroup(cls, c["sections"])
+        items = merge(cls, own, pages[cls])[0]
+        for x in items:
+            if x["own"]:
+                continue
+            tab, kind_, name, line, _why, warning, code, _src, icons = x["t"]
+            icon = None
+            if not code.startswith("#show"):
+                icon = "Ability_GhoulFrenzy" if "/pet" in code else "INV_Misc_Gear_01"
+            note = (line + " " + warning).strip()
+            own.setdefault(section_of(cls, tab), {}).setdefault(kind_, []).append(M(name, code, note, short=x["short"], icon=icon))
+        c["sections"] = [{"spec": s, "groups": [G(k, own[s][k]) for k in ORDER if k in own[s]]}
+                         for s in ("General",) + SPECS[cls] if s in own]
+        result[cls] = [x["t"] for x in items]
+    return result

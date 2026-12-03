@@ -210,7 +210,7 @@ def test_diff_and_library(lua, fx):
     # Tab/section order vs the site's page order.
     secs = lib.Sections("WARRIOR")
     names = [secs[i].section for i in range(1, len(secs) + 1)]
-    check(names == ["General", "Tank", "DPS"], "Warrior section order " + str(names))
+    check(names == ["General", "Arms", "Fury", "Protection"], "Warrior section order " + str(names))
     site_order = [r["id"] for r in fx["warriorUniversal"]["records"] if r["class"] == "WARRIOR"]
     lua_order = []
     for i in range(1, len(secs) + 1):
@@ -3883,7 +3883,7 @@ def test_ui_smoke(templates, fx):
         if f.__kind == 'Button' and f.__scripts.OnDragStart and f ~= R2FMinimapButton then table.insert(SLOTS, f) end
       end""")
     secs = [lua.eval("TABS[%d].sec.section" % i) for i in range(1, lua.eval("#TABS") + 1)]
-    check(secs == ["Universal", "General", "Tank", "DPS"], "%s: tabs %s" % (tag, secs))
+    check(secs == ["Universal", "General", "Arms", "Fury", "Protection"], "%s: tabs %s" % (tag, secs))
     check(lua.eval("#SLOTS") == 12, "12 macro slots per page")
     check(lua.eval("TABS[1]:GetChecked()") is True, "import jumped to the first tab with new macros (Universal)")
     lua.execute("TABS[2]:Click()")
@@ -7443,7 +7443,7 @@ def test_talent_calc():
     check(lua.eval("TC.FromCode('nope', '1')") is None, "calc: unknown class -> nil")
     # Recommended: Tank, DPS, Healer order, level 60 first inside a role.
     rec = lua_table_to_list(lua.eval("(function() local o = {} for i, b in ipairs(TC.Recommended('paladin')) do o[i] = b.role .. b.level end return o end)()"))
-    check(rec[:1] == ["Tank60"] and rec[-1] == "Healer30", "calc: recommended Paladin builds are ordered Tank, DPS, Healer: %s" % rec)
+    check(rec[:1] == ["Tank60"] and rec[-1] == "Healer60", "calc: recommended Paladin builds are ordered Tank, DPS, Healer: %s" % rec)
 
     # Same digits and hash as the site's talentcalc.js, on the small fixture (Wowhead's format).
     fxt = json.load(open(TALENT_FIXTURE, encoding="utf-8"))
@@ -7490,8 +7490,8 @@ def test_talent_sandbox_ui(templates):
     lua.execute("R2F.UI.ContextMenu = function(items) MENU = items end R2F.TalentPanel.RecommendedMenu()")
     texts = lua_table_to_list(lua.eval("(function() local o = {} for i, it in ipairs(MENU) do o[i] = it.kind .. ':' .. it.text end return o end)()"))
     check(any(t.startswith("title:DPS") for t in texts) and any(t.startswith("title:Healer") for t in texts)
-          and any("Shadow (level 30)" in t for t in texts), "%s: recommended menu groups by role: %s" % (tag, texts))
-    lua.execute("for _, it in ipairs(MENU) do if it.kind == 'button' and it.text:find('Shadow %(level 30%)') then it.func() break end end")
+          and any("Shadow - Raid" in t for t in texts), "%s: recommended menu groups by role: %s" % (tag, texts))
+    lua.execute("for _, it in ipairs(MENU) do if it.kind == 'button' and it.text:find('Shadow %- Raid') then it.func() break end end")
     check(lua.eval("R2F.TalentCalc.Total(R2F.TalentPanel.Calc())") > 20, "%s: picking a recommended build fills the board" % tag)
     # Build in order (0.56.0): every recommended build's order is legal point by point and adds up to the build.
     bad = lua.eval("""(function()
@@ -8129,8 +8129,8 @@ def test_class_picker(templates, fx):
     lua.execute("R2F.MacroBook.Show()")
     tabs, picks, _ = book_state(lua)
     check(picks == [], "%s: no other class in the library -> no picker at all: %s" % (tag, picks))
-    check(tabs == [("ANY", "Universal"), ("PALADIN", "General"), ("PALADIN", "Tank"), ("PALADIN", "DPS"),
-                   ("PALADIN", "Healer")], "own view: Universal + Paladin tabs: %s" % tabs)
+    check(tabs == [("ANY", "Universal"), ("PALADIN", "General"), ("PALADIN", "Holy"), ("PALADIN", "Protection"),
+                   ("PALADIN", "Retribution")], "own view: Universal + Paladin tabs: %s" % tabs)
     check(font_text(lua, "^Paladin %(") is None, "no picker label without a picker")
 
     # ---- The real-game report: import Warrior macros while on a Paladin ---------
@@ -8148,7 +8148,7 @@ def test_class_picker(templates, fx):
     check(MB.BrowsedClass() == "WARRIOR" and MB.IsShown() is True,
           "%s: after importing only Warrior macros the book opens on the Warrior preview" % tag)
     tabs, picks, checked = book_state(lua)
-    check(tabs == [("ANY", "Universal"), ("WARRIOR", "General"), ("WARRIOR", "Tank"), ("WARRIOR", "DPS")],
+    check(tabs == [("ANY", "Universal"), ("WARRIOR", "General"), ("WARRIOR", "Arms"), ("WARRIOR", "Fury"), ("WARRIOR", "Protection")],
           "%s: Warrior preview = Universal + Warrior tabs: %s" % (tag, tabs))
     check(picks == ["PALADIN", "WARRIOR"] and checked == [False, True],
           "picker lists your class first, then Warrior; Warrior selected: %s %s" % (picks, checked))
@@ -8304,8 +8304,8 @@ def test_class_picker(templates, fx):
           "a class without CLASS_ICON_TCOORDS gets the question mark, not a wrong slice")
     lua.execute("PICKS[2]:Click()")
     tabs, _, _ = book_state(lua)
-    check(tabs == [("ANY", "Universal"), ("PRIEST", "Shared"), ("PRIEST", "Shadow"), ("PRIEST", "Holy"),
-                   ("PRIEST", "Discipline")], "browsing Priest shows Universal + Priest tabs: %s" % tabs)
+    check(tabs == [("ANY", "Universal"), ("PRIEST", "General"), ("PRIEST", "Discipline"), ("PRIEST", "Holy"),
+                   ("PRIEST", "Shadow")], "browsing Priest shows Universal + Priest tabs: %s" % tabs)
 
     # ---- Import lands on your own class when it brought something new for it ----
     lua.execute("R2F.Library.db.library = {}")
@@ -8316,12 +8316,12 @@ def test_class_picker(templates, fx):
           "mixed import: firstNew is the Priest's, firstNewOwn the Paladin's (%s / %s)"
           % (d.firstNew["class"], d.firstNewOwn["class"]))
     apply_classes(lua, fx, {"ANY", "PRIEST", "PALADIN"}, 3)
-    lua.execute("R2F.MacroBook.ShowSection(%r, %r)" % ("PRIEST", "Shared"))
+    lua.execute("R2F.MacroBook.ShowSection(%r, %r)" % ("PRIEST", "General"))
     check(MB.BrowsedClass() == "PRIEST", "ShowSection on another class opens its preview")
     lua.execute("R2F.MacroBook.ShowSection('ANY', 'Universal')")
     check(MB.BrowsedClass() == "PALADIN", "ShowSection on Universal returns to your own view")
 
-    # ---- A caster browsing a melee class: the DPS tab icon is the TAB's class ----
+    # ---- A second character, a Mage -------------------------------------------
     lua3, T3 = login(templates, "MAGE")
     # Mixed import through the Import window (Universal already in the library,
     # so the first NEW record is a Priest's): the book opens on your own class.
@@ -8339,11 +8339,6 @@ def test_class_picker(templates, fx):
     check(lua3.eval("R2F.MacroBook.BrowsedClass()") == "MAGE"
           and lua3.eval("R2F.MacroBook.IsShown()") is True,
           "%s: an import with new macros for your class opens your own view, not the first class in it" % tag)
-    lua3.execute("R2F.MacroBook.Browse('PALADIN')")
-    find_frames(lua3, "f.__kind == 'CheckButton' and f.sec and f.__shown and f.sec.section == 'DPS'", "DPST")
-    check(lua3.eval("DPST[1].__normal.__tex") == "Interface\\Icons\\Ability_DualWield",
-          "a Mage browsing Paladin sees the melee DPS icon (tab's class, not the player's)")
-
     # ---- No new globals -----------------------------------------------------------
     lua.execute("NEWG = {} for k in pairs(_G) do if not BEFORE[k] then NEWG[#NEWG + 1] = k end end")
     test_vars = {"EDIT", "IMPORTBTN", "BTABS", "PICKS", "BSLOTS", "FT", "NS", "NEWG", "CONFIRMSHOWN", "ENSURES"}

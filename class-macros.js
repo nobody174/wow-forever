@@ -2063,7 +2063,7 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "all",
+   "frost",
    "Panic / defensive",
    "Ice Block (press again to cancel)",
    "",
@@ -4480,7 +4480,7 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "all",
+   "res",
    "Mouseover healing / utility",
    "Riptide",
    "Hover a raid frame and press.",
@@ -6517,7 +6517,7 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "all",
+   "arms",
    "Damage / offensive",
    "Sweeping Strikes (to Battle)",
    "Sets up your AoE burst.",
@@ -6530,7 +6530,7 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "all",
+   "arms",
    "Damage / offensive",
    "Mortal Strike",
    "",
@@ -6543,7 +6543,7 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "all",
+   "fury",
    "Damage / offensive",
    "Bloodthirst",
    "",
@@ -6556,7 +6556,7 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "all",
+   "fury",
    "Damage / offensive",
    "Whirlwind (to Berserker)",
    "Whirlwind from any stance.",

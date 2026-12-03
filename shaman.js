@@ -1,5 +1,5 @@
 // Shaman layout for builds.html: specs, builds, cheat sheets and macros (class-macros.js, from data.py).
-// The addon's recommended Shaman builds still come from DATA60.Shaman in builds.html: keep codes in step.
+// The addon's recommended Shaman builds are read from BUILDS below (addon/tools/gen_talent_data.py): one build per line.
 (function () {
   "use strict";
   // spec, name, split (Ele/Enh/Resto), short line, why, warning, talent code, source keys, icon

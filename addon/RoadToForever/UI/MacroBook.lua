@@ -39,8 +39,6 @@ local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
 -- Tab icons. Spec sections use the classic talent-tree icons.
 local SECTION_ICONS = {
   Universal = "INV_Misc_Book_09",
-  Tank = "INV_Shield_06",
-  Healer = "Spell_Holy_HolyBolt",
   Shadow = "Spell_Shadow_ShadowWordPain", Holy = "Spell_Holy_HolyBolt",
   Discipline = "Spell_Holy_WordFortitude",
   Affliction = "Spell_Shadow_DeathCoil", Demonology = "Spell_Shadow_Metamorphosis",
@@ -54,8 +52,9 @@ local SECTION_ICONS = {
   ["Beast Mastery"] = "Ability_Hunter_BeastTaming", Marksmanship = "Ability_Marksmanship",
   Survival = "Ability_Hunter_SwiftStrike",
   Balance = "Spell_Nature_StarFall", Feral = "Ability_Racial_BearForm",   -- Druid (Restoration is above)
+  Protection = "INV_Shield_06", Retribution = "Spell_Holy_AuraOfLight",
+  Arms = "Ability_Warrior_SavageBlow", Fury = "Ability_Warrior_InnerRage",
 }
-local MELEE = { WARRIOR = true, ROGUE = true, PALADIN = true }
 
 -- Class picker order after your own class: the site's roster order (armor
 -- type, cloth -> plate), Druid with the leather classes. Any
@@ -289,11 +288,6 @@ end
 
 local function setTabIcon(tab, sec)
   local icon = SECTION_ICONS[sec.section]
-  if not icon and sec.section == "DPS" then
-    -- The tab's own class, not the player's: a browsed Paladin's DPS tab is
-    -- melee even on a Mage.
-    icon = MELEE[sec.class] and "Ability_DualWield" or "Spell_Fire_FlameBolt"
-  end
   local coords = classCoords(sec.class)
   if not icon and (sec.section == "General" or sec.section == "Shared") and coords then
     tab:SetNormalTexture(CLASS_CIRCLES)

@@ -136,7 +136,8 @@ your report. `/r2f copychat` is handy for copying Lua errors out of chat.
 ## Credits
 
 Best in slot data comes from [ForeverDB](https://foreverdb.net/) and Wowhead; the addon
-shows the source next to each pick. The item rarity colours come from [Wowhead](https://www.wowhead.com/forever)'s Forever item data.
+shows the source next to each pick. Many macros are community macros from [ForeverDB](https://foreverdb.net/),
+[60.tools](https://www.60.tools/) and [foreverwow](https://foreverwow.com/). The item rarity colours come from [Wowhead](https://www.wowhead.com/forever)'s Forever item data.
 
 The window looks use free fonts bundled with the addon (each with its licence file in
 `media/fonts`): Cinzel, Alegreya Sans, Barlow, Barlow Condensed, Chakra Petch, Space Grotesk,

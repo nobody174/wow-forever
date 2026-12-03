@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Writes addon/RoadToForever/TalentData.lua: every class's three talent trees (for the Talents tab's
-sandbox calculator) plus our recommended builds (from builds.html).
+sandbox calculator) plus our recommended builds (the ones builds.html shows).
 
 The trees come from the same public Wowhead Forever script the site's talent calculator loads
 (https://nether.wowhead.com/forever/data/talents-classic), so the addon shows the same talents,
 descriptions and link digits as talents.html. The addon itself can't reach the internet, so the data is
-a snapshot: rerun this script when Wowhead changes the trees or builds.html gets a new build.
+a snapshot: rerun this script when Wowhead changes the trees or the site's builds change.
 
     python addon/tools/gen_talent_data.py            # fetch + write
     python addon/tools/gen_talent_data.py --check    # exit 1 if builds.html's builds changed since the file was written
@@ -56,22 +56,36 @@ def fetch():
     return data["talents"]
 
 
+def js_value(text, start):
+    """The JSON value that follows `start` in a site script."""
+    return json.JSONDecoder().raw_decode(text, text.index(start) + len(start))[0]
+
+
 def builds():
-    """Recommended builds from builds.html: (class id, level, role, title, code)."""
-    html = "".join((ROOT / f).read_text(encoding="utf-8") for f in ("addon/tools/level30_builds.js", "builds.html"))
-    out = []
-    for m in re.finditer(r'spec: "(.*?)", title: "(.*?)", code: "(.*?)"', html):
-        spec, title, code = m.groups()
-        cls = title.split()[0].lower()
-        lvl = re.search(r"Level (\d+)", title)
-        rest = re.sub(r"^.*?Level \d+\s*", "", title)
-        if not lvl or cls not in [c[0] for c in CLASSES]:
-            continue
-        role = "Healer" if "(Healer" in title else "Tank" if "(Tank" in title or "tank" in title else "DPS"
-        name = re.sub(r"\s*\((Healer|Tank|DPS)\)\s*$", "", rest).strip()
-        out.append((cls, int(lvl.group(1)), role, name, code))
-        if role == "Tank" and "Cat" in title:   # Feral (Bear tank / Cat): one spec, listed under both roles
-            out.append((cls, int(lvl.group(1)), "DPS", name, code))
+    """The builds builds.html shows: (class id, level, role, "Spec - title", code)."""
+    guides = js_value((ROOT / "class-guides.js").read_text(encoding="utf-8"), "window.CLASS_GUIDES = ")
+    notes = js_value((ROOT / "class-notes.js").read_text(encoding="utf-8"), "window.CLASS_NOTES = ")
+    shaman = (ROOT / "shaman.js").read_text(encoding="utf-8").replace("\r\n", "\n")
+    block = shaman[shaman.index("var BUILDS = ["):]
+    rows = [json.loads(line.strip().rstrip(",")) for line in block[:block.index("\n  ];")].split("\n")[1:]
+            if line.strip().startswith("[")]
+    per_class = {"shaman": [(r[0], {"ele": "Elemental", "enh": "Enhancement", "res": "Restoration"}[r[0]],
+                             "Healer" if r[0] == "res" else "DPS", r[1], r[6]) for r in rows]}
+    role_of = {"Healing": "Healer", "Tanking": "Tank", "Damage": "DPS"}
+    for name, g in guides.items():
+        specs = {s[0]: s[1] for s in g["specs"]}
+        hand = notes.get(name, {}).get("builds", {})
+        per_class[name.lower()] = [(b[0], specs[b[0]], role_of[g["sheets"][b[0]]["role"]],
+                                    hand[b[6]][0] if b[6] in hand else b[1], b[6]) for b in g["builds"]]
+    out, seen = [], set()
+    for cid, _, _ in CLASSES:
+        codes = [r[4] for r in per_class[cid]]
+        for _, spec, role, title, code in per_class[cid]:
+            if (cid, role, code) in seen:
+                continue
+            seen.add((cid, role, code))
+            shared = codes.count(code) > 1   # one build listed under several specs keeps no spec name
+            out.append((cid, 60, role, title if shared else "%s - %s" % (spec.split(" (")[0], title), code))
     return out
 
 

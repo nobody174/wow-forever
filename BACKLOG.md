@@ -5,11 +5,11 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 
 ## Found 2026-12-03 (Shaman builds work)
 
-- Class pages: all nine now have community macros and rotation notes; none of the macros is tested in game, do that before or right after shipping (cooldown-then-spell macros first). DATA60 / GUIDES (addon source) differ from the pages' current Wowhead builds.
+- Class pages and addon macros: community macros not tested in game (addon test 5.108). Site is live; the addon part still needs a release.
+- Cleanup: remove the dead `DATA60` / `GUIDES` code in builds.html and the obsolete `addon/tools/builds_*from_*.py` writers of it.
+- `check_macro_spells.py` warns about some new community macros (items, racials, Revive Pet, Tranquilizing Shot, Binding Heal): confirm in game.
 
-- Wowhead's talent data changed (Druid at least): regenerating `TalentData.lua` today makes two Druid builds invalid ('druid Balance Raid / Dungeon', 'druid Restoration Dungeon'). Recheck the Druid builds, then regenerate.
 - `data.py` Shaman Elemental macros still use Elemental Mastery and Lava Burst; Wowhead's current rotation has neither (Lightning Mastery is the cooldown). `DATA60.Shaman` rotations say the same and are no longer shown on the page.
-- Two Restoration builds on the Shaman page (wowforever.be raid and leveling) are not in the addon's recommended list.
 
 ## 0. Launch follow-ups (launch was 2026-11-04; open ones only)
 The one page to follow: [docs/launch-day.md](docs/launch-day.md).

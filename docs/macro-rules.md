@@ -42,9 +42,11 @@ The project's macro decisions. Generic WoW macro syntax lives in the WoW library
 - All code and comments in English.
 
 ## Structure in data.py
-Each class has a "Shared" section (all specs) plus spec sections. Exception:
-Warrior and Paladin use role sections instead: "General" (all specs; rendered
-like Shared), "Tank", "DPS" (Arms+Fury / Retribution), plus Paladin "Healer".
+Each class ends up as "General" (all specs) plus one section per spec, in talent tree order. `CLASSES` is written by hand
+(it may still say "Shared", "Tank", "DPS", "Healer"); `macro_merge.py`, called at the bottom of data.py, renames and sorts
+those and adds the community macros from `<CLASS>_PAGE_MACROS` that don't repeat one of ours. A page macro tuple is
+(spec tab, group, name, short line, why, warning, code, source keys, spell icons, short): the last one is the addon id,
+so never change it. A new spec-only macro in a wider section goes into `MOVE` in macro_merge.py.
 Melee strikes use the melee() helper (`/startattack [harm]` + `/cast [harm]`);
 stance(..., attack=True) adds the same /startattack line. Never add /startattack
 to fears or other breakable CC (Intimidating Shout, Repentance). Macro types:

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Macros:** many more per class (community macros from ForeverDB, 60.tools and foreverwow added to ours, repeats left out), and every class is now split into General plus one tab per spec.
+- **Talents:** recommended builds are the site's current level 60 ones, named by spec; the level 30 builds are gone.
 - **Shaman:** the Clearcasting warning fired on Maelstrom Weapon stacks in combat (its stand-in, Lightning Bolt's mana cost, drops 20% per stack). It now watches the shocks' cost, which Maelstrom Weapon does not change.
 
 ## 0.89.1 (2026-12-02)

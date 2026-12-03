@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-03 (site: Builds and macros rebuilt for all classes)
+- builds.html: level 60 only, spec tabs in talent tree order, Raid / Dungeon / PvP tabs, stat order, rotation and macros for all nine classes. Level 30 builds removed.
+- Macros: split into General and one section per spec (`macro_merge.py`); community macros added, repeats pruned. Not tested in game.
+- Addon side of the same change is on `main` but unreleased (see the addon changelog).
+
 ## 2026-12-02 (addon 0.89.1 released, tag r2f-v0.89.1: Clearcasting warning)
 - Shaman Clearcasting (Elemental Focus) warning (`Clearcasting.lua`): aura readers out of combat, and in combat a stand-in, since buffs are hidden there: a shock's mana cost (Earth Shock; not Lightning Bolt, Maelstrom Weapon cuts that by 20% per stack) below 80% of the cost remembered while the buff was known absent. Untested (the owner does not have the talent yet); `/r2f debug clearcasting` lists each reader.
 

@@ -765,7 +765,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Wrack (spam-safe)** (`Wrack`) — New in Forever. Channeled drain that makes the target take more Shadow DoT damage.
+**Wrack (spam-safe)** (`Wrack`) — New in Forever. 6 sec channel; your Corruption, Siphon Life and Bane of Agony on the target tick twice as fast.
 ```
 #showtooltip Wrack
 /cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Wrack
@@ -2069,7 +2069,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Regrowth; [@mouseover,help,nodead][help,nodead][@player] Rejuvenation
 ```
 
-**Instant heals on the move** (`InstaHealsMove`) — Drops form, then heals. Swiftmend and Wild Growth are talents.
+**Drop form and heal** (`InstaHealsMove`) — Drops form, then heals. Swiftmend and Wild Growth are talents. Wild Growth has a 3 sec cast: stand still, or use Nature's Swiftness first.
 ```
 #showtooltip Rejuvenation
 /cancelform
@@ -2250,23 +2250,17 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Flame Shock > Lava Burst** (`Flame>Lava`) — Opener: Flame Shock, then the boosted Lava Burst.
-```
-#showtooltip Flame Shock
-/castsequence [harm] reset=target/12 Flame Shock, Lava Burst
-```
-
-**Elemental Mastery + Chain Lightning** (`EleMastery+CL`) — Test in beta: Elemental Mastery was not seen in the Forever beta talent tree. While the first spell is on cooldown this button does nothing: use the plain spell button then.
+**Lightning Mastery + Chain Lightning** (`EleMastery+CL`) — Talent (Elemental Mastery in Classic): 15 sec of faster Lightning Bolt and no Chain Lightning cooldown. While the first spell is on cooldown this button does nothing: use the plain spell button then.
 ```
 #showtooltip Chain Lightning
-/cast Elemental Mastery
+/cast Lightning Mastery
 /cast [harm] Chain Lightning
 ```
 
-**Elemental Mastery + Lightning Bolt** (`EleMastery+LB`) — Test in beta: Elemental Mastery was not seen in the Forever beta talent tree. While the first spell is on cooldown this button does nothing: use the plain spell button then.
+**Lightning Mastery + Lightning Bolt** (`EleMastery+LB`) — Talent (Elemental Mastery in Classic): 15 sec of faster Lightning Bolt and no Chain Lightning cooldown. While the first spell is on cooldown this button does nothing: use the plain spell button then.
 ```
 #showtooltip Lightning Bolt
-/cast Elemental Mastery
+/cast Lightning Mastery
 /cast [harm] Lightning Bolt
 ```
 
@@ -2377,7 +2371,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /use 16
 ```
 
-**Melee totem sequence** (`MeleToteSequ`) — Strength, Windfury, Mana Spring in order. With Windfury Weapon on your main hand you get no Windfury Totem bonus yourself; keep it only for the group.
+**Melee totem sequence** (`MeleToteSequ`) — Strength, Windfury, Mana Spring in order. Stacks with your own Windfury Weapon since the 10 November 2026 hotfix: your hits can proc both.
 ```
 #showtooltip
 /castsequence reset=combat/60 Strength of Earth Totem, Windfury Totem, Mana Spring Totem

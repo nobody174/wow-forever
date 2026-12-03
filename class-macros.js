@@ -924,7 +924,7 @@ window.CLASS_MACROS = {
    "Wrack (spam-safe)",
    "",
    "",
-   "New in Forever. Channeled drain that makes the target take more Shadow DoT damage.",
+   "New in Forever. 6 sec channel; your Corruption, Siphon Life and Bane of Agony on the target tick twice as fast.",
    "#showtooltip Wrack\n/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Wrack",
    [],
    [
@@ -3698,10 +3698,10 @@ window.CLASS_MACROS = {
   [
    "restoration",
    "Mouseover healing / utility",
-   "Instant heals on the move",
+   "Drop form and heal",
    "Drops form, then heals.",
    "Rejuvenation, Swiftmend, Wild Growth.",
-   "Swiftmend and Wild Growth are talents.",
+   "Swiftmend and Wild Growth are talents. Wild Growth has a 3 sec cast: stand still, or use Nature's Swiftness first.",
    "#showtooltip Rejuvenation\n/cancelform\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,@player] Swiftmend; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,@player] Wild Growth; [@mouseover,help,nodead][@player] Rejuvenation",
    [
     "s60"
@@ -4197,43 +4197,29 @@ window.CLASS_MACROS = {
   [
    "ele",
    "Damage / offensive",
-   "Flame Shock > Lava Burst",
+   "Lightning Mastery + Chain Lightning",
    "",
    "",
-   "Opener: Flame Shock, then the boosted Lava Burst.",
-   "#showtooltip Flame Shock\n/castsequence [harm] reset=target/12 Flame Shock, Lava Burst",
-   [],
-   [
-    "Flame Shock",
-    "Lava Burst"
-   ]
-  ],
-  [
-   "ele",
-   "Damage / offensive",
-   "Elemental Mastery + Chain Lightning",
-   "",
-   "",
-   "Test in beta: Elemental Mastery was not seen in the Forever beta talent tree. While the first spell is on cooldown this button does nothing: use the plain spell button then.",
-   "#showtooltip Chain Lightning\n/cast Elemental Mastery\n/cast [harm] Chain Lightning",
+   "Talent (Elemental Mastery in Classic): 15 sec of faster Lightning Bolt and no Chain Lightning cooldown. While the first spell is on cooldown this button does nothing: use the plain spell button then.",
+   "#showtooltip Chain Lightning\n/cast Lightning Mastery\n/cast [harm] Chain Lightning",
    [],
    [
     "Chain Lightning",
-    "Elemental Mastery"
+    "Lightning Mastery"
    ]
   ],
   [
    "ele",
    "Damage / offensive",
-   "Elemental Mastery + Lightning Bolt",
+   "Lightning Mastery + Lightning Bolt",
    "",
    "",
-   "Test in beta: Elemental Mastery was not seen in the Forever beta talent tree. While the first spell is on cooldown this button does nothing: use the plain spell button then.",
-   "#showtooltip Lightning Bolt\n/cast Elemental Mastery\n/cast [harm] Lightning Bolt",
+   "Talent (Elemental Mastery in Classic): 15 sec of faster Lightning Bolt and no Chain Lightning cooldown. While the first spell is on cooldown this button does nothing: use the plain spell button then.",
+   "#showtooltip Lightning Bolt\n/cast Lightning Mastery\n/cast [harm] Lightning Bolt",
    [],
    [
-    "Elemental Mastery",
-    "Lightning Bolt"
+    "Lightning Bolt",
+    "Lightning Mastery"
    ]
   ],
   [
@@ -4631,7 +4617,7 @@ window.CLASS_MACROS = {
    "Melee totem sequence",
    "Strength, Windfury, Mana Spring in order.",
    "Sets up a melee group without three buttons.",
-   "With Windfury Weapon on your main hand you get no Windfury Totem bonus yourself; keep it only for the group.",
+   "Stacks with your own Windfury Weapon since the 10 November 2026 hotfix: your hits can proc both.",
    "#showtooltip\n/castsequence reset=combat/60 Strength of Earth Totem, Windfury Totem, Mana Spring Totem",
    [
     "s60",

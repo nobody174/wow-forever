@@ -3,6 +3,12 @@
   "news": [
     {
       "date": "2026-12-03",
+      "title": "Macros checked against the latest hotfixes",
+      "text": "Windfury Weapon and Windfury Totem now stack, and the macro note says so. Elemental Shaman macros now use Lightning Mastery (Lava Burst is gone), and the Wrack and Wild Growth texts are corrected.",
+      "link": "macros.html"
+    },
+    {
+      "date": "2026-12-03",
       "title": "Builds and macros rebuilt for every class",
       "text": "The Builds page now shows level 60 only: spec tabs for each class, Raid, Dungeon and PvP builds, stat order, rotation and macros. Macros are sorted into General and one group per spec, with more community macros (not tested in game yet).",
       "link": "builds.html"

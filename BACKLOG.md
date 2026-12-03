@@ -9,7 +9,6 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 - Cleanup: remove the dead `DATA60` / `GUIDES` code in builds.html and the obsolete `addon/tools/builds_*from_*.py` writers of it.
 - `check_macro_spells.py` warns about some new community macros (items, racials, Revive Pet, Tranquilizing Shot, Binding Heal): confirm in game.
 
-- `data.py` Shaman Elemental macros still use Elemental Mastery and Lava Burst; Wowhead's current rotation has neither (Lightning Mastery is the cooldown). `DATA60.Shaman` rotations say the same and are no longer shown on the page.
 
 ## 0. Launch follow-ups (launch was 2026-11-04; open ones only)
 The one page to follow: [docs/launch-day.md](docs/launch-day.md).
@@ -62,7 +61,7 @@ None else open (talent-tree drift fixed 2026-11-07; before each release run `pyt
 ## 5b. Review findings still open (docs/reviews/2026-11, 2026-11-09)
 1. **Run the GitHub "Rehearsal" workflow once** (never run) and put a `--only pages,bis,a11y` subset on a weekly schedule.
 2. **In-game tests**: close the open `addon/dev/TESTING.md` items (16 at the review); the themes were confirmed good by the owner on 2026-11-09.
-3. **Macros marked "Test in beta"** (about 40): decide each in the live game; Shaman Elemental Mastery x2 and Paladin Blessing of Salvation / Light / Sanctuary are not in the current data and probably cannot work.
+3. **Macros marked "Test in beta"** (about 40): decide each in the live game; Paladin Blessing of Salvation / Light / Sanctuary are not in the current data and probably cannot work.
 4. **Mr.BiZ refresh after the next game patch**: `bis/README.md` (about 25 + 20 + 20 minutes of polite downloads: pages, item sources, item rarity). The Professions page's enchant list is still the ForeverChanges level 30 list; level 60 enchants show per slot in Mr.BiZ (ForeverDB's own text). If ForeverChanges publishes level 60 BiS pages, re-scrape them (they render by script, a browser is needed).
 5. **Trainer list**: decide whether to include quest-given spells (Bear Form, Berserker Stance, Felhunter) as "quest" rows without a price.
 6. **Maintenance**: `R2F.Util` now has `isSecret` (done 2026-11-21); `safe` / throttle still duplicated and differ per file; split `addon/tests/run_tests.py`; a SavedVariables migration test with a frozen old `R2FDB`; `addon/ARCHITECTURE.md` (150 lines) and `docs/maintainers.md`.

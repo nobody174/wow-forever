@@ -24,10 +24,10 @@ ALLOWED = {
     "Major Soulstone", "Devour Magic", "Seduction", "Spell Lock", "Enslave Demon",
     "Battle Stance", "Defensive Stance", "Berserker Stance", "Taunt",
     "Bear Form", "Aquatic Form", "Cure Poison", "Gift of the Wild", "Teleport: Moonglade", "Prayer of Fortitude",
+    "Lightning Mastery",
     "Instant Poison", "Iron Grenade", "Rough Sharpening Stone", "Tough Jerky",
 }
 OPEN = {
-    "Elemental Mastery",                                                        # not in the November talent trees
     "Blessing of Salvation", "Blessing of Light", "Blessing of Sanctuary",      # not in Wowhead's Forever Paladin list
     "Starsurge", "Sunfire", "Starfall",                                         # exist as spells, source unknown
 }

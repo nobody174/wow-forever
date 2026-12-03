@@ -1,6 +1,7 @@
 # Road to Forever changelog
 
 ## Unreleased
+- Macros: Elemental Shaman macros use Lightning Mastery, the Lava Burst macro is gone; Windfury, Wrack and Wild Growth texts corrected.
 
 - **Macros:** many more per class (community macros from ForeverDB, 60.tools and foreverwow added to ours, repeats left out), and every class is now split into General plus one tab per spec.
 - **Talents:** recommended builds are the site's current level 60 ones, named by spec; the level 30 builds are gone.

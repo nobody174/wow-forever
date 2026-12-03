@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-03 (macros checked against the hotfixes since launch)
+- All class macro texts compared with Blizzard's hotfix notes up to 2026-12-01. Fixed: Windfury Weapon and Windfury Totem stack (10 Nov); Wrack speeds up the dots; Wild Growth has a cast time ("Drop form and heal"). Elemental: "Flame Shock > Lava Burst" removed and "Elemental Mastery" macros now cast Lightning Mastery (2 Nov changes). Not tested in game.
+
 ## 2026-12-03 (site: Builds and macros rebuilt for all classes)
 - builds.html: level 60 only, spec tabs in talent tree order, Raid / Dungeon / PvP tabs, stat order, rotation and macros for all nine classes. Level 30 builds removed.
 - Macros: split into General and one section per spec (`macro_merge.py`); community macros added, repeats pruned. Not tested in game.

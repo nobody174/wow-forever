@@ -133,7 +133,7 @@ BETA = "Test in beta: "
 PAIR_MACROS = {
     "Inner Focus + Greater Heal", "Amplify Curse + Bane of Agony", "Fel Domination + Felhunter", "Fel Domination + Voidwalker",
     "Arcane Power + Arcane Missiles", "Presence of Mind + Frostbolt", "Presence of Mind + Pyroblast", "Cold Blood + Ambush",
-    "Elemental Mastery + Chain Lightning", "Elemental Mastery + Lightning Bolt", "Bestial Wrath + Rapid Fire burst",
+    "Lightning Mastery + Chain Lightning", "Lightning Mastery + Lightning Bolt", "Bestial Wrath + Rapid Fire burst",
     "Shield Block + Sunder Armor", "Shield Block + Revenge",
 }
 PAIR_WARNING = "While the first spell is on cooldown this button does nothing: use the plain spell button then."
@@ -362,7 +362,7 @@ CLASSES = [
         {"spec": "Affliction", "groups": [
             G(DPS, [
                 M("Wrack (spam-safe)", chan("Wrack"),
-                  "New in Forever. Channeled drain that makes the target take more Shadow DoT damage.", short="Wrack"),
+                  "New in Forever. 6 sec channel; your Corruption, Siphon Life and Bane of Agony on the target tick twice as fast.", short="Wrack"),
                 M("Amplify Curse + Bane of Agony",
                   "#showtooltip Bane of Agony\n/cast Amplify Curse\n/cast [harm] Bane of Agony", short="AmpCurse"),
                 M("DoT sequence (press to roll dots)",
@@ -722,15 +722,14 @@ CLASSES = [
 
         {"spec": "Elemental", "groups": [
             G(DPS, [
-                M("Flame Shock > Lava Burst",
-                  "#showtooltip Flame Shock\n/castsequence [harm] reset=target/12 Flame Shock, Lava Burst",
-                  "Opener: Flame Shock, then the boosted Lava Burst.", short="Flame>Lava"),
-                M("Elemental Mastery + Chain Lightning",
-                  "#showtooltip Chain Lightning\n/cast Elemental Mastery\n/cast [harm] Chain Lightning",
-                  BETA + "Elemental Mastery was not seen in the Forever beta talent tree.", short="EleMastery+CL"),
-                M("Elemental Mastery + Lightning Bolt",
-                  "#showtooltip Lightning Bolt\n/cast Elemental Mastery\n/cast [harm] Lightning Bolt",
-                  BETA + "Elemental Mastery was not seen in the Forever beta talent tree.", short="EleMastery+LB"),
+                M("Lightning Mastery + Chain Lightning",
+                  "#showtooltip Chain Lightning\n/cast Lightning Mastery\n/cast [harm] Chain Lightning",
+                  "Talent (Elemental Mastery in Classic): 15 sec of faster Lightning Bolt and no Chain Lightning cooldown.",
+                  short="EleMastery+CL"),
+                M("Lightning Mastery + Lightning Bolt",
+                  "#showtooltip Lightning Bolt\n/cast Lightning Mastery\n/cast [harm] Lightning Bolt",
+                  "Talent (Elemental Mastery in Classic): 15 sec of faster Lightning Bolt and no Chain Lightning cooldown.",
+                  short="EleMastery+LB"),
             ]),
         ]},
 
@@ -1222,7 +1221,7 @@ SHAMAN_PAGE_MACROS = [
      "Melee totem sequence",
      "Strength, Windfury, Mana Spring in order.",
      "Sets up a melee group without three buttons.",
-     "With Windfury Weapon on your main hand you get no Windfury Totem bonus yourself; keep it only for the group.",
+     "Stacks with your own Windfury Weapon since the 10 November 2026 hotfix: your hits can proc both.",
      "#showtooltip\n/castsequence reset=combat/60 Strength of Earth Totem, Windfury Totem, Mana Spring Totem",
      ["s60", "fw"],
      ["Strength of Earth Totem", ">", "Windfury Totem", ">", "Mana Spring Totem"],
@@ -3511,10 +3510,10 @@ DRUID_PAGE_MACROS = [
      "RejuRegrMous"),
     ("restoration",
      "Healing",
-     "Instant heals on the move",
+     "Drop form and heal",
      "Drops form, then heals.",
      "Rejuvenation, Swiftmend, Wild Growth.",
-     "Swiftmend and Wild Growth are talents.",
+     "Swiftmend and Wild Growth are talents. Wild Growth has a 3 sec cast: stand still, or use Nature's Swiftness first.",
      "#showtooltip Rejuvenation\n/cancelform\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,@player] Swiftmend; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,@player] Wild Growth; [@mouseover,help,nodead][@player] Rejuvenation",
      ["s60"],
      ["Rejuvenation", "Swiftmend|Shift", "Wild Growth|Ctrl"],

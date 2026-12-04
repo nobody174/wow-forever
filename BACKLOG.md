@@ -3,6 +3,10 @@
 Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md](CHANGELOG.md); someday ideas in
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
+## Visual identity overhaul (2026-12-04)
+- Five phases in [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 1 foundation, 2 talent calc, 3 homepage, 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
+- Spec background art (27 webp, rules in Part 8), made outside Claude Code.
+
 ## Found 2026-12-03 (Shaman builds work)
 
 - Three Shaman Elemental codes keep one point in the talent that replaced a removed one (Call of Thunder, where Wowhead's older link had it): confirm that is wanted.

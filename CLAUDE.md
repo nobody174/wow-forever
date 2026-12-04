@@ -22,7 +22,7 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 | `docs/assets-and-meta.md` | images, link previews, manifest |
 | `addon/ARCHITECTURE.md` | any addon work (one page: layers, rules, how to add things); then `ADDON_PLAN.md` (history, by section) and `addon/HARDENING.md` |
 | `docs/maintainers.md` | releasing, data refreshes (what needs a browser), known traps |
-| `docs/reviews/` | the 2026-11 project review and its findings |
+| `docs/reviews/` | the 2026-11 project review and its findings; `2026-12-visual-identity.md` = design bible for the visual overhaul (phased, Part 12) |
 | `docs/wclbox-migration-plan.md`, `docs/claude-code-wclbox-handoff.md` | moving item data from Wowhead to WCLBox, talent audit (in progress) |
 | `BACKLOG.md` / `ROADMAP.md` / `CHANGELOG.md` | todo / someday / shipped |
 

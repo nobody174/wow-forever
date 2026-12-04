@@ -141,9 +141,9 @@
     };
     return b;
   }
-  function card(spec, title, tag, line, why, note, extra, pic) {
+  function card(spec, title, tag, line, why, note, extra, pic, sig) {
     var c = el("article", "sg-card sg-item sg-" + spec); c.dataset.s = spec;
-    var h = el("h4"), n = el("span", "sg-name"); if (pic) n.append(icon(pic)); n.append(title); h.append(n, el("span", "sg-tag", tag));
+    var h = el("h4"), n = el("span", "sg-name"); if (pic) n.append(icon(pic)); if (sig) { var g = el("i", "sig"); g.dataset.spec = sig; g.setAttribute("aria-hidden", "true"); n.append(g); } n.append(title); h.append(n, el("span", "sg-tag", tag));
     c.append(h);
     if (line) c.append(el("p", null, line));
     if (why) { var w = el("p", "sg-why"); w.append(el("b", null, "Why: "), why); c.append(w); }
@@ -306,7 +306,7 @@
         var links = el("div", "sg-links"), extra = [links];
         b[7].forEach(function (k) { links.append(anchor(short(k) + " guide \u2197", SRC[k][1])); });
         if (b[6]) { var box = el("div", "build-calc", "Loading talents\u2026"); extra.unshift(box); mounts.push([box, b]); }
-        var c = card(s[0], b[1], b[2], b[3], b[4], b[5], extra, PURPOSE[tabs(b)[0]]);
+        var c = card(s[0], b[1], b[2], b[3], b[4], b[5], extra, PURPOSE[tabs(b)[0]], b[6] && window.TalentCalc ? window.TalentCalc.specOf(cls.toLowerCase(), b[6]) : "");
         c.dataset.t = tabs(b).join(" ");
         g.append(c);
       });

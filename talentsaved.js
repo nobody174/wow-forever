@@ -172,7 +172,7 @@
     var cls = clsOf(b.code) || { name: "?", color: "var(--vellum-dim)", id: "" };
     var dis = busy ? " disabled" : "";
     var head = '<div class="ts-card-top"><img class="ts-icon" src="' + TC.ICON + "classicon_" + cls.id + '.jpg" alt="" loading="lazy">' +
-      '<div><div class="ts-name">' + esc(b.name) + "</div>" + '<div class="ts-meta">' + metaLine(b.code) +
+      '<div><div class="ts-name">' + TC.sigil(TC.specOf(cls.id, b.code)) + esc(b.name) + "</div>" + '<div class="ts-meta">' + metaLine(b.code) +
       (kind === "group" && b.by ? " · " + esc(b.by) : "") + "</div></div></div>";
     var attrs = ' style="--c:' + cls.color + '" data-id="' + esc(b.id) + '" data-kind="' + kind + '"';
     if (editing === kind + ":" + b.id) {

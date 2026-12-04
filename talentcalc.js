@@ -101,6 +101,21 @@
     warrior: ["The Crimson Battlefield", "The Storm of Iron", "The Last Bastion"]
   };
   function specId(clsId, treeName) { return clsId + "-" + treeName.toLowerCase().replace(/ /g, "-"); }
+  // The spec a share code leans to (most points), without the talent data: for the sigil on cards. "" when empty.
+  var SPEC_IDS = {
+    priest: "discipline holy shadow", warlock: "affliction demonology destruction", mage: "arcane fire frost",
+    rogue: "assassination combat subtlety", druid: "balance feral-combat restoration", shaman: "elemental enhancement restoration",
+    hunter: "beast-mastery marksmanship survival", paladin: "holy protection retribution", warrior: "arms fury protection"
+  };
+  function specOf(clsId, code) {
+    var names = (SPEC_IDS[clsId] || "").split(" "), best = -1, top = 0;
+    String(code).replace(/^.*\//, "").split("~")[0].split("-").forEach(function (part, i) {
+      var n = part.split("").reduce(function (a, d) { return a + (+d || 0); }, 0);
+      if (n > top) { top = n; best = i; }
+    });
+    return best >= 0 && names[best] ? clsId + "-" + names[best] : "";
+  }
+  function sigil(spec) { return spec ? '<i class="sig" data-spec="' + spec + '" aria-hidden="true"></i>' : ""; }
   function classById(id) { return CLASSES.filter(function (c) { return c.id === id; })[0] || null; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -344,7 +359,7 @@
         }).join("");
         var shown = ti === active ? " tc-shown" : "";
         return '<section class="tc-tree' + shown + '" data-tree="' + ti + '" data-spec="' + specId(cls.id, t.name) +
-          '"><div class="tc-head"><h3>' + esc(t.name) + '<small>' + esc(TITLES[cls.id][ti]) + "</small>" +
+          '"><div class="tc-head"><h3>' + sigil(specId(cls.id, t.name)) + esc(t.name) + '<small>' + esc(TITLES[cls.id][ti]) + "</small>" +
           '</h3><span class="tc-pts" data-pts="' + ti + '">0</span><button type="button" class="tc-reset-tree" data-reset="' + ti +
           '" aria-label="Reset ' + esc(t.name) + '" title="Reset this tree">×</button></div><div class="tc-grid">' + arrowsHTML(t) + cells + "</div></section>";
       }).join("");
@@ -503,6 +518,7 @@
   }
 
   window.TalentCalc = {
+    specOf: specOf, sigil: sigil,
     CLASSES: CLASSES,
     ICON: ICON,
     DATA_URL: DATA_URL,

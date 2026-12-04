@@ -1,0 +1,29 @@
+/* Per-spec world (design bible, Part 8): art, scrim and light. One block per talent tree; a missing art file
+   simply leaves the gradient placeholder of talentcalc.css. */
+[data-spec="priest-discipline"]{--spec-art:url(assets/art/specs/priest-discipline.webp);--scrim:.55;--spec-hue:#d9c27a;--spec-glow:rgba(217,194,122,.3)}
+[data-spec="priest-holy"]{--spec-art:url(assets/art/specs/priest-holy.webp);--scrim:.70;--spec-hue:#ffe6a3;--spec-glow:rgba(255,230,163,.3)}
+[data-spec="priest-shadow"]{--spec-art:url(assets/art/specs/priest-shadow.webp);--scrim:.48;--spec-hue:#9b5cff;--spec-glow:rgba(155,92,255,.3)}
+[data-spec="warlock-affliction"]{--spec-art:url(assets/art/specs/warlock-affliction.webp);--scrim:.35;--spec-hue:#8fbf3f;--spec-glow:rgba(143,191,63,.3)}
+[data-spec="warlock-demonology"]{--spec-art:url(assets/art/specs/warlock-demonology.webp);--scrim:.35;--spec-hue:#a45cd6;--spec-glow:rgba(164,92,214,.3)}
+[data-spec="warlock-destruction"]{--spec-art:url(assets/art/specs/warlock-destruction.webp);--scrim:.55;--spec-hue:#6be03a;--spec-glow:rgba(107,224,58,.3)}
+[data-spec="mage-arcane"]{--spec-art:url(assets/art/specs/mage-arcane.webp);--scrim:.35;--spec-hue:#b06cff;--spec-glow:rgba(176,108,255,.3)}
+[data-spec="mage-fire"]{--spec-art:url(assets/art/specs/mage-fire.webp);--scrim:.56;--spec-hue:#ff7a2e;--spec-glow:rgba(255,122,46,.3)}
+[data-spec="mage-frost"]{--spec-art:url(assets/art/specs/mage-frost.webp);--scrim:.38;--spec-hue:#6fc8ff;--spec-glow:rgba(111,200,255,.3)}
+[data-spec="rogue-assassination"]{--spec-art:url(assets/art/specs/rogue-assassination.webp);--scrim:.28;--spec-hue:#7fd04a;--spec-glow:rgba(127,208,74,.3)}
+[data-spec="rogue-combat"]{--spec-art:url(assets/art/specs/rogue-combat.webp);--scrim:.38;--spec-hue:#e0a24a;--spec-glow:rgba(224,162,74,.3)}
+[data-spec="rogue-subtlety"]{--spec-art:url(assets/art/specs/rogue-subtlety.webp);--scrim:.32;--spec-hue:#7a6cc8;--spec-glow:rgba(122,108,200,.3)}
+[data-spec="druid-balance"]{--spec-art:url(assets/art/specs/druid-balance.webp);--scrim:.55;--spec-hue:#7f9dff;--spec-glow:rgba(127,157,255,.3)}
+[data-spec="druid-feral-combat"]{--spec-art:url(assets/art/specs/druid-feral-combat.webp);--scrim:.35;--spec-hue:#ff8a2a;--spec-glow:rgba(255,138,42,.3)}
+[data-spec="druid-restoration"]{--spec-art:url(assets/art/specs/druid-restoration.webp);--scrim:.35;--spec-hue:#5fd070;--spec-glow:rgba(95,208,112,.3)}
+[data-spec="shaman-elemental"]{--spec-art:url(assets/art/specs/shaman-elemental.webp);--scrim:.52;--spec-hue:#4f9dff;--spec-glow:rgba(79,157,255,.3)}
+[data-spec="shaman-enhancement"]{--spec-art:url(assets/art/specs/shaman-enhancement.webp);--scrim:.40;--spec-hue:#e8883a;--spec-glow:rgba(232,136,58,.3)}
+[data-spec="shaman-restoration"]{--spec-art:url(assets/art/specs/shaman-restoration.webp);--scrim:.66;--spec-hue:#3fd6c8;--spec-glow:rgba(63,214,200,.3)}
+[data-spec="hunter-beast-mastery"]{--spec-art:url(assets/art/specs/hunter-beast-mastery.webp);--scrim:.35;--spec-hue:#d8903a;--spec-glow:rgba(216,144,58,.3)}
+[data-spec="hunter-marksmanship"]{--spec-art:url(assets/art/specs/hunter-marksmanship.webp);--scrim:.40;--spec-hue:#e6c14f;--spec-glow:rgba(230,193,79,.3)}
+[data-spec="hunter-survival"]{--spec-art:url(assets/art/specs/hunter-survival.webp);--scrim:.32;--spec-hue:#8cc255;--spec-glow:rgba(140,194,85,.3)}
+[data-spec="paladin-holy"]{--spec-art:url(assets/art/specs/paladin-holy.webp);--scrim:.74;--spec-hue:#ffe08a;--spec-glow:rgba(255,224,138,.3)}
+[data-spec="paladin-protection"]{--spec-art:url(assets/art/specs/paladin-protection.webp);--scrim:.35;--spec-hue:#7fa8ff;--spec-glow:rgba(127,168,255,.3)}
+[data-spec="paladin-retribution"]{--spec-art:url(assets/art/specs/paladin-retribution.webp);--scrim:.66;--spec-hue:#ff8f6a;--spec-glow:rgba(255,143,106,.3)}
+[data-spec="warrior-arms"]{--spec-art:url(assets/art/specs/warrior-arms.webp);--scrim:.35;--spec-hue:#c94a3a;--spec-glow:rgba(201,74,58,.3)}
+[data-spec="warrior-fury"]{--spec-art:url(assets/art/specs/warrior-fury.webp);--scrim:.52;--spec-hue:#e0452f;--spec-glow:rgba(224,69,47,.3)}
+[data-spec="warrior-protection"]{--spec-art:url(assets/art/specs/warrior-protection.webp);--scrim:.45;--spec-hue:#a8b4c8;--spec-glow:rgba(168,180,200,.3)}

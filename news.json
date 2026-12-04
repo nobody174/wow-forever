@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-04", "title": "New menu and footer", "text": "On phones the links now open from a menu button instead of a sideways strip. The top bar and footer have a new look, Builds and the Auction House greet you with something to click, and every spec has its own small sign. The +5 talent points switch is now under Rites on the talent page.", "link": "index.html"},
     {
       "date": "2026-12-04",
       "title": "Talent art on the Builds page",
@@ -446,10 +447,7 @@
     }
   ],
   "next": [
-    {
-      "title": "New menu and footer",
-      "text": "The next step of the redesign: the top menu, the footer and the empty pages get the new look."
-    },
+    {"title": "Content pages in the new look", "text": "The last step of the redesign: the professions, macros, addons and news pages get the same stone and bronze treatment."},
     {
       "title": "Launch-day refresh",
       "text": "Level 60 BiS enchants, EU auction house prices and a fresh look at builds once the live game is up."

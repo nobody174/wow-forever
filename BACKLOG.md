@@ -4,9 +4,10 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Visual identity overhaul (2026-12-04)
-- Phases left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
-- Owner reviews the Builds page upgrade on desktop and iPhone; wait for the owner before phase 4.
-- Phase 4: the homepage Unmute button and pink square are in-jokes and are **never removed** (overrides the bible): Unmute becomes a small bronze horn icon, the square a small pink gem in a bronze frame, same behaviour.
+- Phase 4 (shared chrome) is done: owner reviews it, also on a real iPhone. Wait for the owner before phase 5.
+- Left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
+- The homepage Unmute button (bronze horn) and pink square (pink gem) are in-jokes and are **never removed**.
+- talents.html throws `WH.Gatherer.addData` is undefined when Wowhead's data script loads (calculator works): add a stub to our `WH` shim.
 - Warrior Arms art has a faint hard-edged centre strip: replace `assets/art/specs/warrior-arms.webp` if the owner makes a new one.
 
 ## Found 2026-12-03 (Shaman builds work)

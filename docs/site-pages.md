@@ -137,3 +137,10 @@ Collapsed list under each build's calculator (`orderBox` in `shaman.js`). Data: 
 `python tools/class_guides/orders.py` (re-run after build codes or Wowhead's guides change). Builds without an entry use
 the page's own order. Wowhead links carry a tree-layout version; one version can hold several layouts, and the
 first one in which the code is a legal build is the right one.
+
+## Shared chrome
+- Top bar: CSS from `tools/sync_topbar.py`; markup (nav groups, menu button, shade) is in every page. `nav.js` runs the phone drawer, sets `--topbar-h` and adds `.scrolled` (homepage see-through). Bump its `?v=` when it changes.
+- Footer: injected by `footer.js` (stone plinth).
+- Homepage Unmute (horn) and pink square (gem): in-jokes, never remove them.
+- talents.html: the Talented switch lives in the "Rites" popover.
+- Spec sigils: `specs.css` (`<i class="sig" data-spec="class-spec">`); `TalentCalc.specOf(class, code)` picks the spec of a share code.

@@ -5,6 +5,12 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (site: visual identity, phase 4 "Shared chrome")
+- Phones: the sideways link strip is replaced by a menu button and a leather drawer (`nav.js`). Desktop: leather nav band, see-through over the homepage art. New stone plinth footer.
+- Homepage sound buttons restyled as a bronze horn and a pink gem (same behaviour). Talented perk switch moved into a "Rites" popover on talents.html.
+- Empty states on Builds and Auction House, bronze buttons instead of blue links, and a line sigil for each of the 27 specs.
+- Report: `docs/reviews/2026-12-visual-identity-progress.md`.
+
 ## 2026-12-04 (site: talent art on the Builds page)
 - builds.html build calculators now use the full tree component: spec painting, title, scrim and frame, three trees side by side (one with spec tabs on phones), the build's main spec lit. Paintings load only for calculators near the screen. Spec tabs are bronze book-edge tabs with a thin spec-colour line (talents.html phone view too).
 - New link preview image (`assets/og.jpg`, from the arrival painting). Removed the unused `assets/hero-1..4.webp` and the alternate forest source.

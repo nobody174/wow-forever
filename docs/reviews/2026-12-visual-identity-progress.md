@@ -8,6 +8,33 @@
 - Deviations: no page glow on builds (many calculators on one page); the build bar stays above the trees.
 - Also: new `og.jpg`; old hero images and the alternate forest source removed.
 
+## Phase 4: Shared chrome (done 2026-12-04, waiting for the owner before phase 5)
+
+### Phone menu
+| Closed | Open |
+|---|---|
+| ![Phone top bar, menu closed](2026-12-phase4/phone-nav-closed.webp) | ![Phone menu open](2026-12-phase4/phone-nav-open.webp) |
+
+### What changed
+1. Phones (700px and below): wordmark, then the menu button (on the homepage also the two sound buttons). New `nav.js` opens a leather drawer with the six links in two groups; closes on X, outside tap, Esc and link tap; locks scrolling; moves focus in and back.
+2. Desktop: leather band, bronze edge, small-caps links, diamond under the active page, gold underline on hover, gem on the talent calculator. See-through over the homepage painting until you scroll.
+3. Unmute is a bronze horn, the pink square a pink gem in a bronze frame. Same sounds and behaviour.
+4. Footer: stone plinth, wordmark, small-caps links, a glowing rune for "new".
+5. talents.html: the Talented perk switch sits in a "Rites" popover beside Talents / Legacy; the button shows "+5" when on.
+6. Empty states: "Choose your calling" with nine crests on Builds; a ledger with three example searches on the Auction House.
+7. "Open in Talent Calc" and the guide links are bronze buttons.
+8. 27 spec sigils (our own line drawings, in `specs.css`) in tree headings, build cards and saved builds.
+
+### Tested
+Playwright: "iPhone X" profile (375px, WebKit engine) and 1440px Chrome, all ten pages: no horizontal scrolling, drawer open / X / Esc / outside tap / link tap, menu rows at least 44px. Sound buttons checked against a stand-in YouTube player. Rites, empty states and sigils probed on both sizes. Rehearsal 288 checks, addon tests, link and top bar checks pass. Not tested on a real iPhone.
+
+### Deviations from the bible and open points
+| Item | Note |
+|---|---|
+| "Your character" nav chip (7.7) | not in the phase 4 steps; not built |
+| Spec sigils on the phone spec tabs | not added: the tabs are already tight at 375px |
+| talents.html script error | `WH.Gatherer.addData` is undefined when Wowhead's data script loads; the calculator works. Noted before this phase's testing ended; in the backlog |
+
 ## Phase 3: Homepage (done 2026-12-04)
 
 ### What changed

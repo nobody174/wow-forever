@@ -3,6 +3,12 @@
   "news": [
     {
       "date": "2026-12-04",
+      "title": "A new front page",
+      "text": "The front page now follows our party on a four-stage journey, with your build and the addon one click away. Further down: the main tools, a row of class crests, the latest news and links to other sites.",
+      "link": "index.html"
+    },
+    {
+      "date": "2026-12-04",
       "title": "A new talent calculator",
       "text": "Every talent tree now has its own artwork, and the page takes on the light of the spec you put most points into. Your points stay on screen at the bottom, phones show one tree at a time, and all nine classes fit on one row. Your links and saved builds work as before.",
       "link": "talents.html"
@@ -435,8 +441,8 @@
   ],
   "next": [
     {
-      "title": "A new front page",
-      "text": "The next step of the redesign: one big scene to arrive in, with the tools right below it."
+      "title": "Class art on the Builds page",
+      "text": "The talent tree artwork is coming to the Builds page too."
     },
     {
       "title": "Launch-day refresh",

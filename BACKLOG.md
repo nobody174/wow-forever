@@ -4,9 +4,10 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Visual identity overhaul (2026-12-04)
-- Phases left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 3 homepage, 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
-- Owner reviews phase 2 on desktop and iPhone before phase 3 starts.
-- Homepage: the owner is making a dusk version of the painting (Gemini); do not touch the homepage art.
+- Phases left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
+- Owner reviews phase 3 on desktop and iPhone.
+- Next, before phase 4: builds page tree art upgrade (owner sends the details).
+- Owner to decide: delete the old `assets/hero-1..4.webp` (no longer used by the homepage); rebuild `assets/og.jpg` (still from the old hero-1) from a new painting; keep `assets/hero-src/` publicly served or move it out.
 - Phase 4: the homepage Unmute button and pink square are in-jokes and are **never removed** (overrides the bible): Unmute becomes a small bronze horn icon, the square a small pink gem in a bronze frame, same behaviour.
 - Warrior Arms art has a faint hard-edged centre strip: replace `assets/art/specs/warrior-arms.webp` if the owner makes a new one.
 

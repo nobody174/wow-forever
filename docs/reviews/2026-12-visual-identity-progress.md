@@ -1,5 +1,25 @@
 # Visual identity overhaul: progress
 
+## Phase 3: Homepage (done 2026-12-04)
+
+### What changed
+- `index.html` rebuilt: four new paintings (12 webp, 14 to 188 KB, srcset), owner's right-half layout, then portals, shelf, crest row, news, external links. Side panels, Google favicons and the unused ribbon style removed. Sound buttons and their script unchanged. Topbar unchanged.
+- `tools/rehearse.js`: home checks now test that the title and buttons stay in the right half (or above the art), four portals, nine crests, sound buttons present.
+
+### Tested
+All four paintings at 1440px and in a 390px phone frame; sections below the fold at both; rehearsal 288 checks, link and top bar checks pass. Not tested on a real iPhone.
+
+### Deviations from Part 9
+| Item | Bible | Done | Why |
+|---|---|---|---|
+| Layout | centred title, lower third | right half; above the art on phones | owner override |
+| Status plaque | "The realm is open" with a green rune | "Server status · Normal Alliance EU", gold rune, linking out | the page does not know whether the realm is up |
+| Countdown | | kept; shows "WoW Forever is live!" after launch | existing feature |
+| Crest links | each class's hub | Hunter Hub for hunter, talent calculator for the rest | no other hubs yet |
+| Crest layout | ring or arc | one row | owner asked for a row |
+| Traveller's Notes | carousel | one note card | only one note |
+| Particles, nav over the art, plinth footer | | not done | phases 4 and 5 |
+
 ## Phase 2: Talent calculator (done 2026-12-04)
 
 ### Owner decisions (override the bible)

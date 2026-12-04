@@ -2,13 +2,10 @@
 
 Images, link previews, installable-app meta. Moved out of CLAUDE.md 2026-10-16.
 
-- `assets/hero-1.webp` … `hero-4.webp` — landing page backgrounds (painted road-to-a-gate
-  scenes, made by the owner with free outside image tools, not Claude). `index.html`'s inline
-  script right after `<div class="hero" id="hero">` rotates them every 2 days (UTC day / 2,
-  same picture for everyone), each with its own `background-position` so the party and gate
-  stay in view; `?bg=1..4` previews one. CSS default is hero-1. Sources are the owner's
-  downloaded files (1584×672 for hero-1, 1248×832 for the rest), upscaled to 2560/1920 wide.
-  `assets/og.jpg` is built from hero-1.
+- `assets/hero/<name>-{2560,1280,640}.webp` — landing page paintings, exported from `assets/hero-src/` (Gemini, 1376x768,
+  see its README; 1 and 2 have 3% cropped from each edge; 2560 is upscaled). `index.html` rotates them every 2 days
+  (UTC day / 2); `?bg=1..4` previews one. The older `assets/hero-1..4.webp` are unused by the page;
+  `assets/og.jpg` was built from the old `hero-1`.
 - `assets/sleepingbag.webp` — small icon (256×256) for the Cozy Sleeping Bag overlay
   plaque on `index.html`. Generated via local ComfyUI (SDXL base txt2img), finalized
   with Pillow (resize, exported as WebP).

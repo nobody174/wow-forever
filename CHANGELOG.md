@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (site: visual identity, phase 3 "Homepage")
+- New homepage: four journey paintings (`assets/hero/`, from `assets/hero-src/`, three sizes with srcset) in the same 2-day rotation, title, status plaque and "Begin your build" / "Install the addon" in the right half (above the art on phones). Below: portals, tool shelf, nine class crests, latest news from `news.json`, external links with our own line icons (no Google favicons), Cozy Sleeping Bag note. The floating side panels are gone. Unmute and pink square unchanged.
+- `tools/rehearse.js` home checks rewritten for the new layout.
+
 ## 2026-12-04 (site: visual identity, phase 2 "Talent calculator")
 - talents.html: each tree is a framed page with its own artwork (`assets/art/specs/`, 27 webp, owner's art) and title; per-spec scrim and light in `specs.css`. The spec with most points lights the page and gets the relic frame, the others dim. New talent slot states, sticky points ledger with a 51-point rail, game-style tooltips, one tree at a time on phones.
 - Class pickers (talents, builds, macros) on one row; crests only on narrow screens. Share links, storage keys and the addon unchanged. Report: `docs/reviews/2026-12-visual-identity-progress.md`.

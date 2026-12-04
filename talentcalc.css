@@ -3,6 +3,8 @@
    Pages must define --panel, --edge, --gold, --text, --muted, --sans, --serif. */
 .tc{--cell:46px;--gap:14px;--warn:#E8A33D;touch-action:manipulation}
 @media (max-width:520px){.tc{--cell:42px;--gap:12px}}
+.tc:not(.tc-compact):not(.lc){--cell:52px;--gap:18px}
+@media (max-width:360px){.tc:not(.tc-compact):not(.lc){--cell:46px;--gap:14px}}
 
 .tc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:12px 16px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius)}
 .tc-stat{font-size:14px;color:var(--muted)}
@@ -24,14 +26,20 @@
 .tc-reset-tree:hover{border-color:var(--warn);color:var(--warn)}
 .tc-grid{position:relative;display:grid;grid-template-columns:repeat(4,var(--cell));grid-template-rows:repeat(7,var(--cell));gap:var(--gap);justify-content:center}
 .tc-cell{position:relative;z-index:2;width:var(--cell);height:var(--cell);padding:0;border-radius:var(--radius);border:2px solid var(--slot-edge);background:var(--stone-900);cursor:pointer;touch-action:manipulation}
-.tc-cell img{width:100%;height:100%;display:block;border-radius:var(--radius);filter:grayscale(1) brightness(.55)}
-.tc-cell.tc-avail,.tc-cell.tc-some{border-color:var(--ok)}
+.tc-cell{box-shadow:0 0 0 2px rgba(var(--abyss-rgb),.75),0 5px 12px 1px rgba(var(--abyss-rgb),.75)}
+.tc-cell::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 6px rgba(var(--abyss-rgb),.75)}
+.tc-cell img{width:100%;height:100%;display:block;border-radius:var(--radius);filter:grayscale(1) brightness(.5)}
+/* slot states: locked grey, available faint gold, partial gold, maxed green rank with the spec's light */
+.tc-cell.tc-avail{border-color:var(--bronze-500)}
+.tc-cell.tc-some{border-color:var(--gold-400)}
 .tc-cell.tc-avail img,.tc-cell.tc-some img,.tc-cell.tc-max img{filter:none}
-.tc-cell.tc-max{border-color:var(--gold);box-shadow:0 0 8px rgba(var(--gold-rgb),.45)}
-.tc-cell:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.tc-rk{position:absolute;right:-7px;bottom:-7px;min-width:26px;font:700 11px/1 var(--sans);padding:3px 4px;border-radius:var(--radius);background:var(--stone-900);border:1px solid var(--slot-edge);color:var(--muted)}
-.tc-avail .tc-rk,.tc-some .tc-rk{color:var(--ok);border-color:var(--ok)}
-.tc-max .tc-rk{color:var(--gold);border-color:var(--gold)}
+.tc-cell.tc-max{border-color:var(--gold-300);box-shadow:0 0 0 2px rgba(var(--abyss-rgb),.75),0 0 12px 3px var(--spec-hue,var(--gold-400))}
+.tc-cell:not(:disabled):hover{border-color:var(--gold-300)}
+.tc-cell:focus-visible{outline:2px solid var(--arcane);outline-offset:2px}
+.tc-rk{position:absolute;z-index:1;right:-7px;bottom:-7px;min-width:26px;font:700 11px/1 var(--sans);padding:3px 4px;border-radius:var(--radius);background:var(--stone-900);border:1px solid var(--slot-edge);color:var(--muted)}
+.tc-avail .tc-rk{color:var(--vellum);border-color:var(--bronze-500)}
+.tc-some .tc-rk{color:var(--gold-300);border-color:var(--gold-400)}
+.tc-max .tc-rk{color:var(--fel);border-color:var(--fel)}
 .tc-arrow{position:absolute;z-index:1;background:var(--slot-edge);pointer-events:none}
 .tc-arrow.tc-on{background:var(--metal)}
 .tc-arrow.tc-hd{background:transparent;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--slot-edge)}
@@ -40,6 +48,61 @@
 .tc-arrow.tc-hd.tc-r.tc-on{border-left-color:var(--gold)}
 .tc-arrow.tc-hd.tc-l{border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:8px solid var(--slot-edge);border-left:0}
 .tc-arrow.tc-hd.tc-l.tc-on{border-right-color:var(--gold)}
+
+/* ---- the full calculator (talents.html): each tree is a framed page with its own world (specs.css) ---- */
+.tc:not(.tc-compact):not(.lc) .tc-tree{
+  width:340px;max-width:100%;min-height:609px;padding:14px 12px 22px;border-top-width:1px;display:flex;flex-direction:column;
+  background:
+    linear-gradient(180deg,rgba(var(--abyss-rgb),.72) 0,rgba(var(--abyss-rgb),.12) 16%,transparent 30%),
+    linear-gradient(rgba(var(--abyss-rgb),var(--veil,0)),rgba(var(--abyss-rgb),var(--veil,0))),
+    linear-gradient(180deg,rgba(var(--abyss-rgb),calc(var(--scrim,.4) * .35)) 0,rgba(var(--abyss-rgb),var(--scrim,.4)) 26%),
+    var(--spec-art,none) center/cover no-repeat,
+    radial-gradient(120% 60% at 50% 0,var(--spec-glow,var(--rune-glow)),transparent 70%),
+    var(--stone-800)}
+.tc:not(.tc-compact):not(.lc) .tc-tree[hidden]{display:none}
+.tc:not(.tc-compact):not(.lc) .tc-head{align-items:flex-start;min-height:92px;margin:0;text-align:left;text-shadow:0 1px 3px var(--abyss),0 0 12px var(--abyss)}
+.tc:not(.tc-compact):not(.lc) .tc-head h3{flex:1;font-size:21px}
+.tc-head h3 small{display:block;margin-top:2px;font:italic 400 15px/1.3 var(--lore);letter-spacing:0;color:var(--vellum)}
+.tc:not(.tc-compact):not(.lc) .tc-pts{font:700 22px/1.2 var(--display);color:var(--gold-300)}
+.tc:not(.tc-compact):not(.lc) .tc-reset-tree{background:rgba(var(--abyss-rgb),.7);color:var(--vellum)}
+body .tc .tc-tree.tc-dim{--veil:.22}
+body .tc .tc-tree.tc-dom{border-color:var(--gold-400);border-image:url(assets/ui/frame-relic.svg) 32 / 32px / 0 stretch;
+  box-shadow:inset 0 0 0 1px var(--spec-hue,var(--gold-400)),0 0 34px 2px var(--spec-glow,var(--rune-glow)),0 10px 26px rgba(var(--abyss-rgb),.6)}
+.tc-tree{transition:box-shadow var(--ease)}
+
+/* the page's light follows the dominant spec: glow and vignette only, never art */
+@property --world{syntax:"<color>";inherits:false;initial-value:transparent}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:--world .6s ease;
+  background:radial-gradient(90% 65% at 50% 55%,var(--world),transparent 75%),radial-gradient(140% 110% at 50% 45%,transparent 55%,var(--world))}
+body[data-class]:not(.lc-on)::after{--world:color-mix(in srgb,var(--class) 9%,transparent)}
+body[data-spec]:not(.lc-on)::after{--world:var(--spec-glow)}
+
+/* points ledger */
+.tc-ledger{position:sticky;bottom:0;z-index:15;margin:18px auto 0;max-width:1060px;padding:12px 22px calc(12px + env(safe-area-inset-bottom,0px));gap:8px 20px;background:var(--stone-800);box-shadow:0 -8px 24px rgba(var(--abyss-rgb),.7)}
+.tc-ledger .tc-split{font:400 15px/1 var(--serif);color:var(--c)}
+.tc-ledger .tc-split b{display:inline-block;margin-left:8px;font:700 28px/1 var(--display);color:var(--gold-quest);vertical-align:middle}
+.tc-rail{position:relative;flex:1 1 100%;order:-1;height:8px;background:var(--stone-900);border:1px solid var(--bronze-700);box-shadow:inset 0 2px 4px rgba(var(--abyss-rgb),.8)}
+.tc-rail i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--metal);transition:width var(--ease)}
+.tc-rail::after{content:"";position:absolute;inset:-3px 0;background:repeating-linear-gradient(90deg,transparent 0 calc(500% / 51 - 1px),var(--bronze-500) calc(500% / 51 - 1px) calc(500% / 51))}
+.tc-acts{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
+/* tree tabs of the full calculator: phones only, one tree at a time */
+.tc-tabs.tc-spectabs{display:none}
+.tc-ledger .tc-saved{display:none}
+@media (max-width:700px){
+  .tc-tabs.tc-spectabs{display:flex;flex-wrap:nowrap;gap:4px}
+  .tc-tabs.tc-spectabs button{flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:5px;padding:8px 3px;font-size:12px;letter-spacing:0}
+  .tc:not(.tc-compact):not(.lc) .tc-tree:not(.tc-shown){display:none}
+  .tc:not(.tc-compact):not(.lc) .tc-trees{margin-top:12px}
+  .tc-ledger{margin-left:-8px;margin-right:-8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:6px 12px}
+  .tc-ledger .tc-split b{font-size:20px;margin-left:5px}
+  .tc-ledger .tc-stat{font-size:13px}
+  .tc-ledger .tc-acts{flex:1 1 100%}
+  .tc-ledger .tc-btn{padding:9px 10px}
+  /* the floating Saved builds button would cover the ledger: it moves into the ledger */
+  .tc-ledger .tc-saved{display:inline-block}
+  body:has(.tc-ledger):not(.lc-on) .ts-fab{display:none}
+}
 
 /* Compact mode (builds.html): tree tabs, one tree at a time */
 .tc-compact .tc-bar{padding:8px 10px;gap:8px 12px;background:var(--stone-800)}
@@ -70,14 +133,15 @@
 .tc-tabs button[aria-selected="true"] .tc-n{color:var(--c);background:var(--stone-900);border-color:var(--stone-900)}
 
 /* Tooltip: hover card on desktop, bottom sheet with -/+ on touch */
-.tc-tip{position:fixed;z-index:60;width:300px;max-width:calc(100vw - 24px);text-align:left;background:var(--stone-900);border:1px solid var(--gold);border-radius:var(--radius);padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none;color:var(--text);font:16px/1.5 var(--sans);touch-action:manipulation}
+.tc-tip{position:fixed;z-index:60;width:300px;max-width:calc(100vw - 24px);text-align:left;background:var(--tip-bg);border:1px solid var(--tip-edge);border-radius:var(--tip-radius);padding:10px 12px;box-shadow:inset 0 0 0 1px var(--tip-inner),0 8px 24px rgba(0,0,0,.6);pointer-events:none;color:var(--common);font:14px/1.35 var(--sans);touch-action:manipulation}
 .tc-tip[hidden]{display:none}
-.tc-tip .tc-tn{color:var(--gold);font-weight:600;margin:0}
-.tc-tip .tc-tr{color:var(--muted);font-size:12px;margin:0 0 6px}
-.tc-tip .tc-td{font-size:13.5px;line-height:1.45;margin:0}
-.tc-tip .tc-tl{font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 0 4px}
-.tc-tip .tc-req{color:#FF6B5E;font-size:12.5px;margin:6px 0 0}
-.tc-tip .tc-how{color:var(--muted);font-size:11.5px;margin:10px 0 0}
+.tc-tip .tc-tn{color:var(--common);font-weight:700;font-size:16px;margin:0}
+.tc-tip .tc-tr{color:var(--common);margin:2px 0 6px}
+.tc-tip .tc-td{color:var(--gold-quest);margin:0}
+.tc-tip .tc-tl{color:var(--common);margin:10px 0 2px}
+.tc-tip .tc-tl + .tc-td{color:var(--fel)}
+.tc-tip .tc-req{color:var(--tip-red);margin:6px 0 0}
+.tc-tip .tc-how{color:var(--poor);font-size:12px;margin:10px 0 0}
 .tc-tip .tc-ctl{display:none;gap:8px;margin-top:12px}
 .tc-tip.tc-touch{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto;max-width:none;pointer-events:auto}
 .tc-tip.tc-touch .tc-ctl{display:flex}

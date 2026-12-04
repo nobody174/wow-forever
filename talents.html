@@ -101,8 +101,9 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
 .credit a{color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
-<link rel="stylesheet" href="talentcalc.css?v=20261204a">
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="talentcalc.css?v=20261204b">
+<link rel="stylesheet" href="specs.css?v=1">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <div class="topbar">
@@ -142,9 +143,9 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
   </div>
 </div>
 
-<script src="talentcalc.js?v=20261204a"></script>
-<script src="talentsaved.js?v=20261204a"></script>
-<script src="legacycalc.js?v=20261204a"></script>
+<script src="talentcalc.js?v=20261204b"></script>
+<script src="talentsaved.js?v=20261204b"></script>
+<script src="legacycalc.js?v=20261204b"></script>
 <script>
 (function () {
   "use strict";
@@ -190,14 +191,14 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
 
   function renderRoster(active) {
     $("roster").innerHTML = TC.CLASSES.map(function (c) {
-      return '<button type="button" style="--c:' + c.color + '" aria-pressed="' + (c.id === active) + '" data-c="' + c.id + '">' +
+      return '<button type="button" style="--c:' + c.color + '" aria-pressed="' + (c.id === active) + '" data-c="' + c.id + '" title="' + c.name + '">' +
         '<img class="class-icon" src="' + TC.ICON + "classicon_" + c.id + '.jpg" alt="" loading="lazy">' + c.name + "</button>";
     }).join("");
   }
   function show(clsId, code) {
     renderRoster(clsId);
     calc = TC.mountSync($("calc"), raw, {
-      cls: clsId, code: code,
+      cls: clsId, code: code, world: true,
       // The address bar carries the ~hash too, since people copy it as a link.
       onChange: function (inst) { try { history.replaceState(null, "", "#" + inst.link()); } catch (e) { location.hash = inst.link(); } }
     });

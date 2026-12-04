@@ -18,6 +18,7 @@
        opts.compact    true = tree tabs + one tree at a time (builds page)
        opts.onChange   function(instance) after every point change
        opts.saveName   default name offered by the "Save build" button
+       opts.world      true = the page follows the build: body[data-class][data-spec] (spec with most points)
      instance.encode() "<class>/<code>"   instance.reset()   instance.setCode(code)
      instance.link()   "<class>/<code>~<hash>" (what every link we hand out uses)
      instance.split() [pts, pts, pts]      instance.mainTree()   instance.total()
@@ -87,6 +88,19 @@
     { id: "paladin", name: "Paladin", color: "#F58CBA", trees: [[382, "Holy"], [383, "Protection"], [381, "Retribution"]] },
     { id: "warrior", name: "Warrior", color: "#C79C6E", trees: [[161, "Arms"], [164, "Fury"], [163, "Protection"]] }
   ];
+  // Tree titles shown over the artwork (design bible, Part 8), in each class's tree order.
+  var TITLES = {
+    priest: ["The Infinite Ward", "The Eternal Dawn", "The Everwatching Void"],
+    warlock: ["The Withering Curse", "The Abyssal Gate", "The Fel Cataclysm"],
+    mage: ["The Infinite Nexus", "The Worldforge", "The Frozen Throne"],
+    rogue: ["The Poisoned Throne", "The Duelist's Arena", "The Endless Veil"],
+    druid: ["The Celestial Grove", "The First Predator", "The Evergreen Heart"],
+    shaman: ["The Maelstrom Core", "The Spiritforge", "The Living Waters"],
+    hunter: ["The Wild Heart", "The Eagle's Eye", "The Last Tracker"],
+    paladin: ["The Sacred Beacon", "The Citadel Eternal", "The Final Judgement"],
+    warrior: ["The Crimson Battlefield", "The Storm of Iron", "The Last Bastion"]
+  };
+  function specId(clsId, treeName) { return clsId + "-" + treeName.toLowerCase().replace(/ /g, "-"); }
   function classById(id) { return CLASSES.filter(function (c) { return c.id === id; })[0] || null; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -188,7 +202,8 @@
     trees.forEach(function (t, ti) {
       t.talents.forEach(function (x) { x._tree = ti; byId[x.id] = x; byName[x.name.toLowerCase()] = byName[x.name.toLowerCase()] || x; });
     });
-    var active = 0;   // visible tree in compact mode
+    var active = 0;   // visible tree in compact mode and on phones
+    var dom = -1;     // the dominant tree: most points, -1 with none spent
 
     // Rules
     function rank(x) { return ranks[x.id] || 0; }
@@ -244,7 +259,7 @@
 
     if (opts.code) applyCode(opts.code); else applyPreset(opts.preset);
     captureInitial();
-    // Compact mode opens on the tree with the most points.
+    // Compact mode (and the phone view) opens on the tree with the most points.
     trees.forEach(function (t, ti) { if (treePoints(ti) > treePoints(active)) active = ti; });
 
     // Rendering
@@ -279,6 +294,29 @@
       });
       return html;
     }
+    function tabs(extra) {
+      return '<div class="tc-tabs ' + extra + '" role="tablist">' + trees.map(function (t, ti) {
+        return '<button type="button" role="tab" data-tab="' + ti + '" aria-selected="' + (ti === active) + '">' + esc(t.name) + '<span class="tc-n" data-pts="' + ti + '">0</span></button>';
+      }).join("") + "</div>";
+    }
+    // The dominant tree gets the relic frame and sets the page's light; a tie keeps the current one.
+    function paintWorld() {
+      if (compact) return;
+      var sp = trees.map(function (t, ti) { return treePoints(ti); }), best = Math.max.apply(null, sp);
+      if (!best) dom = -1; else if (dom < 0 || sp[dom] < best) dom = sp.indexOf(best);
+      el.querySelectorAll(".tc-tree").forEach(function (t) {
+        var i = +t.dataset.tree;
+        t.classList.toggle("tc-dom", i === dom);
+        t.classList.toggle("tc-dim", dom >= 0 && i !== dom);
+      });
+      var fill = el.querySelector('[data-tc="fill"]');
+      if (fill) fill.style.width = (total() / MAX_POINTS * 100) + "%";
+      if (!opts.world) return;
+      document.body.setAttribute("data-class", cls.id);
+      document.body.style.setProperty("--class", cls.color);
+      if (dom >= 0) document.body.setAttribute("data-spec", specId(cls.id, trees[dom].name));
+      else document.body.removeAttribute("data-spec");
+    }
     function render() {
       el.classList.add("tc");
       el.classList.toggle("tc-compact", compact);
@@ -289,24 +327,29 @@
           '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset to build</button>' +
           '<button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
           '<button type="button" class="tc-btn tc-perk-btn" data-tc-act="perk" data-tc="perkbtn" aria-pressed="false" title="Talented legacy perk: +5 talent points (the same switch as at the top of the page)">+5 points</button>' +
-          '<a class="tc-btn" data-tc="open" href="talents.html">Open in Talent Calc</a></div>' +
-          '<div class="tc-tabs" role="tablist">' + trees.map(function (t, ti) {
-            return '<button type="button" role="tab" data-tab="' + ti + '" aria-selected="' + (ti === active) + '">' + esc(t.name) + '<span class="tc-n" data-pts="' + ti + '">0</span></button>';
-          }).join("") + "</div>"
-        : '<div class="tc-bar"><span class="tc-stat tc-split">Build <b data-tc="split">0 / 0 / 0</b></span><span class="tc-stat">Spent <b data-tc="spent">0</b> / 51</span>' +
-          '<span class="tc-stat tc-left">Left <b data-tc="left">51</b></span><span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented</span></span>' +
-          '<button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn + '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset</button></div>' +
-          '<p class="tc-hint">Click to add a point, right-click to remove, Shift-click to max. On a phone, tap a talent for + and − buttons.</p>';
+          '<a class="tc-btn" data-tc="open" href="talents.html">Open in Talent Calc</a></div>' + tabs("")
+        : '<p class="tc-hint">Click to add a point, right-click to remove, Shift-click to max. On a phone, tap a talent for + and − buttons.</p>' + tabs("tc-spectabs");
+      // The full calculator's points ledger sits under the trees and stays on screen.
+      var ledger = compact ? "" :
+        '<div class="tc-bar tc-ledger"><span class="tc-stat tc-split">' + esc(cls.name) + ' <b data-tc="split">0 / 0 / 0</b></span>' +
+        '<span class="tc-rail" aria-hidden="true"><i data-tc="fill"></i></span>' +
+        '<span class="tc-stat">Spent <b data-tc="spent">0</b> / 51</span><span class="tc-stat tc-left">Left <b data-tc="left">51</b></span>' +
+        '<span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented</span></span>' +
+        '<span class="tc-acts"><button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
+        (window.TalentSaved ? '<button type="button" class="tc-btn tc-saved" data-tc-act="saved">Saved builds</button>' : "") +
+        '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset</button></span></div>';
       var html = trees.map(function (t, ti) {
         var cells = t.talents.map(function (x) {
           return '<button type="button" class="tc-cell" data-id="' + x.id + '" style="grid-row:' + (x.row + 1) + ";grid-column:" + (x.col + 1) +
             '" aria-label="' + esc(x.name) + '"><img src="' + ICON + x.icon + '.jpg" alt="" loading="lazy"><span class="tc-rk"></span></button>';
         }).join("");
-        return '<section class="tc-tree" data-tree="' + ti + '"' + (compact && ti !== active ? " hidden" : "") + '><div class="tc-head"><h3>' + esc(t.name) +
+        var shown = ti === active ? " tc-shown" : "";
+        return '<section class="tc-tree' + shown + '" data-tree="' + ti + '" data-spec="' + specId(cls.id, t.name) + '"' + (compact && ti !== active ? " hidden" : "") +
+          '><div class="tc-head"><h3>' + esc(t.name) + (compact ? "" : '<small>' + esc(TITLES[cls.id][ti]) + "</small>") +
           '</h3><span class="tc-pts" data-pts="' + ti + '">0</span><button type="button" class="tc-reset-tree" data-reset="' + ti +
           '" aria-label="Reset ' + esc(t.name) + '" title="Reset this tree">×</button></div><div class="tc-grid">' + arrowsHTML(t) + cells + "</div></section>";
       }).join("");
-      el.innerHTML = bar + '<div class="tc-trees">' + html + "</div>";
+      el.innerHTML = bar + '<div class="tc-trees">' + html + "</div>" + ledger;
       update(false);
     }
     function q(sel) { return el.querySelector(sel); }
@@ -325,6 +368,7 @@
       set("spent", spent);
       set("left", MAX_POINTS - spent);
       set("level", spent ? String(levelFor(spent)) : "—");
+      paintWorld();
       var pk = q('[data-tc="perk"]'); if (pk) pk.hidden = !(talented && spent);
       var pb = q('[data-tc="perkbtn"]'); if (pb) pb.setAttribute("aria-pressed", talented ? "true" : "false");
       var open = q('[data-tc="open"]');
@@ -373,6 +417,7 @@
       var act = e.target.closest("[data-tc-act]");
       if (act) {
         if (act.dataset.tcAct === "save") { if (window.TalentSaved) window.TalentSaved.openSave(self, opts.saveName); }
+        else if (act.dataset.tcAct === "saved") { if (window.TalentSaved) window.TalentSaved.open(); }
         else if (act.dataset.tcAct === "reset") { ranks = compact ? JSON.parse(initial) : {}; update(true); }
         else if (act.dataset.tcAct === "perk") { setTalented(!talented); }
         else if (act.dataset.tcAct === "copy") {
@@ -387,7 +432,7 @@
       if (tab) {
         active = +tab.dataset.tab;
         el.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(+b.dataset.tab === active)); });
-        el.querySelectorAll(".tc-tree").forEach(function (t) { t.hidden = +t.dataset.tree !== active; });
+        el.querySelectorAll(".tc-tree").forEach(function (t) { var on = +t.dataset.tree === active; t.classList.toggle("tc-shown", on); if (compact) t.hidden = !on; });
         hideTip();
         return;
       }

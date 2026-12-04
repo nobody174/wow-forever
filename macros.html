@@ -236,7 +236,7 @@ pre{margin:8px 0 0;padding:8px 10px;background:var(--stone-900);border-radius:va
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <div class="topbar">
@@ -366,7 +366,7 @@ function renderRoster(){
   roster.innerHTML = ALL.map(c=>{
     const icon = CLASS_ICONS[c.name];
     const img = icon ? `<img class="class-icon" src="${icon}" alt="" loading="lazy">` : "";
-    return `<button style="--c:${c.color}" aria-pressed="${c.name===cls}" data-c="${c.name}">${img}${esc(c.name)}</button>`;
+    return `<button style="--c:${c.color}" aria-pressed="${c.name===cls}" data-c="${c.name}" title="${esc(c.name)}">${img}${esc(c.name)}</button>`;
   }).join("");
 }
 function renderSpecs(c){

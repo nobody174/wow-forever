@@ -219,8 +219,8 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
 .spec-head span{font-size:.8rem;font-weight:400;opacity:.7;margin-left:6px}
 </style>
 <link rel="stylesheet" href="shaman.css?v=6">
-<link rel="stylesheet" href="talentcalc.css?v=20261204a">
-<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="talentcalc.css?v=20261204b">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <div class="topbar">
@@ -244,8 +244,8 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
   <p class="empty-hint" id="empty-hint" hidden>Pick a class above to see its build.</p>
   <main class="builds-grid" id="out"></main>
 </div>
-<script src="talentcalc.js?v=20261204a"></script>
-<script src="talentsaved.js?v=20261204a"></script>
+<script src="talentcalc.js?v=20261204b"></script>
+<script src="talentsaved.js?v=20261204b"></script>
 <script src="class-guides.js?v=2"></script>
 <script src="class-notes.js?v=2"></script>
 <script src="class-macros.js?v=3"></script>
@@ -955,7 +955,7 @@ let spec = "All";
 function renderRoster(){
   roster.innerHTML = ROSTER.map(name=>{
     const icon = CLASS_ICONS[name];
-    return `<button style="--c:${CLASS_COLOR[name]}" aria-pressed="${name===cls}" data-c="${name}"><img class="class-icon" src="${icon}" alt="" loading="lazy">${esc(name)}</button>`;
+    return `<button style="--c:${CLASS_COLOR[name]}" aria-pressed="${name===cls}" data-c="${name}" title="${esc(name)}"><img class="class-icon" src="${icon}" alt="" loading="lazy">${esc(name)}</button>`;
   }).join("");
 }
 function renderSpecs(builds){

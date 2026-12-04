@@ -55,16 +55,37 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
   color:var(--gold-300);background:var(--btn-primary);
   border-color:var(--gold-400);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px rgba(var(--gold-rgb),.5);
 }
-/* Phones: one row, the links scroll sideways under an edge fade (footer.js scrolls the current page into view). */
+.topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+/* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
 @media (max-width:700px){
-  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:10px;padding:8px 12px}
-  .topbar .site-title{flex:none;font-size:16px}
-  .topbar nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;justify-content:flex-start;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
-    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-  .topbar nav::-webkit-scrollbar{display:none}
-  .topbar nav::after{content:"";flex:none;width:22px}
-  .topbar nav a{flex:none;white-space:nowrap;padding:8px 12px}
+  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
+  .topbar.menu-open{z-index:100}
+  .topbar .site-title{flex:1 1 auto;min-width:0;min-height:44px;justify-self:start;font-size:16px;white-space:nowrap}
+  .topbar .menu-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;
+    background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .menu-btn span{display:block;width:20px;height:2px;background:var(--gold-300)}
+  .topbar nav{position:fixed;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;
+    width:min(320px,86vw);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
+    border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
+    transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
+  .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
+    font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .nav-group{display:block;flex:none;margin:12px 20px 4px;padding-bottom:6px;border-bottom:1px solid var(--bronze-500);
+    font:400 13px/1 var(--serif);letter-spacing:.16em;color:var(--vellum-dim)}
+  .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
+    flex:none;display:flex;align-items:center;gap:14px;min-height:52px;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
+  .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
+  .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
 }
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
+html.menu-lock,html.menu-lock body{overflow:hidden}
 /* topbar:end */
 @media (prefers-reduced-motion:reduce){.topbar nav a{transition:none}}
 .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
@@ -241,15 +262,21 @@ pre{margin:8px 0 0;padding:8px 10px;background:var(--stone-900);border-radius:va
 <body>
 <div class="topbar">
   <a class="site-title" href="index.html">Road to Forever</a>
-  <nav aria-label="Site">
+  <nav id="site-nav" aria-label="Site">
+    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <span class="nav-group">Character</span>
     <a href="builds.html" >Builds</a>
     <a href="talents.html">Talent / Legacy Calc</a>
     <a href="professions.html">Professions</a>
     <a href="auction-house.html">Auction House</a>
+    <span class="nav-group">Interface</span>
     <a href="macros.html" aria-current="page">Macros</a>
     <a href="addons.html" >Addons</a>
   </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="menu-shade"></div>
 </div>
+<script src="nav.js?v=1" defer></script>
 <div class="wrap">
   <h1>WoW Forever macros</h1>
   <div id="provenance"></div>

@@ -105,8 +105,8 @@ body[data-spec]:not(.lc-on)::after{--world:var(--spec-glow)}
   .tc-ledger{margin-left:-8px;margin-right:-8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:6px 12px}
   .tc-ledger .tc-split b{font-size:20px;margin-left:5px}
   .tc-ledger .tc-stat{font-size:13px}
-  .tc-ledger .tc-acts{flex:1 1 100%}
-  .tc-ledger .tc-btn{padding:9px 10px}
+  .tc-ledger .tc-acts{flex:1 1 100%;flex-wrap:nowrap;gap:5px}
+  .tc-ledger .tc-btn{flex:1 1 auto;min-height:44px;padding:6px 4px;font-size:12px;letter-spacing:0}
   /* the floating Saved builds button would cover the ledger: it moves into the ledger */
   .tc-ledger .tc-saved{display:inline-block}
   body:has(.tc-ledger):not(.lc-on) .ts-fab{display:none}

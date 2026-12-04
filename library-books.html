@@ -156,8 +156,9 @@ footer a{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 <link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="pages.css?v=1">
 </head>
-<body>
+<body class="pg-library">
 <div class="topbar">
   <a class="site-title" href="index.html">Road to Forever</a>
   <nav id="site-nav" aria-label="Site">
@@ -306,9 +307,9 @@ const TRIPS = [
 const TAGS = { ally: ["Alliance-only turn-in", "ally"], group: ["Group", "hard"], hard: ["Hard solo", "hard"], l60: ["L60 · Jennea", "l60"], bonus: ["Bonus", ""] };
 const GOAL_IDS = Object.keys(BOOKS).filter(id => !BOOKS[id].skip);
 const MILESTONES = [
-  { at: 10, name: "Friend of the Library", what: "Scholarly Pendant or Erudite's Amulet" },
-  { at: 20, name: "Greater Friend · lvl 20", what: "Philanthropist's Ring or Field Researcher's Loop" },
-  { at: 25, name: "25 books · lvl 30", what: "Truthseeker's Bow, Crest of Elucidation or Researcher's Night Light" }
+  { at: 10, icon: "inv_jewelry_necklace_07", name: "Friend of the Library", what: "Scholarly Pendant or Erudite's Amulet" },
+  { at: 20, icon: "inv_jewelry_ring_03", name: "Greater Friend · lvl 20", what: "Philanthropist's Ring or Field Researcher's Loop" },
+  { at: 25, icon: "inv_weapon_bow_08", name: "25 books · lvl 30", what: "Truthseeker's Bow, Crest of Elucidation or Researcher's Night Light" }
 ];
 
 let done = {};
@@ -336,6 +337,8 @@ function renderBook(id, skip) {
 }
 function esc(s) { return s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
 
+function rewardImg(m) { return `<img src="https://wow.zamimg.com/images/wow/icons/medium/${m.icon}.jpg" alt="" width="36" height="36">`; }
+
 function render() {
   const total = GOAL_IDS.length;
   const n = GOAL_IDS.filter(id => done[id]).length;
@@ -348,11 +351,11 @@ function render() {
     const el = document.createElement("div");
     el.className = "mark" + (n >= m.at ? " hit" : "");
     el.style.left = (m.at / total * 100) + "%";
-    el.innerHTML = `<span>${m.at}</span>`;
+    el.innerHTML = `${rewardImg(m)}<span>${m.at}</span>`;
     bar.appendChild(el);
   });
   document.getElementById("rewards").innerHTML = MILESTONES.map(m =>
-    `<div class="reward${n >= m.at ? " hit" : ""}"><strong>${n >= m.at ? "✓ " : ""}${m.at} books — ${esc(m.name)}</strong>${esc(m.what)}</div>`).join("");
+    `<div class="reward${n >= m.at ? " hit" : ""}">${rewardImg(m)}<strong>${n >= m.at ? "✓ " : ""}${m.at} books — ${esc(m.name)}</strong><span>${esc(m.what)}</span></div>`).join("");
 
   let running = 0;
   document.getElementById("trips").innerHTML = TRIPS.map(trip => {

@@ -35,3 +35,24 @@ body.pg-builds .sg-sheet:has(.sg-stats) .sg-links a{color:var(--gold-300)}
 body.pg-builds .sg-stats{gap:8px}
 body.pg-builds .sg-stats li{display:flex;align-items:center;gap:9px;min-height:38px;padding:4px 14px 4px 5px;font:500 15px/1.2 var(--sans);background:rgba(255,248,225,.45);border:1px solid var(--ink-soft)}
 body.pg-builds .sg-stats b{display:grid;place-items:center;flex:none;width:28px;height:28px;margin:0;font:700 13px/1 var(--mono);color:var(--parchment);background:var(--ink);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+
+/* ---- 2. Library Books: the illuminated tome ------------------------------------------------------ */
+body.pg-library .trip-head{align-items:center;border-bottom:1px solid var(--gold-400);box-shadow:0 4px 0 -3px var(--bronze-700);padding-bottom:10px}
+body.pg-library .trip-letter{display:grid;place-items:center;flex:none;width:68px;height:68px;font:700 46px/1 var(--display);color:var(--gold-300);text-shadow:0 2px 0 #000,0 0 18px rgba(255,180,0,.45);
+  background:radial-gradient(circle at 50% 40%,rgba(var(--gold-rgb),.28),transparent 70%),linear-gradient(160deg,var(--leather-600),var(--leather-800));
+  border:1px solid var(--gold-400);box-shadow:inset 0 0 0 3px var(--leather-800),inset 0 0 0 4px var(--bronze-500)}
+body.pg-library .trip.complete .trip-letter{color:var(--done)}
+@media (max-width:480px){body.pg-library .trip-letter{width:52px;height:52px;font-size:34px}}
+/* a book that lies open until it is collected, then closes */
+body.pg-library .book{grid-template-columns:32px 1fr}
+body.pg-library #trips .book input[type="checkbox"]{width:32px;height:32px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M14 8C11 6 7 6 3 7v14c4-1 8-1 11 1 3-2 7-2 11-1V7c-4-1-8-1-11 1zM14 8v14' stroke='%23C9A45C' stroke-width='1.6'/%3E%3Cpath d='M6 11h5M6 15h5M17 11h5M17 15h5' stroke='%238C6A3C' stroke-width='1.2'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:none}
+body.pg-library #trips .book input[type="checkbox"]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M7 4h15v20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z' fill='%236B4E2A' stroke='%23E8C77A' stroke-width='1.6'/%3E%3Cpath d='M5 21a2 2 0 0 1 2-2h15M9 4v15' stroke='%23E8C77A' stroke-width='1.4'/%3E%3Cpath d='M15.500 8l3 3.500-3 3.500-3-3.500z' fill='%23E8C77A'/%3E%3C/svg%3E");filter:drop-shadow(0 0 6px var(--rune-glow))}
+/* the milestone track: a gilded rail with the reward at each mark */
+body.pg-library .bar{height:16px;margin:48px 0 28px;border:1px solid var(--gold-400);background:linear-gradient(180deg,var(--abyss),var(--stone-700));box-shadow:0 0 0 3px var(--stone-900),0 0 0 4px var(--bronze-700),inset 0 2px 5px #000}
+body.pg-library .fill{background:var(--metal);box-shadow:0 0 12px var(--rune-glow)}
+body.pg-library .bar .mark{top:-6px;bottom:-6px;background:var(--gold-400)}
+body.pg-library .bar .mark img{position:absolute;left:50%;bottom:100%;width:32px;height:32px;margin:0 0 6px -16px;border:1px solid var(--bronze-500);filter:grayscale(.85) brightness(.8)}
+body.pg-library .bar .mark span{top:30px;color:var(--vellum)}
+body.pg-library .bar .mark.hit img{filter:none;border-color:var(--gold-300);box-shadow:0 0 12px var(--rune-glow)}
+body.pg-library .reward{display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-content:start}
+body.pg-library .reward img{grid-row:span 2;width:36px;height:36px;border:1px solid var(--bronze-500)}

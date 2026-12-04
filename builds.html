@@ -126,7 +126,15 @@ p.lede{color:var(--muted);max-width:56ch;margin:0 auto}
   color:var(--gold-300);background:var(--btn-primary);
   border-color:var(--gold-400);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px rgba(var(--gold-rgb),.5);
 }
-.empty-hint{color:var(--muted);font-size:14px;margin:36px 0}
+#roster{scroll-margin-top:calc(var(--topbar-h,64px) + 10px)}
+.calling-empty{max-width:640px;margin:34px auto 0;padding:26px 18px 22px;border:1px solid var(--bronze-700);background:radial-gradient(90% 90% at 50% 0,rgba(var(--gold-rgb),.12),transparent),var(--stone-800)}
+.calling-empty[hidden]{display:none}
+.calling-empty h2{margin:0 0 6px;font:400 28px/1.2 var(--serif)}
+.calling-empty p{margin:0 0 20px;color:var(--muted)}
+.calling-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calling-grid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;font:400 15px/1.2 var(--serif);letter-spacing:.04em;color:color-mix(in srgb,var(--c) 70%,var(--vellum));background:var(--btn-face);border:1px solid var(--bronze-700);border-radius:var(--radius);cursor:pointer}
+.calling-grid button:hover{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.calling-grid img{width:56px;height:56px;border:1px solid var(--bronze-500)}
 
 .builds-grid{
   display:flex;
@@ -266,7 +274,7 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
 
   <nav class="roster" id="roster" aria-label="Class"></nav>
   <nav class="specs" id="specs" aria-label="Spec"></nav>
-  <p class="empty-hint" id="empty-hint" hidden>Pick a class above to see its build.</p>
+  <section class="calling-empty" id="empty-hint" aria-labelledby="calling-h" hidden><h2 id="calling-h">Choose your calling</h2><p>Pick a class to see its builds, stat order, rotation and macros.</p><div class="calling-grid" id="calling-grid"></div></section>
   <main class="builds-grid" id="out"></main>
 </div>
 <script src="talentcalc.js?v=20261204e"></script>
@@ -1023,6 +1031,16 @@ function render(){
   }).join("");
   mountCalcs(shown);
 }
+document.getElementById("calling-grid").innerHTML = ROSTER.map(name=>
+  `<button type="button" style="--c:${CLASS_COLOR[name]}" data-pick="${name}"><img src="${CLASS_ICONS[name]}" alt="" width="56" height="56" loading="lazy">${name}</button>`).join("");
+document.getElementById("calling-grid").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-pick]");
+  if(!b) return;
+  cls = b.dataset.pick;
+  spec = "All";
+  render();
+  roster.scrollIntoView({block:"start"});
+});
 roster.addEventListener("click", e=>{
   const b = e.target.closest("button");
   if(!b) return;

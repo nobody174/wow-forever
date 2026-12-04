@@ -127,6 +127,11 @@ p.lede{color:var(--muted);max-width:62ch;margin:0 auto;text-align:center}
 .it.off{opacity:.55}
 .it .lbl{display:none}
 .empty{padding:26px 16px;text-align:center;color:var(--muted)}
+.ledger{padding:30px 16px;background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(var(--bronze-rgb),.35) 33px 34px)}
+.ledger h2{margin:0 0 6px;font:400 24px/1.3 var(--serif)}
+.ledger p{margin:0 0 14px}
+.ledger .tries{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
+.tries button{min-height:44px;padding:0 18px;font:400 15px/1 var(--serif);letter-spacing:.06em;color:var(--gold-300);background:var(--btn-primary);border:1px solid var(--gold-400);border-radius:var(--radius);cursor:pointer}
 .more{padding:12px 14px;border-top:1px solid var(--stone-600);color:var(--muted);font-size:14px}
 .credit{color:var(--muted);font-size:13px;text-align:center;margin:18px 0 0}
 @media (max-width:700px){
@@ -177,7 +182,7 @@ label.toggle{min-height:24px}
     <label class="toggle"><input type="checkbox" id="onlyAh" checked> Only items listed on the auction house</label>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
-  <div class="res" id="res"><div class="empty">Type at least two letters to search.</div></div>
+  <div class="res" id="res"><div class="empty ledger"><h2>The ledger is open</h2><p>Type at least two letters to search, or start with one of these:</p><p class="tries"><button type="button" data-try="heavy armor kit">heavy armor kit</button><button type="button" data-try="mithril">mithril</button><button type="button" data-try="healing potion">healing potion</button></p></div></div>
   <p class="credit">Item names from <a href="https://wowforever.wclbox.com" target="_blank" rel="noopener">新手盒子·魔兽世界无限数据库 (WCLBox)</a>, game client data; each item has a WCLBox link. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 
@@ -196,6 +201,7 @@ label.toggle{min-height:24px}
   var market = lget(MARKET_KEY, DEFAULT_MARKET);
   if (!market || market === "site") market = DEFAULT_MARKET;
   var seq = 0, timer = null;
+  var LEDGER = $("res").innerHTML; // the page as it is before a search
 
   function coin(cp) {
     cp = Math.round(cp);
@@ -325,7 +331,7 @@ label.toggle{min-height:24px}
   function search() {
     var query = $("q").value, token = ++seq;
     try { history.replaceState(null, "", query.trim() ? "#" + encodeURIComponent(query.trim()) : location.pathname + location.search); } catch (e) { /* ignore */ }
-    if (query.trim().length < 2) { $("status").textContent = ""; $("res").innerHTML = '<div class="empty">Type at least two letters to search.</div>'; return; }
+    if (query.trim().length < 2) { $("status").textContent = ""; $("res").innerHTML = LEDGER; return; }
     $("status").textContent = "Searching…";
     searchNames(query).then(function (m) {
       if (token !== seq) return;
@@ -350,6 +356,10 @@ label.toggle{min-height:24px}
   }
 
   $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(search, 250); });
+  $("res").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-try]");
+    if (b) { $("q").value = b.dataset.try; search(); }
+  });
   $("sort").addEventListener("change", search);
   $("onlyAh").addEventListener("change", search);
   $("market").addEventListener("change", function () { market = this.value; lset(MARKET_KEY, market); search(); });

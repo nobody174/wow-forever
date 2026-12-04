@@ -33,6 +33,12 @@ for name in ("TESTING.md", "HARDENING.md", "ADDON_PLAN.md"):
     if os.path.exists(os.path.join(TREE, name)):
         fail(f"developer file would ship: {name}")
 
+# Test and build tools (the layout preview and its output among them) live outside the addon folder and must stay there.
+for dirpath, dirs, names in os.walk(TREE):
+    for n in dirs + names:
+        if n.lower() in ("tools", "tests", "out") or n.lower().startswith("layout_") or n.lower().endswith((".py", ".html")):
+            fail(f"developer tool or tool output would ship: {os.path.relpath(os.path.join(dirpath, n), TREE)}")
+
 toc = read("RoadToForever.toc")
 m = re.search(r"^## Version:\s*(\S+)\s*$", toc, re.M)
 version = m.group(1) if m else None

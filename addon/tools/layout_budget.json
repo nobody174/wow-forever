@@ -1,0 +1,40 @@
+{
+ "about": "Limits for addon/tools/layout_preview.py --check. Tighten them as the overhaul phases land. Every exception needs a reason.",
+ "tolerance_px": 1,
+ "main_window": {
+  "max": {
+   "classic": [
+    820,
+    664
+   ],
+   "azeroth": [
+    980,
+    704
+   ],
+   "*": [
+    1010,
+    748
+   ]
+  },
+  "review_target_after_phase_4": [
+   680,
+   560
+  ]
+ },
+ "exceptions": [
+  {
+   "check": "outside",
+   "skin": "azeroth",
+   "where": "azeroth_crest",
+   "detail": "top 22",
+   "reason": "The Azeroth look's pointed banner hangs 22 px above the window on purpose (its title sits on it)."
+  },
+  {
+   "check": "outside",
+   "page": "training",
+   "where": "UI-Quickslot2",
+   "detail": "left 7",
+   "reason": "The game's slot frame art has a wide transparent margin around its ring; only the empty margin reaches past the list."
+  }
+ ]
+}

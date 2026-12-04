@@ -3,6 +3,10 @@
 Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md](CHANGELOG.md); someday ideas in
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
+## Addon visual overhaul (docs/reviews/2026-12-addon-visual.md)
+- Phase 1 (Repair) is built and waits for the in-game test (addon/dev/TESTING.md 5.109 to 5.112). Next: phase 2, theme and weight cut. State: docs/reviews/2026-12-addon-visual-progress.md.
+- Seen while repairing: the five looks that phase 2 removes now have an empty area on Home where their countdown was.
+
 ## Visual identity — later
 - Nav "Your character" chip (class crest and spec; bible 7.7).
 - Builds: filter rows and search in one row.

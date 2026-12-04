@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-04", "title": "Addon repairs are on the way", "text": "Work on the new look of the Road to Forever addon has started. The next release fixes the talent page that ran past its window, keeps the Tweaks pages inside the frame and retires the launch countdown.", "link": "addons.html"},
     {"date": "2026-12-04", "title": "Tidying up", "text": "The big first letter now only opens the Library Books and Macros pages, and a hidden script error on the talent and Builds pages is fixed.", "link": "news.html"},
     {"date": "2026-12-04", "title": "The new look is complete", "text": "Builds now opens with a class banner and parchment cheat sheets, Library Books reads like a book, macros sit on dark slates with spell icons, and Professions, Addons, the Auction House and the Hunter page have had the same treatment.", "link": "builds.html"},
     {"date": "2026-12-04", "title": "Five more addons", "text": "The addons page now lists CrateScope, DungeonJournal, Forever Fishing, QuestieDB and Books on Map Forever, sorted into groups. The library books page links to the map addon.", "link": "addons.html"},

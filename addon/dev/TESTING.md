@@ -13,5 +13,13 @@ The looks (Home > Theme > "Open the gallery") were checked by the owner on 2026-
 
 - **5.108 New macro tabs and level 60 builds (0.90.0):** log in after updating and check the chat line about updated macros. Macros tab: your class shows General plus one tab per spec, with icons; drag a few new macros to a bar and cast them, starting with ones that use a cooldown and then a spell (Inner Focus, Nature's Swiftness, Presence of Mind). Macros you had already made should still work. Talents > Recommended: the list fits on screen, names start with the spec, and picking one fills the board.
 
+- **5.109 Talents page fits (overhaul phase 1, unreleased; `/reload` is enough for 5.109 to 5.112, no new files):** Classic look, UI scale 1.0 if possible. Open Builds & talents: class icons clear of the top bar, all three trees whole, and the bottom row (Reset ... Learn this build) fully inside the border, not covering the text above it. Check your own class with a build on the board (longest text under the trees). Screenshot.
+
+- **5.110 Tweaks fits:** open every Tweaks page. Nothing and no scroll bar outside the window; Alerts shows size and outline in a right column with no scrolling; Class icons scrolls with its bar inside the window and the mouse wheel works; Reset page does not cover anything. Screenshot Alerts and Class icons.
+
+- **5.111 Home without countdown:** no countdown or launch text. With no followed build there is no "Next talent point" heading (also after switching look and back, and in Azeroth Reforged). The footer tooltip no longer mentions best in slot. Screenshot Classic and Azeroth.
+
+- **5.112 Talents right after login:** log in and open Builds & talents at once on your own class with a build on the board. At most a grey "Reading your talents..." that goes away by itself. If it turns red and stays, note how long after login, and whether changing tab or spending a point clears it.
+
 ## Cannot be tested yet (needs higher level / talents / release)
 4.13 group picks (needs an owner publish) · 13.9 Druid Starsurge / Sunfire / Starfall / Lacerate macros · 13.11 Dire Bear Form at 40 · 14.1 Hunter Strider Kick · 14.2 Paladin Twist of Light seal swap · 14.4 Shaman Elemental Mastery

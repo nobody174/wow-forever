@@ -5,6 +5,12 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (addon: visual overhaul, phase 1 "Repair", unreleased)
+- Plan: `docs/reviews/2026-12-addon-visual.md`; state: `docs/reviews/2026-12-addon-visual-progress.md`.
+- Talents page 630 to 600 high (it ran past the 664 window). Tweaks is a 650 x 600 page with the scroll view inside it; the Alerts text options moved to a second column.
+- Launch countdown removed from Home and every look, with its strings, drawing helpers and tests. Empty "Next talent point" heading fixed. A failed talent read stays quiet until its retries are used up.
+- Leftovers removed: `media/upgrade.tga`, the `bizBack` colour role, the retired `bis` tab key, the `/r2f plan` help line, "BiZNav" and "best in slot" texts.
+
 ## 2026-12-04 (site: visual identity overhaul done)
 - The five-phase overhaul (`docs/reviews/2026-12-visual-identity.md`) is approved and closed. Design rules are now in CLAUDE.md; later ideas in BACKLOG.
 - Drop caps only on the Library Books and Macros intros. Fixed the `WH.Gatherer.addData` script error on talents.html and builds.html (a no-op stub in the calculators' data loader).

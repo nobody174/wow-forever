@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Talents:** the page fits inside the window again (the bottom buttons no longer sit across the border). Right after login it says "Reading your talents..." and only turns red if the game still gives nothing after a few seconds.
+- **Tweaks:** the page and its scroll bar stay inside the window, the list is taller, and Alerts shows its text options beside the switches without scrolling.
+- **Home:** the launch countdown is gone; an empty "Next talent point" heading no longer appears.
+- Small tidying: outdated texts removed (the old plan command, best in slot, "BiZNav").
+
 ## 0.91.0 (2026-12-03)
 
 - **Talents:** learning and the preview now take points in Wowhead's order for the recommended builds whose guide gives one; other builds work as before (deepest talents first).

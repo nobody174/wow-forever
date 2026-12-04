@@ -11,7 +11,7 @@ Made by nobody174. All Rights Reserved (see `LICENSE`).
 
 Open it with `/r2f` (or the minimap button). It has these pages:
 
-- **Home**: the countdown to launch, a shortcut to the Macro Book, what to train next,
+- **Home**: a shortcut to the Macro Book, what to train next,
   a share card for your professions, and the quick settings (a few game options, the minimap
   button). The **Theme** button opens the "Choose a look" gallery (see Looks below).
 - **Builds & talents**: a talent calculator for every class. Click freely without spending

@@ -104,9 +104,10 @@ const PROBES = {
         var c = rgba(cs.backgroundColor);
         if (c && c.a > 0) { layers.push(c); if (c.a >= 1) break; }
       }
-      var base = { r: 11, g: 15, b: 30, a: 1 };
+      var base = { r: 15, g: 14, b: 13, a: 1 };
       var bg = layers.length && layers[layers.length - 1].a >= 1 ? layers.pop() : (rgba(getComputedStyle(document.body).backgroundColor) || base);
-      if (bg.a < 1) bg = { r: 11, g: 15, b: 30, a: 1 };
+      if (bg.a < 1) bg = rgba(getComputedStyle(document.documentElement).backgroundColor); // see-through body: the page colour is on <html>
+      if (!bg || bg.a < 1) bg = base;
       while (layers.length) { var t = layers.pop(); bg = { r: t.r * t.a + bg.r * (1 - t.a), g: t.g * t.a + bg.g * (1 - t.a), b: t.b * t.a + bg.b * (1 - t.a), a: 1 }; }
       return bg;
     }

@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B1124">
+<meta name="theme-color" content="#0F0E0D">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,14 +24,8 @@
 <meta name="apple-mobile-web-app-title" content="Road to Forever">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0E1428; --panel:#161E38; --edge:#3A4468; --gold:#FFD100;
-  --text:#E6E2D6; --muted:#9AA0B8; --accent:#FFD100; --warn:#E8A33D;
-  --serif:"Marcellus","Palatino Linotype",Georgia,serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
 body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -44,22 +38,22 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
   .topbar .site-title{justify-self:center}
 }
 .topbar nav a{
-  font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
-  color:var(--gold);text-decoration:none;padding:10px 16px;border-radius:6px;
-  background:linear-gradient(180deg,#2A335A 0%,#161E38 55%,#10152C 100%);
-  border:1px solid var(--edge);border-top-color:#4A5688;
+  font:400 14px/1 var(--serif);text-transform:uppercase;letter-spacing:.08em;
+  color:var(--gold-300);text-decoration:none;padding:10px 16px;border-radius:var(--radius);
+  background:var(--btn-face);
+  border:1px solid var(--edge);border-top-color:var(--bronze-500);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 4px rgba(0,0,0,.35);
   transition:transform .08s ease, box-shadow .08s ease, border-color .08s ease;
 }
 .topbar nav a:hover{
   border-color:var(--gold);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(255,209,0,.35), 0 2px 4px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(var(--gold-rgb),.35), 0 2px 4px rgba(0,0,0,.35);
   transform:translateY(-1px);
 }
 .topbar nav a:active{transform:translateY(0);box-shadow:inset 0 1px 4px rgba(0,0,0,.5)}
 .topbar nav a[aria-current="page"]{
-  color:#0E1428;background:linear-gradient(180deg,#FFE566 0%,var(--gold) 55%,#C79C00 100%);
-  border-color:#FFE566;box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px rgba(255,209,0,.5);
+  color:var(--gold-300);background:var(--btn-primary);
+  border-color:var(--gold-400);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px rgba(var(--gold-rgb),.5);
 }
 /* Phones: one row, the links scroll sideways under an edge fade (footer.js scrolls the current page into view). */
 @media (max-width:700px){
@@ -81,19 +75,19 @@ h1{font:400 clamp(28px,5vw,44px)/1.1 var(--serif);color:var(--gold);margin:0 0 6
 h2{font:400 22px/1.2 var(--serif);color:var(--accent);margin:34px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--edge)}
 h2:first-of-type{margin-top:0}
 .section-note{color:var(--muted);font-size:14px;margin:4px 0 16px}
-.card{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--accent);border-radius:5px;padding:12px 14px;margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
 .card .addon-btn{
   display:inline-flex;align-items:center;font:600 14px/1 var(--sans);
   text-transform:uppercase;letter-spacing:.03em;color:var(--gold);text-decoration:none;
-  background:linear-gradient(180deg,#2A335A 0%,#161E38 55%,#10152C 100%);
-  border:1px solid var(--edge);border-top-color:#4A5688;border-radius:6px;
+  background:var(--btn-face);
+  border:1px solid var(--edge);border-top-color:var(--bronze-500);border-radius:var(--radius);
   padding:10px 16px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 4px rgba(0,0,0,.35);
   transition:transform .08s ease, box-shadow .08s ease, border-color .08s ease;
 }
 .card .addon-btn:hover{
   border-color:var(--gold);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(255,209,0,.35), 0 2px 4px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(var(--gold-rgb),.35), 0 2px 4px rgba(0,0,0,.35);
   transform:translateY(-1px);
 }
 .card .addon-btn:active{transform:translateY(0);box-shadow:inset 0 1px 4px rgba(0,0,0,.5)}
@@ -113,7 +107,7 @@ h2:first-of-type{margin-top:0}
 .card-main{min-width:0}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card-head .addon-btn{min-width:0;line-height:1.25}
-.card-head .ver-tag{margin-right:auto;margin-left:-2px;font-size:11px;line-height:1;color:var(--muted);border:1px solid var(--edge);border-radius:10px;padding:3px 7px;white-space:nowrap}
+.card-head .ver-tag{margin-right:auto;margin-left:-2px;font-size:11px;line-height:1;color:var(--muted);border:1px solid var(--edge);border-radius:var(--radius);padding:3px 7px;white-space:nowrap}
 @media (max-width:480px){.dl-card{gap:0 10px}.pick{padding-left:10px}.dl-card .addon-btn{padding:7px 10px;font-size:12px}.card-head .dl-btn{padding:8px 10px;font-size:12px}}
 .dl-card .addon-btn{padding:8px 14px;font-size:13px}
 .dl-card .ver{margin-top:6px}
@@ -127,33 +121,33 @@ h2:first-of-type{margin-top:0}
 .more .note:first-of-type{margin-top:6px}
 .pick input{width:18px;height:18px;margin:0;accent-color:var(--gold);cursor:pointer}
 .dl-card.selected{border-color:var(--gold)}
-.dl-card.selected .pick{background:rgba(255,209,0,.08)}
+.dl-card.selected .pick{background:rgba(var(--gold-rgb),.08)}
 .dl-btn{
   flex:none;
   display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
-  color:#0E1428;text-decoration:none;padding:9px 14px;border-radius:6px;
-  background:linear-gradient(180deg,#FFE566 0%,var(--gold) 55%,#C79C00 100%);border:1px solid #FFE566;
+  color:var(--gold-300);text-decoration:none;padding:9px 14px;border-radius:var(--radius);
+  background:var(--btn-primary);border:1px solid var(--gold-300);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.35);
 }
 .dl-btn::before{content:"\2193";font-size:14px}
-.dl-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 10px rgba(255,209,0,.5)}
+.dl-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 10px rgba(var(--gold-rgb),.5)}
 .dl-btn:focus-visible,.tray button:focus-visible,.pick input:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--gold);
   padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(0,0,0,.45)}
 .tray-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .tray .count{font:400 18px/1.2 var(--serif);color:var(--gold)}
 .tray .spacer{flex:1}
-.tray button{font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-radius:6px;cursor:pointer;
-  color:var(--gold);background:linear-gradient(180deg,#2A335A 0%,#161E38 55%,#10152C 100%);border:1px solid var(--edge)}
-.tray button.primary{color:#0E1428;background:linear-gradient(180deg,#FFE566 0%,var(--gold) 55%,#C79C00 100%);border-color:#FFE566}
+.tray button{font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-radius:var(--radius);cursor:pointer;
+  color:var(--gold);background:var(--btn-face);border:1px solid var(--edge)}
+.tray button.primary{color:var(--gold-300);background:var(--btn-primary);border-color:var(--gold-400)}
 .tray button:disabled{opacity:.45;cursor:not-allowed}
 .tray .cf-list{flex-basis:100%;margin:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:var(--muted);font-size:13px}
-.cf-chip{color:var(--gold);text-decoration:none;border:1px solid var(--edge);border-radius:99px;padding:4px 10px;font-size:13px}
+.cf-chip{color:var(--gold);text-decoration:none;border:1px solid var(--edge);border-radius:var(--radius);padding:4px 10px;font-size:13px}
 .cf-chip:hover{border-color:var(--gold)}
 .dl-btn.ext::after{content:"\2197";font-size:13px}
 .dl-tag{font-size:12.5px;color:var(--muted)}
 .dl-tag.cf{color:var(--warn)}
-.dl-btn.cf{color:var(--gold);background:linear-gradient(180deg,#2A335A 0%,#161E38 55%,#10152C 100%);border-color:var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.35)}
+.dl-btn.cf{color:var(--gold);background:var(--btn-face);border-color:var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.35)}
 .dl-btn.cf::before{content:""}
 .dl-btn.cf::after{content:"\2197";font-size:13px}
 .tray .status{flex-basis:100%;color:var(--muted);font-size:13px;margin:0}
@@ -175,6 +169,7 @@ h2:first-of-type{margin-top:0}
 .card .unlinked{color:var(--muted);font-size:13px;font-style:italic}
 .ver a{color:var(--gold)}
 </style>
+<link rel="stylesheet" href="theme.css?v=1">
 </head>
 <body>
 <div class="topbar">
@@ -194,7 +189,7 @@ h2:first-of-type{margin-top:0}
 
   <h2>Our own addon</h2>
   <div class="addon-grid">
-  <div class="card dl-card" data-slug="roadtoforever">
+  <div class="card dl-card frame-relic" data-slug="roadtoforever">
     <label class="pick"><input aria-label="Select Road to Forever" type="checkbox" class="pick-box" id="pick-roadtoforever" value="roadtoforever"></label>
     <div class="card-main">
       <div class="card-head">

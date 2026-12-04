@@ -169,7 +169,7 @@
       '<label class="ts-lbl">Note<textarea rows="3" maxlength="600" data-f="note" placeholder="Why this build, when to use it…">' + esc(b.note) + "</textarea></label>";
   }
   function cardHTML(b, kind) {
-    var cls = clsOf(b.code) || { name: "?", color: "#9AA0B8", id: "" };
+    var cls = clsOf(b.code) || { name: "?", color: "var(--vellum-dim)", id: "" };
     var dis = busy ? " disabled" : "";
     var head = '<div class="ts-card-top"><img class="ts-icon" src="' + TC.ICON + "classicon_" + cls.id + '.jpg" alt="" loading="lazy">' +
       '<div><div class="ts-name">' + esc(b.name) + "</div>" + '<div class="ts-meta">' + metaLine(b.code) +

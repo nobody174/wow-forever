@@ -29,22 +29,22 @@ CSS = BEGIN + r"""
   .topbar .site-title{justify-self:center}
 }
 .topbar nav a{
-  font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
-  color:var(--gold);text-decoration:none;padding:10px 16px;border-radius:6px;
-  background:linear-gradient(180deg,#2A335A 0%,#161E38 55%,#10152C 100%);
-  border:1px solid var(--edge);border-top-color:#4A5688;
+  font:400 14px/1 var(--serif);text-transform:uppercase;letter-spacing:.08em;
+  color:var(--gold-300);text-decoration:none;padding:10px 16px;border-radius:var(--radius);
+  background:var(--btn-face);
+  border:1px solid var(--edge);border-top-color:var(--bronze-500);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 4px rgba(0,0,0,.35);
   transition:transform .08s ease, box-shadow .08s ease, border-color .08s ease;
 }
 .topbar nav a:hover{
   border-color:var(--gold);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(255,209,0,.35), 0 2px 4px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(var(--gold-rgb),.35), 0 2px 4px rgba(0,0,0,.35);
   transform:translateY(-1px);
 }
 .topbar nav a:active{transform:translateY(0);box-shadow:inset 0 1px 4px rgba(0,0,0,.5)}
 .topbar nav a[aria-current="page"]{
-  color:#0E1428;background:linear-gradient(180deg,#FFE566 0%,var(--gold) 55%,#C79C00 100%);
-  border-color:#FFE566;box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px rgba(255,209,0,.5);
+  color:var(--gold-300);background:var(--btn-primary);
+  border-color:var(--gold-400);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px rgba(var(--gold-rgb),.5);
 }
 /* Phones: one row, the links scroll sideways under an edge fade (footer.js scrolls the current page into view). */
 @media (max-width:700px){

@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (addon: safer stray-talent filter, unreleased)
+- A node is now skipped only when it is past the median limit and also detached (over 1.5 times as far out as the farthest kept node), so a real bottom row cannot be dropped. Tests run it over all nine classes' trees (laid out from `TalentData.lua`) and over real position dumps of Hunter, Paladin, Priest and Shaman (`addon/tests/talent_positions.json`).
+
 ## 2026-12-04 (addon: Priest talent read fix, unreleased)
 - The Priest tree holds a second Holy Specialization parked at posY 21300, 5.4 times the median row, under the old limit of 8. It counted as an eighth row and the reader refused the tree. The row limit is now 3 times the median (columns stay at 8). Replaying the owner's talent dump: 18 / 17 / 17 talents, share-code hash matches. Test added.
 - Owner confirmed phase 1 tests 5.109 to 5.111.

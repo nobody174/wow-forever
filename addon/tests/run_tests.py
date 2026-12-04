@@ -5920,6 +5920,73 @@ def test_priest_parked_node():
           "priest: the stray node is the one skipped")
 
 
+def test_parked_filter_all_classes():
+    """The stray-node filter must never drop a real talent. All nine classes' trees, laid out as the client lays them
+    out (columns from x 1020 / 5020 / 9080, rows from y 2130, step 600; the four real dumps in talent_positions.json
+    prove that mapping), and those four dumps themselves, where exactly the known strays are skipped."""
+    with open(os.path.join(HERE, "talent_positions.json"), encoding="utf-8") as fh:
+        real = {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
+    lua = new_runtime()
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    read = lua.eval("""function(list)
+      local nodes = {}
+      for i = 1, #list do
+        local x = list[i]
+        nodes[i] = { id = 700000 + i, spellID = 800000 + i, posX = x[1], posY = x[2], name = x[3], rank = 0, maxRank = 1 }
+      end
+      TEST.traitTree = { treeIDs = { 1 }, trees = { [1] = nodes } }
+      local trees = R2F.Talents.ReadTrees()
+      local names, parked = {}, {}
+      for p = 1, 3 do for _, t in ipairs(trees and trees[p] or {}) do names[#names + 1] = t.name end end
+      for _, n in ipairs(R2F.Talents.ParkedNodes()) do parked[#parked + 1] = n.name .. "@" .. n.posX .. "," .. n.posY end
+      table.sort(names) table.sort(parked)
+      return trees ~= nil, table.concat(names, ";"), table.concat(parked, ";")
+    end""")
+
+    def run(nodes):
+        return read(lua.table_from([lua.table_from(list(n)) for n in nodes]))
+
+    classes = lua.eval("(function() local s = {} for k in pairs(R2F.TalentData.classes) do s[#s + 1] = k end "
+                       "table.sort(s) return table.concat(s, ',') end)()").split(",")
+    check(len(classes) == 9, "parked filter: all nine classes in TalentData (%d)" % len(classes))
+    grid = {}
+    for cls in classes:
+        nodes = []
+        for p in (1, 2, 3):
+            talents = lua.eval("R2F.TalentData.classes.%s.trees[%d].talents" % (cls, p))
+            for x in talents.values():
+                nodes.append(((1020, 5020, 9080)[p - 1] + x.c * 600, 2130 + x.r * 600, x.n))
+        grid[cls] = nodes
+        ok, names, parked = run(nodes)
+        check(ok and parked == "" and names == ";".join(sorted(n[2] for n in nodes)),
+              "parked filter: %s keeps every talent (parked: %s)" % (cls, parked or "none"))
+
+    strays = {"HUNTER": ["Improved Serpent Sting@6820,39300", "Lightning Reflexes@102800,5740"],
+              "PALADIN": [], "SHAMAN": [], "PRIEST": ["Holy Specialization@9280,21300"]}
+    check(sorted(real) == sorted(strays), "parked filter: every real dump has its expected strays listed")
+    for token, dump in sorted(real.items()):
+        nodes = [tuple(n) for n in dump["nodes"]]
+        for x, y, name in nodes:
+            if "%s@%d,%d" % (name, x, y) not in strays[token]:
+                check(any(n == name and abs(x - a) <= 10 and abs(y - b) <= 10 for a, b, n in grid[token.lower()]),
+                      "parked filter: %s %s sits where the derived grid puts it" % (token, name))
+        ok, names, parked = run(nodes)
+        check(ok and parked == ";".join(strays[token]), "parked filter: %s real dump skips only %s: %s" % (token, strays[token], parked))
+        check(names.count(";") + 1 == len(nodes) - len(strays[token]), "parked filter: %s real dump keeps the rest" % token)
+
+    # Lopsided: most nodes in the top row, one talent in every row below. The median limit alone (3 x 2130) would not
+    # reach row 7 (5730) by much; on a taller version it would, and the attached rows must still stay.
+    top = [(1020 + c * 600 + pane, 2130, "top %d %d" % (pane, c)) for pane in (0, 4000, 8060) for c in range(4)]
+    column = [(1620, 2130 + r * 600, "row %d" % (r + 1)) for r in range(1, 7)]
+    low = [(x, y - 1500, n) for x, y, n in top + column]        # median 630, last row 4230 = 6.7 x the median
+    ok, names, parked = run(low)
+    check(ok and parked == "", "parked filter: a bottom row far past the median limit stays when attached: %s" % parked)
+    ok, names, parked = run(low + [(1620, 21300, "stray")])
+    check(ok and parked == "stray@1620,21300", "parked filter: the detached node is still skipped: %s" % parked)
+
+
 def test_talent_dump(templates):
     """Track B: /r2f debug talentdump copies the live trait tree into R2FDB.talentDump (read-only, refuses in combat)."""
     tag = "templates" if templates else "fallbacks"
@@ -8100,6 +8167,7 @@ def main():
     test_talent_traits(True)
     test_talent_traits(False)
     test_priest_parked_node()
+    test_parked_filter_all_classes()
     test_talent_dump(True)
     test_talent_dump(False)
     test_talent_check(True)

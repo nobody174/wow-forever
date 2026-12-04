@@ -60,14 +60,18 @@ end
 -- Set while a read skipped a talent only because its spell name was not loaded yet (the usual reason for
 -- "couldn't read your talents" when the tab is opened soon after login).
 local namesPending = false
--- Nodes the game keeps in the tree but parks far off the grid (about ten times a real coordinate: Forever's Hunter tree has
--- Improved Serpent Sting at y 39300 and a second Lightning Reflexes at x 102800; docs/talent-audit-hunter-2026-11-13.md).
--- They are not talents a player can take and would break the grid, so the reader skips them. The real grid is about
--- 1000..11000 by 2100..5800; the limits are relative to the median coordinate, because tests (and maybe a client)
--- scale the grid. Across, a real column is at most 1.9 times the median and the parked ones seen are 17 times it.
--- Down, a real row is at most 2.7 times the median (all seven rows, the median in the top one); parked ones are 10
--- times it on Hunter but only 5.4 on Priest (a second Holy Specialization at y 21300), so the limit is tighter.
-local PARKED_FACTOR_X, PARKED_FACTOR_Y = 8, 3
+-- Nodes the game keeps in the tree but parks far off the grid. Seen in real dumps (addon/tests/talent_positions.json):
+-- Hunter has Improved Serpent Sting at y 39300 and a second Lightning Reflexes at x 102800, Priest a second Holy
+-- Specialization at y 21300. They are not talents a player can take and would break the grid, so the reader skips them.
+-- A node is skipped only when it passes BOTH tests, on x or on y (all relative, because tests and maybe a client
+-- scale the grid):
+--   1. it is beyond FACTOR times the median coordinate. The real grid is about 1000..11000 by 2100..5800: in real
+--      trees the last row is 1.7 times the median and the last column 1.9; the strays are at 6.4 (y) and 16 (x) or more.
+--   2. it is detached: more than PARKED_JUMP times as far out as the farthest node kept before it. One real row or
+--      column further is at most 1.3 times (2730 after 2130), so a real bottom row cannot be dropped even in a lopsided
+--      tree where test 1 alone would reach it.
+-- If a stray ever sat too close to be caught, the grid checks refuse the tree: "can't read", never a wrong talent.
+local PARKED_FACTOR_X, PARKED_FACTOR_Y, PARKED_JUMP = 8, 3, 1.5
 local parkedNodes = {}
 
 local function spellIcon(id)
@@ -151,16 +155,30 @@ local function snapGrid(nodes, key)
 end
 Talents.GridSnap = snapGrid  -- test hook
 
--- Splits off the parked nodes (see PARKED_FACTOR), remembers them, returns the rest.
+-- The largest coordinate that still belongs to the grid, from the sorted values of one axis (see PARKED_FACTOR_X).
+local function gridEnd(sorted, factor)
+  local median = sorted[math.ceil(#sorted / 2)]
+  if median <= 0 then return math.huge end
+  local last = median
+  for _, v in ipairs(sorted) do
+    if v > last then
+      if v > factor * median and v > PARKED_JUMP * last then break end
+      last = v
+    end
+  end
+  return last
+end
+
+-- Splits off the parked nodes, remembers them, returns the rest.
 local function dropParked(list)
   if #list < 3 then return list end
   local xs, ys = {}, {}
   for i, n in ipairs(list) do xs[i] = n.posX; ys[i] = n.posY end
   table.sort(xs); table.sort(ys)
-  local mx, my = xs[math.ceil(#xs / 2)], ys[math.ceil(#ys / 2)]
+  local endX, endY = gridEnd(xs, PARKED_FACTOR_X), gridEnd(ys, PARKED_FACTOR_Y)
   local keep = {}
   for _, n in ipairs(list) do
-    if (mx > 0 and n.posX > PARKED_FACTOR_X * mx) or (my > 0 and n.posY > PARKED_FACTOR_Y * my) then
+    if n.posX > endX or n.posY > endY then
       parkedNodes[#parkedNodes + 1] = { nodeID = n.nodeID, posX = n.posX, posY = n.posY, name = n.name }
     else
       keep[#keep + 1] = n

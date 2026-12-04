@@ -58,6 +58,10 @@ of the game's slot art on Training).
 - 5.112: the grey line works, then red stayed on a Priest. Cause: a second Holy Specialization parked at posY 21300 passed the stray-node filter, giving an eighth row. Fixed (row limit 3 times the median); the owner's dump now reads 18 / 17 / 17 with a matching share-code hash. Re-test pending.
 - Home's "Train now" line is cut off in game too, as the layout preview reported (phase 5).
 
+### Stray-node filter hardened (before phase 2)
+- Skipped only if past the median limit AND detached (see the comment in `Talents.lua`). In real dumps the last row is 1.72 times the median (2.7 was a theoretical worst case); strays start at 6.4.
+- Tested on all nine classes' grids and four real dumps. No real positions yet for Druid, Mage, Rogue, Warlock, Warrior: a `/r2f debug talentdump` on those would add them.
+
 ### Checks (2026-12-04)
 - Tests 31195 passed, 0 failed. `build.py` ran, no generated file changed. Release tree ok. luacheck 1.2.0: 64 files, 0 warnings.
 - Nothing was run in the game.

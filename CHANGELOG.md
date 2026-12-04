@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (addon: Priest talent read fix, unreleased)
+- The Priest tree holds a second Holy Specialization parked at posY 21300, 5.4 times the median row, under the old limit of 8. It counted as an eighth row and the reader refused the tree. The row limit is now 3 times the median (columns stay at 8). Replaying the owner's talent dump: 18 / 17 / 17 talents, share-code hash matches. Test added.
+- Owner confirmed phase 1 tests 5.109 to 5.111.
+
 ## 2026-12-04 (addon: layout preview test tool)
 - `addon/tools/layout_preview.py` (with `addon/tests/layout_stubs.lua`) resolves where every frame of the addon's windows ends up without the game, draws each page, and with `--check` fails on overflow, cut-off text, window size, overlapping buttons and broken anchors. Limits and reasoned exceptions: `addon/tools/layout_budget.json`.
 - New CI step, allowed to fail until phase 4; the release-tree check now rejects developer tools in the addon folder. No addon code changed.

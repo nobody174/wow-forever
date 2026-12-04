@@ -4,6 +4,11 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-04 (owner, screenshots; overhaul phase 1)
+- 5.109 Talents page fits (Classic).
+- 5.110 Tweaks fits: Alerts and Class icons inside the window, scroll bar included.
+- 5.111 Home without countdown (Classic). 5.112 stays open: the grey line works, but the Priest tree was unreadable (fixed after this round).
+
 ## 2026-12-02 (owner, in chat)
 - 5.106 Weapon imbue reminder (Shaman): working.
 - 5.105 Maelstrom Weapon warning in combat: works (via Lightning Bolt cast time). 5.104 stays confirmed with it.

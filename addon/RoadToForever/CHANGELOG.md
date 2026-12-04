@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Talents:** the page fits inside the window again (the bottom buttons no longer sit across the border). Right after login it says "Reading your talents..." and only turns red if the game still gives nothing after a few seconds.
+- **Priest talents:** the addon can read them again, so the preview and "Learn this build" work. A stray copy of one talent in the game's data made the whole tree unreadable.
 - **Tweaks:** the page and its scroll bar stay inside the window, the list is taller, and Alerts shows its text options beside the switches without scrolling.
 - **Home:** the launch countdown is gone; an empty "Next talent point" heading no longer appears.
 - Small tidying: outdated texts removed (the old plan command, best in slot, "BiZNav").

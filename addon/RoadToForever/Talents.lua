@@ -63,9 +63,11 @@ local namesPending = false
 -- Nodes the game keeps in the tree but parks far off the grid (about ten times a real coordinate: Forever's Hunter tree has
 -- Improved Serpent Sting at y 39300 and a second Lightning Reflexes at x 102800; docs/talent-audit-hunter-2026-11-13.md).
 -- They are not talents a player can take and would break the grid, so the reader skips them. The real grid is about
--- 1000..11000 by 2100..5800 (at most 1.8 times the median coordinate); parked ones are 10 to 17 times it, so
--- anything over 8 times the median is parked. Relative, because tests (and maybe a client) scale the grid.
-local PARKED_FACTOR = 8
+-- 1000..11000 by 2100..5800; the limits are relative to the median coordinate, because tests (and maybe a client)
+-- scale the grid. Across, a real column is at most 1.9 times the median and the parked ones seen are 17 times it.
+-- Down, a real row is at most 2.7 times the median (all seven rows, the median in the top one); parked ones are 10
+-- times it on Hunter but only 5.4 on Priest (a second Holy Specialization at y 21300), so the limit is tighter.
+local PARKED_FACTOR_X, PARKED_FACTOR_Y = 8, 3
 local parkedNodes = {}
 
 local function spellIcon(id)
@@ -158,7 +160,7 @@ local function dropParked(list)
   local mx, my = xs[math.ceil(#xs / 2)], ys[math.ceil(#ys / 2)]
   local keep = {}
   for _, n in ipairs(list) do
-    if (mx > 0 and n.posX > PARKED_FACTOR * mx) or (my > 0 and n.posY > PARKED_FACTOR * my) then
+    if (mx > 0 and n.posX > PARKED_FACTOR_X * mx) or (my > 0 and n.posY > PARKED_FACTOR_Y * my) then
       parkedNodes[#parkedNodes + 1] = { nodeID = n.nodeID, posX = n.posX, posY = n.posY, name = n.name }
     else
       keep[#keep + 1] = n

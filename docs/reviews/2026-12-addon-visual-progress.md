@@ -4,7 +4,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 
 | # | Phase | State |
 |---|---|---|
-| 1 | Repair | **waiting for in-game test** (2026-12-04) |
+| 1 | Repair | **waiting for in-game test** (2026-12-04; only 5.112 left) |
 | 2 to 10 | | not started |
 
 ## Rule for every later phase
@@ -52,6 +52,11 @@ of the game's slot art on Training).
 - Scribe, Ember, Frost, Obsidian and Gnomish have an empty area on Home where the countdown was (removed in phase 2). Their countdown art is still in `media/` until then.
 - Leftover not touched: `Deco.TabPanel`'s comment history; the function is in use.
 - Section 3/6 of the review counts 13 font files; there are 12.
+
+### In-game result (2026-12-04)
+- 5.109, 5.110, 5.111 confirmed (Classic).
+- 5.112: the grey line works, then red stayed on a Priest. Cause: a second Holy Specialization parked at posY 21300 passed the stray-node filter, giving an eighth row. Fixed (row limit 3 times the median); the owner's dump now reads 18 / 17 / 17 with a matching share-code hash. Re-test pending.
+- Home's "Train now" line is cut off in game too, as the layout preview reported (phase 5).
 
 ### Checks (2026-12-04)
 - Tests 31195 passed, 0 failed. `build.py` ran, no generated file changed. Release tree ok. luacheck 1.2.0: 64 files, 0 warnings.

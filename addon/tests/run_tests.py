@@ -5890,6 +5890,36 @@ def test_talent_check(templates):
     check(any("no talent data of ours" in ln for ln in run()), "%s: a class without data -> says so" % tag)
 
 
+def test_priest_parked_node():
+    """The real Priest tree: one trait tree, columns from x 1020 / 5020 / 9080, rows 2130..5730, and a second Holy
+    Specialization parked at y 21300 (only 5.4 times the median row). It made the whole tree unreadable."""
+    lua = new_runtime()
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    lua.execute("TEST.classToken, TEST.className = 'PRIEST', 'Priest'")
+    T.fire("PLAYER_LOGIN")
+    lua.execute("""
+      local nodes, id = {}, 0
+      for p, tree in ipairs(R2F.TalentData.classes.priest.trees) do
+        for _, x in ipairs(tree.talents) do
+          id = id + 1
+          nodes[#nodes + 1] = { id = id, spellID = 900000 + id, name = x.n, rank = 0, maxRank = x.m,
+                                posX = ({ 1020, 5020, 9080 })[p] + x.c * 600, posY = 2130 + x.r * 600 }
+        end
+      end
+      nodes[#nodes + 1] = { id = 999, spellID = 900999, name = 'Holy Specialization', rank = 0, maxRank = 5,
+                            posX = 9280, posY = 21300 }
+      TEST.traitTree = { treeIDs = { 1114 }, trees = { [1114] = nodes } }
+      READ = R2F.Talents.ReadTrees()
+    """)
+    check(lua.eval("READ ~= nil") is True, "priest: the tree with the stray node reads")
+    if lua.eval("READ ~= nil"):
+        check(lua.eval("#READ[1] + #READ[2] + #READ[3] == #TEST.traitTree.trees[1114] - 1") is True,
+              "priest: every real talent is read, the stray one is not")
+    check(lua.eval("#R2F.Talents.ParkedNodes() == 1 and R2F.Talents.ParkedNodes()[1].posY == 21300") is True,
+          "priest: the stray node is the one skipped")
+
+
 def test_talent_dump(templates):
     """Track B: /r2f debug talentdump copies the live trait tree into R2FDB.talentDump (read-only, refuses in combat)."""
     tag = "templates" if templates else "fallbacks"
@@ -8069,6 +8099,7 @@ def main():
     test_talent_learning(False)
     test_talent_traits(True)
     test_talent_traits(False)
+    test_priest_parked_node()
     test_talent_dump(True)
     test_talent_dump(False)
     test_talent_check(True)

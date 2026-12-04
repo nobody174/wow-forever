@@ -31,8 +31,8 @@ Reference for what is generated, from what, and which command refreshes it. Move
   `tools/build_ah_items.py` builds `ah-items.json` (Auction House name search) from it and leaves the file alone when the cache is missing.
   The best-in-slot pipeline is parked in `archive/mr-biz/`.
 
-- `addon/art/` — the addon's art pipeline: `export_arrow3d.py` renders the waypoint arrow looks in Blender into `media/arrow3d*.tga` sprite sheets
-  (models `blender_arrow3d*.py`, shared `blender_arrow_parts.py` / `blender_arrow_render.py`, painted pictures via `make_image_looks.py` +
+- `addon/art/` — the addon's art pipeline: `export_arrow3d.py` renders the Gilded waypoint arrow in Blender into the `media/arrow3d_gilded.tga` sprite sheet
+  (model `blender_arrow3d_picture.py`, shared `blender_arrow_parts.py` / `blender_arrow_render.py`, painted pictures via `make_image_looks.py` +
   `sources/`), `export_arrow.py` the flat dart, `export_logo.py` the logo. Details in ADDON_PLAN section 21. Release = all checks green first.
 
 - `ADDON_PLAN.md` — plan for the "Road to Forever" in-game addon (macro import,

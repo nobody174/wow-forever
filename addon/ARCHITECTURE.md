@@ -20,8 +20,8 @@ It sits outside `RoadToForever/`, so it never ships.
    and the reminder family on `R2F.Reminders.NewIcon` (`Stance`, `Ammo`, `Repair`, `Pet`, `Aspect`, `Timers`, `Rested`, `CombatBanner`, `Tracking`, `Buffs`);
    `QuickSettings` holds every CVar read and write.
 5. **Observation**: `Diagnostics`, `Version` (addon-message version check).
-6. **UI**: `UI/Widgets`, one file per tab (`Gameplay`, `Training`, `Settings`, `MacroBook`, `Home`, `TalentPanel`), the theme system
-   (`Images`, `UI/Deco`, `DecoBook`, `DecoToy`, `ThemePicker`), then `MainWindow`.
+6. **UI**: `UI/Widgets`, one file per tab (`Gameplay`, `Training`, `Settings`, `MacroBook`, `Home`, `TalentPanel`), the two looks
+   (`Theme` roles, generated `Images`, `UI/Deco` for Azeroth Reforged's art), then `MainWindow`. Cut looks: `archive/themes/`.
 
 ## Rules that hold everywhere
 - **Hooks only**: `hooksecurefunc` / `HookScript`; never replace a game function, never write into a game-owned table or frame field.
@@ -43,7 +43,7 @@ scale, scroll areas, estimated text sizes), opens every tab, Tweaks page and own
 ```
 python addon/tools/layout_preview.py                     pictures, index.html and layout.json in addon/tools/out/ (not committed)
 python addon/tools/layout_preview.py --check             exit 1 on layout bugs
-  --scale 0.64|1.0|1.5   --skin classic|azeroth|codex|all|<key>   --page talents|gameplay-*|dialog-*
+  --scale 0.64|1.0|1.5   --skin classic|azeroth|codex|all   --page talents|gameplay-*|dialog-*
   --class HUNTER --spec 2   --addon <other addon folder>   --out <folder>
 ```
 

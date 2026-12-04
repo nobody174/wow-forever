@@ -4,9 +4,8 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Addon visual overhaul (docs/reviews/2026-12-addon-visual.md)
-- Phase 1 (Repair): 5.109 to 5.111 confirmed; waits for the Priest talent re-test (addon/dev/TESTING.md 5.112). Next: phase 2, theme and weight cut. State: docs/reviews/2026-12-addon-visual-progress.md.
-- Seen while repairing: the five looks that phase 2 removes now have an empty area on Home where their countdown was.
-- Found by the layout preview (2026-12-04, list in the progress file): cut-off training lines on Home; three button labels too wide in Azeroth; the Copy dialog hint (1 each side, estimate); two Shaman reminder labels past the Tweaks scroll area.
+- Phase 2 (theme and weight cut) is built and waits for its in-game test (addon/dev/TESTING.md 5.113 to 5.115); the Priest talent re-test from phase 1 (5.112) is still open. Next: phase 3, Codex skin. State: docs/reviews/2026-12-addon-visual-progress.md.
+- Found by the layout preview (2026-12-04, list in the progress file): cut-off training lines on Home; two button labels too wide in Azeroth; the Copy dialog hint (1 each side, estimate); two Shaman reminder labels past the Tweaks scroll area.
 - Make the CI layout check blocking once phase 4 (Shell) is done.
 
 ## Visual identity — later
@@ -40,11 +39,6 @@ The one page to follow: [docs/launch-day.md](docs/launch-day.md).
 
 4. **Ground markers (`/wm`)**: confirmed working by the owner 2026-11-22 (`/wm 8` = skull; other numbers too). Left: add macros/coordinates for the Hunter trainer and the general goods vendor in the Skyborne starting zone.
 
-## 0b. Themes: follow-ups after the 0.76.0 test
-1. **Other tabs per theme** (Talents, Macros, Tweaks): they sit on each theme's page plate but are still the old layouts. Redesign each to match its theme's Home once the Home layouts are confirmed in game.
-2. **Frost & Void**: the ring only shows the last 30 days; the "Your journey" checklist and extra sidebar entries (Professions, Reminders, Settings) of the mockups are not built (no matching pages). Theme settings panel (effects level, text size, high contrast, profiles, day / night) of theme_picker.png is not built either.
-3. **Hover preview** in the gallery (the mockup previews on hover; ours previews on click with Keep / Revert).
-
 ## 1. Bugs
 1. **RankedBoost, level 30:** applied 2026-11-22 for Restoration Druid and Beast Mastery Hunter; the owner left Arcane Mage, Fire Mage and Assassination Rogue as they are (RankedBoost would swap Wand Specialization / Arcane Geometry, Burning Soul -> Accelerant, Venom -> Relentless Strikes). Level 60 is skipped by `builds_from_rankedboost.py` (Wowhead owns it). `--only "<title part>,..."` applies a subset.
 None else open (talent-tree drift fixed 2026-11-07; before each release run `python addon/tools/gen_talent_data.py --drift`).
@@ -77,7 +71,7 @@ None else open (talent-tree drift fixed 2026-11-07; before each release run `pyt
 
 ## 5b. Review findings still open (docs/reviews/2026-11, 2026-11-09)
 1. **Run the GitHub "Rehearsal" workflow once** (never run) and put a `--only pages,a11y` subset on a weekly schedule.
-2. **In-game tests**: close the open `addon/dev/TESTING.md` items (16 at the review); the themes were confirmed good by the owner on 2026-11-09.
+2. **In-game tests**: close the open `addon/dev/TESTING.md` items (16 at the review).
 3. **Macros marked "Test in beta"** (about 40): decide each in the live game; Paladin Blessing of Salvation / Light / Sanctuary are not in the current data and probably cannot work.
 4. **Professions enchant list**: still the ForeverChanges level 30 list. If ForeverChanges publishes level 60 BiS pages, re-scrape them (they render by script, a browser is needed).
 5. **Trainer list**: decide whether to include quest-given spells (Bear Form, Berserker Stance, Felhunter) as "quest" rows without a price.

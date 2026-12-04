@@ -13,7 +13,7 @@ Open it with `/r2f` (or the minimap button). It has these pages:
 
 - **Home**: a shortcut to the Macro Book, what to train next,
   a share card for your professions, and the quick settings (a few game options, the minimap
-  button). The **Theme** button opens the "Choose a look" gallery (see Looks below).
+  button). The **Classic** / **Azeroth** buttons change the look (see Looks below).
 - **Builds & talents**: a talent calculator for every class. Click freely without spending
   anything, pick any class by its icon (try your friend's Warrior while you play a Priest),
   save the build, share it with teammates who also have the addon, start from our
@@ -38,11 +38,8 @@ Open it with `/r2f` (or the minimap button). It has these pages:
 
 ### Looks
 
-Seven looks for the window: Classic (the original), Azeroth Reforged, Obsidian Night,
-Ember & Iron, Frost & Void, Scribe's Tome and Gnomish Workshop. The Theme button on Home opens
-a gallery: click a card to try that look on your window, then **Keep this look** or
-**Revert** (it also goes back by itself after eight seconds). "Surprise me" tries a random one.
-The size and opacity of the window are set at the top (or in the sidebar, in Ember & Iron).
+Two looks for the window: Classic (the original) and Azeroth Reforged, switched with the two buttons on Home. The size and
+opacity of the window are set at the top. The waypoint arrow has two looks too: Gilded and Flat (Tweaks > Waypoint arrow).
 
 It also keeps spell ranks right in the macros it makes: on WoW Forever a plain spell name can
 resolve to a rank you haven't learned, so the addon writes in the highest rank you know.
@@ -126,6 +123,5 @@ your report. `/r2f copychat` is handy for copying Lua errors out of chat.
 Many macros are community macros from [ForeverDB](https://foreverdb.net/),
 [60.tools](https://www.60.tools/) and [foreverwow](https://foreverwow.com/).
 
-The window looks use free fonts bundled with the addon (each with its licence file in
-`media/fonts`): Cinzel, Alegreya Sans, Barlow, Barlow Condensed, Chakra Petch, Space Grotesk,
-JetBrains Mono, Sora, Cormorant Garamond, Baloo 2 and Nunito.
+The Azeroth Reforged look uses two free fonts bundled with the addon (licence files in
+`media/fonts`): Cinzel and Alegreya Sans.

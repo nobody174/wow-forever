@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Two looks:** Classic and Azeroth Reforged, switched with two buttons on Home. Obsidian Night, Ember & Iron, Frost & Void, Scribe's Tome, Gnomish Workshop and the "Choose a look" gallery are gone; if you used one, you now get Azeroth Reforged.
+- **Waypoint arrow:** Gilded (default) and Flat. The other six looks are gone; a saved one becomes Gilded. Your arrow stays where you put it.
+- **Smaller download:** the addon went from about 39 MB to under 8 MB unpacked.
 - **Talents:** the page fits inside the window again (the bottom buttons no longer sit across the border). Right after login it says "Reading your talents..." and only turns red if the game still gives nothing after a few seconds.
 - **Priest talents:** the addon can read them again, so the preview and "Learn this build" work. A stray copy of one talent in the game's data made the whole tree unreadable.
 - **Tweaks:** the page and its scroll bar stay inside the window, the list is taller, and Alerts shows its text options beside the switches without scrolling.

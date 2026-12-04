@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (addon overhaul phase 2: theme and weight cut, unreleased)
+- Five looks, the gallery, ten fonts and six arrow sprite sheets moved to `archive/themes/` (git tag `archive/themes` is the last commit with all of them). Classic and Azeroth Reforged remain; Home has a two-button choice.
+- Saved data: a cut look loads as Azeroth Reforged, a cut arrow as Gilded, places and sizes untouched; test with a frozen old save.
+- Dead layout code removed (tile, tab, chain and contents navigation, per-look Home layouts and control placement). Addon folder 39 MB to about 7 MB. In-game tests 5.113 to 5.115.
+
 ## 2026-12-04 (addon: safer stray-talent filter, unreleased)
 - A node is now skipped only when it is past the median limit and also detached (over 1.5 times as far out as the farthest kept node), so a real bottom row cannot be dropped. Tests run it over all nine classes' trees (laid out from `TalentData.lua`) and over real position dumps of Hunter, Paladin, Priest and Shaman (`addon/tests/talent_positions.json`).
 

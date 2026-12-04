@@ -3,6 +3,12 @@
   "news": [
     {
       "date": "2026-12-04",
+      "title": "Talent art on the Builds page",
+      "text": "Every build now shows its talents on the same painted trees as the calculator: all three side by side on a computer, one at a time on a phone. Copy, save and open in the calculator work as before.",
+      "link": "builds.html"
+    },
+    {
+      "date": "2026-12-04",
       "title": "A new front page",
       "text": "The front page now follows our party on a four-stage journey, with your build and the addon one click away. Further down: the main tools, a row of class crests, the latest news and links to other sites.",
       "link": "index.html"
@@ -441,8 +447,8 @@
   ],
   "next": [
     {
-      "title": "Class art on the Builds page",
-      "text": "The talent tree artwork is coming to the Builds page too."
+      "title": "New menu and footer",
+      "text": "The next step of the redesign: the top menu, the footer and the empty pages get the new look."
     },
     {
       "title": "Launch-day refresh",

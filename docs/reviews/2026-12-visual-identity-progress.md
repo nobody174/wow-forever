@@ -1,5 +1,13 @@
 # Visual identity overhaul: progress
 
+## Builds page tree art (done 2026-12-04, between phases 3 and 4)
+- Compact calculators reuse the Phase 2 trees: painting, title, scrim, frames, dominant-spec lighting; three side by side, one with tabs at 700px and under. Tree width follows the card (46px slots between 701 and 979px).
+- Spec tabs restyled as bronze book-edge tabs (spec colour as a thin top line); the same component serves talents.html on phones.
+- Paintings load lazily (`tc-lit`): checked that only the first calculator's art is requested, one image on a phone.
+- Probed at both widths: "+5 points", removing a point, "Reset to build", "Open in Talent Calc" link, "Save build". Share links and storage keys unchanged. Rehearsal 288 checks, addon tests, link and top bar checks pass. Not tested on a real iPhone.
+- Deviations: no page glow on builds (many calculators on one page); the build bar stays above the trees.
+- Also: new `og.jpg`; old hero images and the alternate forest source removed.
+
 ## Phase 3: Homepage (done 2026-12-04)
 
 ### What changed

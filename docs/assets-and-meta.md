@@ -4,8 +4,7 @@ Images, link previews, installable-app meta. Moved out of CLAUDE.md 2026-10-16.
 
 - `assets/hero/<name>-{2560,1280,640}.webp` — landing page paintings, exported from `assets/hero-src/` (Gemini, 1376x768,
   see its README; 1 and 2 have 3% cropped from each edge; 2560 is upscaled). `index.html` rotates them every 2 days
-  (UTC day / 2); `?bg=1..4` previews one. The older `assets/hero-1..4.webp` are unused by the page;
-  `assets/og.jpg` was built from the old `hero-1`.
+  (UTC day / 2); `?bg=1..4` previews one.
 - `assets/sleepingbag.webp` — small icon (256×256) for the Cozy Sleeping Bag overlay
   plaque on `index.html`. Generated via local ComfyUI (SDXL base txt2img), finalized
   with Pillow (resize, exported as WebP).
@@ -15,8 +14,8 @@ Images, link previews, installable-app meta. Moved out of CLAUDE.md 2026-10-16.
   NOT local assets — they're hotlinked from Wowhead's icon CDN (`wow.zamimg.com`)
   directly in `template.html`'s `CLASS_ICONS` map.
 
-- `assets/og.jpg` (1200×630 link-preview image, hero crop + "Road to Forever" in
-  Marcellus), `assets/favicon.png` + `assets/icon-180.png` (gold "R" tab icon). Every
+- `assets/og.jpg` (1200×630 link-preview image: `hero-src/4-arrival.jpg` with "Road to Forever" in Cinzel Decorative on the dark
+  right side, rendered with headless Chrome), `assets/favicon.png` + `assets/icon-180.png` (gold "R" tab icon). Every
   page's `<head>` has description, `og:*`/`twitter:card` tags and the icons — new pages
   need the same block (macros.html gets it from template.html).
 - `manifest.webmanifest` + the `manifest` / `apple-mobile-web-app-*` tags in every page's `<head>` (2026-10-12): makes the site an installable

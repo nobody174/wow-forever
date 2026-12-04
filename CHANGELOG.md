@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (site: talent art on the Builds page)
+- builds.html build calculators now use the full tree component: spec painting, title, scrim and frame, three trees side by side (one with spec tabs on phones), the build's main spec lit. Paintings load only for calculators near the screen. Spec tabs are bronze book-edge tabs with a thin spec-colour line (talents.html phone view too).
+- New link preview image (`assets/og.jpg`, from the arrival painting). Removed the unused `assets/hero-1..4.webp` and the alternate forest source.
+
 ## 2026-12-04 (site: visual identity, phase 3 "Homepage")
 - New homepage: four journey paintings (`assets/hero/`, from `assets/hero-src/`, three sizes with srcset) in the same 2-day rotation, title, status plaque and "Begin your build" / "Install the addon" in the right half (above the art on phones). Below: portals, tool shelf, nine class crests, latest news from `news.json`, external links with our own line icons (no Google favicons), Cozy Sleeping Bag note. The floating side panels are gone. Unmute and pink square unchanged.
 - `tools/rehearse.js` home checks rewritten for the new layout.

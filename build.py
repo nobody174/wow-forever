@@ -212,6 +212,34 @@ payload = {
     "patterns": [{"name": name, "code": code} for name, code in INTRO_RULES],
 }
 
+
+
+def spell_icons(payload):
+    """{macro code: icon name} for the site's spell chips: the first known spell the macro mentions."""
+    import re
+    with open("class-guides.js", encoding="utf-8") as f:
+        line = next(l for l in f if l.startswith("window.CLASS_SPELLS = "))
+    spells = {name: v[0] for name, v in json.loads(line.split("=", 1)[1].strip().rstrip(";")).items()}
+    with open("shaman.js", encoding="utf-8") as f:
+        spells.update(re.findall(r'^    "([^"]+)": \["([a-z0-9_]+)",', f.read(), re.M))
+    out = {}
+    codes = [p["code"] for p in payload["patterns"]]
+    for c in [payload["universal"], *payload["classes"]]:
+        codes += [m["code"] for s in c["sections"] for g in s["groups"] for m in g["macros"] if m.get("code")]
+    for code in codes:
+        hits = []
+        for name, icon in spells.items():
+            m = re.search(r"(?<![A-Za-z])" + re.escape(name) + r"(?![A-Za-z])", code)
+            if m:
+                hits.append((m.start(), -len(name), icon))
+        if hits:
+            out[code] = min(hits)[2]
+    print("spell icons: %d of %d macros" % (len(out), len(codes)))
+    return out
+
+
+payload["icons"] = spell_icons(payload)
+
 with open("template.html", encoding="utf-8") as f:
     template = f.read()
 

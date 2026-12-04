@@ -253,6 +253,19 @@ pre{margin:8px 0 0;padding:8px 10px;background:var(--stone-900);border-radius:va
   .xbtn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- the codex look: scroll inscriptions, wax-seal copy buttons, spell chips ---- */
+.spell-ic{flex:none;width:24px;height:24px;margin-right:8px;border:1px solid var(--bronze-500);border-radius:var(--radius);vertical-align:middle}
+.picker .pill button{display:inline-flex;align-items:center;min-height:38px}
+body .picker .pill button .spell-ic{margin-left:-8px}
+.export-on .picker .pill button .spell-ic{margin-left:0}
+.macro .nm{gap:0}
+body pre{margin-top:10px;padding:14px 16px;color:var(--ice);text-shadow:0 0 8px rgba(127,178,255,.35);
+  background:linear-gradient(180deg,#141A22,#0C1016);border:1px solid #3A4A5E;outline:1px dashed rgba(127,178,255,.28);outline-offset:-5px;box-shadow:inset 0 2px 12px rgba(0,0,0,.75)}
+body .copy{flex:none;width:52px;height:52px;padding:0;font:700 12px/1 var(--serif);letter-spacing:.02em;color:#FFE9D6;border-radius:50%;
+  border:2px solid #7C1F18;background:radial-gradient(circle at 36% 30%,#B5473A,#8A241C 55%,#571009);
+  box-shadow:inset 0 0 0 3px rgba(255,200,170,.18),inset 0 -3px 6px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.55)}
+body .copy:hover{border-color:var(--gold-300)}
+body .copy.done{color:var(--gold-300);background:radial-gradient(circle at 36% 30%,#6B4E2A,#3E2C17);border-color:var(--gold-300);font-size:11px}
 </style>
 <link rel="stylesheet" href="theme.css?v=2">
 </head>
@@ -339,10 +352,12 @@ function cbHTML(ids, label){
 }
 const idsOf = ms => ms.filter(m=>m.code && m.id).map(m=>m.id);
 
+const spellIcon = code => D.icons[code] ? `<img class="spell-ic" src="https://wow.zamimg.com/images/wow/icons/medium/${D.icons[code]}.jpg" alt="" width="24" height="24" loading="lazy">` : "";
+
 function macroHTML(m){
   if(!m.code) return `<div class="macro"><div class="note">${esc(m.note)}</div></div>`;
   const box = m.id ? cbHTML([m.id], "Select "+m.name) : "";
-  return `<div class="macro"${m.id?` data-id="${esc(m.id)}"`:""}><div class="top"><div class="nm">${box}<div><div class="name">${esc(m.name)}</div>${m.note?`<div class="note">${esc(m.note)}</div>`:""}</div></div>
+  return `<div class="macro"${m.id?` data-id="${esc(m.id)}"`:""}><div class="top"><div class="nm">${box}${spellIcon(m.code)}<div><div class="name">${esc(m.name)}</div>${m.note?`<div class="note">${esc(m.note)}</div>`:""}</div></div>
   <button class="copy" data-code="${esc(m.code)}">Copy</button></div><pre>${esc(m.code)}</pre></div>`;
 }
 
@@ -362,7 +377,7 @@ function tabGroupHTML(g, gi){
   // The checkbox is a sibling of the pill <button>, not a child: interactive
   // content inside a <button> is invalid HTML and breaks keyboard/AT access.
   // CSS positions it over the pill's left edge so it still reads as one pill.
-  const pills = named.map((m,i)=>`<span class="pill"${m.id?` data-id="${esc(m.id)}"`:""}>${m.id?cbHTML([m.id],"Select "+m.name):""}<button aria-pressed="${i===active}" data-gi="${gi}" data-mi="${i}">${esc(m.name)}</button></span>`).join("");
+  const pills = named.map((m,i)=>`<span class="pill"${m.id?` data-id="${esc(m.id)}"`:""}>${m.id?cbHTML([m.id],"Select "+m.name):""}<button aria-pressed="${i===active}" data-gi="${gi}" data-mi="${i}">${spellIcon(m.code)}${esc(m.name)}</button></span>`).join("");
   return `<div class="tabgroup" data-gi="${gi}">
     <div class="tabgroup-head">${cbHTML(idsOf(named),"Select all: "+g.type)}${esc(g.type)}</div>
     <div class="picker">${pills}</div>

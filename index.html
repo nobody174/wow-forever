@@ -204,6 +204,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="pages.css?v=3">
 </head>
 <body class="home">
 <div class="topbar">
@@ -469,5 +470,35 @@ ytScript.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(ytScript);
 </script>
 <script src="footer.js" defer></script>
+<script>
+// Slow dust over the painting: stops when the tab is hidden or the painting is off screen, never runs with reduced motion.
+(function () {
+  var hero = document.querySelector(".hero-art"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!hero || calm.matches) return;
+  var c = document.createElement("canvas"); c.className = "dust"; c.setAttribute("aria-hidden", "true"); hero.appendChild(c);
+  var g = c.getContext("2d"), w = 0, h = 0, raf = 0, seen = true, dots = [];
+  for (var i = 0; i < 28; i++) dots.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.6, v: .00008 + Math.random() * .0002, p: Math.random() * 6.28 });
+  function size() { w = c.width = hero.clientWidth; h = c.height = hero.clientHeight; }
+  function draw(t) {
+    g.clearRect(0, 0, w, h);
+    dots.forEach(function (d) {
+      d.y -= d.v; if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); }
+      g.globalAlpha = .18 + .3 * (1 + Math.sin(t / 900 + d.p)) / 2;
+      g.beginPath(); g.arc(d.x * w + Math.sin(t / 2600 + d.p) * 10, d.y * h, d.r, 0, 6.29); g.fill();
+    });
+    raf = requestAnimationFrame(draw);
+  }
+  function run() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (seen && !document.hidden && !calm.matches) raf = requestAnimationFrame(draw); else g.clearRect(0, 0, w, h);
+  }
+  size(); g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--gold-300").trim() || "gold";
+  window.addEventListener("resize", function () { size(); g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--gold-300").trim() || "gold"; });
+  document.addEventListener("visibilitychange", run);
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }).observe(hero);
+  if (calm.addEventListener) calm.addEventListener("change", run);
+  run();
+})();
+</script>
 </body>
 </html>

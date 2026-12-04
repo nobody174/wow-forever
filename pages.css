@@ -130,3 +130,31 @@ body.pg-hunter .hub > .card:nth-child(n+4){grid-column:span 3}
   body.pg-hunter .hub{grid-template-columns:minmax(0,1fr)}
   body.pg-hunter .hub > .card,body.pg-hunter .hub > .card:nth-child(n+4){grid-column:auto}
 }
+
+/* ---- 8. Bible leftovers ------------------------------------------------------------------------- */
+/* body text at 16px; fine print (credits, tags, table meta) stays small */
+body :is(.sg-why,.sg-note,.sg-steps,.sg p.sg-warn){font-size:16px}
+body.pg-professions :is(.intro,.note,.nothing){font-size:16px}
+body.pg-macros :is(.note,.tabgroup .panel .note,.xhow ol li){font-size:16px}
+body.pg-addons :is(.card .note,.dl-card .note,.card .note li,.section-note){font-size:16px}
+body.pg-library :is(.turnin,.where,.travel,.reward span){font-size:16px}
+body.pg-hunter .card p{font-size:16px}
+body.pg-news .wrap :is(p,li p){font-size:16px}
+body.home :is(.portal .say,.news p,.news-list p,main li > p){font-size:16px}
+/* guide intros open with a drop cap */
+body:is(.pg-builds,.pg-professions,.pg-macros,.pg-library,.pg-addons) :is(.wrap > .lede,.wrap > header > h1 + .lede){text-align:left}
+body:is(.pg-builds,.pg-professions,.pg-macros,.pg-library,.pg-addons) :is(.wrap > .lede,.wrap > header > h1 + .lede)::first-letter{float:left;font:700 3.5em/.82 var(--display);color:var(--gold-quest);margin:.06em .12em 0 0;text-shadow:0 2px 0 #000,0 0 18px rgba(255,180,0,.35)}
+/* the page rises into place, one block after another */
+@media (prefers-reduced-motion:no-preference){
+  body:not(.pg-talents) :is(.wrap,main.wrap) > *:not(.search-bar,.controls,.list-fab,.list-drawer,.list-overlay){animation:rise .36s cubic-bezier(.2,.7,.2,1) backwards}
+  .wrap > :nth-child(2){animation-delay:40ms!important}.wrap > :nth-child(3){animation-delay:80ms!important}.wrap > :nth-child(4){animation-delay:120ms!important}
+  .wrap > :nth-child(5){animation-delay:160ms!important}.wrap > :nth-child(n+6){animation-delay:200ms!important}
+  body.pg-talents main > *:not(.mode-row){animation:fade .4s ease backwards}
+}
+@keyframes rise{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* chosen class: a frame and a glow, not a slab of class colour */
+body.pg-professions .chip[aria-pressed="true"]{color:color-mix(in srgb,var(--c,var(--gold-300)) 75%,var(--vellum));background:var(--btn-primary);border-color:var(--c,var(--gold-400));
+  box-shadow:inset 0 0 0 1px var(--c,var(--gold-400)),0 0 14px color-mix(in srgb,var(--c,var(--gold-400)) 55%,transparent)}
+/* dust in the light over the front page painting */
+.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

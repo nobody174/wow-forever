@@ -74,9 +74,6 @@ UI\Home.lua
 UI\TalentPanel.lua
 Images.lua
 UI\Deco.lua
-UI\DecoBook.lua
-UI\DecoToy.lua
-UI\ThemePicker.lua
 UI\MainWindow.lua
 Minimap.lua
 Core.lua

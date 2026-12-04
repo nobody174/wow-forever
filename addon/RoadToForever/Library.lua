@@ -130,10 +130,9 @@ function Library.Init()
   if type(db.nav.x) ~= "number" then db.nav.x = -6 end
   if type(db.nav.y) ~= "number" then db.nav.y = 369 end
   if db.nav.size ~= "small" and db.nav.size ~= "medium" and db.nav.size ~= "large" then db.nav.size = "small" end
-  -- Which look the arrow has besides the flat dart (Nav.STYLES keys: dart, arrow, block, needle, gilded, plate, slab);
-  -- the flat dart is the arrow3d switch off.
-  local looks = { dart = true, arrow = true, block = true, needle = true, gilded = true, plate = true, slab = true }
-  if not looks[db.nav.style] then db.nav.style = "gilded" end
+  -- The arrow's 3D look. Only "gilded" is left (the flat dart is the arrow3d switch off): the cut ones
+  -- (dart, arrow, block, needle, plate, slab) and anything unknown become it.
+  if db.nav.style ~= "gilded" then db.nav.style = "gilded" end
   if type(db.fct) ~= "table" then db.fct = {} end
   local fc = db.fct
   if type(fc.x) ~= "number" then fc.x = -3 end
@@ -259,8 +258,8 @@ function Library.Init()
   -- Main window size and opacity (top bar sliders).
   if type(s.menuScale) ~= "number" or s.menuScale < 0.5 or s.menuScale > 1.5 then s.menuScale = 1 end
   if type(s.menuAlpha) ~= "number" or s.menuAlpha < 0.3 or s.menuAlpha > 1 then s.menuAlpha = 1 end
-  -- UI theme (Theme.lua); unknown values fall back to the default look.
-  if not (R2F.Theme and R2F.Theme.IsValid(s.theme)) then s.theme = "classic" end
+  -- UI theme (Theme.lua): a cut look becomes Azeroth, any other unknown value the default look.
+  s.theme = R2F.Theme and R2F.Theme.SavedKey(s.theme) or "classic"
   if s.slotsFirst ~= "character" and s.slotsFirst ~= "account" then s.slotsFirst = "character" end
   -- Talents tab: show build levels as if the Talented legacy perk (+5 points) is on. Display only.
   if type(s.talented) ~= "boolean" then s.talented = true end

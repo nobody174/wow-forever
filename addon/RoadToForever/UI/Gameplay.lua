@@ -208,7 +208,7 @@ function Tab.ResetPage()
         Gameplay.ApplyAlertStyle()
       elseif key == "arrow" then
         R2F.Nav.SetSize("medium")
-        R2F.Nav.SetStyle("arrow")
+        R2F.Nav.SetStyle("gilded")
       end
     end
   end
@@ -371,19 +371,17 @@ function Tab.Build(f)
         arrowButtons[k] = ab
         bx = bx + 68
       end
-      -- Arrow look: flat dart, gold 3D dart, stone 3D arrow.
+      -- Arrow look: Gilded (3D) or Flat.
       local sl = c:CreateFontString(nil, "ARTWORK", "R2FBody")
       sl:SetPoint("TOPLEFT", LEFT + 4, y - 58)
       sl:SetText(L.NAV_STYLE)
       bx = LEFT + 4
-      local widths = { flat = 54, dart = 80, arrow = 94, block = 64, needle = 70, gilded = 66, plate = 60, slab = 84 }
-      local by = y - 76
+      local widths = { gilded = 66, flat = 54 }
       for _, k in ipairs(R2F.Nav.STYLE_ORDER) do
-        if k == "block" or k == "gilded" then bx, by = LEFT + 4, by - 26 end   -- more rows
         local sb = CreateFrame("Button", nil, c, "UIPanelButtonTemplate")
         R2F.UI.ThemeButton(sb)
         sb:SetSize(widths[k], 22)
-        sb:SetPoint("TOPLEFT", bx, by)
+        sb:SetPoint("TOPLEFT", bx, y - 76)
         sb:SetText(L["NAV_STYLE_" .. k:upper()])
         sb:SetScript("OnClick", function()
           R2F.Nav.SetStyle(k)
@@ -392,7 +390,7 @@ function Tab.Build(f)
         styleButtons[k] = sb
         bx = bx + widths[k] + 4
       end
-      bottom = y - 190
+      bottom = y - 110
     elseif pg.key == "icons" then
       local head = c:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
       head:SetPoint("TOPLEFT", LEFT, -10)

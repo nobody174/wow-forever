@@ -1,13 +1,13 @@
-"""Build the 3D BiZNav arrows: addon/RoadToForever/media/arrow3d.tga (the stone arrow) and arrow3d_dart.tga (the gold dart), each a sprite
-sheet of 100 frames of the arrow seen in perspective.
+"""Build the 3D waypoint arrow: addon/RoadToForever/media/arrow3d_gilded.tga, a sprite sheet of 100 frames of the arrow seen in
+perspective. (The arrow looks that were cut live in archive/themes/.)
 
-Blender (headless) renders the arrow model from 100 turn angles (blender_arrow3d.py, same gold as the flat arrow), then this script
-downsamples each frame to 102 px and packs them 10 x 10 into one 1024 x 1024 uncompressed 32-bit TGA with alpha (a power of two, which the game
-needs). Frame k = the arrow turned counter-clockwise by k * 3.6 degrees; the addon (Nav.lua) picks the frame from the turn angle:
-column = k % 10, row = k // 10, texture coordinates (col * 102 / 1024, (col + 1) * 102 / 1024, row * 102 / 1024, (row + 1) * 102 / 1024).
+Blender (headless) renders the picture from 100 turn angles (blender_arrow3d_picture.py), then this script downsamples each frame to 102 px
+and packs them 10 x 10 into one 1024 x 1024 uncompressed 32-bit TGA with alpha (a power of two, which the game needs). Frame k = the arrow
+turned counter-clockwise by k * 3.6 degrees; the addon (Nav.lua) picks the frame from the turn angle: column = k % 10, row = k // 10,
+texture coordinates (col * 102 / 1024, (col + 1) * 102 / 1024, row * 102 / 1024, (row + 1) * 102 / 1024).
 
-Usage (repo root):  python addon/art/export_arrow3d.py [--style arrow|dart|block|needle|gilded|plate|slab|all] [--preview <dir>]   (default: all)
-A new look = a new blender_arrow3d_<name>.py plus a line in STYLES (and in Nav.lua's Nav.STYLES).
+Usage (repo root):  python addon/art/export_arrow3d.py [--style gilded|all] [--preview <dir>]   (default: all)
+A new look = a source picture (or a model script) plus a line in STYLES (and in Nav.lua's Nav.STYLES).
 Blender: set BLENDER to its blender.exe, or install it in the default place (C:/Program Files/Blender Foundation/Blender */) or on the PATH.
 """
 import glob
@@ -26,14 +26,8 @@ FRAMES, COLS, CELL, SHEET = 100, 10, 102, 1024
 RENDER = CELL * 2          # rendered at 2x and scaled down: smooth edges
 # style -> (Blender script, output file)
 STYLES = {
-    "arrow": ("blender_arrow3d.py", "arrow3d.tga"),
-    "dart": ("blender_arrow3d_dart.py", "arrow3d_dart.tga"),
-    "block": ("blender_arrow3d_block.py", "arrow3d_block.tga"),
-    "needle": ("blender_arrow3d_needle.py", "arrow3d_needle.tga"),
-    # painted pictures laid on the ground (addon/art/make_image_looks.py writes the cut-outs)
+    # a painted picture laid on the ground (addon/art/make_image_looks.py writes the cut-out)
     "gilded": ("blender_arrow3d_picture.py", "arrow3d_gilded.tga", "gilded_cut.png"),
-    "plate": ("blender_arrow3d_picture.py", "arrow3d_plate.tga", "plate_cut.png"),
-    "slab": ("blender_arrow3d_picture.py", "arrow3d_slab.tga", "slab_cut.png"),
 }
 
 

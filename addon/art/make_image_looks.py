@@ -22,8 +22,6 @@ SIZE = 128            # preview size only
 # key -> source file
 LOOKS = {
     "gilded": "gilded.jpg",
-    "plate": "plate.jpg",
-    "slab": "slab.jpg",
 }
 
 

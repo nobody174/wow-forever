@@ -40,7 +40,7 @@ local LABELS = { home = "TAB_HOME", macros = "TAB_MACROS", talents = "TAB_TALENT
 local LOGO = "Interface\\AddOns\\RoadToForever\\media\\logo128"
 
 local frame
-local navY, navHeads, pageCustom = {}, {}, {}      -- the list layout of the sidebar, to come back to from the tile grid
+local navHeads, pageCustom = {}, {}      -- sidebar group headings; pages with a size of their own
 local pages, tabButtons = {}, {}   -- tabButtons: key -> sidebar button
 local current            -- key of the page showing (kept while the window is closed)
 
@@ -80,7 +80,6 @@ local TOP_H, SIDE_W = 50, 150
 local PAGE_W, PAGE_H = 540, 500
 local PAGE_X = SIDE_W + math.floor((WIN_W - SIDE_W - PAGE_W) / 2)
 local PAGE_Y = -(TOP_H - 44)
-local curSideW = SIDE_W    -- the sidebar's width now (Theme token sideW)
 local curW = WIN_W          -- the window's width now: a theme can ask for a wider one (Theme token win.w)
 
 -- Sidebar order: a group heading (or none) and the tabs under it.
@@ -130,9 +129,8 @@ local function showSelected(key)
   end
 end
 
--- Our own close button for the themes that ask for one (Theme token `close`: "square" or "round"): the same job as the game's red
--- X (hide the window), drawn from colour textures in the theme's colours. Classic keeps the game's button.
-local DOT = "Interface\\AddOns\\RoadToForever\\media\\dot"
+-- Our own close button for the looks that ask for one (Theme token `close`): the same job as the game's red X (hide the
+-- window), drawn from the look's picture, or from colour textures when there is none. Classic keeps the game's button.
 local function buildOwnClose(f)
   local b = CreateFrame("Button", nil, f)
   b:SetSize(32, 32)
@@ -153,103 +151,69 @@ local function buildOwnClose(f)
 end
 
 local function paintOwnClose(b, th)
-  local round = th.close == "round"
   local hot = b.r2fHover
-  local barText = th.barText or th.text
-  -- The theme's own close picture (Frost & Void): the art carries the round plate, we only draw the X.
+  -- The look's own close picture: the art carries the plate, we only draw the X.
   local art = R2F.Deco and R2F.Deco.CloseArt and R2F.Deco.CloseArt(hot)
   if art then
     b.r2fRing:SetTexture(art)
     b.r2fRing:SetVertexColor(1, 1, 1, 1)
     b.r2fFill:SetTexture(nil)
-    local xc = hot and th.accent or barText
-    b.r2fX:SetTextColor(xc[1], xc[2], xc[3])
-    return
-  end
-  local rim, ac, sd = th.rim, th.accent, th.side
-  if round then
-    b.r2fRing:SetTexture(DOT)
-    b.r2fFill:SetTexture(DOT)
   else
-    b.r2fRing:SetTexture(nil)
-    b.r2fFill:SetTexture(nil)
-  end
-  local rc = hot and ac or rim
-  if round then
-    b.r2fRing:SetVertexColor(rc[1], rc[2], rc[3], 1)
-    b.r2fFill:SetVertexColor(sd[1] * 0.6, sd[2] * 0.6, sd[3] * 0.6, 1)
-  else
+    local rc, sd = hot and th.accent or th.rim, th.side
     b.r2fRing:SetColorTexture(rc[1], rc[2], rc[3], 1)
     b.r2fFill:SetColorTexture(sd[1] * 0.6, sd[2] * 0.6, sd[3] * 0.6, 1)
   end
-  local xc = hot and ac or barText
+  local xc = hot and th.accent or th.text
   b.r2fX:SetTextColor(xc[1], xc[2], xc[3])
 end
 
--- Where Size, Opacity and Reload UI sit (Theme token `controls`): "top" (the original place, with tick marks), "pill" (the same
--- row without tick marks, in a rounded group) or "side" (stacked under the tab tiles in the sidebar).
+-- Where Size, Opacity and Reload UI sit: in the top bar, left of the close button.
 local function placeControls(th)
   local f = frame
   local own = th.close ~= nil
-  local mode = th.controls or "top"
+  local rightPad = own and 44 or 36
   local reload = f.r2fReload
-  local compact = th.compact == true
-  local px, py = (th.barPad and th.barPad[1]) or 0, (th.barPad and th.barPad[2]) or 0
-  -- th.ctl (Frost & Void): an even smaller group, further in from the frame.
-  local ctl = th.ctl
-  if ctl then px, py = ctl.px, ctl.py end
-  local cs = ctl and ctl.close or 26
-  local rightPad = own and (compact and (12 + px + cs + 6) or (44 + px)) or 36
-  local rw = ctl and ctl.rw or (compact and 70 or 84)
-  local sw = ctl and ctl.sw or (compact and 70 or 84)
-  reload:SetSize(rw, ctl and 18 or (compact and 20 or 22))
+  reload:SetSize(84, 22)
   reload:ClearAllPoints()
-  reload:SetPoint("TOPRIGHT", f, "TOPRIGHT", -rightPad, own and (ctl and -(py + 10) or -(compact and 13 + py or 14 + py)) or -11)
-  local size, opa = f.r2fSizeSlider, f.r2fOpacitySlider
-  size.r2fWidth(mode == "side" and 200 or sw)
-  opa.r2fWidth(mode == "side" and 200 or sw)
-  if mode == "side" then
-    -- Inside the gauge panel of the sidebar (Deco draws it at y 332 under the top of the window).
-    size.r2fPlace(34, -(TOP_H + 12 + 144 + 14 + 100 + 12 + 40))
-    opa.r2fPlace(34, -(TOP_H + 12 + 144 + 14 + 100 + 12 + 40 + 48))
-  else
-    local base = rightPad + rw + 8
-    local step = sw + 8
-    local ly = ctl and -(py - 1) or -(compact and 6 + py or 5)
-    size.r2fPlace(curW - base - 2 * step, ly)
-    opa.r2fPlace(curW - base - step, ly)
-  end
-  for _, sl in ipairs({ size, opa }) do
-    for _, t in ipairs(sl.r2fTicks or {}) do t:SetShown(mode == "top") end
-    -- Light themes put the labels on a dark (leather) or coloured bar: their own text colour.
-    if th.barText and sl.r2fLabel then sl.r2fLabel:SetTextColor(th.barText[1], th.barText[2], th.barText[3]) end
+  reload:SetPoint("TOPRIGHT", f, "TOPRIGHT", -rightPad, own and -14 or -11)
+  local base, step = rightPad + 84 + 8, 84 + 8
+  f.r2fSizeSlider.r2fPlace(curW - base - 2 * step, -5)
+  f.r2fOpacitySlider.r2fPlace(curW - base - step, -5)
+end
+
+-- Pages sit in the content area right of the sidebar; in a wider window each stays centred there.
+local function placePages()
+  local wide = curW ~= WIN_W
+  local content = curW - SIDE_W
+  for key, p in pairs(pages) do
+    local custom = pageCustom[key]
+    p:ClearAllPoints()
+    if custom then
+      p:SetPoint("TOPLEFT", frame, "TOPLEFT", SIDE_W + (wide and math.floor((content - custom.w) / 2) or 12), -(TOP_H + 4))
+    else
+      p:SetPoint("TOPLEFT", frame, "TOPLEFT", wide and (SIDE_W + math.floor((content - PAGE_W) / 2)) or PAGE_X,
+        PAGE_Y - ((R2F.Theme.Get().pageDy) or 0))
+    end
   end
 end
 
--- The window's width, close button and control placement for theme th.
+-- A page whose size changes with the look (Home): resize it and re-centre it.
+function MainWindow.SetPageSize(key, w, h)
+  local p = pages[key]
+  if not p then return end
+  pageCustom[key] = { w = w, h = h }
+  p:SetSize(w, h)
+  placePages()
+end
+
+-- The window's size, close button and control placement for look th.
 local function applyShell(th)
   curW = (th.win and th.win.w) or WIN_W
-  curSideW = th.sideW or SIDE_W
-  if frame.r2fSide then frame.r2fSide:SetWidth(curSideW - 4) end
-  if R2F.Deco and R2F.Deco.SetSideWidth then R2F.Deco.SetSideWidth(curSideW) end
-  local h = frame:GetHeight()
-  frame:SetSize(curW, (h and h > 0) and h or WIN_H)
+  frame:SetSize(curW, WIN_H + ((th.win and th.win.extraH) or 0))
+  placePages()
   local own = th.close ~= nil
   if frame.CloseButton then frame.CloseButton:SetShown(not own) end
-  local px, py = (th.barPad and th.barPad[1]) or 0, (th.barPad and th.barPad[2]) or 0
-  if frame.r2fLogo then
-    local ls = th.compact and 26 or 30
-    frame.r2fLogo:SetSize(ls, ls)
-    frame.r2fLogo:ClearAllPoints()
-    frame.r2fLogo:SetPoint("TOPLEFT", frame, "TOPLEFT", 12 + px, -(7 + py))
-  end
   if frame.r2fClose then
-    local cs = (th.ctl and th.ctl.close) or (th.compact and 26 or 32)
-    local cx, cy = px, py
-    if th.ctl then cx, cy = th.ctl.px, th.ctl.py - 3 end
-    frame.r2fClose:SetSize(cs, cs)
-    frame.r2fClose:ClearAllPoints()
-    frame.r2fClose:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -(12 + cx), -(11 + cy))
     frame.r2fClose:SetShown(own)
     if own then paintOwnClose(frame.r2fClose, th) end
     frame.r2fClose.r2fPaint = function() paintOwnClose(frame.r2fClose, R2F.Theme.Get()) end
@@ -279,7 +243,7 @@ function MainWindow.ApplyLook()
     line:SetShown(not classic)
   end
   if frame.r2fTitle then
-    local tc = th.titleColor or th.accent
+    local tc = th.accent
     frame.r2fTitle:SetTextColor(tc[1], tc[2], tc[3])
   end
   if selectedKey then showSelected(selectedKey) end
@@ -289,125 +253,7 @@ function MainWindow.ApplyLook()
   if frame.r2fClose and frame.r2fClose.r2fPaint then frame.r2fClose.r2fPaint() end
 end
 
--- The sidebar as a list of wide buttons (the usual look), as a 2 x 3 grid of 64 px tiles (Ember & Iron, "grid") or as a row
--- of tabs under the top bar (Obsidian Night, "top"): the same buttons, moved. In the tab layout the window is 44 px taller
--- and the pages move up and sideways into the space the sidebar left.
-local GRID_ORDER = { "home", "talents", "training", "setup", "macros", "gameplay" }
-local TOP_W = { home = 84, talents = 96, training = 88, setup = 70, macros = 92,
-                 gameplay = 92 }
-local TOP_SEPARATORS_AFTER = { home = true, setup = true }
-local navSeps = {}
-local tocY = {}
-local STRIP = 44
-
-local function placePages(top)
-  -- A wider window keeps every page centred in the content area.
-  local wide = curW ~= WIN_W or curSideW ~= SIDE_W
-  local content = curW - curSideW
-  for key, p in pairs(pages) do
-    local custom = pageCustom[key]
-    p:ClearAllPoints()
-    if top then
-      local w = custom and custom.w or PAGE_W
-      p:SetPoint("TOPLEFT", frame, "TOPLEFT", math.floor((curW - w) / 2), -(TOP_H + 4 + STRIP + 8))
-    elseif custom then
-      p:SetPoint("TOPLEFT", frame, "TOPLEFT", curSideW + (wide and math.floor((content - custom.w) / 2) or 12), -(TOP_H + 4))
-    else
-      p:SetPoint("TOPLEFT", frame, "TOPLEFT", wide and (curSideW + math.floor((content - PAGE_W) / 2)) or PAGE_X,
-        PAGE_Y - ((R2F.Theme.Get().pageDy) or 0))
-    end
-  end
-end
-
-function MainWindow.NavSeparators() return navSeps end
-
--- A page whose size changes with the theme's layout (Home in Frost & Void): resize it and re-centre it.
-local topLayout = false
-function MainWindow.SetPageSize(key, w, h)
-  local p = pages[key]
-  if not p then return end
-  pageCustom[key] = { w = w, h = h }
-  p:SetSize(w, h)
-  placePages(topLayout)
-end
-
-function MainWindow.SetNavLayout(layout)
-  if not frame then return end
-  if layout == true then layout = "grid" end
-  navSeps = {}
-  local x = 14
-  for idx, key in ipairs(GRID_ORDER) do
-    local b = tabButtons[key]
-    if b then
-      b:ClearAllPoints()
-      if layout == "grid" then
-        local cols = R2F.Theme.Get().gridCols or 2
-        local step = cols > 2 and 72 or 70
-        b:SetSize(64, 64)
-        b:SetPoint("TOPLEFT", frame, "TOPLEFT", (cols > 2 and 12 or 8) + ((idx - 1) % cols) * step,
-          -(TOP_H + 12) - math.floor((idx - 1) / cols) * step)
-      elseif layout == "toc" then
-        -- A table of contents: wide lines with a group heading over each group (Scribe's Tome).
-        b:SetSize(curSideW - 70, 34)
-        b:SetPoint("TOPLEFT", frame, "TOPLEFT", 44, tocY[key] or -(TOP_H + 12))
-      elseif layout == "chain" then
-        b:SetSize(SIDE_W - 16, 32)
-        b:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, -(TOP_H + 16) - (idx - 1) * 38)
-      elseif layout == "top" then
-        b:SetSize(TOP_W[key], 32)
-        b:SetPoint("TOPLEFT", frame, "TOPLEFT", x, -(TOP_H + 6))
-        x = x + TOP_W[key] + 4
-        if TOP_SEPARATORS_AFTER[key] then
-          navSeps[#navSeps + 1] = x - 2
-          x = x + 12
-        end
-      else
-        b:SetSize(SIDE_W - 16, 26)
-        b:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, navY[key] or -(TOP_H + 12))
-      end
-    end
-  end
-  for _, h in ipairs(navHeads) do
-    h:SetShown(layout == nil or layout == "toc")
-    -- The contents look moves the headings; the list look puts them back where the sidebar built them.
-    if layout ~= "toc" and h.r2fY then
-      h:ClearAllPoints()
-      h:SetPoint("TOPLEFT", frame, "TOPLEFT", 16, h.r2fY)
-    end
-  end
-  if layout == "toc" then
-    local y = -(TOP_H + 96)
-    local hi = 0
-    for _, group in ipairs(MainWindow.NAV) do
-      if group.heading then
-        hi = hi + 1
-        local h = navHeads[hi]
-        if h then
-          h:ClearAllPoints()
-          h:SetPoint("TOPLEFT", frame, "TOPLEFT", 44, y - 6)
-        end
-        y = y - 28
-      end
-      for _, key in ipairs(group.tabs) do
-        tocY[key] = y
-        local b = tabButtons[key]
-        if b then
-          b:ClearAllPoints()
-          b:SetPoint("TOPLEFT", frame, "TOPLEFT", 44, y)
-        end
-        y = y - 38
-      end
-      y = y - 6
-    end
-  end
-  if frame.r2fSide then frame.r2fSide:SetShown(layout ~= "top" and layout ~= "chain" and layout ~= "toc") end
-  local extraH = (R2F.Theme.Get().win or {}).extraH or 0
-  frame:SetHeight(WIN_H + extraH + (layout == "top" and STRIP or 0))
-  topLayout = layout == "top"
-  placePages(topLayout)
-end
-
--- Any theme change (the Home page picker, a future slash command) recolours the window.
+-- Any look change (the buttons on Home) recolours the window.
 R2F.Theme.OnChange(function() MainWindow.ApplyLook() end)
 
 -- Small labelled slider for the top bar. onApply(value) runs when the value
@@ -458,10 +304,6 @@ local function topSlider(parent, label, min, max, get, set, x)
   -- OnValueChanged. The value is applied once, on release, and only when the press began on the thumb
   -- (judged from where the thumb was before the press, i.e. from the applied value).
   local TRACK_W = 84
-  function sl.r2fWidth(w)
-    TRACK_W = w
-    sl:SetWidth(w)
-  end
   local function pressedOnThumb()
     local left, scale = sl:GetLeft(), sl:GetEffectiveScale()
     if type(left) == "number" and type(scale) == "number" and scale > 0 and GetCursorPosition then
@@ -613,7 +455,6 @@ local function build()
     end
     for _, key in ipairs(group.tabs) do
       tabButtons[key] = buildNavButton(f, key, y)
-      navY[key] = y
       y = y - 28
     end
   end
@@ -653,9 +494,6 @@ local function build()
   end)
   f:SetScript("OnHide", function()
     UI.PlaySound("IG_SPELLBOOK_CLOSE")
-    -- The "Choose a look" gallery belongs to this window: it closes with it.
-    local gallery = R2F.ThemePicker and R2F.ThemePicker.Frame()
-    if gallery and gallery:IsShown() then gallery:Hide() end
     if current then pageHidden(current) end
   end)
   frame = f
@@ -688,7 +526,6 @@ function MainWindow.SelectTab(key)
   end
   pages[key]:Show()
   frame.r2fTitle:SetText(L[TITLES[key]])
-  R2F.Deco.SetPageInfo(L[LABELS[key]], L.NAV_DESC and L.NAV_DESC[key])
   R2F.Deco.FitTitle(frame)
   showSelected(key)
   settings().lastTab = key

@@ -106,7 +106,6 @@ def pages(lua, cls, spec):
                           "R2F.L.BTN_CANCEL, function() end)", "R2FPrompt"),
         ("dialog-copy", "R2F.UI.ShowCopy('https://nobody174.github.io/wow-forever/talents.html', R2F.L.TALENT_COPY_HINT)",
          "R2FCopy"),
-        ("dialog-theme", "R2F.ThemePicker.Show()", "R2FThemePicker"),
     ]
     return out
 

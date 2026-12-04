@@ -152,26 +152,17 @@ end
 local elapsed, update   -- the arrow's OnUpdate state, defined below
 
 -- The 3D look: addon/art/export_arrow3d.py renders the arrow from FRAMES turn angles into one sprite sheet
--- (media/arrow3d.tga, CELL px cells in a SHEET px square, COLS per row). Frame k = the arrow turned counter-clockwise
--- by k * 360 / FRAMES degrees, which is what Nav.Solve's angle means. The game has no height for waypoints, so
--- this is a ground-plane perspective only.
+-- (media/arrow3d_gilded.tga, CELL px cells in a SHEET px square, COLS per row). Frame k = the arrow turned
+-- counter-clockwise by k * 360 / FRAMES degrees, which is what Nav.Solve's angle means. The game has no height for
+-- waypoints, so this is a ground-plane perspective only.
 Nav.FRAMES, Nav.COLS, Nav.CELL, Nav.SHEET = 100, 10, 102, 1024
 local ARROW_FLAT = "Interface\\AddOns\\RoadToForever\\media\\arrow"
-local ARROW_3D = "Interface\\AddOns\\RoadToForever\\media\\arrow3d"
--- The looks to choose from (Tweaks > Waypoint arrow). `sheet = true`: a 3D look, a sprite sheet of FRAMES turn angles
--- (FRAMES / COLS / CELL); otherwise one picture that is turned like the flat dart (`size` px).
--- A new 3D look: render it with addon/art/export_arrow3d.py. A new picture look: addon/art/make_image_looks.py.
--- Either way add it here and a NAV_STYLE_<KEY> text in Locale.lua.
-Nav.STYLE_ORDER = { "flat", "dart", "arrow", "block", "needle", "gilded", "plate", "slab" }
+-- The two looks (Tweaks > Waypoint arrow). `sheet = true`: a 3D look, a sprite sheet of FRAMES turn angles
+-- (FRAMES / COLS / CELL); otherwise one picture that is turned (`size` px).
+Nav.STYLE_ORDER = { "gilded", "flat" }
 Nav.STYLES = {
-  flat = { tex = ARROW_FLAT, size = 48 },
-  dart = { tex = "Interface\\AddOns\\RoadToForever\\media\\arrow3d_dart", sheet = true },
-  arrow = { tex = ARROW_3D, sheet = true },
-  block = { tex = "Interface\\AddOns\\RoadToForever\\media\\arrow3d_block", sheet = true },
-  needle = { tex = "Interface\\AddOns\\RoadToForever\\media\\arrow3d_needle", sheet = true },
   gilded = { tex = "Interface\\AddOns\\RoadToForever\\media\\arrow3d_gilded", sheet = true },
-  plate = { tex = "Interface\\AddOns\\RoadToForever\\media\\arrow3d_plate", sheet = true },
-  slab = { tex = "Interface\\AddOns\\RoadToForever\\media\\arrow3d_slab", sheet = true },
+  flat = { tex = ARROW_FLAT, size = 48 },
 }
 
 -- Sprite frame (0 .. FRAMES - 1) for a turn angle in radians (counter-clockwise, any size).
@@ -191,12 +182,12 @@ function Nav.Is3D()
   return R2F.Gameplay ~= nil and R2F.Gameplay.IsOn("arrow3d") and true or false
 end
 
--- The look in use: "flat", "dart" or "arrow".
+-- The look in use: "gilded" or "flat".
 function Nav.Style()
   if not Nav.Is3D() then return "flat" end
   local st = settings()
   local k = st and st.style
-  return (k and k ~= "flat" and Nav.STYLES[k]) and k or "arrow"
+  return (k and k ~= "flat" and Nav.STYLES[k]) and k or "gilded"
 end
 
 -- Choose a look. Saved, applied at once.

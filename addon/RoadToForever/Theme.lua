@@ -13,8 +13,11 @@ R2F.Theme = Theme
 
 Theme.DEFAULT = "classic"
 
+-- Looks that were cut (kept in archive/themes). A saved one becomes Azeroth Reforged, the base of the look that replaces them.
+Theme.REMOVED = { obsidian = true, forge = true, arcane = true, scribe = true, gnomish = true }
+
 -- bg/side/rule/accent/text: {r, g, b}. bgAlpha scales the window opacity
--- slider so glass-style themes stay readable. rim colours the thin frame line (classic keeps Blizzard's dialog border).
+-- slider. rim colours the thin frame line (classic keeps Blizzard's dialog border).
 -- on/off/swRim colour UI.Switch and UI.BlackBox (classic = the original green and greys).
 Theme.LIST = {
   {
@@ -32,7 +35,7 @@ Theme.LIST = {
     -- coloured rectangles by UI/Deco.lua. font: bundled OFL fonts (media/fonts); a missing or refused file falls back to
     -- the game's font.
     deco = "azeroth",
-    -- Shell: a wider window, art close button, big stone countdown boxes on a nested Home panel (UI/Home.lua).
+    -- Shell: a wider window, art close button, a nested Home panel (UI/Home.lua).
     win = { w = 980, extraH = 40 }, pageDy = 14, close = "square", home = "azeroth",
     font = { heading = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Cinzel-Variable.ttf",
              body = "Interface\\AddOns\\RoadToForever\\media\\fonts\\AlegreyaSans-Regular.ttf", bodyBump = 1 },
@@ -47,100 +50,7 @@ Theme.LIST = {
     accent = { 0.945, 0.81, 0.48 }, selAlpha = 0.18,
     text = { 0.91, 0.86, 0.72 }, rim = { 0.79, 0.64, 0.29 },
   },
-  {
-    key = "obsidian", name = "Obsidian Night",
-    -- deco "obsidian": rounded dark window, a tab strip instead of the sidebar (UI/Deco.lua, art media/obsidian).
-    -- Fonts: Space Grotesk (text) and JetBrains Mono (numbers), OFL, bundled; refused files fall back to the game's fonts.
-    deco = "obsidian",
-    -- Shell: a wider window, art close button, Size / Opacity in a plain row, cards on Home (UI/Home.lua).
-    win = { w = 960, extraH = 40 }, close = "square", controls = "pill", home = "obsidian",
-    font = { heading = "Interface\\AddOns\\RoadToForever\\media\\fonts\\SpaceGrotesk-Medium.ttf",
-             body = "Interface\\AddOns\\RoadToForever\\media\\fonts\\SpaceGrotesk-Medium.ttf",
-             number = "Interface\\AddOns\\RoadToForever\\media\\fonts\\JetBrainsMono-Bold.ttf", bodyBump = 0 },
-    on = { 0.208, 0.839, 0.769 }, off = { 0.07, 0.082, 0.106 }, swRim = { 0.227, 0.255, 0.314 },
-    bg = { 0.055, 0.06, 0.075 }, bgAlpha = 1,
-    side = { 0.09, 0.1, 0.13 }, sideAlpha = 0.8,
-    rule = { 0.118, 0.133, 0.169 }, ruleAlpha = 1,
-    accent = { 0.208, 0.839, 0.769 }, selAlpha = 0.16,
-    text = { 0.91, 0.918, 0.941 }, rim = { 0.165, 0.184, 0.227 },
-  },
-  {
-    key = "forge", name = "Ember & Iron",
-    -- deco "ember": cut-corner steel frame, rivets, heat glow, icon-tile sidebar (UI/Deco.lua, art media/ember). Fonts: Barlow
-    -- Condensed (headings), Barlow (body), Chakra Petch (numbers), all OFL, bundled; refused files fall back to the game's fonts.
-    deco = "ember",
-    -- Shell: a wide window with a 300 px sidebar (a 4 x 2 tile grid, title card and the window gauges), a square close button.
-    win = { w = 1010, extraH = 40 }, pageDy = 14, sideW = 304, gridCols = 4, close = "square", controls = "side",
-    home = "ember", barPad = { 20, 8 },
-    font = { heading = "Interface\\AddOns\\RoadToForever\\media\\fonts\\BarlowCondensed-Bold.ttf",
-             body = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Barlow-Medium.ttf",
-             number = "Interface\\AddOns\\RoadToForever\\media\\fonts\\ChakraPetch-Bold.ttf", bodyBump = 0 },
-    titleColor = { 1, 0.604, 0.271 },
-    on = { 1, 0.478, 0.18 }, off = { 0.05, 0.047, 0.043 }, swRim = { 0.42, 0.44, 0.47 },
-    bg = { 0.165, 0.153, 0.145 }, bgAlpha = 1,
-    side = { 0.07, 0.065, 0.06 }, sideAlpha = 0.55,
-    rule = { 1, 0.48, 0.18 }, ruleAlpha = 0.55,
-    accent = { 1, 0.478, 0.18 }, selAlpha = 0.18,
-    text = { 0.851, 0.831, 0.8 }, rim = { 0.42, 0.44, 0.47 },
-  },
-  {
-    -- Glass look kept readable: the panel is nearly opaque whatever the
-    -- opacity slider says (bgFloo  {
-    key = "arcane", name = "Frost & Void",
-    -- deco "frost": starfield window with glass panels, a chain of round orbs for the sidebar (UI/Deco.lua, art media/frost).
-    -- Font: Sora (Regular and SemiBold instances of the OFL variable font), bundled; refused files fall back to the game's.
-    deco = "frost",
-    -- Shell: a wider window, our own round close button, Size / Opacity in a row without tick marks (MainWindow).
-    win = { w = 960, extraH = 40 }, pageDy = 14, close = "round", controls = "pill", home = "frost",
-    compact = true, barPad = { 18, 8 }, ctl = { px = 34, py = 12, close = 22, rw = 62, sw = 60 },
-    font = { heading = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Sora-SemiBold.ttf",
-             body = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Sora-Regular.ttf",
-             number = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Sora-SemiBold.ttf", bodyBump = 0 },
-    on = { 0.498, 0.906, 1 }, off = { 0.07, 0.075, 0.17 }, swRim = { 0.66, 0.69, 0.84 },
-    -- Glass kept readable: the window stays nearly opaque whatever the opacity slider says (bgFloor).
-    bg = { 0.047, 0.05, 0.133 }, bgAlpha = 0.97, bgFloor = 0.88,
-    side = { 0.03, 0.03, 0.06 }, sideAlpha = 0.5,
-    rule = { 0.498, 0.906, 1 }, ruleAlpha = 0.3,
-    accent = { 0.498, 0.906, 1 }, selAlpha = 0.16,
-    text = { 0.949, 0.957, 1 }, rim = { 0.48, 0.36, 1 },
-  },
-  {
-    key = "scribe", name = "Scribe's Tome",
-    -- A light theme: a leather-bound book. deco "scribe" (UI/DecoBook.lua, art media/scribe): leather cover, two parchment
-    -- pages, the sidebar as a table of contents with dotted leaders and page numbers. Fonts: Cormorant Garamond (OFL,
-    -- bundled).
-    deco = "scribe",
-    font = { heading = "Interface\\AddOns\\RoadToForever\\media\\fonts\\CormorantGaramond-SemiBold.ttf",
-             body = "Interface\\AddOns\\RoadToForever\\media\\fonts\\CormorantGaramond-SemiBold.ttf",
-             number = "Interface\\AddOns\\RoadToForever\\media\\fonts\\CormorantGaramond-SemiBold.ttf", bodyBump = 3 },
-    win = { w = 1100, extraH = 40 }, pageDy = 14, sideW = 400, close = "square", controls = "pill", home = "scribe",
-    compact = true, barPad = { 24, 10 },
-    titleColor = { 0.96, 0.9, 0.76 }, barText = { 0.95, 0.89, 0.74 },
-    on = { 0.247, 0.42, 0.294 }, off = { 0.9, 0.83, 0.66 }, swRim = { 0.4, 0.3, 0.2 },
-    bg = { 0.91, 0.851, 0.71 }, bgAlpha = 1,
-    side = { 0.91, 0.851, 0.71 }, sideAlpha = 0,
-    rule = { 0.545, 0.141, 0.2 }, ruleAlpha = 0.6,
-    accent = { 0.545, 0.141, 0.2 }, selAlpha = 0,
-    text = { 0.18, 0.141, 0.094 }, rim = { 0.72, 0.58, 0.23 },
-  },
-  {
-    key = "gnomish", name = "Gnomish Workshop",
-    -- A light, chunky toy look: cream window with a brown outline, coloured tabs along the top, coloured cards on Home and a
-    -- sun mascot. deco "gnomish" (UI/DecoToy.lua, art media/gnomish). Fonts: Baloo 2 (headings, numbers) and Nunito (body),
-    -- OFL, bundled.
-    deco = "gnomish",
-    font = { heading = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Baloo2-Bold.ttf",
-             body = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Nunito-SemiBold.ttf",
-             number = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Baloo2-Bold.ttf", bodyBump = 1 },
-    win = { w = 1000, extraH = 40 }, close = "round", controls = "pill", home = "gnomish",
-    titleColor = { 0.29, 0.208, 0.141 }, barText = { 0.29, 0.208, 0.141 },
-    on = { 0.498, 0.878, 0.69 }, off = { 0.96, 0.92, 0.8 }, swRim = { 0.29, 0.208, 0.141 },
-    bg = { 1, 0.957, 0.863 }, bgAlpha = 1,
-    side = { 1, 0.957, 0.863 }, sideAlpha = 0,
-    rule = { 0.29, 0.208, 0.141 }, ruleAlpha = 0.6,
-    accent = { 0.29, 0.208, 0.141 }, selAlpha = 0,
-    text = { 0.29, 0.208, 0.141 }, rim = { 0.29, 0.208, 0.141 },
-  },
+
 }
 
 local byKey = {}
@@ -148,6 +58,13 @@ for _, t in ipairs(Theme.LIST) do byKey[t.key] = t end
 
 function Theme.IsValid(key)
   return type(key) == "string" and byKey[key] ~= nil
+end
+
+-- The look a saved value stands for: itself when it exists, Azeroth for a cut look, else the default.
+function Theme.SavedKey(key)
+  if Theme.IsValid(key) then return key end
+  if type(key) == "string" and Theme.REMOVED[key] then return "azeroth" end
+  return Theme.DEFAULT
 end
 
 function Theme.Get(key)
@@ -160,9 +77,7 @@ end
 
 -- Panel alpha for the window opacity slider value a (0.3..1).
 function Theme.PanelAlpha(t, a)
-  local v = a * t.bgAlpha
-  if t.bgFloor and v < t.bgFloor then v = t.bgFloor end
-  return v
+  return a * t.bgAlpha
 end
 
 -- ---------------------------------------------------------------------------
@@ -278,7 +193,6 @@ local function paintFonts()
     local f = fontObjects[name]
     if f then
       local face = t.font and t.font[spec[2] == "heading" and "heading" or "body"]
-      if name == "R2FNumber" and t.font and t.font.number then face = t.font.number end
       setFace(f, _G[spec[1]], face, spec[2] ~= "heading" and t.font and t.font.bodyBump or 0)
       if f.SetTextColor then
         local c = roleColor(spec[2])

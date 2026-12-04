@@ -157,8 +157,8 @@ local function build(f)
 end
 
 -- ---------------------------------------------------------------------------
--- Layouts. Every theme shows the same things; a theme may lay them out its own way (Theme token `home`). `placeClassic` is the
--- original arrangement of the 650 x 540 page; `placeFrost` is the 790 x 540 card layout of Frost & Void.
+-- Layouts. Both looks show the same things. `placeClassic` is the original arrangement of the 650 x 540 page; Azeroth
+-- Reforged still has its own (`placeAzeroth`) until the two share one.
 -- ---------------------------------------------------------------------------
 local function at(el, x, y, w)
   el:ClearAllPoints()
@@ -181,158 +181,6 @@ local function placeClassic()
   at(ui.nextTalent, 344, -400, 300)
   at(ui.combat, 344, -354)
   R2F.Settings.Place(nil, 300)
-end
-
--- Frost & Void: glass cards. Gear card and training on the right, the settings along the bottom.
-local FROST_CARDS = {
-  { 0, 0, 400, 262 }, { 416, 0, 374, 72, "highlight" }, { 416, -84, 374, 178 },
-  { 0, -274, 400, 224 }, { 416, -274, 374, 98 }, { 416, -384, 374, 118 },
-}
-
-local function buildFrost()
-  local fr = {}
-  fr.cards = {}
-  for _, c in ipairs(FROST_CARDS) do fr.cards[#fr.cards + 1] = R2F.Deco.GlassCard(page, c[1], c[2], c[3], c[4], c[5]) end
-  return fr
-end
-
-local function placeFrost()
-  if not ui.fr then ui.fr = buildFrost() end
-  at(ui.plan, 424, -8)
-  ui.plan:SetWidth(358)
-  ui.plan.sub:SetWidth(358 - 80)
-  at(ui.trainHead, 428, -96)
-  at(ui.trainNow, 432, -122, 340)
-  ui.trainNext:SetWidth(340)
-  at(ui.nextTalentHead, 428, -192)
-  at(ui.nextTalent, 432, -214, 340)
-  at(ui.shareHead, 428, -396)
-  at(ui.shareText, 432, -422, 340)
-  at(ui.profs, 432, -468)
-  at(ui.combat, 432, -506)
-  R2F.Settings.Place({ quick = { 16, -286 }, minimap = { 428, -286 }, theme = { 558, -282 } }, 360)
-end
-
--- Ember & Iron: "work orders" (rows: gear card, training, next talent, share with the
--- site), then the settings in two columns. The page is 690 x 580.
-local EMBER_ROWS = 4
-local ROW_Y, ROW_STEP, ROW_H = -150, 46, 40
-
-local function buildEmber()
-  local em = { rows = {} }
-  ui.em = em
-  em.head = page:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  em.head:SetText(L.HOME_WORK_ORDERS)
-  R2F.Theme.PaintText(em.head, "heading")
-  local titles = { L.HOME_MACRO_CARD, L.TRAIN_HEAD, L.HOME_NEXT_TALENT, L.HOME_SHARE }
-  for i = 1, EMBER_ROWS do
-    local row = CreateFrame("Button", nil, page)
-    row:SetSize(690, ROW_H)
-    row.art = R2F.Deco.Row(row)
-    row.bullet = row:CreateTexture(nil, "ARTWORK")
-    row.bullet:SetSize(8, 8)
-    row.bullet:SetPoint("LEFT", row, "LEFT", 14, 0)
-    row.bullet:SetTexture("Interface\\AddOns\\RoadToForever\\media\\dot")
-    row.title = row:CreateFontString(nil, "ARTWORK", "R2FHeading")
-    row.title:SetPoint("LEFT", row, "LEFT", 32, 0)
-    row.title:SetWidth(150)
-    row.title:SetJustifyH("LEFT")
-    row.title:SetText(titles[i])
-    R2F.Theme.PaintText(row.title, "body")
-    row.sub = row:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-    row.sub:SetPoint("LEFT", row, "LEFT", 190, 0)
-    row.sub:SetWidth(i == EMBER_ROWS and 270 or 480)
-    row.sub:SetJustifyH("LEFT")
-    if row.sub.SetMaxLines then row.sub:SetMaxLines(2) end
-    R2F.Theme.PaintText(row.sub, "note")
-    row:Hide()
-    em.rows[i] = row
-  end
-  em.rows[1]:SetScript("OnClick", function() R2F.MainWindow.SelectTab("macros") end)
-  em.rows[1]:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-  return em
-end
-
--- The old widgets keep refreshing (their text feeds the rows) but are not drawn while the work orders are.
-local function oldShown(on)
-  for _, el in ipairs({ ui.head, ui.tagline, ui.plan, ui.trainHead, ui.trainNow, ui.trainNext, ui.shareHead, ui.shareText,
-                        ui.nextTalent }) do
-    el:SetShown(on)
-  end
-  -- The heading only shows with a line under it (no followed build, nothing to show).
-  ui.nextTalentHead:SetShown(on and ui.hasNext == true)
-end
-
-local function refreshEmber()
-  local em = ui.em
-  if not em then return end
-  em.rows[1].sub:SetText(ui.plan.sub:GetText() or "")
-  local now, nxt = ui.trainNow:GetText() or "", ui.trainNext:GetText() or ""
-  em.rows[2].sub:SetText(nxt ~= "" and (now .. "  " .. nxt) or now)
-  em.rows[3].sub:SetText(ui.nextTalent:GetText() or "")
-  em.rows[4].sub:SetText(L.HOME_PROFS_TIP)
-end
-
--- Gnomish Workshop: coloured toy cards. Yellow: gear card and next talent. Green: training.
--- Pink: share with the site. White: a tip from the sun, the quick settings and the minimap options. The page is 920 x 540.
-local GN_CARDS = {
-  { 0, 0, 548, 224, "blue" }, { 564, 0, 348, 224, "yellow" },
-  { 0, -240, 300, 124, "green" }, { 316, -240, 300, 124, "pink" }, { 632, -240, 280, 124, "white" },
-  { 0, -380, 548, 156, "white" }, { 564, -380, 348, 156, "white" },
-}
-
-local function buildGnomish()
-  local gn = { cards = {} }
-  ui.gn = gn
-  for _, c in ipairs(GN_CARDS) do gn.cards[#gn.cards + 1] = R2F.Deco.ToyCard(page, c[1], c[2], c[3], c[4], c[5]) end
-  gn.sun = R2F.Deco.ToySun(page, 112)
-  gn.tip = page:CreateFontString(nil, "ARTWORK", "R2FBody")
-  gn.tip:SetText(L.GNOMISH_TIP)
-  gn.tip:SetJustifyH("LEFT")
-  R2F.Theme.PaintText(gn.tip, "body")
-  return gn
-end
-
-local function placeGnomish()
-  local gn = ui.gn or buildGnomish()
-  at(ui.head, 24, -22)
-  at(ui.plan, 580, -16)
-  ui.plan:SetWidth(320)
-  ui.plan.sub:SetWidth(320 - 80)
-  at(ui.nextTalentHead, 580, -110)
-  at(ui.nextTalent, 584, -136, 316)
-  at(ui.trainHead, 18, -254)
-  at(ui.trainNow, 22, -280, 268)
-  ui.trainNext:SetWidth(268)
-  at(ui.shareHead, 334, -254)
-  at(ui.shareText, 338, -280, 268)
-  at(ui.profs, 338, -334)
-  at(ui.combat, 24, -196)
-  gn.sun:ClearAllPoints()
-  gn.sun:SetPoint("TOPRIGHT", page, "TOPRIGHT", -2, -236)
-  gn.tip:ClearAllPoints()
-  gn.tip:SetPoint("TOPLEFT", page, "TOPLEFT", 650, -262)
-  gn.tip:SetWidth(150)
-  R2F.Settings.Place({ quick = { 20, -396 }, minimap = { 580, -396 }, theme = { 700, -392 } }, 500,
-    { quickCols = 2, quickColW = 260, quickStart = -52 })
-end
-
--- Scribe's Tome: the gear card top right, the usual columns below. The page is the classic 650 x 540, set one block lower.
-local function placeScribe()
-  at(ui.head, 0, -2)
-  at(ui.plan, 360, -66)
-  ui.plan:SetWidth(290)
-  ui.plan.sub:SetWidth(290 - 80)
-  at(ui.trainHead, 340, -232)
-  at(ui.trainNow, 344, -258, 300)
-  ui.trainNext:SetWidth(300)
-  at(ui.shareHead, 340, -330)
-  at(ui.shareText, 344, -358, 300)
-  at(ui.profs, 344, -432)
-  at(ui.nextTalentHead, 340, -474)
-  at(ui.nextTalent, 344, -498, 300)
-  at(ui.combat, 344, -454)
-  R2F.Settings.Place({ quick = { 0, -232 }, minimap = { 0, -452 }, theme = { 130, -448 } }, 300)
 end
 
 -- Azeroth Reforged: a nested gold-dashed panel behind the page, the gear card top left; training, next talent and the share
@@ -358,124 +206,35 @@ local function placeAzeroth()
   at(ui.shareText, 464, -322, 270)
   at(ui.profs, 464, -392)
   at(ui.combat, 30, -160)
-  R2F.Settings.Place({ quick = { 28, -200 }, minimap = { 460, -440 }, theme = { 590, -436 } }, 340)
+  R2F.Settings.Place({ quick = { 28, -200 }, minimap = { 460, -440 }, theme = { 560, -436 } }, 340)
   ui.footer:ClearAllPoints()
   ui.footer:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 30, 14)
   ui.update:ClearAllPoints()
   ui.update:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 30, 32)
 end
 
--- Obsidian Night: info cards on a dark card.
-local OBS_CARDS = {
-  { 0, 0, 540, 276, "big" }, { 556, 0, 324, 100 }, { 556, -112, 324, 164 },
-  { 0, -288, 540, 208 }, { 556, -288, 324, 104 }, { 556, -404, 324, 148 },
-}
-
-local function buildObsidian()
-  local ob = { cards = {} }
-  for _, c in ipairs(OBS_CARDS) do ob.cards[#ob.cards + 1] = R2F.Deco.ObsidianCard(page, c[1], c[2], c[3], c[4], c[5]) end
-  return ob
-end
-
-local function placeObsidian()
-  if not ui.ob then ui.ob = buildObsidian() end
-  at(ui.plan, 564, -24)
-  ui.plan:SetWidth(308)
-  ui.plan.sub:SetWidth(308 - 80)
-  at(ui.trainHead, 572, -124)
-  at(ui.trainNow, 576, -150, 296)
-  ui.trainNext:SetWidth(296)
-  at(ui.nextTalentHead, 572, -222)
-  at(ui.nextTalent, 576, -246, 296)
-  at(ui.shareHead, 572, -416)
-  at(ui.shareText, 576, -440, 296)
-  at(ui.profs, 576, -504)
-  at(ui.combat, 28, -250)
-  R2F.Settings.Place({ quick = { 28, -300 }, minimap = { 572, -300 }, theme = { 700, -296 } }, 480,
-    { quickCols = 2, quickColW = 250, quickStart = -52 })
-  -- The footer line sits in the strip along the window's bottom edge.
-  ui.footer:ClearAllPoints()
-  ui.footer:SetPoint("TOPLEFT", page, "TOPLEFT", 16, -628)
-  ui.update:ClearAllPoints()
-  ui.update:SetPoint("TOPLEFT", page, "TOPLEFT", 400, -628)
-end
-
-local function placeEmber()
-  local em = ui.em or buildEmber()
-  at(em.head, 2, -126)
-  for i, row in ipairs(em.rows) do
-    row:ClearAllPoints()
-    row:SetPoint("TOPLEFT", page, "TOPLEFT", 0, ROW_Y - (i - 1) * ROW_STEP)
-  end
-  ui.profs:ClearAllPoints()
-  ui.profs:SetPoint("TOPLEFT", page, "TOPLEFT", 510, ROW_Y - 3 * ROW_STEP - 8)
-  ui.profs:SetWidth(170)
-  at(ui.combat, 200, -126)
-  R2F.Settings.Place({ quick = { 0, -344 }, minimap = { 0, -486 }, theme = { 130, -482 } }, 650,
-    { quickCols = 2, quickColW = 330, quickStart = -52, miniCols = 2, miniColW = 330 })
-end
-
--- Called by MainWindow after every look change (and once the window is built): pick the layout of the theme in use.
+-- Called by MainWindow after every look change (and once the window is built): pick the layout of the look in use.
 function Home.Layout()
   if not page then return end
   local th = R2F.Theme.Get()
   local D = R2F.Deco
-  local frost = th.home == "frost" and D.imagesOn == true and D.set == "frost"
-  local ember = th.home == "ember" and D.imagesOn == true and D.set == "ember"
-  local obsidian = th.home == "obsidian" and D.imagesOn == true and D.set == "obsidian"
   local azeroth = th.home == "azeroth" and D.imagesOn == true and D.set == "azeroth"
-  local scribe = th.home == "scribe" and D.imagesOn == true and D.set == "scribe"
-  local gnomish = th.home == "gnomish" and D.imagesOn == true and D.set == "gnomish"
-  ui.ember = ember
-  if frost then
-    placeFrost()
-    R2F.MainWindow.SetPageSize("home", 790, 540)
-  elseif ember then
-    placeEmber()
-    R2F.MainWindow.SetPageSize("home", 690, 580)
-  elseif obsidian then
-    placeObsidian()
-    R2F.MainWindow.SetPageSize("home", 880, 560)
-  elseif azeroth then
+  if azeroth then
     placeAzeroth()
     R2F.MainWindow.SetPageSize("home", 760, 560)
-  elseif scribe then
-    placeScribe()
-    R2F.MainWindow.SetPageSize("home", 650, 560)
-  elseif gnomish then
-    placeGnomish()
-    R2F.MainWindow.SetPageSize("home", 920, 540)
   else
     placeClassic()
     R2F.MainWindow.SetPageSize("home", Home.PAGE.w, Home.PAGE.h)
   end
-  oldShown(not ember)
-  if not ember then ui.profs:SetWidth(160) end
-  ui.head:SetShown(not frost and not ember and not obsidian and not gnomish)
-  ui.tagline:SetShown(not frost and not ember and not obsidian and not gnomish)
-  D.ShowCards("gnomish", gnomish)
-  if ui.gn then
-    ui.gn.sun:SetShown(gnomish)
-    ui.gn.tip:SetShown(gnomish)
-  end
-  D.ShowCards("frost", frost)
+  ui.profs:SetWidth(160)
   D.ShowTabPanels(azeroth)
-  D.ShowCards("obsidian", obsidian)
   if ui.az then ui.az.panel.show(azeroth) end
-  if not obsidian and not azeroth then
+  if not azeroth then
     ui.footer:ClearAllPoints()
     ui.footer:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 0, 10)
     ui.update:ClearAllPoints()
     ui.update:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 0, 28)
   end
-  if ui.em then
-    ui.em.head:SetShown(ember)
-    for _, row in ipairs(ui.em.rows) do
-      row:SetShown(ember)
-      row.art.show(ember)
-    end
-  end
-  refreshEmber()
 end
 
 -- Reads the TOC's own ## Version / ## Author so the footer can't drift out of
@@ -544,7 +303,6 @@ function Home.Refresh()
   local newer = R2F.Version.Newer()
   ui.update:SetText(newer and (L.HOME_UPDATE:format(newer) .. "  " .. R2F.Version.URL) or "")
   ui.combat:SetShown(R2F.InCombat())
-  if ui.ember then oldShown(false) refreshEmber() end
   R2F.Settings.Refresh()
 end
 

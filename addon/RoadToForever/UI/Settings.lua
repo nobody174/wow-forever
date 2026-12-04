@@ -70,38 +70,28 @@ local function showQuickTip(b)
   GameTooltip:Show()
 end
 
--- Every element is placed from the origin of its block ("quick", "minimap", "theme"), so a theme's Home layout can move a block
+-- Every element is placed from the origin of its block ("quick", "minimap", "theme"), so a Home layout can move a block
 -- with Settings.Place. Classic origins are the ones below; elements keep their offset inside the block.
 local placed = {}
 local ORIGIN = { quick = { LEFT, TOP }, minimap = { LEFT, TOP - 222 }, theme = { 130, TOP - 218 } }
 for _, o in pairs(ORIGIN) do o.home = { o[1], o[2] } end
-local function put(el, block, dx, dy, idx)
-  placed[#placed + 1] = { el = el, block = block, dx = dx, dy = dy, idx = idx }
+local function put(el, block, dx, dy)
+  placed[#placed + 1] = { el = el, block = block, dx = dx, dy = dy }
   el:ClearAllPoints()
   el:SetPoint("TOPLEFT", page, "TOPLEFT", ORIGIN[block][1] + dx, ORIGIN[block][2] + dy)
 end
 
 -- origins: { quick = { x, y }, minimap = { x, y }, theme = { x, y } } in page coordinates (nil = Classic's places).
 -- `width` is the text width of the Quick settings note.
--- opts (optional): { quickCols, quickColW, quickStart, miniCols, miniColW } lay the switches out in columns.
-function Settings.Place(origins, width, opts)
+function Settings.Place(origins, width)
   origins = origins or {}
-  opts = opts or {}
   for block, o in pairs(ORIGIN) do
     local n = origins[block]
     o[1], o[2] = n and n[1] or o.home[1], n and n[2] or o.home[2]
   end
   for _, p in ipairs(placed) do
-    local dx, dy = p.dx, p.dy
-    if p.idx and p.block == "quick" and opts.quickCols then
-      dx = 4 + ((p.idx - 1) % opts.quickCols) * opts.quickColW
-      dy = (opts.quickStart or -70) - math.floor((p.idx - 1) / opts.quickCols) * 26
-    elseif p.idx and p.block == "minimap" and opts.miniCols then
-      dx = 4 + ((p.idx - 1) % opts.miniCols) * opts.miniColW
-      dy = -28 - math.floor((p.idx - 1) / opts.miniCols) * 26
-    end
     p.el:ClearAllPoints()
-    p.el:SetPoint("TOPLEFT", page, "TOPLEFT", ORIGIN[p.block][1] + dx, ORIGIN[p.block][2] + dy)
+    p.el:SetPoint("TOPLEFT", page, "TOPLEFT", ORIGIN[p.block][1] + p.dx, ORIGIN[p.block][2] + p.dy)
   end
   if ui.qsNote then ui.qsNote:SetWidth(width or 300) end
 end
@@ -118,7 +108,7 @@ local function buildMinimap(f)
   -- Values are flipped from the saved setting, then the boxes are redrawn
   -- from it (refresh), instead of reading GetChecked after the click.
   ui.show = UI.CheckButton(f, L.SETTINGS_MINIMAP_SHOW)
-  put(ui.show, "minimap", 4, -28, 1)
+  put(ui.show, "minimap", 4, -28)
   ui.show:SetScript("OnClick", function()
     local mm = Library.db.minimap
     mm.hide = not mm.hide
@@ -126,7 +116,7 @@ local function buildMinimap(f)
     applyMinimap()
   end)
   ui.lock = UI.CheckButton(f, L.SETTINGS_MINIMAP_LOCK)
-  put(ui.lock, "minimap", 4, -54, 2)
+  put(ui.lock, "minimap", 4, -54)
   ui.lock:SetScript("OnClick", function()
     local mm = Library.db.minimap
     mm.lock = not mm.lock
@@ -148,7 +138,7 @@ local function buildQuick(f)
   ui.quick = {}
   for i, item in ipairs(R2F.QuickSettings.ITEMS) do
     local b = UI.CheckButton(f, item.label)
-    put(b, "quick", 4, -70 - (i - 1) * 26, i)
+    put(b, "quick", 4, -70 - (i - 1) * 26)
     b.qsItem = item
     -- Tooltips still show while the box is greyed out (combat / missing),
     -- so the player can see why.
@@ -163,33 +153,47 @@ local function buildQuick(f)
   end
 end
 
--- Theme: a button that opens the "Choose a look" gallery (UI/ThemePicker.lua); applying a look only recolours R2F frames.
+-- Look: two buttons side by side, the one in use in the heading style. Applying a look only recolours R2F frames.
+local LOOKS = { { key = "classic", label = "LOOK_CLASSIC", w = 76 }, { key = "azeroth", label = "LOOK_AZEROTH", w = 86 } }
+
+local function paintLooks()
+  local current = R2F.Theme.Get().key
+  for _, b in ipairs(ui.looks) do
+    local role = b.r2fLook == current and "heading" or "body"
+    local font = _G[role == "heading" and "R2FHeading" or "R2FBody"]
+    if b.SetNormalFontObject and font then b:SetNormalFontObject(font) end
+    local fs = b.GetFontString and b:GetFontString()
+    if fs then R2F.Theme.PaintText(fs, role) end
+  end
+end
+
 local function buildTheme(f)
   -- On the Minimap heading's row, right of it: the right column starts at x = 340 and the minimap switches sit below.
-  local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-  b:SetSize(170, 22)
-  put(b, "theme", 0, 0)
-  b:SetText(L.SETTINGS_THEME_BTN:format(R2F.Theme.Get().name))
-  -- As wide as its label: a theme's font can be wider than the game's.
-  local function fit()
-    local fs = b.GetFontString and b:GetFontString()
-    local w = fs and fs.GetStringWidth and fs:GetStringWidth() or 0
-    b:SetWidth(math.min(200, math.max(170, math.ceil(w) + 32)))
+  ui.looks = {}
+  local x = 0
+  for _, look in ipairs(LOOKS) do
+    local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    b:SetSize(look.w, 22)
+    put(b, "theme", x, 0)
+    b:SetText(L[look.label])
+    b.r2fLook = look.key
+    UI.ThemeButton(b)
+    b:SetScript("OnClick", function(self)
+      R2F.Theme.Set(self.r2fLook)
+      paintLooks()
+    end)
+    b:SetScript("OnEnter", function(self)
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      GameTooltip:SetText(L.SETTINGS_THEME_TIP, 1, 1, 1, 1, true)
+      GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    ui.looks[#ui.looks + 1] = b
+    x = x + look.w + 4
   end
-  b.r2fFit = fit
-  fit()
-  R2F.Theme.OnChange(function() if b.r2fFit then b.r2fFit() end end)
-  UI.ThemeButton(b)
-  b:SetScript("OnClick", function() R2F.ThemePicker.Toggle() end)
-  -- Whoever changes the look (the gallery, a command), the button names the one in use.
-  R2F.Theme.OnChange(function(t) b:SetText(L.SETTINGS_THEME_BTN:format(t.name)) if b.r2fFit then b.r2fFit() end end)
-  b:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetText(L.SETTINGS_THEME_TIP, 1, 1, 1, 1, true)
-    GameTooltip:Show()
-  end)
-  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
-  ui.theme = b
+  -- Whoever changes the look, the buttons mark the one in use.
+  R2F.Theme.OnChange(paintLooks)
+  paintLooks()
 end
 
 -- Called once by Home.Build with the Home page frame.

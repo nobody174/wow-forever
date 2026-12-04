@@ -1,4 +1,5 @@
--- UI/Deco.lua: theme decoration drawn from coloured rectangles and one round dot texture (no image files).
+-- UI/Deco.lua: the decoration of a look: image slices (media/<set>/) when they are installed, else coloured rectangles and
+-- one round dot texture.
 --
 -- Today one decoration exists, "azeroth" (Azeroth Reforged): a stone-coloured gradient panel, a gold double frame line,
 -- round corner gems, a banner behind the window title, gradient "stone" navigation buttons with a gem, group headings with
@@ -7,17 +8,11 @@
 -- Gradients use Texture:SetGradient (guarded: without it the piece is flat, in the middle colour).
 
 local _, R2F = ...
-local L = R2F.L
 
 local Deco = {}
 R2F.Deco = Deco
 
 local DOT = "Interface\\AddOns\\RoadToForever\\media\\dot"
-
--- Further image sets live in their own files (UI/DecoBook.lua, UI/DecoToy.lua) and register here: Deco.extra[set] = { layout,
--- build, apply, refreshNav }. build(frame, ctx, d) runs once with the window, apply(d, th, alpha) shows the set's pieces,
--- refreshNav(d, key) repaints the navigation for the selected key.
-Deco.extra = {}
 
 local pieces = {}        -- every texture we made, to show / hide together
 local built
@@ -76,39 +71,13 @@ end
 local IMG = "Interface\\AddOns\\RoadToForever\\media\\azeroth\\"
 local IMGROOT = "Interface\\AddOns\\RoadToForever\\media\\"
 -- Art of the shared pieces (buttons, switches, check boxes, sliders) of the image set in use (azeroth until another is chosen).
--- Sets whose art names a shared piece differently: shared name -> file name (without the set prefix).
-local ALIAS = {
-  scribe = { btn_normal = "btn_stamp", btn_hover = "btn_stamp_hover", btn_primary = "btn_seal",
-             btn_primary_hover = "btn_seal_hover", btn_disabled = "btn_off" },
-  gnomish = { btn_hover = "btn_normal_hover", btn_disabled = "btn_off" },
-}
 local function P(name)
   local set = Deco.set or "azeroth"
-  local a = ALIAS[set]
-  return IMGROOT .. set .. "\\" .. set .. "_" .. ((a and a[name]) or name)
+  return IMGROOT .. set .. "\\" .. set .. "_" .. name
 end
-Deco.P = P
 local imgPieces = {}
 local BTN_CAP = 16 / 128          -- cap width in texture coordinates
 local TRACK_CAP = 8 / 128
-
--- Per image set: how the three-part pieces are cut and how thick the slider groove is. `pad` = how far the art of a button
--- reaches beyond the button (Obsidian's glow sits in a 3 px margin of the art).
-local SHAPE = {
-  azeroth = { btnCap = 16 / 128, btnCapW = 16, pad = 0, groove = 10, knob = { 22, 22 } },
-  ember = { btnCap = 16 / 128, btnCapW = 16, pad = 0, groove = 12, knob = { 32, 22 }, twoKnobs = true, clipFill = true,
-            plate = true },
-  obsidian = { btnCap = 12 / 128, btnCapW = 12, pad = 3, groove = 16, knob = { 26, 26 }, twoKnobs = true, plate = true },
-  frost = { btnCap = 16 / 128, btnCapW = 16, pad = 3, groove = 16, knob = { 28, 28 }, twoKnobs = true, clipFill = true,
-            plate = true },
-  -- Light sets: `primaryText` is the label colour on the primary button's art.
-  scribe = { btnCap = 16 / 128, btnCapW = 16, pad = 0, groove = 6, knob = { 32, 32 }, twoKnobs = true, clipFill = true,
-             primaryText = { 0.97, 0.93, 0.84 } },
-  gnomish = { btnCap = 16 / 128, btnCapW = 16, pad = 0, groove = 9, knob = { 32, 32 }, twoKnobs = true, clipFill = true,
-              primaryText = { 0.29, 0.208, 0.141 } },
-}
-local function shape() return SHAPE[Deco.set or "azeroth"] end
-Deco.shape = shape
 
 local function itex(parent, layer, sub)
   local t = parent:CreateTexture(nil, layer or "BACKGROUND", nil, sub or 0)
@@ -117,8 +86,6 @@ local function itex(parent, layer, sub)
   return t
 end
 
-Deco.itex = itex
-Deco.IMGROOT = IMGROOT
 
 -- The image set of a theme (its `deco` token) when the slices of that set are installed, else nil.
 local function imageSet(th)
@@ -146,29 +113,11 @@ local function threeSlice(parent, layer, sub, capw, cap, rel)
   function bar.set(file)
     for _, t in ipairs(bar.parts) do t:SetTexture(file) end
   end
-  -- Cut the caps differently (texture coordinates, display width) and let the art reach `pad` px beyond the parent.
-  function bar.shape(newCap, newCapW, pad)
-    pad = pad or 0
-    l:ClearAllPoints()
-    l:SetPoint("TOPLEFT", parent, "TOPLEFT", -pad, pad)
-    l:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", -pad, -pad)
-    l:SetWidth(newCapW)
-    l:SetTexCoord(0, newCap, 0, 1)
-    r:ClearAllPoints()
-    r:SetPoint("TOPRIGHT", parent, "TOPRIGHT", pad, pad)
-    r:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", pad, -pad)
-    r:SetWidth(newCapW)
-    r:SetTexCoord(1 - newCap, 1, 0, 1)
-    m:SetTexCoord(newCap, 1 - newCap, 0, 1)
-  end
   return bar
 end
 
-local function exportThreeSlice() Deco.threeSlice = threeSlice end
-exportThreeSlice()
 local NAV_ICON = { home = "home", plan = "plan", talents = "talents", training = "talents", macros = "macros",
   gameplay = "tweaks", setup = "gear" }
-Deco.NAV_ICON = NAV_ICON
 -- The group heading images (word baked in) and how wide the word is, so the fading line can start after it.
 local HEAD_IMG = { JOURNEY = { "azeroth_head_journey", 76 }, CHARACTER = { "azeroth_head_character", 100 },
                    UI = { "azeroth_head_ui", 17 } }
@@ -283,210 +232,6 @@ local function buildImages(frame, ctx, d)
   end
 end
 
--- Ember & Iron (media/ember): panel tile with a heat glow along the bottom, a cut-corner steel frame, four rivets,
--- the plate behind the pages and icon tiles for the sidebar.
-local EM = IMGROOT .. "ember\\ember_"
--- Tile label and icon colours: #B5AFA5 normal, #FFC247 hover, a paler #FFE8B0 selected (readable on the orange glow).
-local NAV_TEXT_EMBER = { normal = { 0.71, 0.686, 0.647 }, hover = { 1, 0.76, 0.28 }, selected = { 1, 0.91, 0.69 } }
-
-local function buildEmber(frame, ctx, d)
-  local e = { nav = {} }
-  d.em = e
-  e.panel = itex(frame, "BACKGROUND", 1)
-  e.panel:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -4)
-  e.panel:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
-  e.panel:SetTexture(EM .. "panel", "REPEAT", "REPEAT")
-  e.panel:SetHorizTile(true)
-  e.panel:SetVertTile(true)
-  e.heat = itex(frame, "BACKGROUND", 2)
-  e.heat:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 4, 4)
-  e.heat:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
-  e.heat:SetHeight(16)
-  e.heat:SetTexture(EM .. "heat", "REPEAT", "REPEAT")
-  e.heat:SetHorizTile(true)
-  e.plate = Deco.NineSlice(frame, d.insetEdge, d.insetEdge, 16, 0.25, "BACKGROUND", 3)
-  e.plate.set(EM .. "plate")
-  e.frame = Deco.NineSlice(frame, frame, frame, 32, 0.25, "BORDER", 2, true)
-  e.frame.set(EM .. "frame")
-  e.rivets = {}
-  for _, rv in ipairs({
-    { "TOPLEFT", 22, -22 }, { "TOPRIGHT", -22, -22 }, { "BOTTOMLEFT", 22, 22 }, { "BOTTOMRIGHT", -22, 22 },
-  }) do
-    local t = itex(frame, "OVERLAY", 1)
-    t:SetSize(16, 16)
-    t:SetPoint("CENTER", frame, rv[1], rv[2], rv[3])
-    t:SetTexture(EM .. "rivet")
-    e.rivets[#e.rivets + 1] = t
-  end
-  -- The title card and the window gauges panel under the tile grid (the sliders themselves are MainWindow's).
-  e.texts = {}
-  e.cardAnchor = frame:CreateTexture(nil, "BACKGROUND", nil, 5)
-  e.cardAnchor:SetColorTexture(0, 0, 0, 0)
-  e.cardAnchor:SetSize(280, 100)
-  e.cardAnchor:SetPoint("TOPLEFT", frame, "TOPLEFT", 12, -(ctx.topH + 12 + 144 + 14))
-  e.card = Deco.NineSlice(frame, e.cardAnchor, e.cardAnchor, 16, 0.25, "BACKGROUND", 5)
-  e.card.set(EM .. "gauge")
-  e.gaugeAnchor = frame:CreateTexture(nil, "BACKGROUND", nil, 5)
-  e.gaugeAnchor:SetColorTexture(0, 0, 0, 0)
-  e.gaugeAnchor:SetSize(280, 130)
-  e.gaugeAnchor:SetPoint("TOPLEFT", frame, "TOPLEFT", 12, -(ctx.topH + 12 + 144 + 14 + 100 + 12))
-  e.gauge = Deco.NineSlice(frame, e.gaugeAnchor, e.gaugeAnchor, 16, 0.25, "BACKGROUND", 5)
-  e.gauge.set(EM .. "gauge")
-  e.cardTitle = frame:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  e.cardTitle:SetPoint("TOPLEFT", e.cardAnchor, "TOPLEFT", 16, -14)
-  R2F.Theme.PaintText(e.cardTitle, "heading")
-  e.cardDesc = frame:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  e.cardDesc:SetPoint("TOPLEFT", e.cardAnchor, "TOPLEFT", 16, -46)
-  e.cardDesc:SetWidth(248)
-  e.cardDesc:SetJustifyH("LEFT")
-  R2F.Theme.PaintText(e.cardDesc, "tagline")
-  e.gaugeHead = frame:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  e.gaugeHead:SetPoint("TOPLEFT", e.gaugeAnchor, "TOPLEFT", 20, -14)
-  e.gaugeHead:SetText(L.GAUGES_HEAD)
-  R2F.Theme.PaintText(e.gaugeHead, "heading")
-  e.texts = { e.cardTitle, e.cardDesc, e.gaugeHead }
-  for _, fs in ipairs(e.texts) do fs:Hide() end
-  for key, b in pairs(ctx.nav) do
-    local n = { btn = b, slot = itex(b, "BACKGROUND", 1), icon = itex(b, "ARTWORK", 2) }
-    n.slot:SetAllPoints(b)
-    n.slot:SetTexture(EM .. "slot_normal")
-    n.icon:SetSize(24, 24)
-    n.icon:SetPoint("TOP", b, "TOP", 0, -10)
-    n.icon:SetTexture(IMG .. "azeroth_icon_" .. (NAV_ICON[key] or "home"))
-    e.nav[key] = n
-    if b.HookScript then
-      b:HookScript("OnEnter", function() n.hover = true Deco.RefreshNav() end)
-      b:HookScript("OnLeave", function() n.hover = false Deco.RefreshNav() end)
-    end
-  end
-end
-
--- Obsidian Night (media/obsidian): rounded window frame, a card behind the pages, and a strip of tabs in place of the sidebar.
-local OB = IMGROOT .. "obsidian\\obsidian_"
-local NAV_TEXT_OBS = { normal = { 0.541, 0.569, 0.639 }, hover = { 0.91, 0.918, 0.941 }, selected = { 0.208, 0.839, 0.769 } }
-local TAB_H, TAB_TOP = 32, 6        -- the tab strip: pills 32 px high, 6 px under the top bar
-
-local function buildObsidian(frame, ctx, d)
-  local e = { nav = {}, seps = {} }
-  d.ob = e
-  e.frame = Deco.NineSlice(frame, frame, frame, 24, 0.1875, "BORDER", 2, true)
-  e.frame.set(OB .. "frame")
-  -- A region the card behind the pages is anchored to (below the tab strip).
-  e.region = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-  e.region:SetColorTexture(0, 0, 0, 0)
-  e.region:SetPoint("TOPLEFT", frame, "TOPLEFT", 12, -(ctx.topH + TAB_TOP + TAB_H + 10))
-  e.region:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -12, 38)
-  e.plate = Deco.NineSlice(frame, e.region, e.region, 24, 0.1875, "BACKGROUND", 2)
-  e.plate.set(OB .. "plate")
-  -- The thin line under the tab strip (the one under the top bar is the window's own rule).
-  e.rule = itex(frame, "ARTWORK", 0)
-  e.rule:SetHeight(1)
-  e.rule:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -(ctx.topH + TAB_TOP + TAB_H + 4))
-  e.rule:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -4, -(ctx.topH + TAB_TOP + TAB_H + 4))
-  e.rule:SetColorTexture(0.118, 0.133, 0.169, 1)
-  for key, b in pairs(ctx.nav) do
-    local n = { btn = b, bg = threeSlice(b, "BACKGROUND", 1, 12, 12 / 64), icon = itex(b, "ARTWORK", 2) }
-    n.icon:SetSize(16, 16)
-    n.icon:SetPoint("LEFT", b, "LEFT", 10, 0)
-    n.icon:SetTexture(IMG .. "azeroth_icon_" .. (NAV_ICON[key] or "home"))
-    e.nav[key] = n
-    if b.HookScript then
-      b:HookScript("OnEnter", function() n.hover = true Deco.RefreshNav() end)
-      b:HookScript("OnLeave", function() n.hover = false Deco.RefreshNav() end)
-    end
-  end
-  for k = 1, 2 do
-    local t = itex(frame, "ARTWORK", 1)
-    t:SetSize(8, 32)
-    t:SetTexture(OB .. "tab_sep")
-    e.seps[k] = t
-  end
-  -- The top bar and the footer strip, one pixel inside the frame (fixed-height art, stretched across).
-  e.topAnchor = frame:CreateTexture(nil, "BACKGROUND", nil, 2)
-  e.topAnchor:SetColorTexture(0, 0, 0, 0)
-  e.topAnchor:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
-  e.topAnchor:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -1, -1)
-  e.topAnchor:SetHeight(ctx.topH)
-  e.topbar = threeSlice(frame, "BACKGROUND", 2, 16, 0.125, e.topAnchor)
-  e.topbar.set(OB .. "topbar")
-  e.footAnchor = frame:CreateTexture(nil, "BACKGROUND", nil, 2)
-  e.footAnchor:SetColorTexture(0, 0, 0, 0)
-  e.footAnchor:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
-  e.footAnchor:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-  e.footAnchor:SetHeight(32)
-  e.footer = threeSlice(frame, "BACKGROUND", 2, 16, 0.125, e.footAnchor)
-  e.footer.set(OB .. "footer")
-end
-
--- Frost & Void (media/frost): a starfield window, two soft glows, glass panels and a chain of round orbs as the sidebar.
-local FR = IMGROOT .. "frost\\frost_"
--- Labels: #A9B0D6 normal, #F2F4FF hover and selected. Icons: #A9B0D6 normal, #7FE7FF hover and selected.
-local NAV_TEXT_FROST = { normal = { 0.663, 0.69, 0.839 }, hover = { 0.949, 0.957, 1 }, selected = { 0.949, 0.957, 1 } }
-local ICON_FROST = { normal = { 0.663, 0.69, 0.839 }, hover = { 0.498, 0.906, 1 }, selected = { 0.498, 0.906, 1 } }
-
-local function buildArcane(frame, ctx, d)
-  local e = { nav = {} }
-  d.fr = e
-  e.panel = itex(frame, "BACKGROUND", 1)
-  e.panel:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -4)
-  e.panel:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
-  e.panel:SetTexture(FR .. "panel", "REPEAT", "REPEAT")
-  e.panel:SetHorizTile(true)
-  e.panel:SetVertTile(true)
-  -- The board's window gradient (#14163A at the top to #07070F) is not in the tile: a shade over it, darker towards the bottom.
-  e.shade = itex(frame, "BACKGROUND", 2)
-  e.shade:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -4)
-  e.shade:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
-  e.glowV = itex(frame, "BACKGROUND", 3)
-  e.glowV:SetSize(330, 250)
-  e.glowV:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", -40, 20)
-  e.glowV:SetTexture(FR .. "glow_violet")
-  e.glowV:SetBlendMode("ADD")
-  e.glowC = itex(frame, "BACKGROUND", 3)
-  e.glowC:SetSize(320, 220)
-  e.glowC:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 30, -10)
-  e.glowC:SetTexture(FR .. "glow_cyan")
-  e.glowC:SetBlendMode("ADD")
-  e.frame = Deco.NineSlice(frame, frame, frame, 32, 0.25, "BORDER", 2, true)
-  e.frame.set(FR .. "frame")
-  e.glass = Deco.NineSlice(frame, d.insetEdge, d.insetEdge, 22, 0.25, "BACKGROUND", 4)
-  e.glass.set(FR .. "glass")
-  e.brackets = {}
-  for _, c in ipairs({ { "TOPLEFT", "bracket_tl", 6, -6 }, { "BOTTOMLEFT", "bracket_bl", 6, 6 },
-                       { "BOTTOMRIGHT", "bracket_br", -6, 6 } }) do
-    local t = itex(frame, "OVERLAY", 1)
-    t:SetSize(32, 32)
-    t:SetPoint(c[1], frame, c[1], c[3], c[4])
-    t:SetTexture(FR .. c[2])
-    e.brackets[#e.brackets + 1] = t
-  end
-  -- The pill behind Size, Opacity, Reload UI and the close button (top right).
-  e.pillAnchor = frame:CreateTexture(nil, "BACKGROUND", nil, 6)
-  e.pillAnchor:SetColorTexture(0, 0, 0, 0)
-  e.pillAnchor:SetSize(282, 38)
-  e.pillAnchor:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -26, -12)
-  e.pill = threeSlice(frame, "BACKGROUND", 6, 32, 0.25, e.pillAnchor)
-  e.pill.set(FR .. "pill")
-  e.link = itex(frame, "ARTWORK", 0)
-  e.link:SetWidth(8)
-  e.link:SetTexture(FR .. "link", "REPEAT", "REPEAT")
-  e.link:SetVertTile(true)
-  for key, b in pairs(ctx.nav) do
-    local n = { btn = b, orb = itex(b, "BACKGROUND", 1), icon = itex(b, "ARTWORK", 2) }
-    n.orb:SetSize(44, 44)
-    n.orb:SetPoint("CENTER", b, "LEFT", 16, 0)
-    n.orb:SetTexture(FR .. "orb_normal")
-    n.icon:SetSize(14, 14)
-    n.icon:SetPoint("CENTER", b, "LEFT", 16, 0)
-    n.icon:SetTexture(IMG .. "azeroth_icon_" .. (NAV_ICON[key] or "home"))
-    e.nav[key] = n
-    if b.HookScript then
-      b:HookScript("OnEnter", function() n.hover = true Deco.RefreshNav() end)
-      b:HookScript("OnLeave", function() n.hover = false Deco.RefreshNav() end)
-    end
-  end
-end
-
 -- Slider track and knob (the top bar's Size and Opacity). `sl` is our own slider; the template's own track textures are hidden
 -- while the images are on and put back otherwise.
 local DEFAULT_KNOB = "Interface\\Buttons\\UI-SliderBar-Button-Horizontal"
@@ -524,11 +269,7 @@ function Deco.AddSlider(frame, sl)
   fill.parts[2]:SetPoint("LEFT", fill.parts[1], "RIGHT", 0, 0)
   fill.parts[2]:SetHeight(10)
   fill.set(P("slider_fill"))
-  -- Ember & Iron: the fill is one picture with its gradient baked in; show the left part of it, clipped to the value.
-  local clip = itex(sl, "ARTWORK", 0)
-  clip:SetPoint("LEFT", sl, "LEFT", 0, 0)
-  clip:SetHeight(12)
-  local s = { sl = sl, own = own, track = track, fill = fill, clip = clip, knob = knob,
+  local s = { sl = sl, own = own, track = track, fill = fill, knob = knob,
               knobFile = knob and knob.GetTexture and knob:GetTexture() or DEFAULT_KNOB }
   function s.updateFill()
     local lo, hi = 0, 1
@@ -536,15 +277,6 @@ function Deco.AddSlider(frame, sl)
     local w = (sl.GetWidth and sl:GetWidth() or 84)
     local frac = (lo and hi and hi > lo and sl.GetValue) and (sl:GetValue() - lo) / (hi - lo) or 0
     local px = math.max(0, math.min(w, w * frac))
-    if shape().clipFill then
-      for _, t in ipairs(fill.parts) do t:Hide() end
-      clip:SetTexture(P("slider_fill"))
-      clip:SetTexCoord(0, w > 0 and px / w or 0, 0, 1)
-      clip:SetWidth(math.max(px, 1))
-      clip:SetShown(Deco.imagesOn and px > 0)
-      return
-    end
-    clip:Hide()
     -- the cap of the fill sits at its right end: left cap, plain middle, then the right cap at the value
     fill.parts[2]:SetWidth(math.max(0, px - 16))
     fill.parts[3]:ClearAllPoints()
@@ -589,18 +321,13 @@ function Deco.RefreshButtons()
     for _, region in ipairs(e.art) do region:SetAlpha(on and 0 or 1) end
     local hl = e.btn.GetHighlightTexture and e.btn:GetHighlightTexture()
     if hl and hl.SetAlpha then hl:SetAlpha(on and 0 or 1) end
-    if on then
-      local sh = shape()
-      e.bar.shape(sh.btnCap, sh.btnCapW, sh.pad)
-    end
     e.refresh()
     for _, t in ipairs(e.bar.parts) do t:SetShown(on) end
     -- The gold primary button carries dark text on the gold art.
     local fs = e.primary and e.btn.GetFontString and e.btn:GetFontString()
     if fs then
       if on then
-        local pc = shape().primaryText or { 0.165, 0.102, 0.008 }
-        fs:SetTextColor(pc[1], pc[2], pc[3])
+        fs:SetTextColor(0.165, 0.102, 0.008)
       else
         R2F.Theme.PaintText(fs, "heading")
       end
@@ -627,14 +354,8 @@ function Deco.StyleSwitch(b, own, knob, small)
       e.track.set(P(on and "switch_on" or "switch_off"))
       e.kn:ClearAllPoints()
       if on then e.kn:SetPoint("RIGHT", b, "RIGHT", -1, 0) else e.kn:SetPoint("LEFT", b, "LEFT", 1, 0) end
-      if shape().twoKnobs then
-        -- two knobs: off and on
-        e.kn:SetTexture(P(on and "switch_knob_on" or "switch_knob_off"))
-        e.kn:SetVertexColor(1, 1, 1, 1)
-      else
-        e.kn:SetTexture(P("switch_knob"))
-        if on then e.kn:SetVertexColor(1, 0.78, 0.35, 1) else e.kn:SetVertexColor(1, 1, 1, 1) end
-      end
+      e.kn:SetTexture(P("switch_knob"))
+      if on then e.kn:SetVertexColor(1, 0.78, 0.35, 1) else e.kn:SetVertexColor(1, 1, 1, 1) end
     end
   end
   b.r2fImgPaint = e.paint
@@ -682,88 +403,10 @@ function Deco.NineSlice(parent, from, to, capw, cap, layer, sub, noCentre)
   return bar
 end
 
--- Glass cards for a theme's Home layout (Frost & Void): the glass art of media/frost as a 9-slice at x, y (from the page's
--- top left) of size w x h, drawn as textures of the page itself so the page's text stays above them. Hidden until
--- Deco.ShowCards(theme, true).
-local glassCards = {}
-function Deco.GlassCard(parent, x, y, w, h, kind)
-  local a = parent:CreateTexture(nil, "BACKGROUND", nil, 5)
-  a:SetColorTexture(0, 0, 0, 0)
-  -- The art keeps a 4 px transparent margin for its glow: the texture is 8 px larger than the card body.
-  a:SetPoint("TOPLEFT", parent, "TOPLEFT", x - 4, y + 4)
-  a:SetSize(w + 8, h + 8)
-  local bar = Deco.NineSlice(parent, a, a, 32, 0.25, "BACKGROUND", 5)
-  bar.kind = kind or "normal"
-  bar.theme = "frost"
-  bar.anchor = a
-  glassCards[#glassCards + 1] = bar
-  return bar
-end
-
--- Obsidian Night's cards: "big" or "info" (the small ones), at x, y of size w x h, no margin.
-function Deco.ObsidianCard(parent, x, y, w, h, kind)
-  local a = parent:CreateTexture(nil, "BACKGROUND", nil, 5)
-  a:SetColorTexture(0, 0, 0, 0)
-  a:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
-  a:SetSize(w, h)
-  local big = kind == "big"
-  local bar = Deco.NineSlice(parent, a, a, big and 24 or 16, big and 0.1875 or 0.25, "BACKGROUND", 5)
-  bar.kind = big and "big" or "info"
-  bar.theme = "obsidian"
-  bar.anchor = a
-  glassCards[#glassCards + 1] = bar
-  return bar
-end
-
--- Cards made by another set's file (UI/DecoToy.lua) register here; `bar.file` is their art.
-function Deco.RegisterCard(bar) glassCards[#glassCards + 1] = bar end
-
--- Show the cards of one theme ("frost", "obsidian" or "gnomish") and hide the rest.
-function Deco.ShowCards(theme, on)
-  for _, bar in ipairs(glassCards) do
-    local mine = bar.theme == theme
-    if mine and on then
-      if bar.file then
-        bar.set(bar.file)
-      elseif bar.theme == "obsidian" then
-        if bar.kind == "big" then bar.set(OB .. "card_big") else bar.set(OB .. "card_info") end
-      elseif bar.kind == "highlight" then bar.set(FR .. "card_highlight")
-      elseif bar.kind == "dark" then bar.set(FR .. "card_dark")
-      else bar.set(FR .. "card_normal") end
-    end
-    -- Only this theme's cards are touched: Home.Layout calls this once per card set, and a later call for another set
-    -- used to hide the cards the earlier call had just shown.
-    if mine then
-      for _, t in ipairs(bar.parts) do
-        t:SetAlpha(Deco.alpha or 1)
-        t:SetShown(on == true)
-      end
-    end
-  end
-end
-
--- The picture of a theme's own close button, when its image set is on: nil otherwise (the button then draws itself).
+-- The picture of a look's own close button, when its images are on: nil otherwise (the button then draws itself).
 function Deco.CloseArt(hot)
-  if not Deco.imagesOn then return nil end
-  local ex = Deco.extra[Deco.set or ""]
-  if ex and ex.closeArt then return ex.closeArt(hot) end
-  if Deco.set == "frost" then
-    if hot then return FR .. "close_hover" end
-    return FR .. "close_normal"
-  end
-  if Deco.set == "ember" then
-    if hot then return EM .. "close_hover" end
-    return EM .. "close_normal"
-  end
-  if Deco.set == "obsidian" then
-    if hot then return OB .. "close_hover" end
-    return OB .. "close_normal"
-  end
-  if Deco.set == "azeroth" then
-    if hot then return IMG .. "azeroth_close_hover" end
-    return IMG .. "azeroth_close_normal"
-  end
-  return nil
+  if not (Deco.imagesOn and Deco.set == "azeroth") then return nil end
+  return IMG .. (hot and "azeroth_close_hover" or "azeroth_close_normal")
 end
 
 -- Azeroth Reforged's nested Home panel: four 32 px corners, edges TILED in 64 px pieces (the dashed gold line must not stretch)
@@ -806,17 +449,11 @@ function Deco.NestedPanel(parent, x, y, w, h)
   return np
 end
 
--- A themed panel behind a region of any tab (the Gear tab uses two): Frost & Void glass, Obsidian Night info card, Gnomish
--- Workshop white toy card, Azeroth Reforged nested stone panel. Other looks draw nothing (their window art is the panel).
--- x, y = top left from the page's top left (y negative downwards), like the Home cards. Shown by Home.Layout after every
--- look change (Deco.ShowCards for the card sets, Deco.ShowTabPanels for the Azeroth ones).
+-- A themed panel behind a region of any tab (the Talents board): Azeroth Reforged's nested stone panel; Classic draws
+-- nothing. x, y = top left from the page's top left (y negative downwards). Shown by Home.Layout after every look change.
 local tabPanels = {}
 function Deco.TabPanel(parent, x, y, w, h)
-  local p = {}
-  Deco.GlassCard(parent, x, y, w, h, "normal")
-  Deco.ObsidianCard(parent, x, y, w, h, "info")
-  if Deco.ToyCard then Deco.ToyCard(parent, x, y, w, h, "white") end
-  p.azeroth = Deco.NestedPanel(parent, x, y, w, h)
+  local p = { azeroth = Deco.NestedPanel(parent, x, y, w, h) }
   tabPanels[#tabPanels + 1] = p
   return p
 end
@@ -825,78 +462,10 @@ function Deco.ShowTabPanels(azeroth)
   for _, p in ipairs(tabPanels) do p.azeroth.show(azeroth == true) end
 end
 
--- The page name and its one-line description on the title card of Ember & Iron's sidebar.
-function Deco.SetPageInfo(title, desc)
-  local d = Deco.frame and Deco.frame.r2fDeco
-  local e = d and d.em
-  if not e then return end
-  e.cardTitle:SetText((title or ""):upper())
-  e.cardDesc:SetText(desc or "")
-end
-
--- Re-anchor the page plate when a theme asks for another sidebar width.
-function Deco.SetSideWidth(w)
-  local d = Deco.frame and Deco.frame.r2fDeco
-  if not (d and d.insetEdge) then return end
-  d.insetEdge:ClearAllPoints()
-  d.insetEdge:SetPoint("TOPLEFT", Deco.frame, "TOPLEFT", w + 2, -(d.topH + 6))
-  d.insetEdge:SetPoint("BOTTOMRIGHT", Deco.frame, "BOTTOMRIGHT", -8, 8)
-  for _, ex in pairs(Deco.extra) do
-    if ex.sideWidth then ex.sideWidth(d, w) end
-  end
-end
-
--- A work-order row's art (Ember & Iron): a three-part plate on a button; bar.show(true / false) toggles it.
-function Deco.Row(btn)
-  local bar = threeSlice(btn, "BACKGROUND", 1, 12, 12 / 128)
-  bar.set(EM .. "row_normal")
-  function bar.show(on)
-    for _, t in ipairs(bar.parts) do t:SetShown(on == true) end
-  end
-  return bar
-end
-
 function Deco.RefreshNav()
   local frame = Deco.frame
   local d = frame and frame.r2fDeco
   if not (d and d.img and d.imagesActive) then return end
-  local ex = Deco.extra[Deco.set or ""]
-  if ex then
-    ex.refreshNav(d, selectedKey)
-    return
-  end
-  if Deco.set == "frost" then
-    for key, n in pairs(d.fr.nav) do
-      local sel = key == selectedKey
-      local state = sel and "selected" or (n.hover and "hover" or "normal")
-      n.orb:SetTexture(FR .. (sel and "orb_on" or (n.hover and "orb_hover" or "orb_normal")))
-      local ic, tc = ICON_FROST[state], NAV_TEXT_FROST[state]
-      n.icon:SetVertexColor(ic[1], ic[2], ic[3], 1)
-      if n.btn.r2fText then n.btn.r2fText:SetTextColor(tc[1], tc[2], tc[3]) end
-    end
-    return
-  end
-  if Deco.set == "obsidian" then
-    for key, n in pairs(d.ob.nav) do
-      local sel = key == selectedKey
-      local c = sel and NAV_TEXT_OBS.selected or (n.hover and NAV_TEXT_OBS.hover or NAV_TEXT_OBS.normal)
-      n.bg.set(OB .. (sel and "tab_on" or "tab_hover"))
-      for _, t in ipairs(n.bg.parts) do t:SetShown(sel or n.hover == true) end
-      n.icon:SetVertexColor(c[1], c[2], c[3], 1)
-      if n.btn.r2fText then n.btn.r2fText:SetTextColor(c[1], c[2], c[3]) end
-    end
-    return
-  end
-  if Deco.set == "ember" then
-    for key, n in pairs(d.em.nav) do
-      local sel = key == selectedKey
-      n.slot:SetTexture(EM .. (sel and "slot_on" or (n.hover and "slot_hover" or "slot_normal")))
-      local c = sel and NAV_TEXT_EMBER.selected or (n.hover and NAV_TEXT_EMBER.hover or NAV_TEXT_EMBER.normal)
-      n.icon:SetVertexColor(c[1], c[2], c[3], 1)
-      if n.btn.r2fText then n.btn.r2fText:SetTextColor(c[1], c[2], c[3]) end
-    end
-    return
-  end
   for key, n in pairs(d.img.nav) do
     local sel = key == selectedKey
     n.bar.set(IMG .. (sel and "azeroth_btn_selected" or (n.hover and "azeroth_btn_hover" or "azeroth_btn_normal")))
@@ -916,54 +485,27 @@ local function applyImages(d, th, alpha)
   Deco.imagesOn = on
   Deco.set = on and set or nil
   for _, t in ipairs(imgPieces) do t:Hide() end
-  if d.em then for _, fs in ipairs(d.em.texts) do fs:Hide() end end
-  for _, ex in pairs(Deco.extra) do
-    if ex.hide then ex.hide(d) end
-  end
   Deco.RefreshButtons()
   Deco.RefreshSwitches()
-  local ex = on and Deco.extra[set] or nil
-  local layout = on and ((set == "ember" and "grid") or (set == "obsidian" and "top") or (set == "frost" and "chain")
-    or (ex and ex.layout)) or nil
-  local grid = layout == "grid"
-  if R2F.MainWindow and R2F.MainWindow.SetNavLayout then R2F.MainWindow.SetNavLayout(layout) end
   for key, n in pairs(i and i.nav or {}) do
     local fs = n.btn.r2fText
     if fs then
       fs:ClearAllPoints()
-      if grid then
-        fs:SetPoint("BOTTOM", n.btn, "BOTTOM", 0, 8)
-        fs:SetText(L.NAV_TILE and L.NAV_TILE[key] or (d.label and d.label(key)) or "")
-      elseif layout == "chain" then
-        fs:SetPoint("LEFT", n.btn, "LEFT", 40, 0)
-        fs:SetText(d.label and d.label(key) or "")
-      elseif layout == "top" then
-        fs:SetPoint("LEFT", n.btn, "LEFT", 32, 0)
-        fs:SetText(L.NAV_TAB and L.NAV_TAB[key] or (d.label and d.label(key)) or "")
-      elseif layout == "toc" then
-        fs:SetPoint("LEFT", n.btn, "LEFT", 30, 0)
-        fs:SetText(d.label and d.label(key) or "")
-      else
-        fs:SetPoint("LEFT", n.btn, "LEFT", on and 32 or 14, 0)
-        if d.label then fs:SetText(d.label(key)) end
-      end
-      if fs.SetJustifyH then fs:SetJustifyH(grid and "CENTER" or "LEFT") end
+      fs:SetPoint("LEFT", n.btn, "LEFT", on and 32 or 14, 0)
+      if d.label then fs:SetText(d.label(key)) end
     end
   end
-  for _, h in ipairs(i and i.heads or {}) do h.fs:SetAlpha((on and set == "azeroth") and 0 or 1) end
+  for _, h in ipairs(i and i.heads or {}) do h.fs:SetAlpha(on and 0 or 1) end
   for _, s in ipairs(i and i.sliders or {}) do
     for _, region in ipairs(s.own) do region:SetAlpha(on and 0 or 1) end
-    local thick = (SHAPE[set] and SHAPE[set].groove) or 10
-    s.track.parts[1]:SetHeight(thick)
-    s.track.parts[2]:SetHeight(thick)
-    s.track.parts[3]:SetHeight(thick)
+    for _, t in ipairs(s.track.parts) do t:SetHeight(10) end
     if on then s.track.set(P("slider_track")) end
     if s.knob then
       if on then
         s.sl:SetThumbTexture(P("slider_knob"))
         s.knob = s.sl:GetThumbTexture()
         if s.knob then
-          s.knob:SetSize(SHAPE[set].knob[1], SHAPE[set].knob[2])
+          s.knob:SetSize(22, 22)
           s.knob:SetVertexColor(1, 1, 1, 1)
         end
       else
@@ -976,84 +518,25 @@ local function applyImages(d, th, alpha)
     if s.updateFill then s.updateFill() end
   end
   if not on then return false end
-  if set == "azeroth" then
-    i.panel:SetAlpha(alpha)
-    i.inset:SetAlpha(alpha)
-    i.panel:Show()
-    i.inset:Show()
-    for _, t in ipairs(i.frameArt.parts) do t:Show() end
-    for _, t in ipairs(i.crest.parts) do t:Show() end
-    i.banner:Show()
-    for _, n in pairs(i.nav) do
-      for _, t in ipairs(n.bar.parts) do t:Show() end
-      n.gem:Show()
-      n.icon:Show()
-    end
-    for _, h in ipairs(i.heads) do
-      local w = h.wordWidth or ((h.fs.GetStringWidth and h.fs:GetStringWidth()) or 0)
-      h.line:ClearAllPoints()
-      h.line:SetPoint("LEFT", h.fs, "LEFT", w + 8, 0)
-      h.line:SetWidth(math.max(h.sideW - 22 - w - 8, 10))
-      h.line:Show()
-      if h.wordWidth then h.word:Show() end
-    end
-  elseif set == "frost" then
-    local e = d.fr
-    e.panel:SetAlpha(alpha)
-    e.panel:Show()
-    gradient(e.shade, "VERTICAL", { 0.027, 0.027, 0.059 }, { 0.078, 0.086, 0.227 }, 0.62 * alpha, 0)
-    e.shade:Show()
-    e.glowV:SetAlpha(alpha)
-    e.glowC:SetAlpha(alpha)
-    e.glowV:Show()
-    e.glowC:Show()
-    for _, t in ipairs(e.frame.parts) do t:Show() end
-    for _, t in ipairs(e.glass.parts) do t:SetAlpha(alpha) t:Show() end
-    for _, t in ipairs(e.brackets) do t:Show() end
-    for _, t in ipairs(e.pill.parts) do t:Show() end
-    for _, n in pairs(e.nav) do
-      n.orb:Show()
-      n.icon:Show()
-    end
-    -- The thin chain joining the orbs, from the first orb to the last.
-    e.link:ClearAllPoints()
-    e.link:SetPoint("TOPLEFT", Deco.frame, "TOPLEFT", 8 + 16 - 4, -(50 + 16 + 16))
-    e.link:SetPoint("BOTTOMLEFT", Deco.frame, "TOPLEFT", 8 + 16 - 4, -(50 + 16 + 16 + 5 * 38))
-    e.link:Show()
-  elseif ex then
-    ex.apply(d, th, alpha)
-  elseif set == "obsidian" then
-    local e = d.ob
-    e.frame.set(OB .. "frame")
-    for _, t in ipairs(e.frame.parts) do t:Show() end
-    for _, t in ipairs(e.plate.parts) do t:SetAlpha(alpha) t:Show() end
-    e.rule:Show()
-    for _, t in ipairs(e.topbar.parts) do t:Show() end
-    for _, t in ipairs(e.footer.parts) do t:Show() end
-    for _, n in pairs(e.nav) do n.icon:Show() end
-    local seps = R2F.MainWindow and R2F.MainWindow.NavSeparators and R2F.MainWindow.NavSeparators() or {}
-    for k, t in ipairs(e.seps) do
-      if seps[k] then
-        t:ClearAllPoints()
-        t:SetPoint("TOPLEFT", Deco.frame, "TOPLEFT", seps[k], -(50 + TAB_TOP))
-        t:Show()
-      end
-    end
-  else
-    local e = d.em
-    e.panel:SetAlpha(alpha)
-    e.panel:Show()
-    e.heat:Show()
-    for _, t in ipairs(e.plate.parts) do t:SetAlpha(alpha) t:Show() end
-    for _, t in ipairs(e.frame.parts) do t:Show() end
-    for _, t in ipairs(e.rivets) do t:Show() end
-    for _, t in ipairs(e.card.parts) do t:Show() end
-    for _, t in ipairs(e.gauge.parts) do t:Show() end
-    for _, fs in ipairs(e.texts) do fs:Show() end
-    for _, n in pairs(e.nav) do
-      n.slot:Show()
-      n.icon:Show()
-    end
+  i.panel:SetAlpha(alpha)
+  i.inset:SetAlpha(alpha)
+  i.panel:Show()
+  i.inset:Show()
+  for _, t in ipairs(i.frameArt.parts) do t:Show() end
+  for _, t in ipairs(i.crest.parts) do t:Show() end
+  i.banner:Show()
+  for _, n in pairs(i.nav) do
+    for _, t in ipairs(n.bar.parts) do t:Show() end
+    n.gem:Show()
+    n.icon:Show()
+  end
+  for _, h in ipairs(i.heads) do
+    local w = h.wordWidth or ((h.fs.GetStringWidth and h.fs:GetStringWidth()) or 0)
+    h.line:ClearAllPoints()
+    h.line:SetPoint("LEFT", h.fs, "LEFT", w + 8, 0)
+    h.line:SetWidth(math.max(h.sideW - 22 - w - 8, 10))
+    h.line:Show()
+    if h.wordWidth then h.word:Show() end
   end
   Deco.RefreshNav()
   return true
@@ -1063,7 +546,7 @@ end
 function Deco.Build(frame, ctx)
   if built then return end
   built = true
-  local d = { nav = {}, heads = {}, label = ctx.label, topH = ctx.topH }
+  local d = { nav = {}, heads = {}, label = ctx.label }
   frame.r2fDeco = d
   Deco.frame = frame
 
@@ -1133,10 +616,6 @@ function Deco.Build(frame, ctx)
     d.heads[#d.heads + 1] = { fs = h, line = line, sideW = ctx.sideW }
   end
   buildImages(frame, ctx, d)
-  buildEmber(frame, ctx, d)
-  buildObsidian(frame, ctx, d)
-  buildArcane(frame, ctx, d)
-  for _, ex in pairs(Deco.extra) do ex.build(frame, ctx, d) end
 end
 
 -- The banner plate is about 200 px wide: a long window title (Road to Forever: Tweaks) is scaled down to fit it.
@@ -1169,16 +648,10 @@ applyMain = function(frame, th, alpha)
   if imageMode then
     for _, t in ipairs(pieces) do t:Hide() end
     for _, line in ipairs(frame.r2fRimLines or {}) do line:Hide() end
-    if frame.r2fBgTex then
-      if Deco.set == "obsidian" then frame.r2fBgTex:Show() else frame.r2fBgTex:Hide() end
-    end
+    if frame.r2fBgTex then frame.r2fBgTex:Hide() end
     if frame.r2fTitle then
       frame.r2fTitle:ClearAllPoints()
-      if Deco.set == "azeroth" then
-        frame.r2fTitle:SetPoint("CENTER", d.img.banner, "CENTER", 0, -2)
-      elseif frame.r2fLogo then
-        frame.r2fTitle:SetPoint("LEFT", frame.r2fLogo, "RIGHT", 8, 0)
-      end
+      frame.r2fTitle:SetPoint("CENTER", d.img.banner, "CENTER", 0, -2)
     end
     Deco.FitTitle(frame)
     return

@@ -35,3 +35,24 @@ It sits outside `RoadToForever/`, so it never ships.
 - **A reminder**: copy `Aspect.lua` (small) - `R2F.Reminders.NewIcon`, db defaults in `Library.lua`, a `Gameplay.Register`, an `Init` call in `Core.lua`.
 - **Generated data**: change the source, run `python build.py`; the tests fail if the output is stale.
 - Tests: `addon/tests/run_tests.py` runs the real `.toc` under Lua stubs (`wow_stubs.lua`); CI also runs luacheck and `check_release_tree.py`.
+
+## Layout preview (between the unit tests and the in-game test)
+`addon/tools/layout_preview.py` loads the addon like the tests do, plus `addon/tests/layout_stubs.lua` (anchors, sizes,
+scale, scroll areas, estimated text sizes), opens every tab, Tweaks page and own dialog, and resolves where each frame ends up.
+
+```
+python addon/tools/layout_preview.py                     pictures, index.html and layout.json in addon/tools/out/ (not committed)
+python addon/tools/layout_preview.py --check             exit 1 on layout bugs
+  --scale 0.64|1.0|1.5   --skin classic|azeroth|codex|all|<key>   --page talents|gameplay-*|dialog-*
+  --class HUNTER --spec 2   --addon <other addon folder>   --out <folder>
+```
+
+It checks: something sticking out of its window, scroll area or clipping parent; text that does not fit its box or button;
+the main window against the screen (UI scale 1.0) and the size budget; sibling buttons overlapping; anchors that cannot be
+resolved. Limits and accepted exceptions (each with a reason) are in `addon/tools/layout_budget.json`.
+In the pictures: white window, blue frames, green buttons, yellow text, purple textures, cyan scroll areas; orange = outside
+its parent or a finding, red = truncated.
+
+It cannot see: real fonts (widths are character counts, so a near miss may be wrong either way), what textures look like
+(or their transparent margins), combat, timing, the game's own templates beyond a rough size, or the on-screen HUD pieces,
+menus and tooltips. Checks depend on the data shown: try more than one `--class` when a page differs per class.

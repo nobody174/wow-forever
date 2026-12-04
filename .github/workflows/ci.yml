@@ -48,5 +48,10 @@ jobs:
       - name: luacheck (must be 0 warnings)
         run: luacheck addon/RoadToForever --config addon/.luacheckrc --no-color
 
+      # Visible but not blocking until phase 4 (Shell) of the addon overhaul is done.
+      - name: Layout check (allowed to fail for now)
+        continue-on-error: true
+        run: python addon/tools/layout_preview.py --check
+
       - name: What the release zip contains
         run: python addon/tests/check_release_tree.py

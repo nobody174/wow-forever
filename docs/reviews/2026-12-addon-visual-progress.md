@@ -7,6 +7,30 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 1 | Repair | **waiting for in-game test** (2026-12-04) |
 | 2 to 10 | | not started |
 
+## Rule for every later phase
+Run `python addon/tools/layout_preview.py --check` (see [ARCHITECTURE.md](../../addon/ARCHITECTURE.md)) and attach the PNGs
+of the pages the phase touched. The CI step is allowed to fail for now; **it becomes blocking once phase 4 (Shell) is done**
+(remove `continue-on-error` in `.github/workflows/ci.yml`).
+
+## Layout preview tool (2026-12-04, not a phase)
+Test tool only; no addon code changed. Proof: on the commit before phase 1's fix (`bf7dd1d`) it reports the Talents page
+sticking out of the window by 20 at the bottom, and the Tweaks scroll view by 61 at the right.
+
+Open findings on the current addon (default run: Priest, Classic and Azeroth, UI scale 1.0; not fixed here):
+
+| Page | Look | Finding | Where |
+|---|---|---|---|
+| Home | both | "Train now" and "Next" lines are cut after 2 lines (4 to 7 needed; level 40 with nothing trained) | `UI/Home.lua` |
+| Home | Azeroth | "Theme: Azeroth Reforged" is wider than its button | `UI/Settings.lua` |
+| Setup | Azeroth | "Apply my general settings" is wider than its button | `UI/SetupTab.lua` |
+| Talents | Azeroth | "Save loadout" is wider than its button | `UI/TalentPanel.lua` |
+| Copy dialog | Azeroth | the hint line is 1 wider than the dialog on each side (estimate, may be fine) | `UI/Widgets.lua` |
+| Tweaks, Class icons (Shaman) | both | "Remind me when my weapon has no imbue" (4 to 24) and, in Azeroth, "Warn at 5 stacks of Maelstrom Weapon" stick out of the scroll area | `UI/Reminders.lua` |
+
+Also seen: at UI scale 1.5 the screen is 512 units high and the 664 window cannot fit (the check only judges 1.0; phase 4's
+scale clamp covers it). Two accepted exceptions are in `layout_budget.json` (Azeroth's hanging banner, the transparent margin
+of the game's slot art on Training).
+
 ## Phase 1: Repair
 
 ### Done

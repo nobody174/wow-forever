@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (addon: layout preview test tool)
+- `addon/tools/layout_preview.py` (with `addon/tests/layout_stubs.lua`) resolves where every frame of the addon's windows ends up without the game, draws each page, and with `--check` fails on overflow, cut-off text, window size, overlapping buttons and broken anchors. Limits and reasoned exceptions: `addon/tools/layout_budget.json`.
+- New CI step, allowed to fail until phase 4; the release-tree check now rejects developer tools in the addon folder. No addon code changed.
+
 ## 2026-12-04 (addon: visual overhaul, phase 1 "Repair", unreleased)
 - Plan: `docs/reviews/2026-12-addon-visual.md`; state: `docs/reviews/2026-12-addon-visual-progress.md`.
 - Talents page 630 to 600 high (it ran past the 664 window). Tweaks is a 650 x 600 page with the scroll view inside it; the Alerts text options moved to a second column.

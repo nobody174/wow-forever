@@ -161,6 +161,8 @@
     loading = new Promise(function (resolve, reject) {
       var raw = null;
       window.WH = window.WH || {};
+      // The data file also hands item and spell names to Wowhead's Gatherer; we do not use them.
+      window.WH.Gatherer = window.WH.Gatherer || { addData: function () {} };
       var prev = window.WH.setPageData;
       window.WH.setPageData = function (key, value) {
         if (/talentCalcClassic/.test(key) && value && value.talents) raw = value.talents;

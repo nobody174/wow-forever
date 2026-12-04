@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (site: visual identity overhaul done)
+- The five-phase overhaul (`docs/reviews/2026-12-visual-identity.md`) is approved and closed. Design rules are now in CLAUDE.md; later ideas in BACKLOG.
+- Drop caps only on the Library Books and Macros intros. Fixed the `WH.Gatherer.addData` script error on talents.html and builds.html (a no-op stub in the calculators' data loader).
+
 ## 2026-12-04 (site: visual identity, phase 5 "Content pages", last phase)
 - Builds: class banner, ribbon spec tabs, parchment cheat sheets. Library Books: illuminated tome. Macros: scroll inscriptions, wax-seal Copy, spell icons. Professions: ledger with coin glyphs. Addons: relic card and stone ledge.
 - Auction House as The Broker's Ledger, Hunter Hub as the class-hub template, own icons for external sites, drop caps, fade-in, 16px body text, framed class chips, dust on the homepage. New `pages.css`.

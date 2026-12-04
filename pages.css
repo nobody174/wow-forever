@@ -141,9 +141,8 @@ body.pg-library :is(.turnin,.where,.travel,.reward span){font-size:16px}
 body.pg-hunter .card p{font-size:16px}
 body.pg-news .wrap :is(p,li p){font-size:16px}
 body.home :is(.portal .say,.news p,.news-list p,main li > p){font-size:16px}
-/* guide intros open with a drop cap */
-body:is(.pg-builds,.pg-professions,.pg-macros,.pg-library,.pg-addons) :is(.wrap > .lede,.wrap > header > h1 + .lede){text-align:left}
-body:is(.pg-builds,.pg-professions,.pg-macros,.pg-library,.pg-addons) :is(.wrap > .lede,.wrap > header > h1 + .lede)::first-letter{float:left;font:700 3.5em/.82 var(--display);color:var(--gold-quest);margin:.06em .12em 0 0;text-shadow:0 2px 0 #000,0 0 18px rgba(255,180,0,.35)}
+/* a drop cap only where an intro is left-aligned and runs to three lines or more: Library Books and Macros */
+body.pg-macros .wrap > .lede::first-letter,body.pg-library .wrap > header > h1 + .lede::first-letter{float:left;font:700 3.5em/.82 var(--display);color:var(--gold-quest);margin:.06em .12em 0 0;text-shadow:0 2px 0 #000,0 0 18px rgba(255,180,0,.35)}
 /* the page rises into place, one block after another */
 @media (prefers-reduced-motion:no-preference){
   body:not(.pg-talents) :is(.wrap,main.wrap) > *:not(.search-bar,.controls,.list-fab,.list-drawer,.list-overlay){animation:rise .36s cubic-bezier(.2,.7,.2,1) backwards}

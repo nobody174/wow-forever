@@ -29,17 +29,7 @@ All new styles are in `pages.css`. Small JS changes: the class banner (`builds.h
 Playwright "iPhone X" (375px, WebKit) and 1440px Chrome, all ten pages: no horizontal scrolling, phone menu works everywhere. Probed: library tick and reload, macro export selection, professions class filter and row opening, Builds banners, a Hunter portal landing on its spec, dust pausing, sound buttons (stand-in player). Rehearsal 288 checks, addon tests, link and top bar checks pass after every step. Not tested on a real iPhone.
 
 ### What is left
-| Item | Note |
-|---|---|
-| "Your character" chip in the nav (7.7) | a feature more than a skin; not built |
-| Builds: filter rows and search in one row (Part 6) | not in the phase 5 steps |
-| Motion from 7.15: spec-switch flash, point-spent tick, title "ink in" | not built |
-| Talent calculator extras (Part 10): "Bound Builds" grimoire, sepia Legacy mode, swipe between trees | not built |
-| Section divider ornaments, per-spec favicons, sigils on phone spec tabs | not built |
-| Art | no class or addon artwork exists: banners use the spec paintings, the relic card is type only; library reward icons are generic game icons, not the exact rewards |
-| Professions class dots | kept: they show which classes want the enchant; the coin glyphs replaced the g/s/c letters |
-| Custom cursor, new sounds | left out on the owner's instruction |
-| `WH.Gatherer.addData` script error on talents and builds | older than this phase; calculators work |
+The overhaul is approved and closed. Open ideas are in `BACKLOG.md` under "Visual identity — later". Decisions that stand: the coloured class squares on Professions stay; banners use the spec paintings and the library reward icons are generic game icons; no custom cursor and no new sounds. The `WH.Gatherer.addData` script error is fixed.
 
 ## Builds page tree art (done 2026-12-04, between phases 3 and 4)
 - Compact calculators reuse the Phase 2 trees: painting, title, scrim, frames, dominant-spec lighting; three side by side, one with tabs at 700px and under. Tree width follows the card (46px slots between 701 and 979px).

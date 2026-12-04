@@ -57,6 +57,15 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 - Launch was `2026-11-04T23:00:00Z` (index shows it); the home page switches to its live state by itself.
 - Sandbox cannot reach Wowhead, CurseForge or AHledger: use a browser or WebFetch and commit the result.
 
+## Design system
+- Tokens live in `theme.css` (linked after page styles; content-page skins in `pages.css`). No new hard-coded colours in components.
+- Three frame tiers only: hairline, panel, relic (one relic per screen). Radius 2px at most.
+- Buttons are bronze (primary, secondary, danger): no pills, no flat yellow, no blue link-buttons.
+- Headings: Cinzel / Cinzel Decorative and Marcellus SC; body Alegreya Sans 16px.
+- Spec art and sigils come from `specs.css` (`data-spec="<class>-<spec>"`, `<i class="sig">`); our own drawings, no Blizzard art.
+- The homepage Unmute horn and pink square are in-jokes and permanent: never remove them, on any screen size.
+- New pages follow Part 7 of `docs/reviews/2026-12-visual-identity.md` (the design bible).
+
 ## Parked
 Mr.BiZ (best in slot, site and addon) was parked on 2026-12-03: `archive/mr-biz/README.md`, git tag `archive/mr-biz`.
 Do not extend or ship anything from `archive/` unless the owner asks to bring it back.

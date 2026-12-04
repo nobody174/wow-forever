@@ -3,12 +3,15 @@
 Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md](CHANGELOG.md); someday ideas in
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
-## Visual identity overhaul (phases 1 to 5 shipped 2026-12-04)
-- Owner reviews phase 5, also on a real iPhone.
-- Not built from the design bible (list with notes in `docs/reviews/2026-12-visual-identity-progress.md`): nav "Your character" chip, one-row Builds filters, extra motion, talent calculator extras, dividers, per-spec favicons, sigils on phone tabs.
-- The homepage Unmute button (bronze horn) and pink square (pink gem) are in-jokes and are **never removed**.
-- Talents and Builds log `WH.Gatherer.addData` is undefined when Wowhead's data script loads (calculators work): add a stub to our `WH` shim.
-- Warrior Arms art has a faint hard-edged centre strip: replace `assets/art/specs/warrior-arms.webp` if the owner makes a new one.
+## Visual identity — later
+- Nav "Your character" chip (class crest and spec; bible 7.7).
+- Builds: filter rows and search in one row.
+- Extra animations (7.15): spec-switch flash, point-spent tick, title "ink in".
+- Talent calculator extras (Part 10): "Bound Builds" grimoire, sepia Legacy mode, swipe between trees.
+- Section divider ornaments.
+- Per-spec favicons.
+- Spec sigils on the phone spec tabs.
+- Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 
 ## Library books count (2026-12-04)
 - Books on Map Forever lists 38 books, library-books.html 40. Likely Ataeric and The Liminal and the Arcane (marked not found on our page); confirm in the addon's book list before changing ours.

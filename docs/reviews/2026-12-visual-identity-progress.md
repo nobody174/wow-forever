@@ -1,5 +1,34 @@
 # Visual identity overhaul: progress
 
+## Phase 2: Talent calculator (done 2026-12-04)
+
+### Owner decisions (override the bible)
+- Tall per-tree art sits inside each tree frame; no full-page art. The dominant spec is light only (page glow and vignette, brighter frame).
+- The Unmute button and pink square on the homepage are in-jokes: never remove them; restyle in phase 4 (bronze horn icon; pink gem in a bronze frame).
+- All nine class buttons on one row (done now, not phase 4). The homepage art is not to be touched (a dusk version is coming).
+
+### What changed
+- `specs.css` and `assets/art/specs/` (27 webp, 24 to 95 KB, 1.5 MB in all; only the shown class's three load).
+- `talentcalc.js`: tree titles, `data-spec` per tree, `opts.world` sets `body[data-class][data-spec]`, ledger under the trees, phone spec tabs, "Saved builds" button in the phone ledger. Share code, links and storage keys unchanged.
+- `talentcalc.css`: framed trees (340 x 609, 52px slots), slot states, sticky ledger with 51-point rail, game tooltip.
+- `theme.css`: tooltip tokens; one-row class strip (talents, builds, macros), crests only under 760px.
+
+### Tested
+1440px and 390px (phone frame) screenshots; scripted probe of dominant switching, tooltip, phone tabs, reset and the saved-builds button; rehearsal 294 checks, addon tests, link and top bar checks pass. Not tested on a real iPhone.
+
+### Deviations from the bible
+| Item | Bible | Done | Why |
+|---|---|---|---|
+| Spec art | one wide 2560 x 1440 background per spec, mobile crop | tall art per tree, one 680px file | owner decision |
+| Scrim | at least 60% | per image, 28% to 74% | the dark paintings need less; Rogue and Warlock art would vanish at 60% |
+| Tooltip radius | 3px (7.11), 2px max elsewhere | 3px | copies the game |
+| Slot size | 44px | 52px (46px under 360px) | fills the taller frame |
+| Locked slot | 50% opacity | grey and darkened, opaque | art would show through the icon |
+| Spec sigils | in tree head and tabs | not yet | phase 4 sigil set |
+| Sounds, "Bound Builds" grimoire, sepia Legacy mode, swipe, particles | Part 10 | not done | not in the phase table scope; phase 5 or later |
+| builds.html calculator | | new slot states and tooltip, no art or ledger | builds is phase 5 |
+| Class strip on phones | | crests without names | nine on one row at 390px |
+
 ## Phase 1: Foundation (done 2026-12-04)
 
 ### What changed

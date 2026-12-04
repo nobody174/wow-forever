@@ -133,6 +133,11 @@ colours, fonts, frames, buttons and inputs are defined; add no hard-coded colour
 every page when it changes. Bible: `docs/reviews/2026-12-visual-identity.md`; state:
 `docs/reviews/2026-12-visual-identity-progress.md`.
 
+## Talent calculator art
+`specs.css` (talents.html only) maps `data-spec="<class>-<spec>"` to `assets/art/specs/<class>-<spec>.webp` (680 px
+wide, under 100 KB) with its scrim and light colour; titles are in `talentcalc.js` (`TITLES`). A missing file shows
+the gradient placeholder. builds.html keeps the compact calculator without art.
+
 ## Home start-here strip
 `index.html` has a `.start` section in `.hero-content`: two step cards (builds, addons). The launch plan page and its "Continue your plan" / launch-night links were removed on 2026-11-17.
 

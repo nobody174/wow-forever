@@ -3,6 +3,12 @@
   "news": [
     {
       "date": "2026-12-04",
+      "title": "A new talent calculator",
+      "text": "Every talent tree now has its own artwork, and the page takes on the light of the spec you put most points into. Your points stay on screen at the bottom, phones show one tree at a time, and all nine classes fit on one row. Your links and saved builds work as before.",
+      "link": "talents.html"
+    },
+    {
+      "date": "2026-12-04",
       "title": "A darker look",
       "text": "The whole site has moved from blue and bright yellow to dark stone and bronze, with new lettering. Everything works as before. This is the first step of a bigger redesign; the talent calculator is next.",
       "link": "index.html"
@@ -429,8 +435,8 @@
   ],
   "next": [
     {
-      "title": "New talent calculator look",
-      "text": "The next step of the redesign: each class and spec gets its own mood behind the talent trees."
+      "title": "A new front page",
+      "text": "The next step of the redesign: one big scene to arrive in, with the tools right below it."
     },
     {
       "title": "Launch-day refresh",

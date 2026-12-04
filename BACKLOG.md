@@ -4,10 +4,11 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Visual identity overhaul (2026-12-04)
-- Phases left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 2 talent calc, 3 homepage, 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
-- Owner reviews phase 1 on desktop and iPhone before phase 2 starts.
-- Before phase 2: decide whether the tall per-tree art goes inside the tree frames (the bible expects one wide background per spec), and align the art names.
-- Spec background art (27 webp, rules in Part 8), made outside Claude Code.
+- Phases left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 3 homepage, 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
+- Owner reviews phase 2 on desktop and iPhone before phase 3 starts.
+- Homepage: the owner is making a dusk version of the painting (Gemini); do not touch the homepage art.
+- Phase 4: the homepage Unmute button and pink square are in-jokes and are **never removed** (overrides the bible): Unmute becomes a small bronze horn icon, the square a small pink gem in a bronze frame, same behaviour.
+- Warrior Arms art has a faint hard-edged centre strip: replace `assets/art/specs/warrior-arms.webp` if the owner makes a new one.
 
 ## Found 2026-12-03 (Shaman builds work)
 

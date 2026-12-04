@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (site: visual identity, phase 2 "Talent calculator")
+- talents.html: each tree is a framed page with its own artwork (`assets/art/specs/`, 27 webp, owner's art) and title; per-spec scrim and light in `specs.css`. The spec with most points lights the page and gets the relic frame, the others dim. New talent slot states, sticky points ledger with a 51-point rail, game-style tooltips, one tree at a time on phones.
+- Class pickers (talents, builds, macros) on one row; crests only on narrow screens. Share links, storage keys and the addon unchanged. Report: `docs/reviews/2026-12-visual-identity-progress.md`.
+
 ## 2026-12-04 (site: visual identity, phase 1 "Foundation")
 - Whole site moved from navy and flat yellow to stone and bronze. New `theme.css`, linked last on every page, defines all design tokens (old names like `--bg` and `--gold` are aliases), the stone background (noise + vignette), three frame tiers, buttons, inputs, type scale and hover/focus/motion basics. Textures in `assets/ui/`.
 - Pills and rounded corners squared off (2px), new fonts (Cinzel Decorative, Marcellus SC, Alegreya Sans), top bar recoloured. No layout or feature changes. `tools/rehearse.js` contrast check now reads the page colour from `<html>`.

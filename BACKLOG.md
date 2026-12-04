@@ -10,6 +10,9 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 - talents.html throws `WH.Gatherer.addData` is undefined when Wowhead's data script loads (calculator works): add a stub to our `WH` shim.
 - Warrior Arms art has a faint hard-edged centre strip: replace `assets/art/specs/warrior-arms.webp` if the owner makes a new one.
 
+## Library books count (2026-12-04)
+- Books on Map Forever lists 38 books, library-books.html 40. Likely Ataeric and The Liminal and the Arcane (marked not found on our page); confirm in the addon's book list before changing ours.
+
 ## Found 2026-12-03 (Shaman builds work)
 
 - Three Shaman Elemental codes keep one point in the talent that replaced a removed one (Call of Thunder, where Wowhead's older link had it): confirm that is wanted.

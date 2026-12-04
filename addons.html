@@ -93,6 +93,7 @@ h1{font:400 clamp(28px,5vw,44px)/1.1 var(--serif);color:var(--gold);margin:0 0 6
 h2{font:400 22px/1.2 var(--serif);color:var(--accent);margin:34px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--edge)}
 h2:first-of-type{margin-top:0}
 .section-note{color:var(--muted);font-size:14px;margin:4px 0 16px}
+h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-dim);margin:18px 0 8px}
 .card{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
 .card .addon-btn{
   display:inline-flex;align-items:center;font:600 14px/1 var(--sans);
@@ -242,31 +243,8 @@ h2:first-of-type{margin-top:0}
   </div>
 
   <h2>What we use</h2>
+  <h3 class="group">Questing & maps</h3>
   <div class="addon-grid">
-  <div class="card" data-slug="atlasloot-continued">
-    <div class="card-main">
-      <div class="card-head">
-        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/atlasloot-continued" target="_blank" rel="noopener" title="AtlasLootClassic Continued">AtlasLoot Continued</a>
-      </div>
-      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/atlasloot-continued" target="_blank" rel="noopener">CurseForge</a>.</div>
-      <details class="more">
-        <summary>Details</summary>
-        <div class="note">In-game loot tables for every boss, dungeon and raid. One download covers Classic, TBC and WoW Forever; the CurseForge app picks the right files for you.</div>
-      </details>
-    </div>
-  </div>
-  <div class="card" data-slug="forever-bestiary-pet-hunter">
-    <div class="card-main">
-      <div class="card-head">
-        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/forever-bestiary-pet-hunter" target="_blank" rel="noopener">Forever Bestiary</a>
-      </div>
-      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/forever-bestiary-pet-hunter" target="_blank" rel="noopener">CurseForge</a>.</div>
-      <details class="more">
-        <summary>Details</summary>
-        <div class="note">Hunter pet bestiary: every tameable beast with its 3D model, family and abilities, so you can plan which pet to tame before you head out.</div>
-      </details>
-    </div>
-  </div>
   <div class="card" data-slug="leatrix-maps">
     <div class="card-main">
       <div class="card-head">
@@ -291,6 +269,45 @@ h2:first-of-type{margin-top:0}
       </details>
     </div>
   </div>
+  <div class="card" data-slug="questiedb">
+    <div class="card-main">
+      <div class="card-head">
+        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/questiedb" target="_blank" rel="noopener">QuestieDB</a>
+      </div>
+      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/questiedb" target="_blank" rel="noopener">CurseForge</a>.</div>
+      <details class="more">
+        <summary>Details</summary>
+        <div class="note">The database companion for <strong>Questie</strong>: quest, NPC, item and object data, translations and game-version corrections, shipped ready built so Questie does not have to compile it in game. It shows no markers of its own and needs no setup. Install it alongside Questie; it does not replace it.</div>
+      </details>
+    </div>
+  </div>
+  </div>
+  <h3 class="group">Dungeons & combat</h3>
+  <div class="addon-grid">
+  <div class="card" data-slug="atlasloot-continued">
+    <div class="card-main">
+      <div class="card-head">
+        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/atlasloot-continued" target="_blank" rel="noopener" title="AtlasLootClassic Continued">AtlasLoot Continued</a>
+      </div>
+      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/atlasloot-continued" target="_blank" rel="noopener">CurseForge</a>.</div>
+      <details class="more">
+        <summary>Details</summary>
+        <div class="note">In-game loot tables for every boss, dungeon and raid. One download covers Classic, TBC and WoW Forever; the CurseForge app picks the right files for you.</div>
+      </details>
+    </div>
+  </div>
+  <div class="card" data-slug="dungeonjournal">
+    <div class="card-main">
+      <div class="card-head">
+        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/dungeonjournal" target="_blank" rel="noopener">DungeonJournal</a>
+      </div>
+      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/dungeonjournal" target="_blank" rel="noopener">CurseForge</a>. The page also has TBC Anniversary files: pick the Forever one.</div>
+      <details class="more">
+        <summary>Details</summary>
+        <div class="note">In-game boss loot, quests and rewards, with quest locations on the map.</div>
+      </details>
+    </div>
+  </div>
   <div class="card" data-slug="threatmaster">
     <div class="card-main">
       <div class="card-head">
@@ -300,6 +317,60 @@ h2:first-of-type{margin-top:0}
       <details class="more">
         <summary>Details</summary>
         <div class="note">A threat meter styled after the game's built-in Damage Meter. Shows threat standing against the current target and warns both DPS and tanks when aggro is about to switch. <strong class="warn">Slash command conflict:</strong> claims <code>/tm</code> for itself, which is also the shorthand for WoW's built-in <code>/targetmarker</code> command — if you have a raid-mark macro using <code>/tm</code> (like our own mark macros used to), it'll silently call ThreatMaster instead of marking your target. Fixed on our macros page by switching to the full <code>/targetmarker</code> name — do the same for any of your own macros using <code>/tm</code>.</div>
+      </details>
+    </div>
+  </div>
+  </div>
+  <h3 class="group">Professions & gold</h3>
+  <div class="addon-grid">
+  <div class="card" data-slug="cratescope">
+    <div class="card-main">
+      <div class="card-head">
+        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/cratescope" target="_blank" rel="noopener">CrateScope</a>
+      </div>
+      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/cratescope" target="_blank" rel="noopener">CurseForge</a>.</div>
+      <details class="more">
+        <summary>Details</summary>
+        <div class="note">Finds the cheapest Auction House route to fill Waylaid Crates, automates turning in sealed crates, and sorts the vendor window for Merchant&rsquo;s Favor purchases.</div>
+      </details>
+    </div>
+  </div>
+  <div class="card" data-slug="forever-fishing">
+    <div class="card-main">
+      <div class="card-head">
+        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/forever-fishing" target="_blank" rel="noopener">Forever Fishing</a>
+      </div>
+      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/forever-fishing" target="_blank" rel="noopener">CurseForge</a>.</div>
+      <details class="more">
+        <summary>Details</summary>
+        <div class="note">One-button fishing, automatic gear and lure handling, catch stats, cooking tools and a fishing guide.</div>
+      </details>
+    </div>
+  </div>
+  </div>
+  <h3 class="group">Collections</h3>
+  <div class="addon-grid">
+  <div class="card" data-slug="books-on-map-forever">
+    <div class="card-main">
+      <div class="card-head">
+        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/books-on-map-forever" target="_blank" rel="noopener">Books on Map Forever</a>
+      </div>
+      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/books-on-map-forever" target="_blank" rel="noopener">CurseForge</a>.</div>
+      <details class="more">
+        <summary>Details</summary>
+        <div class="note">Shows the WoW Forever library books on your world map and minimap and removes each one once you loot it. Our <a href="library-books.html">Library Books</a> page has the route and checklist.</div>
+      </details>
+    </div>
+  </div>
+  <div class="card" data-slug="forever-bestiary-pet-hunter">
+    <div class="card-main">
+      <div class="card-head">
+        <a class="addon-btn" href="https://www.curseforge.com/wow/addons/forever-bestiary-pet-hunter" target="_blank" rel="noopener">Forever Bestiary</a>
+      </div>
+      <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/forever-bestiary-pet-hunter" target="_blank" rel="noopener">CurseForge</a>.</div>
+      <details class="more">
+        <summary>Details</summary>
+        <div class="note">Hunter pet bestiary: every tameable beast with its 3D model, family and abilities, so you can plan which pet to tame before you head out.</div>
       </details>
     </div>
   </div>

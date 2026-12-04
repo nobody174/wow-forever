@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (site: five more addons)
+- addons.html "What we use" adds CrateScope, DungeonJournal, Forever Fishing, QuestieDB and Books on Map Forever, now grouped (Questing & maps, Dungeons & combat, Professions & gold, Collections). library-books.html links to Books on Map Forever.
+
 ## 2026-12-04 (site: visual identity, phase 4 "Shared chrome")
 - Phones: the sideways link strip is replaced by a menu button and a leather drawer (`nav.js`). Desktop: leather nav band, see-through over the homepage art. New stone plinth footer.
 - Homepage sound buttons restyled as a bronze horn and a pink gem (same behaviour). Talented perk switch moved into a "Rites" popover on talents.html.

@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-04", "title": "Five more addons", "text": "The addons page now lists CrateScope, DungeonJournal, Forever Fishing, QuestieDB and Books on Map Forever, sorted into groups. The library books page links to the map addon.", "link": "addons.html"},
     {"date": "2026-12-04", "title": "New menu and footer", "text": "On phones the links now open from a menu button instead of a sideways strip. The top bar and footer have a new look, Builds and the Auction House greet you with something to click, and every spec has its own small sign. The +5 talent points switch is now under Rites on the talent page.", "link": "index.html"},
     {
       "date": "2026-12-04",

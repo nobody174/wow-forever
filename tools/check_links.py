@@ -7,7 +7,7 @@
 What it checks, per page (*.html):
   * href / src / content / fetch() targets that are local files: the file exists (query strings ignored).
   * "#id" links: the id exists on that page, or the fragment is a route the page itself understands (professions.html#bis/hunter, talents.html#legacy ...); routes are validated against the data behind them.
-  * no page reads a query string: a link with one is reported.
+  * only builds.html reads a query string (?class=<Class>, with an optional <spec>/<view>/<kind> route); any other is reported.
   * duplicate ids within one page, and manifest.webmanifest icon files.
 Standard library only.
 """
@@ -51,6 +51,25 @@ def block_keys(src, var):
 
 PROF_VIEWS = re.search(r"var VIEWS = \[([^\]]*)\]", SOURCES["professions.html"])
 PROF_VIEWS = re.findall(r'"([^"]+)"', PROF_VIEWS.group(1)) if PROF_VIEWS else []
+
+
+def builds_link_ok(query, frag):
+    """builds.html?class=Hunter#marksmanship/builds/raid: a known class, and a spec of it in the route."""
+    m = re.match(r"class=([A-Z][a-z]+)$", query)
+    if not m:
+        return False
+    line = next(l for l in read("class-guides.js").splitlines() if l.startswith("window.CLASS_GUIDES = "))
+    cls = json.loads(line.split("=", 1)[1].strip().rstrip(";")).get(m.group(1))
+    if cls is None:
+        return False
+    if not frag:
+        return True
+    parts = frag.split("/")
+    if parts[0] not in [s[0] for s in cls["specs"]]:
+        return False
+    if len(parts) > 1 and parts[1] not in ("builds", "macros", "sources"):
+        return False
+    return len(parts) < 3 or parts[2] in ("raid", "dungeon", "pvp", "leveling")
 
 
 def route_ok(page, frag):
@@ -126,6 +145,10 @@ def main():
                 problems.append("%s: %s is root-relative (it breaks under /wow-forever/)" % (page, where))
                 continue
             if kind == "fetch" and (frag or query):
+                continue
+            if query and target == "builds.html":
+                if not builds_link_ok(query, frag):
+                    problems.append("%s: %s is not a class and spec that builds.html knows" % (page, where))
                 continue
             if query and target.endswith(".html"):
                 problems.append("%s: %s has a query string but %s does not read one" % (page, where, target))

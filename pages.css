@@ -98,3 +98,35 @@ body.pg-addons .addon-grid > .card:not(.frame-relic) .more{margin-top:auto}
 body.pg-addons .tray{background:var(--noise),linear-gradient(180deg,var(--stone-600),var(--stone-800) 45%,var(--stone-900));border-top:2px solid var(--bronze-500);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.1),inset 0 7px 0 -5px #000,0 -10px 22px rgba(0,0,0,.6)}
 body.pg-addons .tray .count{letter-spacing:.08em;text-shadow:0 -1px 0 #000,0 1px 0 rgba(255,255,255,.12)}
+
+/* ---- 6. Auction House: The Broker's Ledger ------------------------------------------------------ */
+body.pg-ah .kicker{margin:0;text-align:center;font:400 19px/1.3 var(--serif);letter-spacing:.2em;color:#D9A94E}
+body.pg-ah p.lede{margin-top:6px}
+body.pg-ah .broker{position:relative;margin-top:30px;padding:20px 16px 16px;border:3px solid #9A7B33;outline:1px solid #4E3C14;outline-offset:3px;
+  background:linear-gradient(180deg,rgba(154,123,51,.2),transparent 130px),var(--stone-800);box-shadow:inset 0 0 0 1px #E4C56E,inset 0 0 30px rgba(0,0,0,.5),0 10px 26px rgba(0,0,0,.5)}
+body.pg-ah .broker::before{content:"";position:absolute;left:50%;top:-11px;width:16px;height:16px;margin-left:-8px;transform:rotate(45deg);background:linear-gradient(135deg,#F3DC92,#9A7B33 60%,#4E3C14);border:1px solid #2A200A}
+body.pg-ah .broker .bar{margin-top:0}
+body.pg-ah .broker input#q{font:400 18px/1.2 var(--serif);letter-spacing:.05em;color:var(--gold-300);padding:14px 16px;border:2px solid #9A7B33;
+  background:linear-gradient(180deg,#171208,#2B2210);box-shadow:inset 0 3px 8px rgba(0,0,0,.8),0 1px 0 rgba(243,220,146,.35)}
+body.pg-ah .res{margin-bottom:0}
+@media (max-width:480px){body.pg-ah .broker{padding:16px 8px 8px}}
+
+/* ---- 6. Hunter Hub: the class-hub template ------------------------------------------------------ */
+body.pg-hunter .banner{margin:0 0 14px}
+body.pg-hunter .banner h1{margin:0;text-align:left;font:700 clamp(28px,5vw,52px)/1.05 var(--display)}
+body.pg-hunter .banner p{margin:4px 0 0}
+.portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.portal{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:230px;padding:14px;text-decoration:none;overflow:hidden;border:1px solid var(--bronze-500);
+  background:linear-gradient(180deg,transparent 40%,rgba(var(--abyss-rgb),.92)),var(--spec-art) center 25%/cover,var(--stone-800);box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.15),0 8px 20px rgba(0,0,0,.45)}
+.portal:hover{border-color:var(--spec-hue);box-shadow:inset 0 0 0 1px var(--spec-hue),0 0 24px var(--spec-glow)}
+.portal span{display:flex;align-items:center;font:400 20px/1.2 var(--serif);letter-spacing:.04em;color:var(--vellum);text-shadow:0 2px 4px #000}
+.portal small{font:italic 400 15px/1.3 var(--lore);color:var(--vellum-dim);text-shadow:0 1px 3px #000}
+body.pg-hunter .hub{grid-template-columns:repeat(6,minmax(0,1fr))}
+body.pg-hunter .hub > .card{grid-column:span 2}
+body.pg-hunter .hub > .card:nth-child(n+4){grid-column:span 3}
+@media (max-width:760px){
+  .portals{grid-template-columns:minmax(0,1fr)}
+  .portal{min-height:120px}
+  body.pg-hunter .hub{grid-template-columns:minmax(0,1fr)}
+  body.pg-hunter .hub > .card,body.pg-hunter .hub > .card:nth-child(n+4){grid-column:auto}
+}

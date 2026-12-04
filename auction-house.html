@@ -144,8 +144,9 @@ p.lede{color:var(--muted);max-width:62ch;margin:0 auto;text-align:center}
 label.toggle{min-height:24px}
 </style>
 <link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="pages.css?v=1">
 </head>
-<body>
+<body class="pg-ah">
 <div class="topbar">
   <a class="site-title" href="index.html">Road to Forever</a>
   <nav id="site-nav" aria-label="Site">
@@ -165,8 +166,10 @@ label.toggle{min-height:24px}
 <script src="nav.js?v=2" defer></script>
 <div class="wrap" role="main">
   <h1>Auction House</h1>
+  <p class="kicker">The Broker&rsquo;s Ledger</p>
   <p class="lede">Type part of an item name to see what it costs on the auction house right now: lowest buyout, median price, how many are listed and how many sell per day.</p>
 
+  <div class="broker">
   <div class="bar">
     <input type="search" id="q" placeholder="Search an item, e.g. heavy armor kit, mithril, sword" autocomplete="off" spellcheck="false" aria-label="Item name">
     <select id="market" aria-label="Market"></select>
@@ -183,6 +186,7 @@ label.toggle{min-height:24px}
   </div>
   <p class="status" id="status" aria-live="polite"></p>
   <div class="res" id="res"><div class="empty ledger"><h2>The ledger is open</h2><p>Type at least two letters to search, or start with one of these:</p><p class="tries"><button type="button" data-try="heavy armor kit">heavy armor kit</button><button type="button" data-try="mithril">mithril</button><button type="button" data-try="healing potion">healing potion</button></p></div></div>
+  </div>
   <p class="credit">Item names from <a href="https://wowforever.wclbox.com" target="_blank" rel="noopener">新手盒子·魔兽世界无限数据库 (WCLBox)</a>, game client data; each item has a WCLBox link. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 

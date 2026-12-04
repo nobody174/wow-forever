@@ -103,9 +103,11 @@ h2{font:400 24px/1.2 var(--serif);color:var(--gold);margin:30px 0 12px;padding-b
 .ext::after{content:" \2197";color:var(--muted)}
 .note{margin-top:26px;color:var(--muted);font-size:13.5px;text-align:center}
 </style>
+<link rel="stylesheet" href="specs.css?v=2">
 <link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="pages.css?v=1">
 </head>
-<body>
+<body class="pg-hunter">
 <div class="topbar">
   <a class="site-title" href="index.html">Road to Forever</a>
   <nav id="site-nav" aria-label="Site">
@@ -124,9 +126,18 @@ h2{font:400 24px/1.2 var(--serif);color:var(--gold);margin:30px 0 12px;padding-b
 </div>
 <script src="nav.js?v=2" defer></script>
 <main class="wrap">
-  <h1>Hunter hub</h1>
+  <header class="banner" style="--c:#ABD473">
+    <div class="banner-art" aria-hidden="true"><i data-spec="hunter-beast-mastery"></i><i data-spec="hunter-marksmanship"></i><i data-spec="hunter-survival"></i></div>
+    <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg" alt="" width="64" height="64"><div><h1>Hunter hub</h1><p>Never walk alone. Never miss.</p></div></div>
+  </header>
   <div id="provenance"></div>
   <p class="lede">Everything for the Hunter in one place: talents, gear, macros and pets.</p>
+
+  <nav class="portals" aria-label="Hunter specs">
+    <a class="portal" data-spec="hunter-beast-mastery" href="builds.html?class=Hunter#beast-mastery/builds/raid"><span><i class="sig" data-spec="hunter-beast-mastery" aria-hidden="true"></i>Beast Mastery</span><small>The Wild Heart</small></a>
+    <a class="portal" data-spec="hunter-marksmanship" href="builds.html?class=Hunter#marksmanship/builds/raid"><span><i class="sig" data-spec="hunter-marksmanship" aria-hidden="true"></i>Marksmanship</span><small>The Eagle&rsquo;s Eye</small></a>
+    <a class="portal" data-spec="hunter-survival" href="builds.html?class=Hunter#survival/builds/raid"><span><i class="sig" data-spec="hunter-survival" aria-hidden="true"></i>Survival</span><small>The Last Tracker</small></a>
+  </nav>
 
   <div class="hub">
     <section class="card" aria-labelledby="h-talents">

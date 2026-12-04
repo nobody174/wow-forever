@@ -1,0 +1,98 @@
+/* Road to Forever: "The Undercroft Codex" foundation (docs/reviews/2026-12-visual-identity.md, Part 7).
+   The one place design values are defined. Linked last in every page's <head>, so its base rules apply on top of
+   the page styles. The old names (--bg, --panel, --edge, --gold, --text, --muted) are aliases of the new tokens. */
+:root{
+  /* stone */
+  --abyss:#07080B; --stone-900:#0F0E0D; --stone-800:#181614; --stone-700:#23201C; --stone-600:#302B25;
+  /* leather */
+  --leather-800:#2A1A12; --leather-600:#4A2C1C;
+  /* metal */
+  --bronze-700:#5C4527; --bronze-500:#8C6A3C; --gold-400:#C9A45C; --gold-300:#E8C77A; --gold-quest:#FFD100;
+  --slot-edge:#524A3F;
+  /* page */
+  --vellum:#E9DFC7; --vellum-dim:#A89C83; --ink-faint:#8A806D; --rubric:#B5653B;
+  /* magic */
+  --arcane:#7FB2FF; --fel:#7CDB5A; --blood:#C2413A; --ice:#CFE3FF; --rune-glow:rgba(232,199,122,.35);
+  /* item quality */
+  --poor:#9D9D9D; --common:#FFFFFF; --uncommon:#1EFF00; --rare:#0070DD; --epic:#A335EE; --legendary:#FF8000;
+  /* channels, for see-through layers */
+  --abyss-rgb:7,8,11; --stone-rgb:15,14,13; --panel-rgb:35,32,28; --bronze-rgb:92,69,39; --gold-rgb:201,164,92;
+
+  /* surfaces */
+  --btn-face:linear-gradient(180deg,var(--stone-600) 0%,var(--stone-700) 55%,var(--stone-800) 100%);
+  --btn-primary:linear-gradient(180deg,#6B4E2A 0%,#3E2C17 100%);
+  --btn-danger:linear-gradient(180deg,#6E2620 0%,#3C130F 100%);
+  --metal:linear-gradient(180deg,var(--gold-300) 0%,var(--gold-400) 45%,var(--bronze-500) 100%);
+  --noise:url(assets/ui/stone-noise.svg);
+
+  /* shape and motion */
+  --radius:2px;
+  --ease:180ms cubic-bezier(.2,.7,.2,1);
+
+  /* type */
+  --display:"Cinzel Decorative","Cinzel",Georgia,serif;
+  --serif:"Marcellus SC","Palatino Linotype",Georgia,serif;
+  --sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lore:"Alegreya",Georgia,serif;
+  --mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+
+  /* old names */
+  --bg:var(--stone-900); --panel:var(--stone-700); --edge:var(--bronze-700); --text:var(--vellum);
+  --muted:var(--vellum-dim); --gold:var(--gold-400); --accent:var(--gold-400); --ok:var(--fel); --warn:#E8A33D;
+}
+
+/* ---- carved stone background: noise + vignette -------------------------------------------------- */
+html{background:var(--stone-900)}
+html body{background:transparent;line-height:1.55;color:var(--vellum)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(130% 100% at 50% 30%,transparent 45%,rgba(var(--abyss-rgb),.9) 100%),var(--noise),var(--stone-900)}
+::selection{background:var(--bronze-500);color:var(--vellum)}
+
+/* ---- type scale (7.13): faces and colours only, sizes stay with the pages ------------------------ */
+body h1{font-family:var(--display);font-weight:700;color:var(--gold-quest);text-shadow:0 2px 0 #000,0 0 24px rgba(255,180,0,.35)}
+body h2{font-family:var(--serif);color:var(--gold-300);letter-spacing:.04em}
+body h3{font-family:var(--serif);letter-spacing:.04em}
+body a{transition:color var(--ease),border-color var(--ease),box-shadow var(--ease),background-color var(--ease),filter var(--ease)}
+body :is(code,pre,kbd){font-family:var(--mono)}
+
+/* ---- the three frames (7.4). Never a fourth. ----------------------------------------------------- */
+.frame-hairline{border:1px solid var(--bronze-700)}
+body :is(.frame-panel,.build-section,.list,.prices,.cr-char,.shelf,.res,.tc-bar,.tc-tree,.ts-save,.sg-sheet,.tabgroup .panel,.next div,.idea,.card:not(.frame-relic)){
+  border-image:url(assets/ui/frame-panel.svg) 16 / 16px / 0 stretch;
+  box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.12),0 6px 18px rgba(0,0,0,.35)}
+body .frame-relic{border:1px solid var(--gold-400);border-image:url(assets/ui/frame-relic.svg) 32 / 32px / 0 stretch;
+  box-shadow:inset 0 0 28px rgba(var(--gold-rgb),.12),0 0 28px var(--rune-glow),0 8px 22px rgba(0,0,0,.45)}
+
+/* ---- buttons (7.9) ------------------------------------------------------------------------------- */
+.btn-primary,.btn-secondary,.btn-danger{display:inline-block;font:700 14px/1 var(--serif);letter-spacing:.08em;color:var(--gold-300);
+  border:1px solid var(--gold-400);border-radius:var(--radius);padding:10px 16px;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--btn-primary);box-shadow:inset 0 1px 0 rgba(var(--gold-rgb),.35),0 2px 4px rgba(0,0,0,.45)}
+.btn-secondary{background:transparent;border-color:var(--bronze-500);color:var(--vellum)}
+.btn-danger{background:var(--btn-danger)}
+body :is(button,[role="button"]){transition:color var(--ease),border-color var(--ease),box-shadow var(--ease),background-color var(--ease),filter var(--ease),transform var(--ease)}
+/* hover answers with light, active presses in */
+body :is(button,[role="button"],.dl-btn,.tc-btn,.ts-btn,.copy,.xcopy):not(:disabled):hover{filter:brightness(1.15)}
+body :is(button,.dl-btn,.tc-btn,.ts-btn,.copy,.xcopy):not(:disabled):active{box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+body :is(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--arcane);outline-offset:2px}
+
+/* ---- inputs (7.10): engraved plates ---------------------------------------------------------------- */
+body :is(input:not([type]),input[type="text"],input[type="search"],input[type="number"],input[type="url"],input[type="password"],input[type="email"],textarea,select){
+  background-color:var(--stone-900);color:var(--vellum);border:1px solid var(--bronze-700);border-radius:var(--radius);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.6);transition:border-color var(--ease),box-shadow var(--ease)}
+body :is(input,textarea,select):not([type="checkbox"]):not([type="range"]):focus{border-color:var(--arcane);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 0 0 2px rgba(127,178,255,.35),0 0 14px rgba(127,178,255,.35)}
+body :is(input,textarea)::placeholder{font-family:var(--lore);font-style:italic;color:var(--ink-faint);opacity:1}
+body select{-webkit-appearance:none;appearance:none;padding-right:30px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M7 1l6 6-6 6-6-6z' fill='none' stroke='%238C6A3C'/%3E%3Cpath d='M4.5 6L7 8.5 9.5 6' fill='none' stroke='%23E8C77A' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center}
+body input[type="checkbox"]:not([data-k]){-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;margin:0;vertical-align:middle;cursor:pointer;
+  background:var(--stone-900) center/18px 18px no-repeat;border:1px solid var(--bronze-500);border-radius:var(--radius);box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+body input[type="checkbox"]:not([data-k]):checked{border-color:var(--gold-400);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.5' fill='none' stroke='%23E8C77A' stroke-width='2.2'/%3E%3C/svg%3E")}
+body input[type="range"]{accent-color:var(--gold-400)}
+
+/* link cards rise a little under the pointer (7.14); no scaling */
+@media (hover:hover){body a:is(.card,.idea):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.35),0 10px 22px rgba(0,0,0,.45),0 0 18px var(--rune-glow)}}
+body a:is(.card,.idea){transition:transform var(--ease),box-shadow var(--ease)}
+
+@media (prefers-reduced-motion:reduce){body *,body *::before,body *::after{transition:none!important;animation:none!important}}

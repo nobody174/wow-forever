@@ -1,7 +1,7 @@
 /* Shaman layout on builds.html (shaman.js). */
 .sg{--ele:#b58cff;--enh:#ff9d45;--res:#3fd6a0;--all:#7fb4ff;--accent:var(--gold)}
 .sg [hidden]{display:none!important}
-.sg a{color:#8fc1ff}
+.sg a:not(.tc-btn){color:var(--gold-300)}
 .sg-ele{--accent:var(--ele)}.sg-enh{--accent:var(--enh)}.sg-res{--accent:var(--res)}.sg-all{--accent:var(--all)}
 .sg img.ic{width:18px;height:18px;border-radius:var(--radius);vertical-align:-4px;margin-right:6px}
 .sg-sub{margin-top:10px}
@@ -37,7 +37,8 @@
 .sg-code span{position:absolute;top:6px;right:10px;font:11px var(--sans);color:var(--muted)}
 .sg-code.done{border:1px solid var(--res)}
 .sg-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.sg-links a{text-decoration:none;font-size:13px;border:1px solid var(--edge);border-radius:var(--radius);padding:6px 11px}
+.sg-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;text-decoration:none;font:400 13px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.sg-links a:hover{border-color:var(--gold-300)}
 .sg-tip{position:fixed;z-index:60;max-width:310px;background:var(--abyss);border:1px solid var(--edge);border-radius:var(--radius);padding:10px 12px;font-size:13px;pointer-events:none}
 .sg-tip[hidden]{display:none}
 .sg-tip b{display:block;margin-bottom:3px}.sg-tip p{margin:0;color:#ffd980}

@@ -5,8 +5,14 @@
   var bar = document.querySelector(".topbar");
   if (!bar) return;
   var btn = bar.querySelector(".menu-btn"), nav = bar.querySelector("nav"), close = nav && nav.querySelector(".menu-close");
-  if (!btn || !close) return;
   var phone = window.matchMedia("(max-width:700px)");
+  function measure() { document.documentElement.style.setProperty("--topbar-h", bar.offsetHeight + "px"); }
+  function solid() { bar.classList.toggle("scrolled", window.scrollY > 20); }
+  measure(); solid();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  window.addEventListener("scroll", solid, { passive: true });
+  if (!btn || !close) return;
   function isOpen() { return bar.classList.contains("menu-open"); }
   function set(open, giveFocusBack) {
     if (open === isOpen()) return;

@@ -127,6 +127,12 @@ Per-page notes for the hand-written pages. Moved out of CLAUDE.md 2026-10-16.
 ## Hunter hub (`hunter.html`)
 A page of cards that only link to the pages that hold the data (`builds.html`, `talents.html#hunter`, `professions.html#bis/hunter`, `macros.html`, the external pet database, `addons.html`). No Hunter facts are repeated on it, so nothing can drift. It is in `tools/sync_topbar.py`'s page list; it has no top bar entry (class pages do not belong in the shared nav), the Home page's Tools list links to it.
 
+## Design system (theme.css)
+`theme.css` is linked last in every page's `<head>` (macros.html gets it from `template.html`) and is the one place
+colours, fonts, frames, buttons and inputs are defined; add no hard-coded colours in components. Bump its `?v=` on
+every page when it changes. Bible: `docs/reviews/2026-12-visual-identity.md`; state:
+`docs/reviews/2026-12-visual-identity-progress.md`.
+
 ## Home start-here strip
 `index.html` has a `.start` section in `.hero-content`: two step cards (builds, addons). The launch plan page and its "Continue your plan" / launch-night links were removed on 2026-11-17.
 

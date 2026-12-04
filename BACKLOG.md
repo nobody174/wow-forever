@@ -4,7 +4,9 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Visual identity overhaul (2026-12-04)
-- Five phases in [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 1 foundation, 2 talent calc, 3 homepage, 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
+- Phases left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 2 talent calc, 3 homepage, 4 shared chrome, 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
+- Owner reviews phase 1 on desktop and iPhone before phase 2 starts.
+- Before phase 2: decide whether the tall per-tree art goes inside the tree frames (the bible expects one wide background per spec), and align the art names.
 - Spec background art (27 webp, rules in Part 8), made outside Claude Code.
 
 ## Found 2026-12-03 (Shaman builds work)
@@ -17,7 +19,6 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 
 
 ## Mr.BiZ (parked 2026-12-03)
-- About 600 MB of cached downloads are still in the old `bis/` folder on the owner's PC (ignored by git, identical copy in `archive/mr-biz/bis/own/cache/`): delete after the owner says yes.
 - `/bizway` keeps its name (it is the waypoint arrow, not part of Mr.BiZ); rename if the owner wants.
 
 ## 0. Launch follow-ups (launch was 2026-11-04; open ones only)

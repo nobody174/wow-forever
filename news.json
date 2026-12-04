@@ -2,6 +2,12 @@
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
     {
+      "date": "2026-12-04",
+      "title": "A darker look",
+      "text": "The whole site has moved from blue and bright yellow to dark stone and bronze, with new lettering. Everything works as before. This is the first step of a bigger redesign; the talent calculator is next.",
+      "link": "index.html"
+    },
+    {
       "date": "2026-12-03",
       "title": "Addon 0.91.0, and goodbye to Mr.BiZ",
       "text": "The addon now learns talents in Wowhead's order where their guide gives one. We have also taken Mr.BiZ (best in slot) off the site and out of the addon: we do not have good enough item data, and other addons do it better.",
@@ -422,6 +428,10 @@
     }
   ],
   "next": [
+    {
+      "title": "New talent calculator look",
+      "text": "The next step of the redesign: each class and spec gets its own mood behind the talent trees."
+    },
     {
       "title": "Launch-day refresh",
       "text": "Level 60 BiS enchants, EU auction house prices and a fresh look at builds once the live game is up."

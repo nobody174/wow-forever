@@ -113,13 +113,24 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.roster button{transition:none}}
 
 #calc,#lcalc{margin-top:22px}
+/* Rites: the calculator's settings, in a small popover beside the Talents / Legacy toggle */
+.mode-row{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:24px}
+.mode-row .lc-mode{margin:0}
+.rites-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;font:400 14px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--vellum);background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+.rites-btn:hover,.rites-btn[aria-expanded="true"]{border-color:var(--gold-300);color:var(--gold-300)}
+.rites-rune{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold-400)}
+.rites-btn.perk .rites-rune{background:var(--gold-300);box-shadow:0 0 8px var(--gold-300)}
+.rites-on{font:700 12px/1 var(--sans);color:var(--gold-300);background:var(--btn-primary);border:1px solid var(--gold-400);padding:3px 5px}
+.rites{position:absolute;z-index:25;top:calc(100% + 8px);left:50%;width:min(440px,calc(100vw - 24px));transform:translateX(-50%)}
+.rites[hidden],.rites-btn[hidden],.rites-on[hidden]{display:none}
+.rites .tc-perk{margin:0;border-color:var(--gold-400);box-shadow:0 14px 34px rgba(var(--abyss-rgb),.85)}
 .status{color:var(--muted);margin:40px 0}
 .status.err{color:var(--warn)}
 .credit{color:var(--muted);font-size:12.5px;margin-top:36px}
 .credit a{color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
-<link rel="stylesheet" href="talentcalc.css?v=20261204d">
+<link rel="stylesheet" href="talentcalc.css?v=20261204e">
 <link rel="stylesheet" href="specs.css?v=1">
 <link rel="stylesheet" href="theme.css?v=2">
 </head>
@@ -146,14 +157,17 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
   <p class="lede" id="lede-talents">WoW Forever talent trees for every class. Spend 51 points, then copy the link or save the build to your sidebar list.</p>
   <p class="lede" id="lede-legacy" hidden>Legacy perks for your whole account. Spend up to 16 Legacy points across Professions, Adventure and Resourcefulness, then copy the link to share it.</p>
 
+  <div class="mode-row">
   <div class="lc-mode" role="group" aria-label="Calculator">
     <button type="button" data-mode="talents" aria-pressed="true">Talents</button>
     <button type="button" data-mode="legacy" aria-pressed="false">Legacy</button>
   </div>
+    <button type="button" class="rites-btn" id="rites-btn" aria-expanded="false" aria-controls="rites"><span class="rites-rune" aria-hidden="true"></span>Rites<span class="rites-on" id="rites-on" hidden>+5</span></button>
+    <div class="rites" id="rites" role="group" aria-label="Rites: calculator settings" hidden><div id="talented-switch"></div></div>
+  </div>
 
   <div id="talent-view">
     <h2 class="sr-only">Talent trees</h2>
-    <div id="talented-switch"></div>
     <nav class="roster" id="roster" aria-label="Class"></nav>
     <div id="calc" hidden></div>
     <p class="status" id="status">Loading the Forever talent data…</p>
@@ -167,9 +181,9 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
   </div>
 </div>
 
-<script src="talentcalc.js?v=20261204d"></script>
-<script src="talentsaved.js?v=20261204d"></script>
-<script src="legacycalc.js?v=20261204d"></script>
+<script src="talentcalc.js?v=20261204e"></script>
+<script src="talentsaved.js?v=20261204e"></script>
+<script src="legacycalc.js?v=20261204e"></script>
 <script>
 (function () {
   "use strict";
@@ -190,6 +204,8 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
     $("title").textContent = leg ? "Legacy Calculator" : "Talent Calculator";
     document.title = (leg ? "Legacy" : "Talent") + " Calculator — WoW Forever";
     document.body.classList.toggle("lc-on", leg);
+    $("rites-btn").hidden = leg;
+    if (leg) { $("rites").hidden = true; $("rites-btn").setAttribute("aria-expanded", "false"); }
     LC.hideTip();
   }
   function showLegacy(code) {
@@ -239,6 +255,15 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
     show(id, code);
   }
 
+  // The Rites popover: the Talented switch, tucked away.
+  var ritesBtn = $("rites-btn"), rites = $("rites");
+  function openRites(open) { rites.hidden = !open; ritesBtn.setAttribute("aria-expanded", String(open)); }
+  function paintRites() { var on = !!(TC && TC.talented()); ritesBtn.classList.toggle("perk", on); $("rites-on").hidden = !on; }
+  ritesBtn.addEventListener("click", function () { openRites(rites.hidden); });
+  document.addEventListener("click", function (e) { if (!rites.hidden && !rites.contains(e.target) && !ritesBtn.contains(e.target)) openRites(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !rites.hidden) { openRites(false); ritesBtn.focus(); } });
+  document.addEventListener("wf-talented", paintRites);
+  paintRites();
   $("roster").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-c]");
     if (!b || !raw) return;

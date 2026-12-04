@@ -325,7 +325,7 @@
         ? '<div class="tc-bar"><span class="tc-stat">Points <b data-tc="spent">0</b> / 51</span><span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented</span></span>' +
           '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset to build</button>' +
           '<button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
-          '<button type="button" class="tc-btn tc-perk-btn" data-tc-act="perk" data-tc="perkbtn" aria-pressed="false" title="Talented legacy perk: +5 talent points (the same switch as at the top of the page)">+5 points</button>' +
+          '<button type="button" class="tc-btn tc-perk-btn" data-tc-act="perk" data-tc="perkbtn" aria-pressed="false" title="Talented legacy perk: +5 talent points (the same switch as under Rites in the talent calculator)">+5 points</button>' +
           '<a class="tc-btn" data-tc="open" href="talents.html">Open in Talent Calc</a></div>' + tabs()
         : '<p class="tc-hint">Click to add a point, right-click to remove, Shift-click to max. On a phone, tap a talent for + and − buttons.</p>' + tabs();
       // The full calculator's points ledger sits under the trees and stays on screen.

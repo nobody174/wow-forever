@@ -99,204 +99,97 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 .pink-btn:active{transform:translateY(0)}
 
 
-.hero{
-  position:relative;
-  min-height:calc(100svh - 61px);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-start;
-  padding:8vh 20px 6vh;
-  background-image:url("assets/hero-1.webp");
-  background-size:cover;
-  background-position:70% 100%;
-  background-color:var(--stone-900);
-  overflow:hidden;
+/* ---- fold 1: the gate. Art to the left, the words in the right half; nothing covers the heroes ---------- */
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--stone-900)}
+.hero-art{position:relative;overflow:hidden}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--phone-x,8%) 100%}
+.hero-content{position:relative;z-index:1;order:-1;text-align:center;padding:26px 16px 16px}
+.hero[data-art="1-departure"]{--phone-x:8%;--wide-x:50%;--copy-left:52%;--copy-top:7%}
+.hero[data-art="2-forest"]{--phone-x:20%;--wide-x:55%;--copy-left:55%;--copy-top:16%}
+.hero[data-art="3-mountain-pass"]{--phone-x:0%;--wide-x:10%;--copy-left:50%;--copy-top:16%}
+.hero[data-art="4-arrival"]{--phone-x:10%;--wide-x:40%;--copy-left:58%;--copy-top:16%}
+.hero-art{width:100%;height:min(100vw,62svh);min-height:300px}
+.hero-art::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;z-index:1;background:linear-gradient(var(--stone-900),transparent)}
+.hero-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(transparent,var(--stone-900))}
+@media (min-width:1000px) and (min-aspect-ratio:5/4){
+  .hero{display:block;height:max(560px,calc(100svh - 61px))}
+  .hero-art{position:absolute;inset:0;height:auto}
+  .hero-art img{object-position:var(--wide-x,50%) 100%;will-change:transform}
+  .hero-art::before{height:auto;bottom:0;z-index:0;background:linear-gradient(90deg,transparent 40%,rgba(var(--abyss-rgb),.55) 62%,rgba(var(--abyss-rgb),.72) 100%)}
+  .hero-content{position:absolute;left:var(--copy-left,52%);right:3%;top:var(--copy-top,12%);padding:0}
 }
-.hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(to bottom, rgba(var(--abyss-rgb),.88) 0%, rgba(var(--abyss-rgb),.55) 28%, rgba(var(--abyss-rgb),.05) 55%, rgba(var(--abyss-rgb),0) 70%);
-  pointer-events:none;
-}
-/* Small "Beta" corner ribbon (top right of the hero) */
-.beta-ribbon{
-  position:absolute;z-index:2;top:34px;right:-54px;width:210px;
-  transform:rotate(45deg);pointer-events:none;text-align:center;
-  background:linear-gradient(180deg,#EA4434 0%,#C42A1E 100%);
-  border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(0,0,0,.4);
-  box-shadow:0 4px 12px rgba(0,0,0,.55);
-}
-.beta-ribbon span{
-  display:block;margin:3px 0;padding:6px 0 6px .3em;
-  border-top:1px dashed rgba(255,255,255,.45);border-bottom:1px dashed rgba(255,255,255,.45);
-  font:700 14px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#fff;
-  text-shadow:0 1px 2px rgba(0,0,0,.45);
-}
-@media (max-width:760px){
-  .beta-ribbon{top:26px;right:-58px;width:190px}
-  .beta-ribbon span{font-size:12px;padding:5px 0 5px .3em}
-}
-.hero-content{position:relative;z-index:1;text-align:center;max-width:900px}
-.hero h1{
-  font:700 clamp(30px,6vw,58px)/1.15 var(--display);
-  color:var(--gold-quest);
-  margin:0 0 28px;
-  letter-spacing:.01em;
-  text-shadow:0 2px 18px rgba(0,0,0,.65);
-}
-
-.countdown{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}
-.countdown .tile{
-  background:rgba(var(--stone-rgb),.62);
-  border:1px solid var(--edge);
-  border-radius:var(--radius);
-  padding:14px 18px;
-  min-width:76px;
-  backdrop-filter:blur(2px);
-}
-.countdown .num{display:block;font:600 clamp(24px,4vw,38px)/1 var(--mono);color:var(--text)}
+.hero h1{margin:0 0 6px;font:700 clamp(34px,4.4vw,72px)/1.08 var(--display);color:var(--gold-quest);text-wrap:balance}
+.flavour{margin:0 0 16px;font:italic 400 clamp(16px,1.5vw,20px)/1.4 var(--lore);color:var(--vellum);text-shadow:0 1px 8px var(--abyss)}
+.countdown{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.countdown .tile{background:rgba(var(--stone-rgb),.72);border:1px solid var(--edge);border-radius:var(--radius);padding:12px 14px;min-width:70px}
+.countdown .num{display:block;font:600 clamp(22px,2.6vw,34px)/1 var(--mono);color:var(--text)}
 .countdown .label{display:block;margin-top:6px;font:500 12px/1 var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.local-time{display:inline-block;margin:0;padding:7px 14px;border-radius:var(--radius);background:rgba(var(--stone-rgb),.72);border:1px solid var(--edge);color:var(--text);font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.status-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:var(--radius);background:rgba(var(--stone-rgb),.72);border:1px solid var(--gold);color:var(--gold);font:600 14px/1 var(--sans);text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.8);transition:background .15s}
-.status-link:hover{background:rgba(var(--gold-rgb),.14)}
-.live-msg{font:400 clamp(26px,5vw,42px)/1.2 var(--serif);color:var(--gold);text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.live-msg{font:400 clamp(24px,2.8vw,40px)/1.2 var(--serif);color:var(--gold-300);text-shadow:0 2px 18px var(--abyss)}
+.local-time{margin:0 auto 12px;max-width:44ch;font-size:15px;color:var(--text);text-shadow:0 1px 8px var(--abyss)}
+.status-link{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:8px 16px;background:var(--btn-face);border:1px solid var(--edge);border-top-color:var(--bronze-500);border-radius:var(--radius);color:var(--vellum);font:400 14px/1.2 var(--serif);letter-spacing:.06em;text-decoration:none;box-shadow:inset 0 1px 4px rgba(var(--abyss-rgb),.7),0 4px 12px rgba(var(--abyss-rgb),.6)}
+.status-link:hover{border-color:var(--gold-400)}
+.rune{flex:none;width:10px;height:10px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 0}
+.cta a{min-width:200px;text-align:center;padding:15px 20px;font-size:15px;text-transform:uppercase}
+.cta .btn-secondary{background:rgba(var(--stone-rgb),.8)}
+.cue{display:none;position:absolute;z-index:1;left:50%;bottom:14px;width:28px;height:28px;margin-left:-14px}
+.cue span{display:block;width:12px;height:12px;margin:4px auto;border-right:2px solid var(--gold-300);border-bottom:2px solid var(--gold-300);transform:rotate(45deg)}
+@media (min-width:1000px) and (min-aspect-ratio:5/4){.cue{display:block}}
 
-.side-links{
-  position:absolute;
-  z-index:1;
-  left:20px;
-  top:10vh;
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  width:min(480px, 46vw);
-  max-height:82vh;
-  overflow-y:auto;
-  padding-right:4px;
-}
-.plaque-row{display:flex;gap:14px;align-items:stretch}
-.plaque-row .plaque{flex:1;min-width:0}
-.link-cols{display:flex;gap:14px;align-items:flex-start}
-.link-cols .link-group{flex:1;min-width:0}
-.link-cols .link-group.tools{flex:1.3}
-.side-links::-webkit-scrollbar{width:6px}
-.side-links::-webkit-scrollbar-thumb{background:var(--edge);border-radius:var(--radius)}
-.link-group{
-  display:flex;
-  flex-direction:column;
-  background:linear-gradient(180deg, rgba(var(--panel-rgb),.82) 0%, rgba(var(--stone-rgb),.82) 100%);
-  border:1px solid var(--edge);
-  border-top-color:var(--bronze-500);
-  border-radius:var(--radius);
-  padding:14px 16px;
-  backdrop-filter:blur(3px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 4px 14px rgba(0,0,0,.45);
-}
-.group-title{
-  font:400 22px/1.2 var(--serif);
-  color:var(--gold);
-  letter-spacing:.01em;
-  text-transform:uppercase;
-  margin:0 0 4px;
-  padding-bottom:8px;
-  border-bottom:2px solid var(--gold);
-}
-.group-desc{color:var(--muted);font-size:12.5px;line-height:1.4;margin:8px 0 10px}
-.mini-plaque{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font:400 15px/1.2 var(--serif);
-  color:var(--gold);
-  text-decoration:none;
-  letter-spacing:.01em;
-  background:rgba(255,255,255,.03);
-  border:1px solid var(--edge);
-  border-radius:var(--radius);
-  padding:9px 12px;
-  margin-top:7px;
-  transition:border-color .1s ease, color .1s ease, background .1s ease;
-}
-.mini-plaque:hover{border-color:var(--gold);color:var(--accent);background:rgba(var(--gold-rgb),.06)}
-.mini-icon{flex:none;width:18px;height:18px;border-radius:var(--radius);object-fit:cover}
-.side-links .plaque{
-  display:block;
-  text-decoration:none;
-  background:linear-gradient(180deg, rgba(var(--panel-rgb),.82) 0%, rgba(var(--stone-rgb),.82) 100%);
-  border:1px solid var(--edge);
-  border-top-color:var(--bronze-500);
-  border-radius:var(--radius);
-  padding:14px 16px;
-  backdrop-filter:blur(3px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 4px 14px rgba(0,0,0,.45);
-  transition:transform .1s ease, box-shadow .1s ease, border-color .1s ease;
-}
-.side-links .plaque:hover{
-  border-color:var(--gold);
-  transform:translateY(-2px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 0 16px rgba(var(--gold-rgb),.3), 0 4px 14px rgba(0,0,0,.45);
-}
-.side-links .plaque-title{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font:400 19px/1.2 var(--serif);
-  color:var(--gold);
-  margin:0 0 6px;
-  letter-spacing:.01em;
-}
-.side-links .plaque-title .icon{
-  flex:none;
-  width:26px;
-  height:26px;
-  border-radius:var(--radius);
-  overflow:hidden;
-  background:var(--stone-900);
-  border:1px solid var(--edge);
-}
-.side-links .plaque-title .icon img{width:100%;height:100%;object-fit:cover;display:block}
-.side-links .plaque-desc{
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.45;
-  margin:0;
-  text-decoration:none;
+/* ---- below the fold -------------------------------------------------------------------------------------- */
+.road{max-width:1160px;margin:0 auto;padding:0 20px 56px}
+.fold{padding-top:44px}
+.fold h2{display:flex;align-items:center;gap:14px;margin:0 0 20px;font:400 clamp(22px,2.6vw,30px)/1.2 var(--serif)}
+.fold h2::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);background:var(--gold-400)}
+.fold h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bronze-700),transparent)}
+.ico{flex:none;width:26px;height:26px;fill:none;stroke:var(--gold-300);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.portals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.portal{display:flex;flex-direction:column;height:100%;background:var(--stone-700);border:1px solid var(--bronze-700);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease)}
+.portal .art{height:150px;background:var(--art) var(--art-pos,center) / cover,var(--stone-800);border-bottom:1px solid var(--bronze-700);display:flex;align-items:flex-end;padding:10px}
+.portal .art .ico{width:42px;height:42px;padding:7px;background:rgba(var(--abyss-rgb),.82);border:1px solid var(--bronze-500)}
+.portal b{display:block;padding:12px 14px 2px;font:400 20px/1.2 var(--serif);color:var(--gold-300)}
+.portal span.say{display:block;padding:0 14px 16px;font-size:15px;line-height:1.4;color:var(--muted)}
+.portal:hover,.portal:focus-visible{transform:translateY(-2px);border-color:var(--gold-400);border-image:url(assets/ui/frame-relic.svg) 32 / 32px / 0 stretch;box-shadow:0 0 24px var(--rune-glow),0 8px 22px rgba(var(--abyss-rgb),.6)}
+.shelf-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:14px 0 0;padding:0}
+.tile-link{display:flex;align-items:center;gap:10px;height:100%;min-height:56px;padding:10px 14px;background:var(--btn-face);border:1px solid var(--bronze-700);border-radius:var(--radius);color:var(--gold-300);font:400 15px/1.25 var(--serif);letter-spacing:.04em;text-decoration:none}
+.tile-link:hover{border-color:var(--gold-400);box-shadow:0 0 16px var(--rune-glow)}
+
+.calling{--c:var(--gold-400);text-align:center}
+.crests{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;list-style:none;margin:0;padding:22px 14px 0;border:1px solid var(--bronze-700);border-bottom:0;background:radial-gradient(80% 130% at 50% 100%,color-mix(in srgb,var(--c) 22%,transparent),transparent),var(--stone-800)}
+.crests a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0;min-width:0;color:var(--own);text-decoration:none;font:400 14px/1.2 var(--serif);letter-spacing:.03em}
+.crests img{width:min(64px,100%);height:auto;aspect-ratio:1;border:1px solid var(--bronze-500);border-radius:var(--radius);box-shadow:0 4px 12px rgba(var(--abyss-rgb),.7);transition:box-shadow var(--ease),transform var(--ease),border-color var(--ease)}
+.crests a:hover img,.crests a:focus-visible img{border-color:var(--own);box-shadow:0 0 22px var(--own);transform:translateY(-2px)}
+.quote{margin:0;min-height:66px;display:flex;align-items:center;justify-content:center;padding:12px 16px;border:1px solid var(--bronze-700);border-top:0;background:var(--stone-800);font:italic 400 17px/1.4 var(--lore);color:var(--vellum)}
+.quote{background:linear-gradient(color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 6%,transparent)),var(--stone-800)}
+
+.lower{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.chronicle{list-style:none;margin:0;padding:4px 18px;background:var(--stone-800);border:1px solid var(--bronze-700)}
+.chronicle li{padding:14px 0;border-bottom:1px solid var(--bronze-700)}
+.chronicle li:last-child{border-bottom:0}
+.chronicle time{display:block;font:400 13px/1 var(--serif);letter-spacing:.08em;color:var(--muted)}
+.chronicle a{display:inline-block;min-height:24px;margin:5px 0 2px;font:400 18px/1.3 var(--serif);color:var(--gold-300);text-decoration:none}
+.chronicle a:hover{text-decoration:underline}
+.chronicle p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.more{display:inline-block;margin-top:10px;min-height:24px;color:var(--gold-300)}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.signs .tile-link{min-height:48px;font-size:14px}
+.signs .tile-link::after{content:"\2197";margin-left:auto;color:var(--muted)}
+.note-card{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 16px;border:1px solid var(--bronze-700);background:var(--stone-700);color:var(--text);text-decoration:none}
+.note-card:hover{border-color:var(--gold-400)}
+.note-card img{flex:none;width:44px;height:44px;border:1px solid var(--bronze-500)}
+.note-card b{display:block;font:400 17px/1.3 var(--serif);color:var(--gold-300)}
+.note-card span{display:block;font-size:14px;color:var(--muted)}
+@media (max-width:900px){.portals{grid-template-columns:repeat(2,1fr)}.shelf-row{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .road{padding:0 12px 40px}
+  .portal .art{height:104px}
+  .portal b{font-size:17px;padding:10px 10px 2px}.portal span.say{font-size:14px;padding:0 10px 12px}
+  .crests{grid-template-columns:repeat(9,1fr);gap:3px;padding:16px 6px 0}
+  .crests a{font-size:0;gap:0}
+  .cta{gap:8px;padding:0}
+  .cta a{min-width:0;flex:1 1 150px;padding:14px 8px;font-size:13px;letter-spacing:.03em}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* Start here: the three steps for someone who has never seen the site. */
-.start{margin:30px auto 0;max-width:700px;text-align:left}
-.start-title{margin:0 0 10px;font:600 13px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.start ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.start li a{display:block;height:100%;padding:12px 14px;border-radius:var(--radius);background:rgba(var(--stone-rgb),.78);border:1px solid var(--edge);color:var(--text);text-decoration:none;backdrop-filter:blur(2px);transition:border-color .12s,background .12s}
-.start li a:hover{border-color:var(--gold);background:rgba(var(--stone-rgb),.9)}
-.start li a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.start b{display:block;font:600 15px/1.3 var(--sans);color:var(--gold);margin-bottom:3px}
-.start span{display:block;font-size:13.5px;line-height:1.4;color:var(--muted)}
-/* Laptop widths: the side panels are up to 480px wide and the title block was centred, so they met in the middle. From 761px
-   the block is no wider than the room left of the panels (720px at most) and is moved right only as far as it must be;
-   from about 1750px up nothing moves. */
-@media (min-width:761px){
-  .hero-content{
-    width:min(720px, calc(100vw - 76px - min(480px, 46vw)));
-    position:relative;
-    left:max(0px, calc(36px + min(480px, 46vw) - (100vw - min(720px, calc(100vw - 76px - min(480px, 46vw)))) / 2));
-  }
-}
-@media (max-width:480px){
-  .countdown{gap:8px}
-  .countdown .tile{padding:10px 12px;min-width:64px}
-}
-@media (max-width:760px){
-  .hero-content{order:-1;margin:6px 0 26px}
-  .side-links{position:static;width:100%;max-width:420px;margin:0 auto 28px;padding:0 4px;max-height:none;overflow:visible}
-  .link-cols{flex-direction:column}
-  .plaque-row{flex-direction:column}
-  .plaque-solo{max-width:none}
-  .hero{padding-top:20px}
-}
 </style>
 <link rel="stylesheet" href="theme.css?v=2">
 </head>
@@ -322,74 +215,132 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 
 <div id="yt-player" style="position:fixed;bottom:0;right:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none;"></div>
 
-<div class="hero" id="hero">
+<main>
+<div class="hero" id="hero" data-art="1-departure">
+  <div class="hero-art"><img id="hero-img" alt="" width="2560" height="1428" fetchpriority="high">
 <script>
-// Background rotates every 2 days (same picture for everyone that day). ?bg=1..4 previews one.
+// The journey rotates every 2 days (same picture for everyone that day). ?bg=1..4 previews one.
 (function () {
-  var H = [["hero-1", "70% 100%"], ["hero-2", "57% 62%"], ["hero-3", "62% 62%"], ["hero-4", "55% 62%"]];
+  var H = ["1-departure", "2-forest", "3-mountain-pass", "4-arrival"];
   var i = Math.floor(Date.now() / (2 * 864e5)) % H.length, q = location.search.match(/[?&]bg=(\d)/);
   if (q) i = (Number(q[1]) - 1 + H.length) % H.length;
-  var h = document.getElementById("hero");
-  h.style.backgroundImage = 'url("assets/' + H[i][0] + '.webp")';
-  h.style.backgroundPosition = H[i][1];
+  var p = "assets/hero/" + H[i] + "-", img = document.getElementById("hero-img");
+  document.getElementById("hero").setAttribute("data-art", H[i]);
+  // On a tall screen the picture is cropped from the sides, so it is drawn wider than the screen.
+  img.sizes = "(max-aspect-ratio: 5/4) 180vw, 100vw";
+  img.srcset = p + "640.webp 640w, " + p + "1280.webp 1280w, " + p + "2560.webp 2560w";
+  img.src = p + "1280.webp";
 })();
 </script>
-  <div class="side-links">
-    <div class="plaque-row">
-      <a class="plaque plaque-solo" href="https://foreverchanges.pro/cozy-sleeping-bag" target="_blank" rel="noopener">
-        <div class="plaque-title">
-          <span class="icon"><img src="assets/sleepingbag.webp" alt="" loading="lazy"></span>
-          Cozy Sleeping Bag
-        </div>
-        <p class="plaque-desc">Rested-XP buff quest chain, start to finish.</p>
-      </a>
-      <a class="plaque plaque-solo" href="library-books.html">
-        <div class="plaque-title">
-          <span class="icon"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_09.jpg" alt="" loading="lazy"></span>
-          Library Books
-        </div>
-        <p class="plaque-desc">All 40 books, Alliance route and checklist.</p>
-      </a>
-    </div>
-
-    <div class="link-cols">
-      <div class="link-group">
-        <h2 class="group-title">General Resources</h2>
-        <p class="group-desc">News, guides and community coverage for WoW Forever.</p>
-        <a class="mini-plaque" href="https://www.zockify.com/forever/" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=zockify.com&sz=64" alt="" loading="lazy">Zockify</a>
-        <a class="mini-plaque" href="https://www.wowhead.com/forever" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=wowhead.com&sz=64" alt="" loading="lazy">Wowhead</a>
-        <a class="mini-plaque" href="https://www.icy-veins.com/wow-forever/" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=icy-veins.com&sz=64" alt="" loading="lazy">Icy Veins</a>
-        <a class="mini-plaque" href="https://www.warcrafttavern.com/forever/" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=warcrafttavern.com&sz=64" alt="" loading="lazy">Warcraft Tavern</a>
-        <a class="mini-plaque" href="https://mobalytics.gg/wow-forever" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=mobalytics.gg&sz=64" alt="" loading="lazy">Mobalytics</a>
-        <a class="mini-plaque" href="https://foreverchanges.pro/" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=foreverchanges.pro&sz=64" alt="" loading="lazy">ForeverChanges</a>
-        <a class="mini-plaque" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=wowforeverstatus.com&sz=64" alt="" loading="lazy">Server Status</a>
-      </div>
-
-      <div class="link-group tools">
-        <h2 class="group-title">Tools</h2>
-        <a class="mini-plaque" href="professions.html#bis"><img class="mini-icon" src="https://wow.zamimg.com/images/wow/icons/large/trade_engraving.jpg" alt="" loading="lazy">BiS Enchants</a>
-        <a class="mini-plaque" href="hunter.html"><img class="mini-icon" src="https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg" alt="" loading="lazy">Hunter Hub</a>
-        <a class="mini-plaque" href="https://wowtbc.gg/warcraftforever/loot-tables/dungeons/" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=wowtbc.gg&sz=64" alt="" loading="lazy">Dungeon Loot Tables</a>
-        <a class="mini-plaque" href="https://beastmaster.io/forever" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=beastmaster.io&sz=64" alt="" loading="lazy">Hunter Pet Database</a>
-        <a class="mini-plaque" href="https://mythicsim.com/wow-forever/tier-list" target="_blank" rel="noopener"><img class="mini-icon" src="https://www.google.com/s2/favicons?domain=mythicsim.com&sz=64" alt="" loading="lazy">DPS Tier List (Lvl 60)</a>
-      </div>
-    </div>
   </div>
-
-  <div class="hero-content" role="main">
+  <div class="hero-content">
     <h1>Road to Forever</h1>
+    <p class="flavour">Every legend begins with a single step.</p>
     <div id="countdown" class="countdown" aria-live="polite"></div>
-    <p class="local-time" id="local-time"></p><br>
-    <a class="status-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener">Server status ↗</a>
-    <section class="start" aria-labelledby="start-h">
-      <h2 class="start-title" id="start-h">New here? Start with these</h2>
-      <ol>
-        <li><a href="builds.html"><b>1 · Set your build</b><span>Talents, rotation and macros for your spec.</span></a></li>
-        <li><a href="addons.html"><b>2 · Add the addon</b><span>The arrow, macros and reminders, inside the game.</span></a></li>
-      </ol>
+    <p class="local-time" id="local-time"></p>
+    <a class="status-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><span class="rune" aria-hidden="true"></span>Server status · Normal Alliance EU ↗</a>
+    <p class="cta"><a class="btn-primary" href="builds.html">Begin your build</a><a class="btn-secondary" href="addons.html">Install the addon</a></p>
+  </div>
+  <a class="cue" href="#crossroads" aria-label="Scroll down to the tools"><span></span></a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3v18M12 9 6 15M12 9l6 6"/><rect x="10" y="2" width="4" height="4"/><rect x="4" y="15" width="4" height="4"/><rect x="16" y="15" width="4" height="4"/></symbol><symbol id="i-blades" viewBox="0 0 24 24"><path d="M4 4l11 11M20 4 9 15M5 19l4-4M19 19l-4-4M13 17l4-4M11 17l-4-4"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></symbol><symbol id="i-anvil" viewBox="0 0 24 24"><path d="M4 7h16c0 3-3 5-6 5v3l3 4H7l3-4v-3C7 12 4 10 4 7z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8l3 4-3 4-3-4z"/></symbol><symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4C12 5 8 10 6 18l-2 3M6 18c5 0 9-3 10-8M10 12h6"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 6-9 11-9-11zM3 10h18M9 10l3 10 3-10-3-6z"/></symbol><symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11c-3 0-5 4-5 6s2 3 5 2c3 1 5 0 5-2s-2-6-5-6z"/></symbol><symbol id="i-sign" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M6 5h11l3 3-3 3H6z"/></symbol></svg>
+<div class="road">
+  <section class="fold" id="crossroads" aria-labelledby="h-cross">
+    <h2 id="h-cross">The crossroads</h2>
+    <ul class="portals">
+      <li><a class="portal" href="talents.html"><span class="art" style="--art:url(assets/art/specs/priest-shadow.webp);--art-pos:center 12%"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg></span><b>Talents</b><span class="say">Spend your points and share the build.</span></a></li>
+      <li><a class="portal" href="builds.html"><span class="art" style="--art:url(assets/art/specs/warrior-fury.webp);--art-pos:center 10%"><svg class="ico" aria-hidden="true"><use href="#i-blades"/></svg></span><b>Builds</b><span class="say">Talents, rotation and macros for your spec.</span></a></li>
+      <li><a class="portal" href="addons.html"><span class="art" style="--art:url(assets/hero/3-mountain-pass-640.webp);--art-pos:20% 40%"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></span><b>The addon</b><span class="say">The arrow, macros and reminders, in the game.</span></a></li>
+      <li><a class="portal" href="library-books.html"><span class="art" style="--art:url(assets/hero/4-arrival-640.webp);--art-pos:28% 45%"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><b>Library Books</b><span class="say">All 40 books, Alliance route and checklist.</span></a></li>
+    </ul>
+    <ul class="shelf-row" aria-label="More tools">
+      <li><a class="tile-link" href="professions.html"><svg class="ico" aria-hidden="true"><use href="#i-anvil"/></svg>Professions</a></li>
+      <li><a class="tile-link" href="auction-house.html"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Auction House</a></li>
+      <li><a class="tile-link" href="macros.html"><svg class="ico" aria-hidden="true"><use href="#i-quill"/></svg>Macros</a></li>
+      <li><a class="tile-link" href="professions.html#bis"><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>BiS Enchants</a></li>
+      <li><a class="tile-link" href="hunter.html"><svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg>Hunter Hub</a></li>
+    </ul>
+  </section>
+
+  <section class="fold calling" id="calling" aria-labelledby="h-call">
+    <h2 id="h-call">Choose your calling</h2>
+    <ul class="crests">
+      <li><a href="talents.html#priest" style="--own:#E6E2D6" data-quote="Light and shadow answer the same prayer."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_priest.jpg" alt="" width="64" height="64" loading="lazy">Priest</a></li>
+      <li><a href="talents.html#warlock" style="--own:#9482C9" data-quote="Every bargain has a price. Try to let someone else pay it."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_warlock.jpg" alt="" width="64" height="64" loading="lazy">Warlock</a></li>
+      <li><a href="talents.html#mage" style="--own:#69CCF0" data-quote="Knowledge first. Fire shortly after."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_mage.jpg" alt="" width="64" height="64" loading="lazy">Mage</a></li>
+      <li><a href="talents.html#rogue" style="--own:#FFF569" data-quote="You never saw us. That was the point."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_rogue.jpg" alt="" width="64" height="64" loading="lazy">Rogue</a></li>
+      <li><a href="talents.html#druid" style="--own:#FF7D0A" data-quote="The wild remembers every shape you wear."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_druid.jpg" alt="" width="64" height="64" loading="lazy">Druid</a></li>
+      <li><a href="talents.html#shaman" style="--own:#4C8BFF" data-quote="Ask the elements nicely. Then insist."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg" alt="" width="64" height="64" loading="lazy">Shaman</a></li>
+      <li><a href="hunter.html" style="--own:#ABD473" data-quote="Never walk alone. Never miss."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg" alt="" width="64" height="64" loading="lazy">Hunter</a></li>
+      <li><a href="talents.html#paladin" style="--own:#F58CBA" data-quote="Stand in the light, and hold the line."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_paladin.jpg" alt="" width="64" height="64" loading="lazy">Paladin</a></li>
+      <li><a href="talents.html#warrior" style="--own:#C79C6E" data-quote="No tricks. Just steel, and the will to swing it."><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_warrior.jpg" alt="" width="64" height="64" loading="lazy">Warrior</a></li>
+    </ul>
+    <p class="quote" id="quote" aria-live="polite">Nine roads. Pick yours.</p>
+  </section>
+
+  <div class="fold lower">
+    <section aria-labelledby="h-new">
+      <h2 class="side-h" id="h-new">What’s new</h2>
+      <ol class="chronicle" id="chronicle"><li><a href="news.html">Read the latest changes</a></li></ol>
+      <a class="more" href="news.html">The whole chronicle</a>
+    </section>
+    <section aria-labelledby="h-far">
+      <h2 class="side-h" id="h-far">Fellow travellers</h2>
+      <ul class="signs">
+      <li><a class="tile-link" href="https://www.zockify.com/forever/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Zockify</a></li>
+      <li><a class="tile-link" href="https://www.wowhead.com/forever" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Wowhead</a></li>
+      <li><a class="tile-link" href="https://www.icy-veins.com/wow-forever/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Icy Veins</a></li>
+      <li><a class="tile-link" href="https://www.warcrafttavern.com/forever/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Warcraft Tavern</a></li>
+      <li><a class="tile-link" href="https://mobalytics.gg/wow-forever" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Mobalytics</a></li>
+      <li><a class="tile-link" href="https://foreverchanges.pro/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>ForeverChanges</a></li>
+      <li><a class="tile-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Server Status</a></li>
+      <li><a class="tile-link" href="https://wowtbc.gg/warcraftforever/loot-tables/dungeons/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Dungeon Loot Tables</a></li>
+      <li><a class="tile-link" href="https://beastmaster.io/forever" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>Hunter Pet Database</a></li>
+      <li><a class="tile-link" href="https://mythicsim.com/wow-forever/tier-list" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg>DPS Tier List (Lvl 60)</a></li>
+      </ul>
+      <a class="note-card" href="https://foreverchanges.pro/cozy-sleeping-bag" target="_blank" rel="noopener"><img src="assets/sleepingbag.webp" alt="" width="44" height="44" loading="lazy"><div><b>Cozy Sleeping Bag ↗</b><span>Rested-XP buff quest chain, start to finish.</span></div></a>
     </section>
   </div>
 </div>
+</main>
+
+<script>
+(function () {
+  // Class crests: the section takes the colour and line of the crest under the pointer.
+  var calling = document.getElementById("calling"), quote = document.getElementById("quote");
+  function light(e) {
+    var a = e.target.closest("a[data-quote]");
+    if (!a) return;
+    calling.style.setProperty("--c", a.style.getPropertyValue("--own"));
+    quote.textContent = a.getAttribute("data-quote");
+  }
+  calling.addEventListener("mouseover", light);
+  calling.addEventListener("focusin", light);
+
+  // The newest entries of news.json, as a short chronicle.
+  fetch("news.json").then(function (r) { return r.json(); }).then(function (d) {
+    var list = document.getElementById("chronicle");
+    var items = (d.news || []).slice(0, 4).map(function (n) {
+      var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a"), p = document.createElement("p"), br = document.createElement("br");
+      t.dateTime = n.date;
+      t.textContent = new Date(n.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      a.href = n.link || "news.html"; a.textContent = n.title;
+      p.textContent = n.text;
+      li.append(t, a, br, p);
+      return li;
+    });
+    if (items.length) list.replaceChildren.apply(list, items);
+  }).catch(function () { /* the plain link stays */ });
+
+  // Slow parallax on the painting (wide screens only, and not for reduced motion).
+  var img = document.getElementById("hero-img");
+  var wide = matchMedia("(min-width:1000px) and (min-aspect-ratio:5/4) and (prefers-reduced-motion:no-preference)");
+  addEventListener("scroll", function () {
+    img.style.transform = wide.matches ? "translateY(" + Math.min(scrollY, innerHeight) * 0.3 + "px)" : "";
+  }, { passive: true });
+})();
+</script>
 
 <script>
 const TARGET = new Date("2026-11-04T23:00:00Z");

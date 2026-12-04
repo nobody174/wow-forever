@@ -59,13 +59,14 @@ const PROBES = {
     return { tiles: tiles, live: live ? live.textContent.trim() : "", ribbon: ribbon, local: document.getElementById("local-time").textContent };
   }`,
   home: `function () {
-    var hc = document.querySelector(".hero-content").getBoundingClientRect(), sl = document.querySelector(".side-links").getBoundingClientRect();
-    var st = document.querySelector(".start"), steps = Array.prototype.map.call(document.querySelectorAll(".start ol a"), function (a) { return a.getAttribute("href"); });
-    var overlap = !(hc.right <= sl.left || hc.left >= sl.right || hc.bottom <= sl.top || hc.top >= sl.bottom);
-    var cr = document.querySelector(".start").getBoundingClientRect();
-    return { w: innerWidth, steps: steps, startVisible: !!st && st.getBoundingClientRect().height > 0,
-      overlap: overlap, heroTop: hc.top, sideTop: sl.top, heroLeft: hc.left, heroRight: hc.right,
-      sideRight: sl.right, startRight: cr.right, vw: innerWidth, hScroll: document.documentElement.scrollWidth > innerWidth + 1 };
+    var box = function (s) { return document.querySelector(s).getBoundingClientRect(); };
+    var hc = box(".hero-content"), art = box(".hero-art"), cta = box(".cta");
+    var ctas = Array.prototype.map.call(document.querySelectorAll(".cta a"), function (a) { return a.getAttribute("href"); });
+    var side = getComputedStyle(document.querySelector(".hero-art")).position === "absolute";
+    return { ctas: ctas, ctaVisible: cta.height > 0, side: side, left: hc.left, right: hc.right, bottom: hc.bottom, ctaBottom: cta.bottom,
+      artTop: art.top, heroBottom: box(".hero").bottom, portals: document.querySelectorAll(".portal").length, crests: document.querySelectorAll(".crests a").length,
+      sound: !!document.getElementById("mute-btn") && !!document.getElementById("pink-btn"),
+      vw: innerWidth, hScroll: document.documentElement.scrollWidth > innerWidth + 1 };
   }`,
   a11y: `function () {
     var out = { vw: innerWidth, noName: [], noAlt: [], noLabel: [], contrast: [], small: [], misc: [] };
@@ -324,23 +325,25 @@ async function main() {
   }
 
   if (want("home")) {
-    section("Home: start here, no overlap");
-    const q = (ls) => "index.html?__probe=home" + (ls ? "&__ls=" + encodeURIComponent(JSON.stringify(ls)) : "");
-    const fresh = await runPage(base, q(), { width: 1280 });
+    section("Home: the first fold leaves the heroes free");
+    const q = "index.html?__probe=home";
+    const fresh = await runPage(base, q, { width: 1280 });
     noErrors(fresh, "home (fresh browser)");
     let p = fresh.probe || {};
-    check(p.startVisible && p.steps.join() === "builds.html,addons.html", "home: the two steps show and point at builds and addons (" + (p.steps || []).join() + ")");
+    check(p.ctaVisible && p.ctas.join() === "builds.html,addons.html", "home: the two buttons show and point at builds and addons (" + (p.ctas || []).join() + ")");
+    check(p.portals === 4 && p.crests === 9, "home: four portals and nine class crests (" + p.portals + ", " + p.crests + ")");
+    check(p.sound, "home: the sound buttons are there");
     for (const w of [800, 1024, 1180, 1280, 1366, 1440, 1536, 1920]) {
-      const r = await runPage(base, q(), { width: w });
+      const r = await runPage(base, q, { width: w });
       noErrors(r, "home at " + w + "px");
       p = r.probe || {};
-      check(p.overlap === false, "home at " + w + "px: the title block does not touch the side panels");
-      check(p.startRight <= p.vw + 1 && p.heroRight <= p.vw + 1, "home at " + w + "px: nothing runs off the right edge");
-      check(p.hScroll === false, "home at " + w + "px: no sideways scrolling");
+      if (p.side) check(p.left >= p.vw * 0.49 && p.ctaBottom <= p.heroBottom, "home at " + w + "px: title and buttons stay in the right half of the first fold");
+      else check(p.bottom <= p.artTop + 1, "home at " + w + "px: title and buttons sit above the painting");
+      check(p.right <= p.vw + 1 && p.hScroll === false, "home at " + w + "px: nothing runs off to the side");
     }
-    const ph = await runPage(base, q(), { width: 504 });
+    const ph = await runPage(base, q, { width: 504 });
     p = ph.probe || {};
-    check(p.heroTop < p.sideTop, "home on a phone: the title and countdown come before the link lists");
+    check(p.bottom <= p.artTop + 1, "home on a phone: the title sits above the painting");
     check(p.hScroll === false, "home on a phone: no sideways scrolling");
   }
 

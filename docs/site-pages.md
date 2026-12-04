@@ -144,3 +144,5 @@ first one in which the code is a legal build is the right one.
 - Homepage Unmute (horn) and pink square (gem): in-jokes, never remove them.
 - talents.html: the Talented switch lives in the "Rites" popover.
 - Spec sigils: `specs.css` (`<i class="sig" data-spec="class-spec">`); `TalentCalc.specOf(class, code)` picks the spec of a share code.
+- Content pages: their codex styles are in `pages.css` (linked after `theme.css`, body class `pg-<name>`; `macros.html` keeps its own in `template.html`). Bump `pages.css?v=` on every page and in the template together.
+- Class banner on Builds: `renderBanner()`; the class lines are repeated from the homepage crests, keep them in step.

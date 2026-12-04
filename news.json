@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-04", "title": "The new look is complete", "text": "Builds now opens with a class banner and parchment cheat sheets, Library Books reads like a book, macros sit on dark slates with spell icons, and Professions, Addons, the Auction House and the Hunter page have had the same treatment.", "link": "builds.html"},
     {"date": "2026-12-04", "title": "Five more addons", "text": "The addons page now lists CrateScope, DungeonJournal, Forever Fishing, QuestieDB and Books on Map Forever, sorted into groups. The library books page links to the map addon.", "link": "addons.html"},
     {"date": "2026-12-04", "title": "New menu and footer", "text": "On phones the links now open from a menu button instead of a sideways strip. The top bar and footer have a new look, Builds and the Auction House greet you with something to click, and every spec has its own small sign. The +5 talent points switch is now under Rites on the talent page.", "link": "index.html"},
     {
@@ -448,7 +449,6 @@
     }
   ],
   "next": [
-    {"title": "Content pages in the new look", "text": "The last step of the redesign: the professions, macros, addons and news pages get the same stone and bronze treatment."},
     {
       "title": "Launch-day refresh",
       "text": "Level 60 BiS enchants, EU auction house prices and a fresh look at builds once the live game is up."

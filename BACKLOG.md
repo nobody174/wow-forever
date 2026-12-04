@@ -3,11 +3,11 @@
 Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md](CHANGELOG.md); someday ideas in
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
-## Visual identity overhaul (2026-12-04)
-- Phase 4 (shared chrome) is done: owner reviews it, also on a real iPhone. Wait for the owner before phase 5.
-- Left from [docs/reviews/2026-12-visual-identity.md](docs/reviews/2026-12-visual-identity.md) Part 12: 5 content pages. Progress in `docs/reviews/2026-12-visual-identity-progress.md`.
+## Visual identity overhaul (phases 1 to 5 shipped 2026-12-04)
+- Owner reviews phase 5, also on a real iPhone.
+- Not built from the design bible (list with notes in `docs/reviews/2026-12-visual-identity-progress.md`): nav "Your character" chip, one-row Builds filters, extra motion, talent calculator extras, dividers, per-spec favicons, sigils on phone tabs.
 - The homepage Unmute button (bronze horn) and pink square (pink gem) are in-jokes and are **never removed**.
-- talents.html throws `WH.Gatherer.addData` is undefined when Wowhead's data script loads (calculator works): add a stub to our `WH` shim.
+- Talents and Builds log `WH.Gatherer.addData` is undefined when Wowhead's data script loads (calculators work): add a stub to our `WH` shim.
 - Warrior Arms art has a faint hard-edged centre strip: replace `assets/art/specs/warrior-arms.webp` if the owner makes a new one.
 
 ## Library books count (2026-12-04)

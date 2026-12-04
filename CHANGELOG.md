@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-04 (site: visual identity, phase 5 "Content pages", last phase)
+- Builds: class banner, ribbon spec tabs, parchment cheat sheets. Library Books: illuminated tome. Macros: scroll inscriptions, wax-seal Copy, spell icons. Professions: ledger with coin glyphs. Addons: relic card and stone ledge.
+- Auction House as The Broker's Ledger, Hunter Hub as the class-hub template, own icons for external sites, drop caps, fade-in, 16px body text, framed class chips, dust on the homepage. New `pages.css`.
+- Summary and open points: `docs/reviews/2026-12-visual-identity-progress.md`.
+
 ## 2026-12-04 (site: five more addons)
 - addons.html "What we use" adds CrateScope, DungeonJournal, Forever Fishing, QuestieDB and Books on Map Forever, now grouped (Questing & maps, Dungeons & combat, Professions & gold, Collections). library-books.html links to Books on Map Forever.
 

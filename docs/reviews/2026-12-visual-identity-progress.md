@@ -1,5 +1,46 @@
 # Visual identity overhaul: progress
 
+## Final summary (2026-12-04: phases 1 to 5 shipped)
+
+### What shipped
+| Phase | Result |
+|---|---|
+| 1 Foundation | `theme.css` tokens, stone background, three frame tiers, buttons, inputs, type; navy and flat yellow gone |
+| 2 Talent calculator | painted trees per spec (27), dominant spec lights the page, points ledger, game-style tooltips, one tree at a time on phones |
+| 3 Homepage | four journey paintings, title and two actions, portals, tool shelf, class crests, news, external links |
+| Between | the same trees on the Builds page |
+| 4 Shared chrome | leather nav and phone drawer, plinth footer, horn and gem sound buttons, Rites popover, empty states, bronze buttons, 27 spec sigils |
+| Added task | five more addons, grouped; map addon linked from Library Books |
+| 5 Content pages | below |
+
+### Phase 5
+1. Builds: class banner (the class's three spec paintings, crest, line), spec tabs as ribbons, cheat sheets on parchment, stat order as numbered rune chips.
+2. Library Books: drop-cap zone letters, books that close when ticked, gilded reward rail with icons.
+3. Macros: slate scroll inscriptions, wax-seal Copy, spell icons on the macro chips (`build.py` adds them: 430 of 487 macros; the rest name no spell we have an icon for).
+4. Professions: ledger rules, leather header bands, slot names as rubrics in the margin (above the list under 900px), coin glyphs for gold, silver and copper. AHledger credit unchanged.
+5. Addons: our addon as one large relic card with an engraved version plaque; equal third-party cards; stone download ledge.
+6. Auction House framed as The Broker's Ledger. Hunter Hub: class banner, three spec portals, sections in a 3 + 2 grid that fills both rows.
+7. A different line icon for each site under Fellow travellers.
+8. Drop caps on the page intros, 40ms fade-up, body text at 16px (credits, tags and table details stay smaller), chosen class chips framed and glowing, dust over the homepage painting (off with reduced motion, paused when hidden or scrolled away).
+
+All new styles are in `pages.css`. Small JS changes: the class banner (`builds.html`), reward icons (`library-books.html`), the dust (`index.html`). `tools/check_links.py` now accepts `builds.html?class=<Class>#<spec>/...`, checked against the class guides.
+
+### Tested
+Playwright "iPhone X" (375px, WebKit) and 1440px Chrome, all ten pages: no horizontal scrolling, phone menu works everywhere. Probed: library tick and reload, macro export selection, professions class filter and row opening, Builds banners, a Hunter portal landing on its spec, dust pausing, sound buttons (stand-in player). Rehearsal 288 checks, addon tests, link and top bar checks pass after every step. Not tested on a real iPhone.
+
+### What is left
+| Item | Note |
+|---|---|
+| "Your character" chip in the nav (7.7) | a feature more than a skin; not built |
+| Builds: filter rows and search in one row (Part 6) | not in the phase 5 steps |
+| Motion from 7.15: spec-switch flash, point-spent tick, title "ink in" | not built |
+| Talent calculator extras (Part 10): "Bound Builds" grimoire, sepia Legacy mode, swipe between trees | not built |
+| Section divider ornaments, per-spec favicons, sigils on phone spec tabs | not built |
+| Art | no class or addon artwork exists: banners use the spec paintings, the relic card is type only; library reward icons are generic game icons, not the exact rewards |
+| Professions class dots | kept: they show which classes want the enchant; the coin glyphs replaced the g/s/c letters |
+| Custom cursor, new sounds | left out on the owner's instruction |
+| `WH.Gatherer.addData` script error on talents and builds | older than this phase; calculators work |
+
 ## Builds page tree art (done 2026-12-04, between phases 3 and 4)
 - Compact calculators reuse the Phase 2 trees: painting, title, scrim, frames, dominant-spec lighting; three side by side, one with tabs at 700px and under. Tree width follows the card (46px slots between 701 and 979px).
 - Spec tabs restyled as bronze book-edge tabs (spec colour as a thin top line); the same component serves talents.html on phones.
@@ -8,7 +49,7 @@
 - Deviations: no page glow on builds (many calculators on one page); the build bar stays above the trees.
 - Also: new `og.jpg`; old hero images and the alternate forest source removed.
 
-## Phase 4: Shared chrome (done 2026-12-04, waiting for the owner before phase 5)
+## Phase 4: Shared chrome (done and approved 2026-12-04)
 
 ### Phone menu
 | Closed | Open |

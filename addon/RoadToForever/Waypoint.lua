@@ -1,4 +1,4 @@
--- Waypoint.lua: where a place is on the map, and pointing our arrow at it (BiZNav).
+-- Waypoint.lua: where a place is on the map, and pointing our arrow at it.
 --
 -- * A point is { zone (English name), x / y in map percent, label, conf = exact | classic | approx | check, dungeon? }.
 --   `check` = no position known, unless the point has `dungeon` = the dungeon's name: then the position is the

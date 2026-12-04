@@ -125,7 +125,7 @@ function Library.Init()
   if db.gameplay.updatecheck == nil then db.gameplay.updatecheck = true end
   -- Where the floating combat text starts (GameplayExtras.lua): offset from the screen centre, UIParent units.
   if type(db.loadouts) ~= "table" then db.loadouts = {} end
-  -- BiZNav arrow position (Nav.lua): offset from the screen centre, UIParent units.
+  -- Waypoint arrow position (Nav.lua): offset from the screen centre, UIParent units.
   if type(db.nav) ~= "table" then db.nav = {} end
   if type(db.nav.x) ~= "number" then db.nav.x = -6 end
   if type(db.nav.y) ~= "number" then db.nav.y = 369 end
@@ -272,7 +272,7 @@ function Library.Init()
   -- windowPos (the window's saved spot) is written by UI.Window when moved.
   -- Any tab of the main window (MainWindow.TABS), so a window last left on
   -- Plan / Gameplay / Settings reopens there.
-  local TABS = { home = true, macros = true, talents = true, bis = true, gameplay = true, training = true,
+  local TABS = { home = true, macros = true, talents = true, gameplay = true, training = true,
                  setup = true }
   if not TABS[s.lastTab] then s.lastTab = "home" end   -- includes the retired "settings"
   -- The Setup undo data used to live here, account wide (another character could undo it). It cannot be attributed to a

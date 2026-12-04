@@ -13,7 +13,7 @@ R2F.L = {
   -- Main window: sidebar group headings, top bar sliders
   NAV_CHARACTER = "Character",
   NAV_TAB = { home = "Home", talents = "Builds", training = "Training", macros = "Macros", gameplay = "Tweaks" },
-  NAV_DESC = { home = "Countdown, your next steps and shortcuts.",
+  NAV_DESC = { home = "Your next steps and shortcuts.",
                talents = "Talent builds and the talent calculator.", training = "Every spell your trainer teaches next, up to level 60.",
                macros = "Your macros, ready to place on the bars.", gameplay = "Small tweaks for quests, vendors, chat and the screen." },
   HOME_WORK_ORDERS = "WORK ORDERS",
@@ -29,9 +29,6 @@ R2F.L = {
   SCRIBE_CONTENTS = "Contents",
   GNOMISH_TIP = "Tip: drag the round knob to make me bigger or see-through!",
   SCRIBE_BOOKS = { "BOOK I " .. "\194\183" .. " JOURNEY", "BOOK II " .. "\194\183" .. " CHARACTER", "BOOK III " .. "\194\183" .. " INTERFACE" },
-  HOME_CD_D = "d",
-  HOME_CD_H = "h",
-  HOME_CD_M = "m",
   GAUGES_HEAD = "WINDOW GAUGES",
   NAV_TILE = { home = "HOME", talents = "TALENTS", macros = "MACROS", gameplay = "TWEAKS" },
   NAV_UI = "UI",
@@ -235,7 +232,7 @@ R2F.L = {
   RANKS_SYNC_QUEUED = "you're in combat; spell ranks in your macros will be raised when combat ends.",
   HOME_MACRO_CARD = "Macro Book",
   HOME_MACRO_CARD_SUB = "Your class macros, ready to drag to your bars.",
-  -- BiZNav arrow (Nav.lua)
+  -- Waypoint arrow (Nav.lua)
   NAV_SET = "arrow: %s",
   NAV_3D_TITLE = "3D arrow",
   NAV_3D_TIP = "The waypoint arrow is drawn as a 3D arrow seen in perspective (100 turn angles). Untick for the flat dart. The game has no height for waypoints, so it only shows the direction on the ground.",
@@ -268,7 +265,7 @@ R2F.L = {
   NAV_NO_WORLD = "this map can't be placed in the world, so there is no arrow for it.",
   NAV_WAY_USAGE = "usage: /bizway <x> <y> [label] (the zone you are in), /bizway <zone> <x> <y> [label], " ..
     "/bizway clear, /bizway size small|medium|large (also /way when no other addon has it). Alt + right-click on the world map also sets the arrow.",
-  NAV_PIN_TIP = "BiZNav target. /bizway clear removes it.",
+  NAV_PIN_TIP = "Waypoint arrow target. /r2f clear removes it.",
   NAV_SIZE_SET = "arrow size: %s",
   NAV_SIZE = "Waypoint arrow size",
   NAV_STYLE = "Waypoint arrow look",
@@ -580,13 +577,6 @@ R2F.L = {
   BAGS_STATE = "movable bags %s, lock bags %s.",
   HOME_NEXT = "What's next",
   HOME_TAGLINE = "Your companion on the road to Forever.",
-  HOME_COUNTDOWN_HEAD = "FOREVER LAUNCHES IN",
-  HOME_CD_DAYS = "DAYS",
-  HOME_CD_HOURS = "HOURS",
-  HOME_CD_MINUTES = "MINUTES",
-  HOME_COUNTDOWN_DATE = "4 November 2026, 23:00 UTC",
-  HOME_COUNTDOWN_LIVE = "Forever is live",
-  HOME_COUNTDOWN_FMT = "%dd %02dh %02dm",
   HOME_SHARE = "Share with the site",
   BAGS_TITLE = "Bags",
   BTN_MACRO_OPTIONS = "Options",
@@ -606,7 +596,7 @@ R2F.L = {
   -- Version/author footer at the bottom of Home. %s/%s = version, author.
   HOME_FOOTER = "Road to Forever v%s \194\183 by %s \194\183 nobody174.github.io/wow-forever",
   HOME_FOOTER_FALLBACK = "Road to Forever \194\183 nobody174.github.io/wow-forever",
-  HOME_FOOTER_TIP = "Macros, talent builds and best in slot gear from the Road to Forever site.",
+  HOME_FOOTER_TIP = "Macros and talent builds from the Road to Forever site.",
 
   -- Quick settings (Settings tab): game settings via SetCVar, no macro
   QS_TITLE = "Quick settings",
@@ -861,7 +851,6 @@ R2F.L = {
     "/r2f  open or close Road to Forever (on the tab you used last); /r2f open only opens it",
     "/r2f macros  the Macros tab",
     "/r2ft or /r2f talents  the Talents tab",
-    "/r2f plan  the Plan tab (launch checklist)",
     "/bizway <x> <y> [label]  point the arrow at a spot in your zone (also /bizway <zone> <x> <y>, /bizway clear, /bizway size large); Alt + right-click on the world map does the same",
     "/r2f gameplay  the Tweaks tab (automatic features, screen, reminders)",
     "/r2f settings  the settings on Home",

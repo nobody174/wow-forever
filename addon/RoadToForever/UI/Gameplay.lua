@@ -20,14 +20,19 @@ local Gameplay = R2F.Gameplay
 local Tab = {}
 R2F.GameplayTab = Tab
 
+-- The page uses the whole content area (MainWindow reads PAGE); the scroll view and its bar stay inside it.
+Tab.PAGE = { w = 650, h = 600 }
+local SCROLL_W, SCROLL_H = 612, 452
+local SIDE_X = 352   -- the Alerts page's second column (the alert text options)
+
 local page
 local boxes = {}        -- feature key -> check button
 local pages = {}        -- page key -> container frame
 local pageButtons = {}  -- page key -> button
 local pageHeight = {}
 local outlineButtons = {}   -- "none" / "thin" / "thick" -> button (Waypoint arrow page)
-local styleButtons = {}     -- BiZNav arrow look: "flat" / "dart" / "arrow" -> button
-local arrowButtons = {}     -- BiZNav arrow size: "small" / "medium" / "large" -> button (Waypoint arrow page)
+local styleButtons = {}     -- arrow look: "flat" / "dart" / "arrow" -> button
+local arrowButtons = {}     -- arrow size: "small" / "medium" / "large" -> button (Waypoint arrow page)
 local sizeSlider, sizeText
 local bagBoxes = {}     -- Movable bags / Lock bags (Bags.lua), on the Bags page
 local scroll, content
@@ -224,7 +229,7 @@ function Tab.LayoutPageButtons()
       local fs = b.GetFontString and b:GetFontString()
       local textW = fs and fs.GetStringWidth and fs:GetStringWidth() or 0
       local w = math.min(170, math.max(84, math.ceil(textW) + 28))
-      if x + w > 500 then x, y = 12, y - 26 end
+      if x + w > Tab.PAGE.w - 12 then x, y = 12, y - 26 end
       b:SetSize(w, 22)
       b:ClearAllPoints()
       b:SetPoint("TOPLEFT", x, y)
@@ -273,10 +278,11 @@ function Tab.Build(f)
 
   scroll = UI.TryTemplate("ScrollFrame", "R2FGameplayScroll", f, "UIPanelScrollFrameTemplate",
     function(s) return s.SetScrollChild ~= nil end) or CreateFrame("ScrollFrame", "R2FGameplayScrollPlain", f)
+  scroll.scrollBarHideable = true   -- our own frame: no dead bar on a page that fits
   scroll:SetPoint("TOPLEFT", 6, -102)
-  scroll:SetSize(660, 364)
+  scroll:SetSize(SCROLL_W, SCROLL_H)
   content = CreateFrame("Frame", nil, scroll)
-  content:SetSize(650, 100)
+  content:SetSize(SCROLL_W, 100)
   scroll:SetScrollChild(content)
   scroll:EnableMouseWheel(true)
   scroll:SetScript("OnMouseWheel", onWheel)
@@ -284,7 +290,7 @@ function Tab.Build(f)
   for _, pg in ipairs(Tab.PAGES) do
     local c = CreateFrame("Frame", nil, content)
     c:SetPoint("TOPLEFT", 0, 0)
-    c:SetSize(650, 400)
+    c:SetSize(SCROLL_W, 400)
     pages[pg.key] = c
     local y = -10
     for _, key in ipairs(pg.features) do
@@ -298,10 +304,11 @@ function Tab.Build(f)
     end
     local bottom = y  -- luacheck: ignore 311
     if pg.key == "alerts" then
+      -- The alert text options sit beside the switches, so the page fits without scrolling.
       sizeText = c:CreateFontString(nil, "ARTWORK", "R2FBody")
-      sizeText:SetPoint("TOPLEFT", LEFT + 4, y - 6)
+      sizeText:SetPoint("TOPLEFT", SIDE_X, -14)
       sizeSlider = CreateFrame("Slider", nil, c, "OptionsSliderTemplate")
-      sizeSlider:SetPoint("TOPLEFT", LEFT + 4, y - 30)
+      sizeSlider:SetPoint("TOPLEFT", SIDE_X, -38)
       sizeSlider:SetWidth(200)
       sizeSlider:SetMinMaxValues(50, 250)
       sizeSlider:SetValueStep(10)
@@ -320,14 +327,14 @@ function Tab.Build(f)
         end
       end)
       local ol = c:CreateFontString(nil, "ARTWORK", "R2FBody")
-      ol:SetPoint("TOPLEFT", LEFT + 4, y - 56)
+      ol:SetPoint("TOPLEFT", SIDE_X, -64)
       ol:SetText(L.GP_ALERT_OUTLINE)
-      local bx = LEFT + 4
+      local bx = SIDE_X
       for _, k in ipairs({ "none", "thin", "thick" }) do
         local ob = CreateFrame("Button", nil, c, "UIPanelButtonTemplate")
         R2F.UI.ThemeButton(ob)
         ob:SetSize(64, 22)
-        ob:SetPoint("TOPLEFT", bx, y - 74)
+        ob:SetPoint("TOPLEFT", bx, -82)
         ob:SetText(L["GP_OUTLINE_" .. k:upper()])
         ob:SetScript("OnClick", function()
           R2F.Library.db.fct.outline = k
@@ -337,7 +344,6 @@ function Tab.Build(f)
         outlineButtons[k] = ob
         bx = bx + 68
       end
-      y = y - 112
       local note = c:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
       note:SetPoint("TOPLEFT", LEFT + 4, y - 4)
       note:SetWidth(440)
@@ -346,7 +352,7 @@ function Tab.Build(f)
       bottom = y - 40
     elseif pg.key == "arrow" then
       local bx
-      -- BiZNav arrow size.
+      -- Arrow size.
       local al = c:CreateFontString(nil, "ARTWORK", "R2FBody")
       al:SetPoint("TOPLEFT", LEFT + 4, y - 6)
       al:SetText(L.NAV_SIZE)
@@ -365,7 +371,7 @@ function Tab.Build(f)
         arrowButtons[k] = ab
         bx = bx + 68
       end
-      -- BiZNav arrow look: flat dart, gold 3D dart, stone 3D arrow.
+      -- Arrow look: flat dart, gold 3D dart, stone 3D arrow.
       local sl = c:CreateFontString(nil, "ARTWORK", "R2FBody")
       sl:SetPoint("TOPLEFT", LEFT + 4, y - 58)
       sl:SetText(L.NAV_STYLE)

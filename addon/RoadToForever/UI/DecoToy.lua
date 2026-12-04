@@ -1,6 +1,6 @@
 -- UI/DecoToy.lua: the image set "gnomish" (Gnomish Workshop), a light, chunky toy look.  A cream window with a brown outline
--- and a hard shadow, a row of coloured tabs along the top that sit on the page, coloured cards on Home, digit boxes for the
--- countdown and a smiling sun. Art: media/gnomish (converted by addon/art/slices_to_tga.py, flagged in Images.lua). Registers
+-- and a hard shadow, a row of coloured tabs along the top that sit on the page, coloured cards on Home and a
+-- smiling sun. Art: media/gnomish (converted by addon/art/slices_to_tga.py, flagged in Images.lua). Registers
 -- with UI/Deco.lua (Deco.extra.gnomish); nothing is written into the game's frames.
 
 local _, R2F = ...
@@ -28,16 +28,6 @@ function Deco.ToyCard(parent, x, y, w, h, kind)
   bar.file = GN .. "card_" .. kind
   bar.anchor = a
   Deco.RegisterCard(bar)
-  return bar
-end
-
--- A countdown digit box on `frame` (the card frame of a number): white, or yellow for the minutes.
-function Deco.ToyDigit(frame, yellow)
-  local bar = Deco.NineSlice(frame, frame, frame, 20, 0.3125, "BACKGROUND", 1)
-  bar.set(yellow and (GN .. "digit_yellow") or (GN .. "digit_white"))
-  function bar.show(on)
-    for _, t in ipairs(bar.parts) do t:SetShown(on == true) end
-  end
   return bar
 end
 

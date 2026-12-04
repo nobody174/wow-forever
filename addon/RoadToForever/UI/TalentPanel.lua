@@ -8,7 +8,7 @@
 -- (Stop appears), the stop / done message in the status line.
 -- The engine runs on events, not on this tab: closing the window doesn't stop a run.
 --
--- Layout (page = PAGE, 650 x 630):
+-- Layout (page = PAGE, 650 x 600):
 --   [class circles x 9]  Warrior (your class)                        [Talented perk]
 --   Talent link [ talents.html#warrior/...              ] [Load]
 --   hint line                                                        [Copy link]
@@ -33,8 +33,8 @@ local Calc = R2F.TalentCalc
 
 local TREES, COLS, ROWS = 3, 4, 7    -- Three trees, each a 4 x 7 grid
 local CELL, STEP_X, STEP_Y = 34, 42, 44   -- 44 leaves room for the prerequisite arrowheads (was 38)
-local TREE_W, TREE_TOP = 204, -170
-TalentPanel.PAGE = { w = 650, h = 630 }
+local TREE_W, TREE_TOP = 204, -146
+TalentPanel.PAGE = { w = 650, h = 600 }   -- ends inside the 664 window (the page starts 54 down)
 
 local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
 local PICK_SIZE, PICK_STEP = 26, 31
@@ -77,6 +77,8 @@ local picks = {}           -- picks[i] = class circle button
 local links = {}           -- prerequisite arrows: { bar, head } pairs, reused on every draw
 local linkFrame            -- above the cells, so the arrows are not hidden by their rings
 local readTries = 0   -- retries of a talent read that failed (names not loaded yet)
+local retryPending = false
+local READ_TRIES = 8   -- one a second
 -- The sandbox: the class on the board, its calc (ranks per talent), and the share link of that build.
 local state = { class = nil, calc = nil, text = nil, full = nil, shown = nil }
 
@@ -301,7 +303,7 @@ end
 local function buildPick(parent, i, id)
   local p = CreateFrame("CheckButton", nil, parent)
   p:SetSize(PICK_SIZE, PICK_SIZE)
-  p:SetPoint("TOPLEFT", parent, "TOPLEFT", 24 + (i - 1) * PICK_STEP, -44)
+  p:SetPoint("TOPLEFT", parent, "TOPLEFT", 24 + (i - 1) * PICK_STEP, -20)
   p:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
   UI.CheckedGlow(p)
   p.talentClass = id
@@ -403,7 +405,7 @@ local function build(f)
   ui.perk:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
   ui.label = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
-  ui.label:SetPoint("TOPLEFT", 24, -100)
+  ui.label:SetPoint("TOPLEFT", 24, -76)
   ui.label:SetText(L.TALENT_LINK_LABEL)
 
   ui.edit = buildLinkBox(f)
@@ -423,18 +425,18 @@ local function build(f)
 
   -- Copy link: the board's link for the site or Discord. Pure text, works in combat.
   ui.copy = button(f, L.BTN_COPY_LINK, 100)
-  ui.copy:SetPoint("TOPRIGHT", f, "TOPRIGHT", -20, -124)
+  ui.copy:SetPoint("TOPRIGHT", f, "TOPRIGHT", -20, -100)
   ui.copy:SetScript("OnClick", function() TalentPanel.CopyLink() end)
 
   ui.hint = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.hint:SetPoint("TOPLEFT", 24, -128)
+  ui.hint:SetPoint("TOPLEFT", 24, -104)
   ui.hint:SetWidth(480)
   ui.hint:SetJustifyH("LEFT")
   R2F.Theme.PaintText(ui.hint, "note")
   ui.hint:SetText(L.TALENT_TAB_HINT)
 
   ui.status = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.status:SetPoint("TOPLEFT", 24, -152)
+  ui.status:SetPoint("TOPLEFT", 24, -128)
   ui.status:SetWidth(600)
   ui.status:SetJustifyH("LEFT")
 
@@ -847,7 +849,12 @@ function TalentPanel.Refresh()
   local plan = res and res.plan
 
   local msg = Talents.LearnMessage()
-  if res and res.error then
+  -- Soon after login the game may not have the talent names loaded yet: that is not a failure until the retries are used up.
+  local unread = res ~= nil and res.error == L.TALENT_READ_FAILED_TAB
+  local reading = unread and readTries < READ_TRIES and C_Timer ~= nil and C_Timer.After ~= nil
+  if reading then
+    showStatus(L.TALENT_READING, unpack(R2F.Theme.Role(R2F.Theme.Get(), "dim")))
+  elseif res and res.error then
     showStatus(res.error, 1, 0.15, 0.15)
   elseif msg then
     -- A learning stop (red) / done (green) / preview-filled (gold) message outranks the yellow caution:
@@ -864,11 +871,14 @@ function TalentPanel.Refresh()
   else
     showStatus(nil)
   end
-  -- Soon after login the game may not have the talent names loaded yet: try again a few times.
-  if res and res.error == L.TALENT_READ_FAILED_TAB and readTries < 8 and C_Timer and C_Timer.After then
+  if reading and not retryPending then
+    retryPending = true
     readTries = readTries + 1
-    C_Timer.After(0.8, function() if page and page:IsVisible() then TalentPanel.Refresh() end end)
-  elseif not (res and res.error) then
+    C_Timer.After(1, function()
+      retryPending = false
+      if page and page:IsVisible() then TalentPanel.Refresh() end
+    end)
+  elseif not unread then
     readTries = 0
   end
 
@@ -973,6 +983,12 @@ end
 -- Let go of the keyboard so typed keys go back to the game.
 function TalentPanel.OnHide()
   if ui.edit then ui.edit:ClearFocus() end
+  readTries = 0   -- reopening the tab tries again from the start
+end
+
+-- A talent event (Core.lua): the game may have the data now, so a failed read gets a fresh set of retries.
+function TalentPanel.TalentsChanged()
+  readTries = 0
 end
 
 -- CHARACTER_POINTS_CHANGED / PLAYER_LEVEL_UP (and the other window events):

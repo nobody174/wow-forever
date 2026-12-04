@@ -176,7 +176,7 @@ local CLASSIC_ROLES = {
   tagline = { 0.75, 0.75, 0.75 }, sub = { 0.6, 0.6, 0.6 }, group = { 0.6, 0.6, 0.65 },
   accentTex = { 1, 0.82, 0, 1 }, thumb = { 1, 1, 1, 1 }, button = { 1, 1, 1, 1 },
   highlight = { 1, 1, 1, 1 },
-  tick = { 0.75, 0.75, 0.78, 0.8 }, menu = { 0, 0, 0, 0.9 }, edit = { 0, 0, 0, 0.8 }, bizBack = { 0.03, 0.03, 0.05, 0.9 },
+  tick = { 0.75, 0.75, 0.78, 0.8 }, menu = { 0, 0, 0, 0.9 }, edit = { 0, 0, 0, 0.8 },
 }
 Theme.CLASSIC_ROLES = CLASSIC_ROLES
 
@@ -200,7 +200,6 @@ function Theme.Role(t, role)
   if role == "tick" then local c = mix(text, bg, 0.35) return { c[1], c[2], c[3], 0.8 } end
   if role == "menu" then return { side[1], side[2], side[3], 0.92 } end
   if role == "edit" then return { bg[1], bg[2], bg[3], 0.85 } end
-  if role == "bizBack" then return { side[1], side[2], side[3], 0.9 } end
   return CLASSIC_ROLES[role]
 end
 

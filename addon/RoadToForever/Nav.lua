@@ -1,4 +1,4 @@
--- Nav.lua: BiZNav, our own waypoint arrow (replaces TomTom).
+-- Nav.lua: our own waypoint arrow (replaces TomTom).
 --
 -- One target at a time: { mapID, x, y (map percent 0-100), label, zone }. Nav.SetTarget
 -- shows a small movable arrow that points at it, with the distance in yards and the label.
@@ -550,7 +550,7 @@ end
 -- ---------------------------------------------------------------------------
 -- Questie: Ctrl + click on a Questie map icon (and its "Set TomTom Target" buttons) calls
 -- TomTom:AddWaypoint / TomTom:RemoveWaypoint when a TomTom table exists. When the real TomTom
--- is not installed we provide those two calls and point BiZNav instead. Only set at login,
+-- is not installed we provide those two calls and point our arrow instead. Only set at login,
 -- after every addon has loaded, and never when TomTom itself is there.
 -- ---------------------------------------------------------------------------
 

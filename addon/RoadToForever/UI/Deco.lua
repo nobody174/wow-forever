@@ -682,44 +682,6 @@ function Deco.NineSlice(parent, from, to, capw, cap, layer, sub, noCentre)
   return bar
 end
 
--- Stone cards (the launch countdown): the 9-slice card art in image mode, a plain dark rectangle with a thin line otherwise.
-local cards = {}
-function Deco.Card(parent, w, h)
-  local c = { frame = CreateFrame("Frame", nil, parent) }
-  c.frame:SetSize(w, h)
-  local cap = 24 / 128
-  c.parts = {}
-  local xs, ys = { 0, cap, 1 - cap, 1 }, { 0, cap, 1 - cap, 1 }
-  local capw = 13
-  for row = 1, 3 do
-    for col = 1, 3 do
-      local t = c.frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-      t:SetTexCoord(xs[col], xs[col + 1], ys[row], ys[row + 1])
-      if col == 1 then t:SetPoint("LEFT", c.frame, "LEFT", 0, 0) t:SetWidth(capw) end
-      if col == 3 then t:SetPoint("RIGHT", c.frame, "RIGHT", 0, 0) t:SetWidth(capw) end
-      if row == 1 then t:SetPoint("TOP", c.frame, "TOP", 0, 0) t:SetHeight(capw) end
-      if row == 3 then t:SetPoint("BOTTOM", c.frame, "BOTTOM", 0, 0) t:SetHeight(capw) end
-      if col == 2 then t:SetPoint("LEFT", c.frame, "LEFT", capw, 0) t:SetPoint("RIGHT", c.frame, "RIGHT", -capw, 0) end
-      if row == 2 then t:SetPoint("TOP", c.frame, "TOP", 0, -capw) t:SetPoint("BOTTOM", c.frame, "BOTTOM", 0, capw) end
-      t:Hide()
-      c.parts[#c.parts + 1] = t
-    end
-  end
-  c.flat = c.frame:CreateTexture(nil, "BACKGROUND", nil, 0)
-  c.flat:SetAllPoints(c.frame)
-  c.lines = {}
-  for _, sp in ipairs({ { "TOPLEFT", "TOPRIGHT", true }, { "BOTTOMLEFT", "BOTTOMRIGHT", true },
-                        { "TOPLEFT", "BOTTOMLEFT", false }, { "TOPRIGHT", "BOTTOMRIGHT", false } }) do
-    local t = c.frame:CreateTexture(nil, "BORDER")
-    t:SetPoint(sp[1], c.frame, sp[1], 0, 0)
-    t:SetPoint(sp[2], c.frame, sp[2], 0, 0)
-    if sp[3] then t:SetHeight(1) else t:SetWidth(1) end
-    c.lines[#c.lines + 1] = t
-  end
-  cards[#cards + 1] = c
-  return c
-end
-
 -- Glass cards for a theme's Home layout (Frost & Void): the glass art of media/frost as a 9-slice at x, y (from the page's
 -- top left) of size w x h, drawn as textures of the page itself so the page's text stays above them. Hidden until
 -- Deco.ShowCards(theme, true).
@@ -738,7 +700,7 @@ function Deco.GlassCard(parent, x, y, w, h, kind)
   return bar
 end
 
--- Obsidian Night's cards: "big" (the countdown card) or "info" (the small ones), at x, y of size w x h, no margin.
+-- Obsidian Night's cards: "big" or "info" (the small ones), at x, y of size w x h, no margin.
 function Deco.ObsidianCard(parent, x, y, w, h, kind)
   local a = parent:CreateTexture(nil, "BACKGROUND", nil, 5)
   a:SetColorTexture(0, 0, 0, 0)
@@ -778,34 +740,6 @@ function Deco.ShowCards(theme, on)
       end
     end
   end
-end
-
--- The faint circle in the top right corner of Obsidian's countdown card; `card` is the bar ObsidianCard returned.
-function Deco.CircleAccent(parent, card)
-  local t = parent:CreateTexture(nil, "BACKGROUND", nil, 6)
-  t:SetSize(150, 150)
-  t:SetPoint("TOPRIGHT", card.anchor, "TOPRIGHT", -8, -8)
-  t:SetTexture(OB .. "circle_accent")
-  t:Hide()
-  return t
-end
-
--- The glass disc and the thin track the countdown ring runs on: `anchor` is the ring's centre. Shown with show(true).
-function Deco.RingArt(parent, anchor)
-  local art = {}
-  art.orb = parent:CreateTexture(nil, "ARTWORK", nil, 0)
-  art.orb:SetSize(222, 222)
-  art.orb:SetPoint("CENTER", anchor, "CENTER", 0, 0)
-  art.orb:SetTexture(FR .. "orb_frame")
-  art.track = parent:CreateTexture(nil, "ARTWORK", nil, 0)
-  art.track:SetSize(196, 196)
-  art.track:SetPoint("CENTER", anchor, "CENTER", 0, 0)
-  art.track:SetTexture(FR .. "ring_track_mid")
-  function art.show(on)
-    art.orb:SetShown(on == true)
-    art.track:SetShown(on == true)
-  end
-  return art
 end
 
 -- The picture of a theme's own close button, when its image set is on: nil otherwise (the button then draws itself).
@@ -920,66 +854,6 @@ function Deco.Row(btn)
     for _, t in ipairs(bar.parts) do t:SetShown(on == true) end
   end
   return bar
-end
-
--- A ring of `count` round dots of `size` px on a circle of `radius` px around `anchor`'s centre (the countdown ring). The first
--- dot is at the top, they run clockwise. set(frac) lights the first frac of them, with a gradient from `lo` to `hi`; the rest
--- stay in `dim`. Colours are { r, g, b, a }.
-function Deco.Ring(parent, anchor, radius, count, size, lo, hi, dim)
-  local ring = { dots = {} }
-  for i = 1, count do
-    local t = parent:CreateTexture(nil, "ARTWORK", nil, 1)
-    t:SetTexture(DOT)
-    t:SetSize(size, size)
-    local ang = 2 * math.pi * (i - 1) / count
-    t:SetPoint("CENTER", anchor, "CENTER", radius * math.sin(ang), radius * math.cos(ang))
-    ring.dots[i] = t
-  end
-  function ring.set(frac)
-    local lit = math.floor(math.max(0, math.min(1, frac)) * count + 0.5)
-    for i, t in ipairs(ring.dots) do
-      if i <= lit then
-        local k = lit > 1 and (i - 1) / (lit - 1) or 1
-        t:SetVertexColor(lo[1] + (hi[1] - lo[1]) * k, lo[2] + (hi[2] - lo[2]) * k, lo[3] + (hi[3] - lo[3]) * k, 1)
-      else
-        t:SetVertexColor(dim[1], dim[2], dim[3], dim[4] or 1)
-      end
-    end
-  end
-  function ring.show(on)
-    for _, t in ipairs(ring.dots) do t:SetShown(on == true) end
-  end
-  return ring
-end
-
-local function refreshCards(th)
-  local on = Deco.imagesOn == true
-  for _, c in ipairs(cards) do
-    for k, t in ipairs(c.parts) do
-      if on then t:SetTexture(P("card")) end
-      t:SetShown(on and Deco.set == "azeroth")
-      if k == 1 then c.sliceDone = true end
-    end
-    local sd, ru = th.side, th.rule
-    c.flat:SetColorTexture(sd[1], sd[2], sd[3], 0.85)
-    c.flat:SetShown(not on)
-    for _, t in ipairs(c.lines) do
-      t:SetColorTexture(ru[1], ru[2], ru[3], 0.55)
-      t:SetShown(not on)
-    end
-  end
-  -- Ember & Iron shows the three numbers on one wide display plate.
-  if cards[3] then
-    if not Deco.plate then
-      Deco.plate = Deco.NineSlice(cards[1].frame, cards[1].frame, cards[3].frame, 16, 0.25, "BACKGROUND", 1)
-    end
-    local show = on and shape().plate == true
-    for _, t in ipairs(Deco.plate.parts) do t:SetShown(show) end
-    if show then Deco.plate.set(P("display")) end
-    for _, c in ipairs(cards) do
-      c.frame.r2fPlated = show
-    end
-  end
 end
 
 function Deco.RefreshNav()
@@ -1284,7 +1158,6 @@ local applyMain
 function Deco.Apply(frame, th, alpha)
   Deco.alpha = alpha
   applyMain(frame, th, alpha)
-  refreshCards(th)
 end
 
 applyMain = function(frame, th, alpha)

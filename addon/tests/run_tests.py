@@ -870,6 +870,70 @@ def test_talented_perk():
           "perk: talentcalc.js uses points + 9 - 5, the same as Talents.LevelFor")
 
 
+def test_repair_layout():
+    """Overhaul phase 1: the Classic pages end inside the window, no empty talent heading, no countdown left."""
+    lua = new_runtime()
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    lua.execute("R2F.MainWindow.Show('home')")
+    ww, wh = lua.eval("R2FMain.__w"), lua.eval("R2FMain.__h")
+    for name, tab in (("TalentPanel", "talents"), ("GameplayTab", "gameplay")):
+        lua.execute("R2F.MainWindow.Show('%s')" % tab)
+        w, h = lua.eval("R2F.%s.PAGE.w" % name), lua.eval("R2F.%s.PAGE.h" % name)
+        find_frames(lua, "f.__parent == R2FMain and f.__kind == 'Frame' and f.__w == %d and f.__h == %d and f.__shown "
+                         "and f.__point and f.__point[4] ~= nil" % (w, h), "PG")
+        x, y = lua.eval("PG[1].__point[4]"), -lua.eval("PG[1].__point[5]")
+        check(x + w <= ww - 4 and y + h <= wh - 4, "repair: the %s page (%d,%d %dx%d) ends inside the %dx%d window" % (tab, x, y, w, h, ww, wh))
+    sf = "R2FGameplayScroll"
+    pw, ph = lua.eval("R2F.GameplayTab.PAGE.w"), lua.eval("R2F.GameplayTab.PAGE.h")
+    right = lua.eval(sf + ".__point[2]") + lua.eval(sf + ".__w") + 28
+    bottom = -lua.eval(sf + ".__point[3]") + lua.eval(sf + ".__h")
+    check(right <= pw and bottom <= ph - 36, "repair: the Tweaks scroll view and its bar fit the page, above Reset page (%d, %d)" % (right, bottom))
+    lua.execute("R2F.GameplayTab.ShowPage('alerts')")
+    check(lua.eval(sf + ".r2fContentHeight") <= lua.eval(sf + ".__h"), "repair: the Alerts page fits without scrolling")
+    # No followed build: the heading stays hidden after a layout pass (it used to come back on every look change).
+    lua.execute("R2F.MainWindow.Show('home') R2F.Home.Refresh() R2F.MainWindow.ApplyLook()")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.HOME_NEXT_TALENT", "NH")
+    check(lua.eval("#NH") == 1 and lua.eval("NH[1].__shown") is False, "repair: no empty Next talent point heading")
+    lua.execute("R2F.Talents.NextPointLine = function() return 'a point' end R2F.Home.Refresh() R2F.MainWindow.ApplyLook()")
+    check(lua.eval("NH[1].__shown") is True, "repair: the heading shows when there is a next point")
+    check(lua.eval("R2F.Home.LAUNCH_AT == nil and R2F.Home.UpdateCountdown == nil and R2F.L.HOME_COUNTDOWN_LIVE == nil") is True,
+          "repair: the countdown is gone")
+    find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and (f.__text:lower():find('launch') or f.__text:find('Forever is live'))", "LT")
+    check(lua.eval("#LT") == 0, "repair: no launch text on any built page")
+    stale = lua.eval("""(function() local bad = {} local function scan(v) if type(v) == 'table' then for _, x in pairs(v) do scan(x) end
+      elseif type(v) == 'string' then local s = v:lower() if s:find('launch') or s:find('countdown to') or s:find('biznav') or s:find('best in slot') or s:find('/r2f plan') then bad[#bad + 1] = v end end end
+      scan(R2F.L) return table.concat(bad, ' | ') end)()""")
+    check(stale == "", "repair: no stale player-facing text: %s" % stale)
+
+
+def test_repair_talent_retry():
+    """A talent read that fails shows a quiet "reading" line while retries are left, red only after the last one."""
+    lua = new_runtime()
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    lua.execute("""R2F.Talents.ClassId = function() return 'priest' end
+      R2F.Talents.Preview = function() return { error = R2F.L.TALENT_READ_FAILED_TAB } end
+      TEST.timers = {} R2F.MainWindow.Show('talents')
+      R2F.TalentPanel.SetBoardUnchecked('priest', '1')""")
+    def status():
+        find_frames(lua, "f.__kind == 'FontString' and (f.__text == R2F.L.TALENT_READING or f.__text == R2F.L.TALENT_READ_FAILED_TAB)", "ST")
+        return lua.eval("ST[1] and ST[1].__text"), lua.eval("#ST")
+    check(status() == (lua.eval("R2F.L.TALENT_READING"), 1), "retry: first failure only says it is reading: %s" % (status(),))
+    lua.execute("R2F.TalentPanel.Refresh() R2F.TalentPanel.Refresh()")
+    run = "local l = TEST.timers TEST.timers = {} for _, fn in ipairs(l) do fn() end"
+    for _ in range(12):
+        lua.execute(run)
+    check(status()[0] == lua.eval("R2F.L.TALENT_READ_FAILED_TAB"), "retry: red once the retries are used up")
+    lua.execute("R2F.TalentPanel.TalentsChanged() R2F.TalentPanel.Refresh()")
+    check(status()[0] == lua.eval("R2F.L.TALENT_READING"), "retry: a talent event starts the retries again")
+    lua.execute("R2F.Talents.Preview = function() return {} end")
+    lua.execute(run)
+    check(status()[1] == 0, "retry: the line goes away once the read works")
+
+
 def test_bundle(fx):
     """The macros inside the addon (MacroData.lua): current with data.py, same as the site's export of
     everything, installed once per version at login."""
@@ -3973,11 +4037,6 @@ def test_step6_ui(templates, fx):
     check(order == ["home", "talents", "training", "macros", "gameplay"], "sidebar order %s" % order)
     heads = [lua.eval("R2F.MainWindow.NAV[%d].heading" % g) for g in (2, 3)]
     check(heads == ["NAV_CHARACTER", "NAV_UI"], "sidebar groups: character, UI: %s" % heads)
-    # The launch countdown on Home.
-    check(lua.eval("R2F.Home.CountdownText(R2F.Home.LAUNCH_AT - 18 * 86400 - 3600 - 44 * 60 - 5)") == "18d 01h 44m",
-          "home countdown: 18 days 1 hour 44 minutes before the launch")
-    check(lua.eval("R2F.Home.CountdownText(R2F.Home.LAUNCH_AT + 1)") == "Forever is live", "home countdown: after the launch it says so")
-    check(lua.eval("R2F.Home.LAUNCH_AT") == 1793833200, "home countdown: the launch is 2026-11-04 23:00 UTC")
     lua.execute("MTABS[1]:Click()")
     check(MW.CurrentTab() == "home" and lua.eval("MTABS[1].r2fBar.__shown") is True and lua.eval("MTABS[2].r2fBar.__shown") is False,
           "clicking Home selects it (gold bar on the selected entry only)")
@@ -4047,7 +4106,7 @@ def test_step6_ui(templates, fx):
     OLD = {"heading": (1, 0.82, 0), "body": (1, 1, 1), "dim": (0.5, 0.5, 0.5), "note": (0.7, 0.7, 0.7),
            "tagline": (0.75, 0.75, 0.75), "sub": (0.6, 0.6, 0.6), "group": (0.6, 0.6, 0.65)}
     OLD_TEX = {"accentTex": (1, 0.82, 0, 1), "thumb": (1, 1, 1, 1), "button": (1, 1, 1, 1), "tick": (0.75, 0.75, 0.78, 0.8),
-               "menu": (0, 0, 0, 0.9), "edit": (0, 0, 0, 0.8), "bizBack": (0.03, 0.03, 0.05, 0.9), "highlight": (1, 1, 1, 1)}
+               "menu": (0, 0, 0, 0.9), "edit": (0, 0, 0, 0.8), "highlight": (1, 1, 1, 1)}
     for role, want in list(OLD.items()) + list(OLD_TEX.items()):
         got = [lua.eval("R2F.Theme.Role(R2F.Theme.Get('classic'), '%s')[%d]" % (role, i + 1)) for i in range(len(want))]
         check(all(abs(g - w) < 1e-9 for g, w in zip(got, want)), "classic role %s equals the old hardcoded value %s: %s" % (role, want, got))
@@ -4109,12 +4168,6 @@ def test_step6_ui(templates, fx):
           "azeroth with images: every sidebar button has its icon")
     check(all(lua.eval("%s.heads[%d].word:IsShown()" % (IM, k)) is True for k in (1, 2)),
           "azeroth with images: the two group headings are the letter-spaced images")
-    check(lua.eval("(R2F.Home.CountdownParts(R2F.Home.LAUNCH_AT - 18 * 86400 - 3600 - 44 * 60 - 5))") == 18,
-          "home countdown parts: 18 days")
-    check(lua.eval("(select(3, R2F.Home.CountdownParts(R2F.Home.LAUNCH_AT - 18 * 86400 - 3600 - 44 * 60 - 5)))") == 44,
-          "home countdown parts: 44 minutes")
-    check(lua.eval("(select(4, R2F.Home.CountdownParts(R2F.Home.LAUNCH_AT + 5)))") is True, "home countdown parts: live after the launch")
-    lua.execute("R2F.Home.UpdateCountdown()")
     check(lua.eval("R2F.Deco ~= nil") is True, "decoration module present")
     lua.execute("R2F.Theme.Set('obsidian')")
     check(lua.eval("%s.panel:IsShown()" % IM) is False and lua.eval("%s.banner:IsShown()" % IM) is False
@@ -7974,6 +8027,8 @@ def main():
     test_corpse_arrow()
     test_arrow_3d()
     test_talented_perk()
+    test_repair_layout()
+    test_repair_talent_retry()
     test_bags()
     test_reminders()
     test_ranks()

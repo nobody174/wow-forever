@@ -92,53 +92,6 @@ local function entry(parent, y, icon, title, tab, w)
   return b
 end
 
--- The launch moment (2026-11-04 23:00 UTC, the same target as the site's countdown).
-Home.LAUNCH_AT = 1793833200
-
--- Days, hours, minutes left (all 0 once launched), and whether the launch has happened.
-function Home.CountdownParts(now)
-  now = now or (GetServerTime and GetServerTime()) or time()
-  local left = Home.LAUNCH_AT - now
-  if left <= 0 then return 0, 0, 0, true end
-  return math.floor(left / 86400), math.floor(left % 86400 / 3600), math.floor(left % 3600 / 60), false
-end
-
-function Home.UpdateCountdown()
-  if not ui.cards then return end
-  local d, h, m, live = Home.CountdownParts()
-  local values = { d, h, m }
-  for k, card in ipairs(ui.cards) do
-    card.num:SetText(("%02d"):format(values[k]))
-    card.frame:SetShown(not live and not ui.frost and not ui.obsidian)
-  end
-  ui.cdHead:SetShown(not live)
-  ui.cdLive:SetShown(live)
-  if ui.ob then
-    for k = 1, 3 do ui.ob.num[k]:SetText(("%02d"):format(values[k])) end
-    for k = 1, 3 do
-      ui.ob.num[k]:SetShown(ui.obsidian == true and not live)
-      ui.ob.unit[k]:SetShown(ui.obsidian == true and not live)
-    end
-  end
-  if ui.fr then
-    local fr = ui.fr
-    fr.days:SetText(tostring(d))
-    fr.hm:SetText(("%02d %s    %02d %s"):format(h, L.HOME_CD_HOURS:lower(), m, L.HOME_CD_MINUTES:lower()))
-    fr.ring.set(math.min(d, 30) / 30)
-    fr.days:SetShown(ui.frost and not live)
-    fr.daysLabel:SetShown(ui.frost and not live)
-    fr.hm:SetShown(ui.frost and not live)
-  end
-end
-
--- "18d 01h 44m" until the launch, then "Forever is live". `now` is a Unix time (default: the server's).
-function Home.CountdownText(now)
-  now = now or (GetServerTime and GetServerTime()) or time()
-  local left = Home.LAUNCH_AT - now
-  if left <= 0 then return L.HOME_COUNTDOWN_LIVE end
-  return L.HOME_COUNTDOWN_FMT:format(math.floor(left / 86400), math.floor(left % 86400 / 3600), math.floor(left % 3600 / 60))
-end
-
 local function build(f)
   ui.head = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
   ui.head:SetText(L.ADDON_NAME)
@@ -146,34 +99,6 @@ local function build(f)
   ui.tagline:SetPoint("TOPLEFT", ui.head, "BOTTOMLEFT", 0, -6)
   ui.tagline:SetText(L.HOME_TAGLINE)
   R2F.Theme.PaintText(ui.tagline, "tagline")
-
-  -- The launch countdown, top right: three stone cards (days, hours, minutes) and the date under them. It counts down once a
-  -- second while the page is showing. After the launch the cards give way to "Forever is live".
-  ui.cards = {}
-  for k, label in ipairs({ L.HOME_CD_DAYS, L.HOME_CD_HOURS, L.HOME_CD_MINUTES }) do
-    local card = R2F.Deco.Card(f, 70, 84)
-    card.num = card.frame:CreateFontString(nil, "ARTWORK", "R2FNumber")
-    card.num:SetPoint("CENTER", card.frame, "CENTER", 0, 8)
-    R2F.Theme.PaintText(card.num, "heading")
-    card.label = card.frame:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-    card.label:SetPoint("BOTTOM", card.frame, "BOTTOM", 0, 14)
-    card.label:SetText(label)
-    R2F.Theme.PaintText(card.label, "group")
-    ui.cards[k] = card
-  end
-  ui.cdHead = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  ui.cdHead:SetText(L.HOME_COUNTDOWN_DATE)
-  R2F.Theme.PaintText(ui.cdHead, "tagline")
-  ui.cdLive = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  ui.cdLive:SetText(L.HOME_COUNTDOWN_LIVE)
-  Home.UpdateCountdown()
-  local waited = 0
-  f:SetScript("OnUpdate", function(_, dt)
-    waited = waited + dt
-    if waited < 1 then return end
-    waited = 0
-    Home.UpdateCountdown()
-  end)
 
   ui.plan = entry(f, -52, "INV_Misc_Book_09", L.HOME_MACRO_CARD, "macros", 420)
 
@@ -243,30 +168,22 @@ end
 
 local function placeClassic()
   at(ui.head, 0, -2)
-  for k, card in ipairs(ui.cards) do
-    card.frame:ClearAllPoints()
-    card.frame:SetPoint("TOPRIGHT", page, "TOPRIGHT", -(3 - k) * 76, -2)
-  end
-  ui.cdHead:ClearAllPoints()
-  ui.cdHead:SetPoint("TOPRIGHT", page, "TOPRIGHT", -4, -92)
-  ui.cdLive:ClearAllPoints()
-  ui.cdLive:SetPoint("TOPRIGHT", page, "TOPRIGHT", -4, -30)
   at(ui.plan, 0, -52)
   ui.plan:SetWidth(420)
   ui.plan.sub:SetWidth(420 - 80)
-  at(ui.trainHead, 340, -150)
-  at(ui.trainNow, 344, -176, 300)
+  at(ui.trainHead, 340, -120)
+  at(ui.trainNow, 344, -146, 300)
   ui.trainNext:SetWidth(300)
-  at(ui.shareHead, 340, -250)
-  at(ui.shareText, 344, -278, 300)
-  at(ui.profs, 344, -352)
-  at(ui.nextTalentHead, 340, -404)
-  at(ui.nextTalent, 344, -430, 300)
-  at(ui.combat, 344, -384)
+  at(ui.shareHead, 340, -220)
+  at(ui.shareText, 344, -248, 300)
+  at(ui.profs, 344, -322)
+  at(ui.nextTalentHead, 340, -374)
+  at(ui.nextTalent, 344, -400, 300)
+  at(ui.combat, 344, -354)
   R2F.Settings.Place(nil, 300)
 end
 
--- Frost & Void: glass cards. Countdown ring left, then gear card and training on the right, the settings along the bottom.
+-- Frost & Void: glass cards. Gear card and training on the right, the settings along the bottom.
 local FROST_CARDS = {
   { 0, 0, 400, 262 }, { 416, 0, 374, 72, "highlight" }, { 416, -84, 374, 178 },
   { 0, -274, 400, 224 }, { 416, -274, 374, 98 }, { 416, -384, 374, 118 },
@@ -274,49 +191,13 @@ local FROST_CARDS = {
 
 local function buildFrost()
   local fr = {}
-  ui.fr = fr
   fr.cards = {}
   for _, c in ipairs(FROST_CARDS) do fr.cards[#fr.cards + 1] = R2F.Deco.GlassCard(page, c[1], c[2], c[3], c[4], c[5]) end
-  fr.centre = page:CreateTexture(nil, "ARTWORK")
-  fr.centre:SetColorTexture(0, 0, 0, 0)
-  fr.centre:SetSize(2, 2)
-  fr.centre:SetPoint("TOPLEFT", page, "TOPLEFT", 199, -127)
-  fr.art = R2F.Deco.RingArt(page, fr.centre)
-  fr.ring = R2F.Deco.Ring(page, fr.centre, 84, 72, 6, { 0.48, 0.36, 1 }, { 0.5, 0.9, 1 }, { 0.16, 0.18, 0.4, 0.9 })
-  fr.head = page:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  fr.head:SetText(L.HOME_COUNTDOWN_HEAD)
-  R2F.Theme.PaintText(fr.head, "group")
-  fr.days = page:CreateFontString(nil, "ARTWORK", "R2FNumber")
-  R2F.Theme.PaintText(fr.days, "body")
-  fr.daysLabel = page:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  fr.daysLabel:SetText(L.HOME_CD_DAYS)
-  R2F.Theme.PaintText(fr.daysLabel, "group")
-  fr.hm = page:CreateFontString(nil, "ARTWORK", "R2FBody")
-  fr.hm:SetJustifyH("LEFT")
   return fr
 end
 
--- The big days number: the theme's number face at 60 px (the shared number font is smaller).
-local function bigNumber(fs)
-  local th = R2F.Theme.Get()
-  local face = th.font and th.font.number
-  if face and fs.SetFont then pcall(fs.SetFont, fs, face, 60, "") end
-end
-
 local function placeFrost()
-  local fr = ui.fr or buildFrost()
-  fr.head:ClearAllPoints()
-  fr.head:SetPoint("TOPLEFT", page, "TOPLEFT", 24, -20)
-  fr.days:ClearAllPoints()
-  fr.days:SetPoint("CENTER", fr.centre, "CENTER", 0, 10)
-  bigNumber(fr.days)
-  fr.daysLabel:ClearAllPoints()
-  fr.daysLabel:SetPoint("CENTER", fr.centre, "CENTER", 0, -36)
-  at(fr.hm, 28, -234)
-  ui.cdHead:ClearAllPoints()
-  ui.cdHead:SetPoint("TOPRIGHT", page, "TOPLEFT", 388, -234)
-  ui.cdLive:ClearAllPoints()
-  ui.cdLive:SetPoint("CENTER", fr.centre, "CENTER", 0, 0)
+  if not ui.fr then ui.fr = buildFrost() end
   at(ui.plan, 424, -8)
   ui.plan:SetWidth(358)
   ui.plan.sub:SetWidth(358 - 80)
@@ -332,7 +213,7 @@ local function placeFrost()
   R2F.Settings.Place({ quick = { 16, -286 }, minimap = { 428, -286 }, theme = { 558, -282 } }, 360)
 end
 
--- Ember & Iron: the countdown on one wide plate, then "work orders" (rows: gear card, training, next talent, share with the
+-- Ember & Iron: "work orders" (rows: gear card, training, next talent, share with the
 -- site), then the settings in two columns. The page is 690 x 580.
 local EMBER_ROWS = 4
 local ROW_Y, ROW_STEP, ROW_H = -150, 46, 40
@@ -375,9 +256,11 @@ end
 -- The old widgets keep refreshing (their text feeds the rows) but are not drawn while the work orders are.
 local function oldShown(on)
   for _, el in ipairs({ ui.head, ui.tagline, ui.plan, ui.trainHead, ui.trainNow, ui.trainNext, ui.shareHead, ui.shareText,
-                        ui.nextTalentHead, ui.nextTalent }) do
+                        ui.nextTalent }) do
     el:SetShown(on)
   end
+  -- The heading only shows with a line under it (no followed build, nothing to show).
+  ui.nextTalentHead:SetShown(on and ui.hasNext == true)
 end
 
 local function refreshEmber()
@@ -390,13 +273,7 @@ local function refreshEmber()
   em.rows[4].sub:SetText(L.HOME_PROFS_TIP)
 end
 
-local function bigCardNumber(card, size)
-  local th = R2F.Theme.Get()
-  local face = th.font and (th.font.number or th.font.heading)
-  if face and card.num.SetFont then pcall(card.num.SetFont, card.num, face, size or 54, "") end
-end
-
--- Gnomish Workshop: coloured toy cards. Blue: the countdown in digit boxes. Yellow: gear card and next talent. Green: training.
+-- Gnomish Workshop: coloured toy cards. Yellow: gear card and next talent. Green: training.
 -- Pink: share with the site. White: a tip from the sun, the quick settings and the minimap options. The page is 920 x 540.
 local GN_CARDS = {
   { 0, 0, 548, 224, "blue" }, { 564, 0, 348, 224, "yellow" },
@@ -408,11 +285,6 @@ local function buildGnomish()
   local gn = { cards = {} }
   ui.gn = gn
   for _, c in ipairs(GN_CARDS) do gn.cards[#gn.cards + 1] = R2F.Deco.ToyCard(page, c[1], c[2], c[3], c[4], c[5]) end
-  gn.head = page:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  gn.head:SetText(L.HOME_COUNTDOWN_HEAD)
-  R2F.Theme.PaintText(gn.head, "body")
-  gn.digits = {}
-  for k, card in ipairs(ui.cards) do gn.digits[k] = R2F.Deco.ToyDigit(card.frame, k == 3) end
   gn.sun = R2F.Deco.ToySun(page, 112)
   gn.tip = page:CreateFontString(nil, "ARTWORK", "R2FBody")
   gn.tip:SetText(L.GNOMISH_TIP)
@@ -424,24 +296,6 @@ end
 local function placeGnomish()
   local gn = ui.gn or buildGnomish()
   at(ui.head, 24, -22)
-  gn.head:ClearAllPoints()
-  gn.head:SetPoint("TOPLEFT", page, "TOPLEFT", 24, -20)
-  for k, card in ipairs(ui.cards) do
-    card.frame:SetSize(112, 124)
-    card.frame:ClearAllPoints()
-    card.frame:SetPoint("TOPLEFT", page, "TOPLEFT", 24 + (k - 1) * 128, -52)
-    card.num:ClearAllPoints()
-    card.num:SetPoint("CENTER", card.frame, "CENTER", 0, 10)
-    bigCardNumber(card, 56)
-    card.label:ClearAllPoints()
-    card.label:SetPoint("BOTTOM", card.frame, "BOTTOM", 0, 14)
-  end
-  ui.cdHead:ClearAllPoints()
-  ui.cdHead:SetPoint("TOPLEFT", page, "TOPLEFT", 420, -96)
-  ui.cdHead:SetWidth(120)
-  ui.cdHead:SetJustifyH("LEFT")
-  ui.cdLive:ClearAllPoints()
-  ui.cdLive:SetPoint("TOPLEFT", page, "TOPLEFT", 40, -110)
   at(ui.plan, 580, -16)
   ui.plan:SetWidth(320)
   ui.plan.sub:SetWidth(320 - 80)
@@ -463,37 +317,9 @@ local function placeGnomish()
     { quickCols = 2, quickColW = 260, quickStart = -52 })
 end
 
--- Scribe's Tome: the countdown as three wax seals (red, red, green) with the numbers on them, the gear card beside them, the
--- usual columns below. The page is the classic 650 x 540, set one block lower.
-local SEAL_ART = { "seal_red", "seal_red", "seal_green" }
-local SEAL_INK = { 0.96, 0.9, 0.78 }
-
+-- Scribe's Tome: the gear card top right, the usual columns below. The page is the classic 650 x 540, set one block lower.
 local function placeScribe()
   at(ui.head, 0, -2)
-  for k, card in ipairs(ui.cards) do
-    card.frame:SetSize(105, 130)
-    card.frame:ClearAllPoints()
-    card.frame:SetPoint("TOPLEFT", page, "TOPLEFT", (k - 1) * 112, -62)
-    if not card.seal then
-      card.seal = card.frame:CreateTexture(nil, "BACKGROUND", nil, 2)
-      card.seal:SetSize(105, 105)
-      card.seal:SetPoint("TOP", card.frame, "TOP", 0, 0)
-    end
-    card.seal:SetTexture(R2F.Deco.IMGROOT .. "scribe\\scribe_" .. SEAL_ART[k])
-    card.seal:Show()
-    card.num:ClearAllPoints()
-    card.num:SetPoint("CENTER", card.seal, "CENTER", 0, 4)
-    bigCardNumber(card, 46)
-    card.num:SetTextColor(SEAL_INK[1], SEAL_INK[2], SEAL_INK[3])
-    card.label:ClearAllPoints()
-    card.label:SetPoint("BOTTOM", card.frame, "BOTTOM", 0, 4)
-  end
-  ui.cdHead:ClearAllPoints()
-  ui.cdHead:SetPoint("TOPLEFT", page, "TOPLEFT", 0, -198)
-  ui.cdHead:SetWidth(0)
-  ui.cdHead:SetJustifyH("LEFT")
-  ui.cdLive:ClearAllPoints()
-  ui.cdLive:SetPoint("TOPLEFT", page, "TOPLEFT", 0, -100)
   at(ui.plan, 360, -66)
   ui.plan:SetWidth(290)
   ui.plan.sub:SetWidth(290 - 80)
@@ -509,39 +335,18 @@ local function placeScribe()
   R2F.Settings.Place({ quick = { 0, -232 }, minimap = { 0, -452 }, theme = { 130, -448 } }, 300)
 end
 
--- Azeroth Reforged: a nested gold-dashed panel behind the page, "Forever launches in" over three big stone boxes, the gear card
--- under them; training, next talent and the share card in a right column; the settings along the bottom. The page is 760 x 560.
+-- Azeroth Reforged: a nested gold-dashed panel behind the page, the gear card top left; training, next talent and the share
+-- card in a right column; the settings along the bottom. The page is 760 x 560.
 local function buildAzeroth()
   local az = {}
-  ui.az = az
   az.panel = R2F.Deco.NestedPanel(page, 0, 0, 760, 560)
-  az.head = page:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  az.head:SetText(L.HOME_COUNTDOWN_HEAD)
-  R2F.Theme.PaintText(az.head, "heading")
   return az
 end
 
 local function placeAzeroth()
-  local az = ui.az or buildAzeroth()
+  if not ui.az then ui.az = buildAzeroth() end
   at(ui.head, 28, -22)
-  at(az.head, 30, -84)
-  for k, card in ipairs(ui.cards) do
-    card.frame:SetSize(128, 112)
-    card.frame:ClearAllPoints()
-    card.frame:SetPoint("TOPLEFT", page, "TOPLEFT", 28 + (k - 1) * 140, -108)
-    card.num:ClearAllPoints()
-    card.num:SetPoint("CENTER", card.frame, "CENTER", 0, 12)
-    bigCardNumber(card, 50)
-    card.label:ClearAllPoints()
-    card.label:SetPoint("BOTTOM", card.frame, "BOTTOM", 0, 16)
-  end
-  ui.cdHead:ClearAllPoints()
-  ui.cdHead:SetPoint("TOPLEFT", page, "TOPLEFT", 30, -232)
-  ui.cdHead:SetWidth(0)
-  ui.cdHead:SetJustifyH("LEFT")
-  ui.cdLive:ClearAllPoints()
-  ui.cdLive:SetPoint("TOPLEFT", page, "TOPLEFT", 30, -140)
-  at(ui.plan, 28, -244)
+  at(ui.plan, 28, -84)
   ui.plan:SetWidth(400)
   ui.plan.sub:SetWidth(400 - 80)
   at(ui.trainHead, 460, -84)
@@ -552,15 +357,15 @@ local function placeAzeroth()
   at(ui.shareHead, 460, -296)
   at(ui.shareText, 464, -322, 270)
   at(ui.profs, 464, -392)
-  at(ui.combat, 30, -296)
-  R2F.Settings.Place({ quick = { 28, -308 }, minimap = { 460, -440 }, theme = { 590, -436 } }, 340)
+  at(ui.combat, 30, -160)
+  R2F.Settings.Place({ quick = { 28, -200 }, minimap = { 460, -440 }, theme = { 590, -436 } }, 340)
   ui.footer:ClearAllPoints()
   ui.footer:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 30, 14)
   ui.update:ClearAllPoints()
   ui.update:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 30, 32)
 end
 
--- Obsidian Night: info cards on a dark card, the countdown in mono numbers (18 d 01 h 44 m) with the minutes in teal.
+-- Obsidian Night: info cards on a dark card.
 local OBS_CARDS = {
   { 0, 0, 540, 276, "big" }, { 556, 0, 324, 100 }, { 556, -112, 324, 164 },
   { 0, -288, 540, 208 }, { 556, -288, 324, 104 }, { 556, -404, 324, 148 },
@@ -568,49 +373,12 @@ local OBS_CARDS = {
 
 local function buildObsidian()
   local ob = { cards = {} }
-  ui.ob = ob
   for _, c in ipairs(OBS_CARDS) do ob.cards[#ob.cards + 1] = R2F.Deco.ObsidianCard(page, c[1], c[2], c[3], c[4], c[5]) end
-  ob.circle = R2F.Deco.CircleAccent(page, ob.cards[1])
-  ob.head = page:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  ob.head:SetText(L.HOME_COUNTDOWN_HEAD)
-  R2F.Theme.PaintText(ob.head, "heading")
-  ob.num, ob.unit = {}, {}
-  for k, unit in ipairs({ L.HOME_CD_D, L.HOME_CD_H, L.HOME_CD_M }) do
-    ob.num[k] = page:CreateFontString(nil, "ARTWORK", "R2FNumber")
-    R2F.Theme.PaintText(ob.num[k], k == 3 and "heading" or "body")
-    ob.unit[k] = page:CreateFontString(nil, "ARTWORK", "R2FHeading")
-    ob.unit[k]:SetText(unit)
-    R2F.Theme.PaintText(ob.unit[k], "dim")
-  end
   return ob
 end
 
-local function bigObsNumber(fs)
-  local th = R2F.Theme.Get()
-  local face = th.font and th.font.number
-  if face and fs.SetFont then pcall(fs.SetFont, fs, face, 72, "") end
-end
-
 local function placeObsidian()
-  local ob = ui.ob or buildObsidian()
-  ob.head:ClearAllPoints()
-  ob.head:SetPoint("TOPLEFT", page, "TOPLEFT", 28, -28)
-  for k = 1, 3 do
-    ob.num[k]:ClearAllPoints()
-    ob.unit[k]:ClearAllPoints()
-    if k == 1 then
-      ob.num[k]:SetPoint("TOPLEFT", page, "TOPLEFT", 28, -92)
-    else
-      ob.num[k]:SetPoint("BOTTOMLEFT", ob.unit[k - 1], "BOTTOMRIGHT", 22, -6)
-    end
-    bigObsNumber(ob.num[k])
-    ob.unit[k]:SetPoint("BOTTOMLEFT", ob.num[k], "BOTTOMRIGHT", 6, 8)
-  end
-  ui.cdHead:ClearAllPoints()
-  ui.cdHead:SetPoint("TOPLEFT", page, "TOPLEFT", 28, -214)
-  ui.cdHead:SetJustifyH("LEFT")
-  ui.cdLive:ClearAllPoints()
-  ui.cdLive:SetPoint("TOPLEFT", page, "TOPLEFT", 28, -110)
+  if not ui.ob then ui.ob = buildObsidian() end
   at(ui.plan, 564, -24)
   ui.plan:SetWidth(308)
   ui.plan.sub:SetWidth(308 - 80)
@@ -634,22 +402,6 @@ end
 
 local function placeEmber()
   local em = ui.em or buildEmber()
-  for k, card in ipairs(ui.cards) do
-    card.frame:SetSize(160, 100)
-    card.frame:ClearAllPoints()
-    card.frame:SetPoint("TOPLEFT", page, "TOPLEFT", (k - 1) * 168, 0)
-    card.num:ClearAllPoints()
-    card.num:SetPoint("CENTER", card.frame, "CENTER", 0, 10)
-    bigCardNumber(card)
-    card.label:ClearAllPoints()
-    card.label:SetPoint("BOTTOM", card.frame, "BOTTOM", 0, 12)
-  end
-  ui.cdHead:ClearAllPoints()
-  ui.cdHead:SetPoint("TOPLEFT", page, "TOPLEFT", 516, -40)
-  ui.cdHead:SetWidth(170)
-  ui.cdHead:SetJustifyH("LEFT")
-  ui.cdLive:ClearAllPoints()
-  ui.cdLive:SetPoint("TOPLEFT", page, "TOPLEFT", 516, -30)
   at(em.head, 2, -126)
   for i, row in ipairs(em.rows) do
     row:ClearAllPoints()
@@ -674,7 +426,7 @@ function Home.Layout()
   local azeroth = th.home == "azeroth" and D.imagesOn == true and D.set == "azeroth"
   local scribe = th.home == "scribe" and D.imagesOn == true and D.set == "scribe"
   local gnomish = th.home == "gnomish" and D.imagesOn == true and D.set == "gnomish"
-  ui.frost, ui.ember, ui.obsidian = frost, ember, obsidian
+  ui.ember = ember
   if frost then
     placeFrost()
     R2F.MainWindow.SetPageSize("home", 790, 540)
@@ -698,55 +450,23 @@ function Home.Layout()
     R2F.MainWindow.SetPageSize("home", Home.PAGE.w, Home.PAGE.h)
   end
   oldShown(not ember)
-  if not ember and not azeroth and not scribe and not gnomish then
-    ui.profs:SetWidth(160)
-    for _, card in ipairs(ui.cards) do
-      if card.seal then card.seal:Hide() end
-      R2F.Theme.PaintText(card.num, "heading")
-      card.frame:SetSize(70, 84)
-      card.num:ClearAllPoints()
-      card.num:SetPoint("CENTER", card.frame, "CENTER", 0, 8)
-      card.label:ClearAllPoints()
-      card.label:SetPoint("BOTTOM", card.frame, "BOTTOM", 0, 14)
-      if card.num.SetFontObject and R2F.Theme.FontObject("R2FNumber") then card.num:SetFontObject("R2FNumber") end
-    end
-    ui.cdHead:SetWidth(0)
-    ui.cdHead:SetJustifyH("RIGHT")
-  end
+  if not ember then ui.profs:SetWidth(160) end
   ui.head:SetShown(not frost and not ember and not obsidian and not gnomish)
   ui.tagline:SetShown(not frost and not ember and not obsidian and not gnomish)
   D.ShowCards("gnomish", gnomish)
   if ui.gn then
-    ui.gn.head:SetShown(gnomish)
     ui.gn.sun:SetShown(gnomish)
     ui.gn.tip:SetShown(gnomish)
-    for _, bar in ipairs(ui.gn.digits) do bar.show(gnomish) end
   end
   D.ShowCards("frost", frost)
   D.ShowTabPanels(azeroth)
   D.ShowCards("obsidian", obsidian)
-  if ui.ob then
-    ui.ob.head:SetShown(obsidian)
-    ui.ob.circle:SetShown(obsidian)
-    for k = 1, 3 do
-      ui.ob.num[k]:SetShown(obsidian)
-      ui.ob.unit[k]:SetShown(obsidian)
-    end
-  end
-  if ui.az then
-    ui.az.panel.show(azeroth)
-    ui.az.head:SetShown(azeroth)
-  end
+  if ui.az then ui.az.panel.show(azeroth) end
   if not obsidian and not azeroth then
     ui.footer:ClearAllPoints()
     ui.footer:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 0, 10)
     ui.update:ClearAllPoints()
     ui.update:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 0, 28)
-  end
-  if ui.fr then
-    ui.fr.head:SetShown(frost)
-    ui.fr.ring.show(frost)
-    ui.fr.art.show(frost)
   end
   if ui.em then
     ui.em.head:SetShown(ember)
@@ -756,7 +476,6 @@ function Home.Layout()
     end
   end
   refreshEmber()
-  Home.UpdateCountdown()
 end
 
 -- Reads the TOC's own ## Version / ## Author so the footer can't drift out of
@@ -820,7 +539,8 @@ function Home.Refresh()
   ui.trainNext:SetText(nxt or "")
   local np = R2F.Talents.NextPointLine()
   ui.nextTalent:SetText(np or "")
-  ui.nextTalentHead:SetShown(np ~= nil)
+  ui.hasNext = np ~= nil
+  ui.nextTalentHead:SetShown(ui.hasNext)
   local newer = R2F.Version.Newer()
   ui.update:SetText(newer and (L.HOME_UPDATE:format(newer) .. "  " .. R2F.Version.URL) or "")
   ui.combat:SetShown(R2F.InCombat())

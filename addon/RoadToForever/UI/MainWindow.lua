@@ -627,7 +627,7 @@ local function build()
     local p = CreateFrame("Frame", nil, f)
     local custom = (key == "home" and R2F.Home.PAGE)
       or (key == "talents" and R2F.TalentPanel.PAGE) or (key == "training" and R2F.TrainingTab.PAGE)
-      or (key == "setup" and R2F.SetupTab.PAGE)
+      or (key == "setup" and R2F.SetupTab.PAGE) or (key == "gameplay" and R2F.GameplayTab.PAGE)
     pageCustom[key] = custom
     if custom then
       -- Home and some others use the whole content area.

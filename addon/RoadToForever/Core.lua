@@ -100,6 +100,7 @@ handlers.SPELLS_CHANGED = function() R2F.Ranks.OnLearned() end
 -- the tab redraws.
 handlers.CHARACTER_POINTS_CHANGED = function()
   R2F.Talents.OnPointsChanged()
+  R2F.TalentPanel.TalentsChanged()
   R2F.MainWindow.RequestRefresh()
 end
 -- WoW Forever stores talents as a trait config: applying talents in
@@ -187,7 +188,7 @@ local COMMANDS = {
   settings = function() R2F.MainWindow.Show("settings") end,
   gameplay = function() R2F.MainWindow.Show("gameplay") end,
   reminders = function() R2F.MainWindow.Show("gameplay") end,   -- the tab's former name
-  -- BiZNav arrow
+  -- Waypoint arrow
   way = function() R2F.Print(L.NAV_WAY_USAGE) end,
   clear = function() if not R2F.Nav.Clear() then R2F.Print(L.NAV_NONE) end end,
   copychat = function() R2F.CopyChat.Command() end,
@@ -298,7 +299,7 @@ SlashCmdList.R2F = function(msg)
   end
 end
 
--- BiZNav: /bizway (the arrow; Nav.WayCommand reads every form).
+-- /bizway (the waypoint arrow; Nav.WayCommand reads every form).
 _G.SLASH_R2FWAY1 = "/bizway"
 SlashCmdList.R2FWAY = function(msg) R2F.Nav.WayCommand(msg) end
 

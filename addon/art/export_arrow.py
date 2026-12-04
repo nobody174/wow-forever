@@ -1,10 +1,8 @@
-"""Draw the BiZNav waypoint arrow (addon/RoadToForever/media/arrow.tga).
+"""Draw the waypoint arrow (addon/RoadToForever/media/arrow.tga).
 
 A swept-back dart pointing up: dark outline, gold fill, a lighter left half and a darker right half so it
 reads as a raised ridge at any angle. Drawn at 8x and scaled down (LANCZOS), so the edges stay sharp when the
 game scales the arrow to Large. 128x128, uncompressed 32-bit TGA with alpha (same checks as export_logo.py).
-
-Also writes media/upgrade.tga: the same dart, 32 px, white (tinted green / red in game) for the bag upgrade markers.
 
 Usage (repo root):  python addon/art/export_arrow.py [--preview <dir>]
 """
@@ -70,23 +68,11 @@ def render(size=SIZE, light=LIGHT, dark=DARK, edge=EDGE):
     return img.resize((size, size), Image.LANCZOS)
 
 
-# The small upgrade marker on bag icons: the same dart in white / light grey, so the game can
-# tint it green (upgrade) or red (downgrade) with SetVertexColor.
-UPGRADE_SIZE = 32
-WHITE, GREY, BRIGHT = (255, 255, 255, 255), (200, 200, 200, 255), (255, 255, 255, 255)
-
-
 def main():
     os.makedirs(MEDIA, exist_ok=True)
     path = os.path.join(MEDIA, "arrow.tga")
     render().save(path, format="TGA")
     _, problems = check_tga(path, SIZE)
-    up = os.path.join(MEDIA, "upgrade.tga")
-    render(UPGRADE_SIZE, WHITE, GREY, BRIGHT).save(up, format="TGA")
-    _, p2 = check_tga(up, UPGRADE_SIZE)
-    print("%s  %d bytes  %s" % (os.path.relpath(up, os.path.join(HERE, "..", "..")), os.path.getsize(up),
-                                "OK" if not p2 else "FAIL: " + "; ".join(p2)))
-    problems = problems + p2
     print("%s  %d bytes  %s" % (os.path.relpath(path, os.path.join(HERE, "..", "..")), os.path.getsize(path),
                                 "OK" if not problems else "FAIL: " + "; ".join(problems)))
     if "--preview" in sys.argv:

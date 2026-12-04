@@ -56,3 +56,24 @@ body.pg-library .bar .mark span{top:30px;color:var(--vellum)}
 body.pg-library .bar .mark.hit img{filter:none;border-color:var(--gold-300);box-shadow:0 0 12px var(--rune-glow)}
 body.pg-library .reward{display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-content:start}
 body.pg-library .reward img{grid-row:span 2;width:36px;height:36px;border:1px solid var(--bronze-500)}
+
+/* ---- 4. Professions: the ledger ----------------------------------------------------------------- */
+body.pg-professions :is(.sec h2,.list-head){background:var(--noise),linear-gradient(180deg,var(--leather-600),var(--leather-800));border:0;border-top:1px solid var(--gold-400);border-bottom:2px solid var(--bronze-500)}
+body.pg-professions .sec h2{padding:11px 14px 9px;margin:0 0 12px;color:var(--gold-300);letter-spacing:.1em;box-shadow:inset 0 -8px 12px -8px #000}
+body.pg-professions .row{border-top:1px solid rgba(var(--gold-rgb),.38)}
+body.pg-professions .row:first-child{border-top:0}
+body.pg-professions :is(.opt,.cr-r,.mats td,.li,.buyrow){border-top:1px solid rgba(var(--gold-rgb),.22)}
+body.pg-professions :is(.opt,.cr-r,.li,.buyrow):first-child,body.pg-professions .mats tr:first-child td{border-top:0}
+/* slot names: small-caps rubrics in the left margin */
+body.pg-professions .slot{font:400 14px/1.3 var(--serif);letter-spacing:.08em;color:#E0936A}
+body.pg-professions .piece h3{font:400 15px/1.3 var(--serif);letter-spacing:.1em;color:#E0936A}
+@media (min-width:901px){
+  body.pg-professions .piece{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;align-items:start}
+  body.pg-professions .piece > *{grid-column:2;min-width:0}
+  body.pg-professions .piece > h3{grid-column:1;grid-row:1 / span 6;margin:0;padding-top:12px;text-align:right}
+}
+/* gold, silver and copper as little coins; the letters stay for screen readers */
+.coin i{display:inline-block;width:.78em;height:.78em;margin-left:2px;vertical-align:-.04em;overflow:hidden;font-size:inherit!important;line-height:1;text-indent:2em;white-space:nowrap;opacity:1!important;border-radius:50%}
+.coin .g i{background:radial-gradient(circle at 35% 30%,#FFF1BC,#E2B53E 45%,#8A6414);box-shadow:inset 0 0 0 1px #6E4F0E}
+.coin .s i{background:radial-gradient(circle at 35% 30%,#FFFFFF,#BFC5D0 45%,#6E7684);box-shadow:inset 0 0 0 1px #565E6B}
+.coin .c i{background:radial-gradient(circle at 35% 30%,#FFD3AE,#C57A3E 45%,#6E3A16);box-shadow:inset 0 0 0 1px #5A2E10}

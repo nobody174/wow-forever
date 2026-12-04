@@ -248,8 +248,9 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
 <link rel="stylesheet" href="talentcalc.css?v=20261204g">
 <link rel="stylesheet" href="specs.css?v=2">
 <link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="pages.css?v=1">
 </head>
-<body>
+<body class="pg-builds">
 <div class="topbar">
   <a class="site-title" href="index.html">Road to Forever</a>
   <nav id="site-nav" aria-label="Site">
@@ -274,7 +275,8 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
 
   <nav class="roster" id="roster" aria-label="Class"></nav>
   <nav class="specs" id="specs" aria-label="Spec"></nav>
-  <section class="calling-empty" id="empty-hint" aria-labelledby="calling-h" hidden><h2 id="calling-h">Choose your calling</h2><p>Pick a class to see its builds, stat order, rotation and macros.</p><div class="calling-grid" id="calling-grid"></div></section>
+  <header class="banner" id="banner" hidden></header>
+<section class="calling-empty" id="empty-hint" aria-labelledby="calling-h" hidden><h2 id="calling-h">Choose your calling</h2><p>Pick a class to see its builds, stat order, rotation and macros.</p><div class="calling-grid" id="calling-grid"></div></section>
   <main class="builds-grid" id="out"></main>
 </div>
 <script src="talentcalc.js?v=20261204g"></script>
@@ -996,8 +998,23 @@ function renderSpecs(builds){
   const opts = ["All", ...new Set(builds.map(b=>b.spec))];
   specs.innerHTML = opts.map(s=>`<button aria-pressed="${s===spec}" data-s="${s}">${esc(s)}</button>`).join("");
 }
+// Class banner: the three spec paintings faded into stone, with the class line from the front page.
+const CLASS_QUOTE = {Priest:"Light and shadow answer the same prayer.",Warlock:"Every bargain has a price. Try to let someone else pay it.",
+  Mage:"Knowledge first. Fire shortly after.",Rogue:"You never saw us. That was the point.",Druid:"The wild remembers every shape you wear.",
+  Shaman:"Ask the elements nicely. Then insist.",Hunter:"Never walk alone. Never miss.",Paladin:"Stand in the light, and hold the line.",
+  Warrior:"No tricks. Just steel, and the will to swing it."};
+function renderBanner(){
+  const b = document.getElementById("banner");
+  b.hidden = !cls;
+  if(!cls || b.dataset.cls === cls) return;
+  b.dataset.cls = cls;
+  b.style.setProperty("--c", CLASS_COLOR[cls]);
+  const art = window.TalentCalc ? ["1","-1","--1"].map(code=>`<i data-spec="${TalentCalc.specOf(cls.toLowerCase(), code)}"></i>`).join("") : "";
+  b.innerHTML = `<div class="banner-art" aria-hidden="true">${art}</div><div class="banner-text"><img src="${CLASS_ICONS[cls]}" alt="" width="64" height="64"><div><h2>${cls}</h2><p>${CLASS_QUOTE[cls]}</p></div></div>`;
+}
 function render(){
   renderRoster();
+  renderBanner();
   if(window.ClassPage) ClassPage.unmount();
   if(!cls){
     out.innerHTML = "";

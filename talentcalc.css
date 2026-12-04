@@ -3,8 +3,8 @@
    Pages must define --panel, --edge, --gold, --text, --muted, --sans, --serif. */
 .tc{--cell:46px;--gap:14px;--warn:#E8A33D;touch-action:manipulation}
 @media (max-width:520px){.tc{--cell:42px;--gap:12px}}
-.tc:not(.tc-compact):not(.lc){--cell:52px;--gap:18px}
-@media (max-width:360px){.tc:not(.tc-compact):not(.lc){--cell:46px;--gap:14px}}
+.tc:not(.lc){--cell:52px;--gap:18px}
+@media (max-width:360px){.tc:not(.lc){--cell:46px;--gap:14px}}
 
 .tc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:12px 16px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius)}
 .tc-stat{font-size:14px;color:var(--muted)}
@@ -50,7 +50,7 @@
 .tc-arrow.tc-hd.tc-l.tc-on{border-right-color:var(--gold)}
 
 /* ---- the full calculator (talents.html): each tree is a framed page with its own world (specs.css) ---- */
-.tc:not(.tc-compact):not(.lc) .tc-tree{
+.tc:not(.lc) .tc-tree{
   width:340px;max-width:100%;min-height:609px;padding:14px 12px 22px;border-top-width:1px;display:flex;flex-direction:column;
   background:
     linear-gradient(180deg,rgba(var(--abyss-rgb),.72) 0,rgba(var(--abyss-rgb),.12) 16%,transparent 30%),
@@ -59,16 +59,24 @@
     var(--spec-art,none) center/cover no-repeat,
     radial-gradient(120% 60% at 50% 0,var(--spec-glow,var(--rune-glow)),transparent 70%),
     var(--stone-800)}
-.tc:not(.tc-compact):not(.lc) .tc-tree[hidden]{display:none}
-.tc:not(.tc-compact):not(.lc) .tc-head{align-items:flex-start;min-height:92px;margin:0;text-align:left;text-shadow:0 1px 3px var(--abyss),0 0 12px var(--abyss)}
-.tc:not(.tc-compact):not(.lc) .tc-head h3{flex:1;font-size:21px}
+.tc:not(.lc) .tc-tree[hidden]{display:none}
+.tc:not(.lc) .tc-head{align-items:flex-start;min-height:92px;margin:0;text-align:left;text-shadow:0 1px 3px var(--abyss),0 0 12px var(--abyss)}
+.tc:not(.lc) .tc-head h3{flex:1;margin:0;font-size:21px;text-transform:none}
 .tc-head h3 small{display:block;margin-top:2px;font:italic 400 15px/1.3 var(--lore);letter-spacing:0;color:var(--vellum)}
-.tc:not(.tc-compact):not(.lc) .tc-pts{font:700 22px/1.2 var(--display);color:var(--gold-300)}
-.tc:not(.tc-compact):not(.lc) .tc-reset-tree{background:rgba(var(--abyss-rgb),.7);color:var(--vellum)}
+.tc:not(.lc) .tc-pts{font:700 22px/1.2 var(--display);color:var(--gold-300)}
+.tc:not(.lc) .tc-reset-tree{background:rgba(var(--abyss-rgb),.7);color:var(--vellum)}
 body .tc .tc-tree.tc-dim{--veil:.22}
 body .tc .tc-tree.tc-dom{border-color:var(--gold-400);border-image:url(assets/ui/frame-relic.svg) 32 / 32px / 0 stretch;
   box-shadow:inset 0 0 0 1px var(--spec-hue,var(--gold-400)),0 0 34px 2px var(--spec-glow,var(--rune-glow)),0 10px 26px rgba(var(--abyss-rgb),.6)}
 .tc-tree{transition:box-shadow var(--ease)}
+
+/* builds page: the same trees, sized to its column; a painting is fetched once its calculator is near the screen */
+.tc.tc-compact:not(.tc-lit) .tc-tree{--spec-art:none}
+@media (min-width:701px){
+  .tc.tc-compact .tc-trees{gap:8px}
+  .tc.tc-compact .tc-tree{width:calc((100% - 16px) / 3);max-width:340px;min-width:250px;padding-left:10px;padding-right:10px}
+}
+@media (min-width:701px) and (max-width:979px){.tc.tc-compact{--cell:46px;--gap:14px}}
 
 /* the page's light follows the dominant spec: glow and vignette only, never art */
 @property --world{syntax:"<color>";inherits:false;initial-value:transparent}
@@ -86,14 +94,14 @@ body[data-spec]:not(.lc-on)::after{--world:var(--spec-glow)}
 .tc-rail::after{content:"";position:absolute;inset:-3px 0;background:repeating-linear-gradient(90deg,transparent 0 calc(500% / 51 - 1px),var(--bronze-500) calc(500% / 51 - 1px) calc(500% / 51))}
 .tc-acts{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px}
 
-/* tree tabs of the full calculator: phones only, one tree at a time */
+/* spec tabs: phones only, one tree at a time */
 .tc-tabs.tc-spectabs{display:none}
 .tc-ledger .tc-saved{display:none}
 @media (max-width:700px){
   .tc-tabs.tc-spectabs{display:flex;flex-wrap:nowrap;gap:4px}
   .tc-tabs.tc-spectabs button{flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:5px;padding:8px 3px;font-size:12px;letter-spacing:0}
-  .tc:not(.tc-compact):not(.lc) .tc-tree:not(.tc-shown){display:none}
-  .tc:not(.tc-compact):not(.lc) .tc-trees{margin-top:12px}
+  .tc:not(.lc) .tc-tree:not(.tc-shown){display:none}
+  .tc:not(.lc) .tc-trees{margin-top:12px}
   .tc-ledger{margin-left:-8px;margin-right:-8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:6px 12px}
   .tc-ledger .tc-split b{font-size:20px;margin-left:5px}
   .tc-ledger .tc-stat{font-size:13px}
@@ -110,27 +118,19 @@ body[data-spec]:not(.lc-on)::after{--world:var(--spec-glow)}
 .tc-compact .tc-stat b{font-size:14px}
 .tc-compact .tc-btn{padding:7px 10px;font-size:12px}
 .tc-compact .tc-trees{margin-top:12px}
-.tc-compact .tc-tree{border-top-width:1px}
-/* Tree tabs: framed buttons like the site nav. A tree with points gets the class
-   color + a filled point badge; the open tree is filled with the class color. */
-.tc-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+/* Spec tabs: bronze book-edge tabs; the spec's colour is only the thin line on top. */
+.tc-tabs{display:flex;gap:4px;justify-content:center;margin-top:14px;border-bottom:1px solid var(--bronze-500)}
 .tc-tabs button{
-  display:inline-flex;align-items:center;gap:8px;
-  font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
-  background:var(--btn-face);
-  border:1px solid var(--edge);border-top-color:var(--bronze-500);border-radius:var(--radius);padding:8px 10px 8px 14px;cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 4px rgba(0,0,0,.35);
-}
-.tc-tabs button:hover{color:var(--text);border-color:var(--c)}
-.tc-tabs .tc-n{min-width:24px;padding:4px 6px;border-radius:var(--radius);font:700 13px/1 var(--sans);text-align:center;color:var(--muted);background:var(--stone-900);border:1px solid var(--edge)}
-.tc-tabs button.tc-has{color:var(--c);border-color:color-mix(in srgb, var(--c) 60%, var(--edge))}
-.tc-tabs button.tc-has .tc-n{color:var(--stone-900);background:var(--c);border-color:var(--c)}
-.tc-tabs button[aria-selected="true"]{
-  color:var(--stone-900);border-color:var(--c);
-  background:linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, white) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 70%, black) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px color-mix(in srgb, var(--c) 55%, transparent);
-}
-.tc-tabs button[aria-selected="true"] .tc-n{color:var(--c);background:var(--stone-900);border-color:var(--stone-900)}
+  display:inline-flex;align-items:center;gap:8px;font:400 13px/1.1 var(--serif);letter-spacing:.04em;color:var(--vellum-dim);
+  background:var(--btn-face);border:1px solid var(--bronze-700);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;
+  padding:10px 10px 8px;cursor:pointer;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--spec-hue,var(--bronze-500)) 65%,transparent)}
+.tc-tabs button:hover{color:var(--vellum);border-color:var(--bronze-500)}
+.tc-tabs .tc-n{min-width:24px;padding:3px 5px;border-radius:var(--radius);font:700 13px/1 var(--sans);text-align:center;color:var(--vellum-dim);background:var(--stone-900);border:1px solid var(--bronze-700)}
+.tc-tabs button.tc-has{color:var(--vellum)}
+.tc-tabs button.tc-has .tc-n{color:var(--gold-300)}
+.tc-tabs button[aria-selected="true"]{color:var(--gold-300);background:var(--btn-primary);border-color:var(--gold-400);
+  box-shadow:inset 0 3px 0 var(--spec-hue,var(--gold-400)),0 -2px 10px rgba(var(--abyss-rgb),.6)}
+.tc-tabs button[aria-selected="true"] .tc-n{border-color:var(--gold-400)}
 
 /* Tooltip: hover card on desktop, bottom sheet with -/+ on touch */
 .tc-tip{position:fixed;z-index:60;width:300px;max-width:calc(100vw - 24px);text-align:left;background:var(--tip-bg);border:1px solid var(--tip-edge);border-radius:var(--tip-radius);padding:10px 12px;box-shadow:inset 0 0 0 1px var(--tip-inner),0 8px 24px rgba(0,0,0,.6);pointer-events:none;color:var(--common);font:14px/1.35 var(--sans);touch-action:manipulation}

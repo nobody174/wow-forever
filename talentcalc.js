@@ -15,7 +15,7 @@
        opts.cls        class id ("mage")
        opts.code       share code "<t1>-<t2>-<t3>" (digits per talent)
        opts.preset     [[talentName, rank], ...] (used when no code is given)
-       opts.compact    true = tree tabs + one tree at a time (builds page)
+       opts.compact    true = the builds page view: its own bar on top, no ledger, paintings load when in view
        opts.onChange   function(instance) after every point change
        opts.saveName   default name offered by the "Save build" button
        opts.world      true = the page follows the build: body[data-class][data-spec] (spec with most points)
@@ -294,14 +294,13 @@
       });
       return html;
     }
-    function tabs(extra) {
-      return '<div class="tc-tabs ' + extra + '" role="tablist">' + trees.map(function (t, ti) {
-        return '<button type="button" role="tab" data-tab="' + ti + '" aria-selected="' + (ti === active) + '">' + esc(t.name) + '<span class="tc-n" data-pts="' + ti + '">0</span></button>';
+    function tabs() {
+      return '<div class="tc-tabs tc-spectabs" role="tablist">' + trees.map(function (t, ti) {
+        return '<button type="button" role="tab" data-tab="' + ti + '" data-spec="' + specId(cls.id, t.name) + '" aria-selected="' + (ti === active) + '">' + esc(t.name) + '<span class="tc-n" data-pts="' + ti + '">0</span></button>';
       }).join("") + "</div>";
     }
     // The dominant tree gets the relic frame and sets the page's light; a tie keeps the current one.
     function paintWorld() {
-      if (compact) return;
       var sp = trees.map(function (t, ti) { return treePoints(ti); }), best = Math.max.apply(null, sp);
       if (!best) dom = -1; else if (dom < 0 || sp[dom] < best) dom = sp.indexOf(best);
       el.querySelectorAll(".tc-tree").forEach(function (t) {
@@ -327,8 +326,8 @@
           '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset to build</button>' +
           '<button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
           '<button type="button" class="tc-btn tc-perk-btn" data-tc-act="perk" data-tc="perkbtn" aria-pressed="false" title="Talented legacy perk: +5 talent points (the same switch as at the top of the page)">+5 points</button>' +
-          '<a class="tc-btn" data-tc="open" href="talents.html">Open in Talent Calc</a></div>' + tabs("")
-        : '<p class="tc-hint">Click to add a point, right-click to remove, Shift-click to max. On a phone, tap a talent for + and − buttons.</p>' + tabs("tc-spectabs");
+          '<a class="tc-btn" data-tc="open" href="talents.html">Open in Talent Calc</a></div>' + tabs()
+        : '<p class="tc-hint">Click to add a point, right-click to remove, Shift-click to max. On a phone, tap a talent for + and − buttons.</p>' + tabs();
       // The full calculator's points ledger sits under the trees and stays on screen.
       var ledger = compact ? "" :
         '<div class="tc-bar tc-ledger"><span class="tc-stat tc-split">' + esc(cls.name) + ' <b data-tc="split">0 / 0 / 0</b></span>' +
@@ -344,8 +343,8 @@
             '" aria-label="' + esc(x.name) + '"><img src="' + ICON + x.icon + '.jpg" alt="" loading="lazy"><span class="tc-rk"></span></button>';
         }).join("");
         var shown = ti === active ? " tc-shown" : "";
-        return '<section class="tc-tree' + shown + '" data-tree="' + ti + '" data-spec="' + specId(cls.id, t.name) + '"' + (compact && ti !== active ? " hidden" : "") +
-          '><div class="tc-head"><h3>' + esc(t.name) + (compact ? "" : '<small>' + esc(TITLES[cls.id][ti]) + "</small>") +
+        return '<section class="tc-tree' + shown + '" data-tree="' + ti + '" data-spec="' + specId(cls.id, t.name) +
+          '"><div class="tc-head"><h3>' + esc(t.name) + '<small>' + esc(TITLES[cls.id][ti]) + "</small>" +
           '</h3><span class="tc-pts" data-pts="' + ti + '">0</span><button type="button" class="tc-reset-tree" data-reset="' + ti +
           '" aria-label="Reset ' + esc(t.name) + '" title="Reset this tree">×</button></div><div class="tc-grid">' + arrowsHTML(t) + cells + "</div></section>";
       }).join("");
@@ -432,7 +431,7 @@
       if (tab) {
         active = +tab.dataset.tab;
         el.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(+b.dataset.tab === active)); });
-        el.querySelectorAll(".tc-tree").forEach(function (t) { var on = +t.dataset.tree === active; t.classList.toggle("tc-shown", on); if (compact) t.hidden = !on; });
+        el.querySelectorAll(".tc-tree").forEach(function (t) { var on = +t.dataset.tree === active; t.classList.toggle("tc-shown", on); });
         hideTip();
         return;
       }
@@ -493,6 +492,14 @@
     this._remove = remove;
     ensureTip();
     render();
+    // A builds page can hold many calculators: their paintings are fetched only when they come near the screen.
+    if (compact) {
+      var box = el.getBoundingClientRect(), near = box.height && box.top < window.innerHeight + 300 && box.bottom > -300;
+      if (near || !window.IntersectionObserver) el.classList.add("tc-lit");
+      else new IntersectionObserver(function (es, o) {
+        if (es.some(function (e) { return e.isIntersecting; })) { el.classList.add("tc-lit"); o.disconnect(); }
+      }, { rootMargin: "300px" }).observe(el);
+    }
   }
 
   window.TalentCalc = {

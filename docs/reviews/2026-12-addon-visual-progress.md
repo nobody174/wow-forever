@@ -52,6 +52,7 @@ of the game's slot art on Training).
 
 ### Open points
 - Nothing was run in the game.
+- 2026-12-05 in game: two looks, two arrows and the talent check confirmed. Two older faults showed and are fixed: Classic kept Azeroth's fonts after switching back; an empty scroll bar on a fitting Tweaks page. Re-test: 5.113; 5.114 only if someone had a cut look.
 - 2026-12-05: the first screenshots sent for 5.113 and 5.115 showed the pre-phase-2 build (the game folder had not been updated), so those tests stay open.
 - Layout findings left, all older than this phase: Home training lines cut (both looks); "Apply my general settings" and "Save loadout" too wide in Azeroth; the Copy dialog hint (1 each side, estimate); two Shaman reminder labels past the Tweaks scroll area.
 

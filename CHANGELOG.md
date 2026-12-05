@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-05 (addon: two fixes from the phase 2 screenshots, unreleased)
+- Classic kept Azeroth's fonts after switching back: the game font is now set explicitly on our font objects.
+- Empty scroll bar on a Tweaks page that fits: the bar is shown or hidden by page height.
+
 ## 2026-12-04 (addon overhaul phase 2: theme and weight cut, unreleased)
 - Five looks, the gallery, ten fonts and six arrow sprite sheets moved to `archive/themes/` (git tag `archive/themes` is the last commit with all of them). Classic and Azeroth Reforged remain; Home has a two-button choice.
 - Saved data: a cut look loads as Azeroth Reforged, a cut arrow as Gilded, places and sizes untouched; test with a frozen old save.

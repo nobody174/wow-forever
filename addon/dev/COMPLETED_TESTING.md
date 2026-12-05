@@ -4,6 +4,10 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (owner, screenshots; overhaul phase 2)
+- 5.113 as first written: no error, two look buttons on Home, both looks apply and fit; `/r2f talentcheck` matches with the safer stray-talent rule. Found: Classic kept Azeroth's fonts, and an empty scroll bar on Tweaks (fixed; reopened as the new 5.113).
+- 5.115 Waypoint arrow: only Gilded and Flat, both draw correctly.
+
 ## 2026-12-05 (owner, chat and screenshot)
 - 5.112 Priest talents read: `/r2f talentcheck` matches (52 talents, 8 prerequisites), ignores only the parked Holy Specialization; Builds & talents shows no red line. Run on the build with the first stray-talent fix; the later, safer rule is rechecked with 5.113.
 

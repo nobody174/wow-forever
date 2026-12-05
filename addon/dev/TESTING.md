@@ -11,8 +11,6 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 
 - **5.108 New macro tabs and level 60 builds (0.90.0):** log in after updating and check the chat line about updated macros. Macros tab: your class shows General plus one tab per spec, with icons; drag a few new macros to a bar and cast them, starting with ones that use a cooldown and then a spell (Inner Focus, Nature's Swiftness, Presence of Mind). Macros you had already made should still work. Talents > Recommended: the list fits on screen, names start with the spec, and picking one fills the board.
 
-- **5.113 Classic fonts and the Tweaks scroll bar (fixes after the first phase 2 screenshots; `/reload` is enough):** switch to Azeroth, then back to Classic without reloading: headings and text are in the game's own font again, as after a fresh login. Open Tweaks > Waypoint arrow first thing after a reload: no scroll bar at the right; on Class icons it appears only if the page is taller than the view. Screenshots: Home in Classic, Tweaks > Waypoint arrow.
-
 - **5.114 A saved cut look (phase 2):** if any of your accounts or a teammate's still had Obsidian, Ember, Frost, Scribe or Gnomish selected, the window opens as Azeroth Reforged, in the same place and size as before. Skip if nobody used one.
 
 

@@ -4,7 +4,7 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Addon visual overhaul (docs/reviews/2026-12-addon-visual.md)
-- Phase 2 (theme and weight cut) is built and waits for its in-game test (addon/dev/TESTING.md 5.113 to 5.115); phase 1 is confirmed. Next: phase 3, Codex skin. State: docs/reviews/2026-12-addon-visual-progress.md.
+- Phases 1 (Repair) and 2 (theme and weight cut) are done and confirmed in game; 5.114 (a saved cut look) stays open in addon/dev/TESTING.md. Next: phase 3, Codex skin. State: docs/reviews/2026-12-addon-visual-progress.md.
 - Found by the layout preview (2026-12-04, list in the progress file): cut-off training lines on Home; two button labels too wide in Azeroth; the Copy dialog hint (1 each side, estimate); two Shaman reminder labels past the Tweaks scroll area.
 - Make the CI layout check blocking once phase 4 (Shell) is done.
 

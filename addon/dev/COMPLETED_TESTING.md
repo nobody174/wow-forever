@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (owner, screenshots; overhaul phase 2 fixes)
+- 5.113 (second round): Classic has the game's fonts again after switching from Azeroth; no scroll bar on Tweaks > Waypoint arrow. (The bar on a tall Class icons page was not screenshotted.)
+
 ## 2026-12-05 (owner, screenshots; overhaul phase 2)
 - 5.113 as first written: no error, two look buttons on Home, both looks apply and fit; `/r2f talentcheck` matches with the safer stray-talent rule. Found: Classic kept Azeroth's fonts, and an empty scroll bar on Tweaks (fixed; reopened as the new 5.113).
 - 5.115 Waypoint arrow: only Gilded and Flat, both draw correctly.

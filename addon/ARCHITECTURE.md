@@ -20,7 +20,7 @@ It sits outside `RoadToForever/`, so it never ships.
    and the reminder family on `R2F.Reminders.NewIcon` (`Stance`, `Ammo`, `Repair`, `Pet`, `Aspect`, `Timers`, `Rested`, `CombatBanner`, `Tracking`, `Buffs`);
    `QuickSettings` holds every CVar read and write.
 5. **Observation**: `Diagnostics`, `Version` (addon-message version check).
-6. **UI**: `UI/Widgets`, one file per tab (`Gameplay`, `Training`, `Settings`, `MacroBook`, `Home`, `TalentPanel`), the two looks
+6. **UI**: `UI/Widgets`, one file per tab (`Home`, `TalentPanel`, `Training`, `MacroBook`, `Gameplay`), the blocks `Settings` (game and minimap switches) and `SetupTab` (alts, class setup), the two looks
    Codex and Classic (`Theme` colour and font roles, generated `Images`, `UI/Deco` the skin engine), then `Options` (the page
    behind the cog) and `MainWindow` (680 x 560: title bar, tab strip, combat band, one page rectangle `UI.CONTENT`). Cut looks: `archive/themes/`.
 
@@ -33,7 +33,7 @@ It sits outside `RoadToForever/`, so it never ships.
 
 ## Adding things
 - **A tab**: `UI/<Name>.lua` with `Build(page)` and `Refresh()`, entries in `UI/MainWindow.lua` (TABS, STRIP, TITLES, LABELS), `Locale` keys, toc line. Every page is built into
-  `UI.CONTENT` (656 x 480); the strip has room for six tabs.
+  `UI.CONTENT` (656 x 480); the strip has five tabs (settings go behind the cog, game settings on Tweaks > Game).
 - **A reminder**: copy `Aspect.lua` (small) - `R2F.Reminders.NewIcon`, db defaults in `Library.lua`, a `Gameplay.Register`, an `Init` call in `Core.lua`.
 - **A widget**: make it with `UI.Button(parent, kind)` (primary, secondary, danger, segment, tab), `UI.Slider`, `UI.CloseButton`; skin switches, edit boxes,
   icon slots and frames through `R2F.Deco`. A look changes textures, fonts and colours, never layout or which widgets exist.

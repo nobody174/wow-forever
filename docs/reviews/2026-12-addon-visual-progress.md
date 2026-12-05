@@ -8,7 +8,32 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
 | 3 | Codex foundation | **done** after the button fix (re-tests 5.116 to 5.119 confirmed 2026-12-05; released as 0.93.0) |
 | 4 | Shell | **done** (confirmed in game 2026-12-05; released as 0.93.0) |
-| 5 to 10 | | not started |
+| 5 | Traveller's Page | **waiting for in-game test** (5.124 to 5.128) |
+| 6 to 10 | | not started |
+
+## Phase 5: Traveller's Page
+
+### Done
+- Home: character plate (class circle, spec and points, level, experience), Train now and Next talent cards, three shortcuts, version footer, empty states with a button, one relic frame.
+- Settings page: Look, In combat, Minimap, Macros, Maintenance; Alts and class setup (hidden for classes without one). `SetupTab.lua` and `Settings.lua` are now its section builders.
+- Quick settings are Tweaks > Game (no Reset there). Setup tab removed; `/r2f setup` still runs the setup.
+- First-login welcome (`settings.welcomed`), size 70 to 130%, opacity 70 to 100%, minimap tooltip lines, body font for the Talents level line.
+- Layout check at 0 findings; the CI step now blocks.
+
+### Deviations and corrections to the review
+- The plate shows the game's class circle; spec art is phase 6.
+- No sound settings yet (phase 10). No category rail yet (phase 7), so Game is an ordinary Tweaks page.
+- The narrower size and opacity ranges change what an old saved value means; it is clamped and tested. HUD positions are untouched.
+- Remove all on the settings page is labelled "Remove all macros" (full wording in its tooltip).
+
+### Open points
+- The preview draws no game textures, so icon rows and the class circle need the in-game look.
+
+### Checks (2026-12-05)
+- Tests 32616+ passed, 0 failed. Release tree ok. luacheck 0 warnings. Layout findings: Priest 4 -> 0, Shaman 4 -> 0.
+
+### Screenshots wanted
+Home (Codex and Classic), Home with a followed build, the settings page on a Hunter or Druid and on another class, Tweaks > Game, the minimap tooltip.
 
 ## Phase 3: Codex foundation
 

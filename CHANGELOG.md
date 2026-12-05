@@ -5,6 +5,12 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-05 (addon overhaul phase 5: Traveller's Page, unreleased)
+- Home rewritten: character plate, Train now card, Next talent card, three shortcuts, version footer; one gold frame on the card that wants action.
+- Settings page holds everything: look, combat, minimap, macros, maintenance, alts, class setup. Setup tab removed; Quick settings are the new Tweaks > Game page. `/r2f settings` opens the settings page.
+- First login of a new install opens Home once (additive `settings.welcomed`); size 70 to 130%, opacity 70 to 100% with old values clamped; training and talent lines in the minimap tooltip.
+- Layout check at 0 findings (Priest, Shaman, Hunter) and now blocking in CI. Waiting for the in-game round (5.124 to 5.128).
+
 ## 2026-12-05 (addon release 0.93.0: overhaul phases 3 and 4)
 - Released the two entries below that are marked unreleased (Codex foundation and the new window shell), both confirmed in game. addons.html fallback updated to 0.93.0.
 

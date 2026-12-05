@@ -94,17 +94,17 @@ these ways, each one something a player would do by hand:
 - **Setup**: Setup Hunter / Setup Druid for this character (and Undo last setup), and Save / Apply my general settings
   for all characters (see below).
 - **Macros** you drag out of the book are created as real game macros.
-- **Quick settings** on Home and some Tweaks change game settings (camera zoom, guild names,
+- **Tweaks > Game** and some other Tweaks change game settings (camera zoom, guild names,
   PvP titles, the 24-hour clock, weather) the same way the game's own options do.
 - It can move the bag windows (Tweaks > Bags) and filter the red error text in the middle of
   the screen (Tweaks > Chat & screen).
-- **Setup Hunter / Setup Druid** (the Setup tab, the minimap menu until it has run, or `/r2f setup <class>`, only when you press it and confirm) is
+- **Setup Hunter / Setup Druid** (the settings page behind the cog, the minimap menu until it has run, or `/r2f setup <class>`, only when you press it and confirm) is
   the one feature that changes a lot at once: it can switch action bars on, turn on auto loot, put our macros,
   your spells and the Hearthstone on empty action buttons, **set key bindings for that character** (it turns on
   Character Specific Key Bindings first), set raid frame options and switch to an Edit Mode layout you named
   for it. A button that already holds something is left alone, it never runs in combat, and **Undo last setup**
-  on the Setup tab puts the buttons back (kept per character). It lists every step before it asks.
-- **General settings** (Setup tab: Save my general settings / Apply my general settings) store and re-apply
+  on the settings page puts the buttons back (kept per character). It lists every step before it asks.
+- **General settings** (settings page, Alts: Save my general settings / Apply my general settings) store and re-apply
   your own chat window and game options between characters, the same way you would set them by hand.
 
 Anything that writes waits until you are out of combat. Learning talents is the one action

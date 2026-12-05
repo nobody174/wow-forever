@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **A new Home page:** your class, spec, level and experience; a card with what to train now (icons, cost, next level); a card with your next talent point; shortcuts to macros, waypoint and reminders.
+- **All settings behind the cog:** look, combat, minimap, macros, alts, class setup, Reload UI and the profession export. The Setup tab is gone (five tabs now).
+- The game's quick settings moved to Tweaks > Game.
+- A new install opens Home once with a short welcome.
+- Window size is 70 to 130% and background opacity 70 to 100%; older choices outside that move to the nearest value.
+- The minimap tooltip shows what you can train and your next talent point.
+- The "reached at level" line on Talents is easier to read.
+
 ## 0.93.0 (2026-12-05)
 
 - **New look, Codex:** dark stone, leather and bronze with its own fonts, buttons, tabs, check boxes, sliders and frames. The main button of a page, ordinary buttons and reset or delete buttons now look different from each other. It replaces Azeroth Reforged.

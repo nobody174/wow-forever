@@ -19,13 +19,11 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 
 - **5.119 Nothing moved:** after the update your moved reminder icons, the waypoint arrow and the minimap button are where you left them. Open the window in combat on a dummy: no errors, no "action blocked".
 
-- **5.120 The new window (next release, phase 4; needs a full client restart: new file and textures):** the window is smaller (680 x 560), with the tabs Home, Talents, Training, Macros, Tweaks and Setup along the top, a cog and the X. It opens in the middle once; drag it, `/reload`, and it stays where you put it. Go through every tab and Tweaks page in Codex and Classic: nothing sticks out of the window, overlaps or is cut off (the two training lines on Home still are). Talents: trees, point lines and bottom buttons all fit, with and without a build loaded.
+- **5.121 Settings page, the rest:** drag Opacity (it applies when you let go) and press the Reload UI button.
 
-- **5.121 The settings page behind the cog:** switch the look both ways, drag Size and Opacity (they apply when you let go), and press Reload UI. At 150% the window must stay within the screen.
+- **5.122 Combat band (on a dummy):** with "Close the window when a fight starts" off, the window kept open in a fight is slightly faded and shows "In combat: changes are paused" under the tabs. No errors, no "action blocked".
 
-- **5.122 Combat, the rest (on a dummy; closing and reopening are confirmed):** with "Open it again after the fight" off, the window stays closed after the fight. With "Close the window when a fight starts" off it stays, fades a little and shows "In combat: changes are paused" under the tabs; open it during a fight too. No errors, no "action blocked".
-
-- **5.123 Three fixes from the phase 4 screenshots (needs a full client restart: changed texture):** no gold ornament under the Macros tab; in Classic the bottom buttons on Talents and "Reset page" on Tweaks sit clear of the border; the rank numbers on talent icons are easy to read.
+- **5.123 Talent rank numbers:** on the Talents page, load a build or click some talents. The small number at the lower right corner of each talent icon should be easy to read (a 1 must look like a 1). Screenshot in Codex.
 
 ## Cannot be tested yet (needs higher level / talents / release)
 4.13 group picks (needs an owner publish) · 13.9 Druid Starsurge / Sunfire / Starfall / Lacerate macros · 13.11 Dire Bear Form at 40 · 14.1 Hunter Strider Kick · 14.2 Paladin Twist of Light seal swap · 14.4 Shaman Elemental Mastery

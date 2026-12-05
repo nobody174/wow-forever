@@ -98,6 +98,10 @@ In Codex: Home; Talents (own class, build on board); Training; Macros; Setup; Tw
 - Still open: the band when the window is kept open, the drag position after `/reload`, size 150% (5.120 to 5.123). Home's cut "Next" line is phase 5.
 - Checks after the fixes: 32347 passed, 0 failed; release tree ok; luacheck 0 warnings; layout findings Priest 4, Shaman 4 (unchanged).
 
+### Second in-game round (2026-12-05)
+- Confirmed: window position after `/reload`, 150% size, all three combat behaviours, no divider ornament, Classic bottom buttons.
+- Still open: Opacity slider and Reload UI button (5.121), the combat band (5.122), talent rank numbers (5.123).
+
 ## Rule for every later phase
 Run `python addon/tools/layout_preview.py --check` (see [ARCHITECTURE.md](../../addon/ARCHITECTURE.md)) and attach the PNGs
 of the pages the phase touched. The CI step is allowed to fail for now; **it becomes blocking once phase 4 (Shell) is done**

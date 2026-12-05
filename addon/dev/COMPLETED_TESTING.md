@@ -4,6 +4,12 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (owner, screenshots; overhaul phase 4, second round)
+- 5.120 The new window: every page fits in both looks; dragged, then `/reload`, it opened where it was put.
+- 5.121 (part): at 150% size the window stayed on screen.
+- 5.122 (part): a fight closes the window; with "Open it again" off it stays closed, on it comes back; with "Close the window" off it stays open.
+- 5.123 (part): no ornament under the Macros tab; Classic's bottom buttons on Talents and "Reset page" sit clear of the border.
+
 ## 2026-12-05 (owner; overhaul phase 4, first round)
 - 5.122 (part): the window closed when a fight started and opened again when it was over. Screenshots of every tab in Codex, and Home, Talents and the settings page in Classic: nothing sticks out of the window. Found: a stray ornament under the Macros tab, Classic's bottom buttons on the border, hard-to-read rank numbers (fixed; 5.123).
 

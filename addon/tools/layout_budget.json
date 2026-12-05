@@ -7,13 +7,13 @@
     820,
     664
    ],
-   "azeroth": [
-    980,
-    704
+   "codex": [
+    820,
+    664
    ],
    "*": [
-    980,
-    704
+    820,
+    664
    ]
   },
   "review_target_after_phase_4": [
@@ -22,13 +22,6 @@
   ]
  },
  "exceptions": [
-  {
-   "check": "outside",
-   "skin": "azeroth",
-   "where": "azeroth_crest",
-   "detail": "top 22",
-   "reason": "The Azeroth look's pointed banner hangs 22 px above the window on purpose (its title sits on it)."
-  },
   {
    "check": "outside",
    "page": "training",

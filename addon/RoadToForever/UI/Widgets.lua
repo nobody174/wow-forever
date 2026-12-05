@@ -1,6 +1,5 @@
--- UI/Widgets.lua: small shared UI pieces (window shell, confirm dialog,
--- multi-line edit box, sounds), all from Blizzard templates and textures
--- (no custom skinning).
+-- UI/Widgets.lua: small shared UI pieces (window shell, buttons, switches, confirm dialog, multi-line edit box,
+-- sounds), built on Blizzard templates; UI/Deco.lua dresses them in the skin in use.
 --
 -- Every template is tried first and verified by the child keys we use; if
 -- a template is missing or different, a plain fallback built from Blizzard
@@ -97,22 +96,30 @@ local DIALOG_BACKDROP = {
   insets = { left = 11, right = 12, top = 12, bottom = 11 },
 }
 
--- A plain frame with Blizzard's dialog backdrop. BackdropTemplate is needed
--- for SetBackdrop on modern-engine clients; older ones have SetBackdrop built in.
--- A game button (UIPanelButtonTemplate) in the theme's colours: its three art pieces and its text. Classic leaves the art
--- untinted (white) and the text in the game's own gold. Missing parts are skipped (other templates name them differently).
-function UI.ThemeButton(b, primary)
-  if b.r2fThemed then return b end
-  b.r2fThemed = true
-  for _, key in ipairs({ "Left", "Middle", "Right" }) do
-    local part = b[key]
-    if part and part.SetVertexColor then R2F.Theme.PaintVertex(part, "button") end
-  end
-  if b.SetNormalFontObject and _G.R2FHeading then b:SetNormalFontObject(_G.R2FHeading) end
-  R2F.Deco.AddButton(b, primary)
+-- Our button. kind: "primary" (the one main action of a screen), "secondary" (everything else), "danger" (removes or
+-- resets), "segment" (one of a few choices, R2F.Deco.SetSelected marks it) or "tab" (navigation: not a button look).
+function UI.Button(parent, kind, text)
+  local tab = kind == "tab"
+  local b = CreateFrame("Button", nil, parent, (not tab) and "UIPanelButtonTemplate" or nil)
+  if tab then R2F.Deco.Tab(b) else R2F.Deco.Button(b, kind) end
+  if text then b:SetText(text) end
   return b
 end
 
+-- Our slider (an OptionsSliderTemplate the caller made), dressed by the skin.
+function UI.Slider(sl)
+  return R2F.Deco.Slider(sl)
+end
+
+-- Our close button: the game's, dressed by the skin.
+function UI.CloseButton(parent)
+  local b = CreateFrame("Button", nil, parent, "UIPanelCloseButton")
+  R2F.Deco.Close(b)
+  return b
+end
+
+-- A plain frame with Blizzard's dialog backdrop. BackdropTemplate is needed
+-- for SetBackdrop on modern-engine clients; older ones have SetBackdrop built in.
 function UI.DialogFrame(name, parent)
   local f = CreateFrame("Frame", name, parent or UIParent,
     (BackdropTemplateMixin and "BackdropTemplate") or nil)
@@ -274,13 +281,10 @@ local function buildConfirm()
   text:SetJustifyH("CENTER")
   f.text = text
 
-  local yes = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-
-  R2F.UI.ThemeButton(yes)
+  local yes = UI.Button(f, "primary")
   yes:SetSize(120, 22)
   yes:SetPoint("BOTTOMRIGHT", f, "BOTTOM", -6, 18)
-  local no = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-  R2F.UI.ThemeButton(no)
+  local no = UI.Button(f, "secondary")
   no:SetSize(120, 22)
   no:SetPoint("BOTTOMLEFT", f, "BOTTOM", 6, 18)
   f.yes, f.no = yes, no
@@ -299,8 +303,10 @@ local function buildConfirm()
 end
 
 -- One dialog at a time; a new request replaces the old one.
-function UI.Confirm(text, acceptLabel, cancelLabel, onAccept)
+-- kind: the accept button's, "primary" unless the question removes or resets something ("danger").
+function UI.Confirm(text, acceptLabel, cancelLabel, onAccept, kind)
   confirm = confirm or buildConfirm()
+  R2F.Deco.SetKind(confirm.yes, kind or "primary")
   confirm.text:SetText(text)
   confirm.yes:SetText(acceptLabel)
   confirm.no:SetText(cancelLabel)
@@ -341,6 +347,7 @@ function UI.Prompt(title, default, acceptLabel, cancelLabel, onAccept)
     edit:SetMaxLetters(24)
     edit:SetSize(280, 24)
     edit:SetPoint("TOP", 0, -48)
+    R2F.Deco.Input(edit)
     local function accept()
       local text, fn = edit:GetText(), f.onAccept
       f.onAccept = nil
@@ -349,13 +356,11 @@ function UI.Prompt(title, default, acceptLabel, cancelLabel, onAccept)
     end
     edit:SetScript("OnEnterPressed", accept)
     edit:SetScript("OnEscapePressed", function() f.onAccept = nil f:Hide() end)
-    local yes = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-    R2F.UI.ThemeButton(yes)
+    local yes = UI.Button(f, "primary")
     yes:SetSize(110, 22)
     yes:SetPoint("BOTTOMRIGHT", f, "BOTTOM", -6, 16)
     yes:SetScript("OnClick", accept)
-    local no = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-    R2F.UI.ThemeButton(no)
+    local no = UI.Button(f, "secondary")
     no:SetSize(110, 22)
     no:SetPoint("BOTTOMLEFT", f, "BOTTOM", 6, 16)
     no:SetScript("OnClick", function() f.onAccept = nil f:Hide() end)
@@ -420,7 +425,7 @@ end
 -- CheckButton underneath, so every caller keeps using SetChecked / GetChecked /
 -- SetScript("OnClick") / SetEnabled and the r2fLabel text exactly as with a
 -- check box. Drawn from our own textures only (no Blizzard template).
--- (colours come from the theme: Theme.lua `on` / `off` / `swRim`; classic is the original green and greys)
+-- (Classic: the pill in Theme.lua's `on` / `off` / `swRim`; Codex: a framed square with a gold tick, R2F.Deco.Switch)
 local themedParts = setmetatable({}, { __mode = "k" })      -- every switch / black box, repainted on a theme change
 R2F.Theme.OnChange(function()
   for b in pairs(themedParts) do b.r2fPaint() end
@@ -472,14 +477,14 @@ function UI.Switch(parent, label)
     knob:ClearAllPoints()
     if on then knob:SetPoint("RIGHT", b, "RIGHT", -2, 0) else knob:SetPoint("LEFT", b, "LEFT", 2, 0) end
     b:SetAlpha(b.r2fEnabled == false and 0.45 or 1)
-    if b.r2fImgPaint then b.r2fImgPaint() end
+    if b.r2fSkinPaint then b.r2fSkinPaint() end
   end
   b.r2fPaint = paint
   themedParts[b] = true
   local ownParts = {}
   for _, p in ipairs(rim.parts) do ownParts[#ownParts + 1] = p end
   for _, p in ipairs(track.parts) do ownParts[#ownParts + 1] = p end
-  R2F.Deco.StyleSwitch(b, ownParts, knob, false)
+  R2F.Deco.Switch(b, ownParts, knob)
 
   -- Callers set the state themselves after a click (SetChecked), and the
   -- button also toggles on its own; repaint after both.
@@ -499,7 +504,7 @@ end
 
 -- Small black square tick box (the "mark all in this zone" box in the quest
 -- log): black inside, thin grey rim, a green square when ticked. Same API as
--- UI.Switch (SetChecked / GetChecked / OnClick).
+-- UI.Switch (SetChecked / GetChecked / OnClick). It sits on a game window, so no skin changes it.
 function UI.BlackBox(parent, size)
   size = size or 16
   local b = CreateFrame("CheckButton", nil, parent)
@@ -516,14 +521,12 @@ function UI.BlackBox(parent, size)
   tick:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -4, 4)
   b.r2fTick = tick
   local function paint()
-    local th = R2F.Theme.Get()
+    local th = R2F.Theme.Get("classic")
     rim:SetColorTexture(th.swRim[1], th.swRim[2], th.swRim[3], 1)
     tick:SetColorTexture(th.on[1], th.on[2], th.on[3], 1)
     if b:GetChecked() then tick:Show() else tick:Hide() end
-    if b.r2fImgPaint then b.r2fImgPaint() end
   end
   b.r2fPaint = paint
-  themedParts[b] = true
   local setChecked = b.SetChecked
   b.SetChecked = function(self, v) setChecked(self, v); paint() end
   b:SetScript("PostClick", paint)
@@ -668,7 +671,7 @@ function UI.ShowCopy(text, hint)
     edit:HookScript("OnTextChanged", function(self, user)
       if user then self:SetText(f.text or ""); self:HighlightText() end
     end)
-    local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+    local close = UI.CloseButton(f)
     close:SetPoint("TOPRIGHT", -4, -4)
     f.edit = edit
     copyBox = f

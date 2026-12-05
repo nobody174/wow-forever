@@ -254,8 +254,8 @@ local function buildTrees(f)
   linkFrame:EnableMouse(false)
   for t = 1, TREES do
     local x0 = 10 + (t - 1) * TREE_W
-    -- Themed card behind the whole tree (drawn only by the looks that have panels).
-    R2F.Deco.TabPanel(f, x0 + 2, TREE_TOP - 12, TREE_W - 4, 30 + ROWS * STEP_Y + 24)
+    -- Frame around the heading and the grid (Codex only); it ends above the lines under the trees.
+    R2F.Deco.Panel(f, "panel", x0 + 2, TREE_TOP + 8, TREE_W - 4, 24 + (ROWS - 1) * STEP_Y + CELL + 14)
     local name = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
     name:SetPoint("TOPLEFT", f, "TOPLEFT", x0 + 6, TREE_TOP)
     name:SetJustifyH("LEFT")
@@ -361,14 +361,13 @@ local function buildLinkBox(f)
   edit:SetAutoFocus(false)
   edit:SetMaxLetters(512)
   edit:SetSize(300, 22)
+  R2F.Deco.Input(edit)
   return edit
 end
 
-local function button(f, label, w)
-  local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-  R2F.UI.ThemeButton(b)
+local function button(f, label, w, kind)
+  local b = UI.Button(f, kind or "secondary", label)
   b:SetSize(w, 22)
-  b:SetText(label)
   return b
 end
 
@@ -476,7 +475,7 @@ local function build(f)
   -- Learn this build. Enabled only for your own class, a plan with zero conflicts and points to learn now
   -- (plan.learnable), out of combat, while no run is active. The tooltip shows while disabled too
   -- (SetMotionScriptsWhileDisabled) so "why is it grey" has an answer.
-  ui.learn = button(f, L.BTN_LEARN, 130)
+  ui.learn = button(f, L.BTN_LEARN, 130, "primary")
   ui.learn:SetPoint("BOTTOMRIGHT", -20, 16)
   ui.learn:SetEnabled(false)
   if ui.learn.SetMotionScriptsWhileDisabled then ui.learn:SetMotionScriptsWhileDisabled(true) end
@@ -499,7 +498,7 @@ local function build(f)
   ui.cancel:Hide()
 
   -- Reset, loadouts, recommended builds, sharing.
-  ui.clear = button(f, L.BTN_RESET_TALENTS, 58)
+  ui.clear = button(f, L.BTN_RESET_TALENTS, 58, "danger")
   ui.clear:SetPoint("BOTTOMLEFT", 24, 16)
   ui.clear:SetScript("OnClick", function() TalentPanel.Clear() end)
   tip(ui.clear, L.BTN_RESET_TALENTS, L.TALENT_CLEAR_TIP)
@@ -1084,7 +1083,7 @@ function TalentPanel.DeleteMenu()
                           func = function()
                             UI.Confirm(L.TALENT_LOADOUT_CONFIRM:format(l.name), L.BTN_DELETE, L.BTN_CANCEL, function()
                               if Talents.DeleteLoadout(l.id) then R2F.Print(L.TALENT_LOADOUT_DELETED:format(l.name)) end
-                            end)
+                            end, nil, "danger")
                           end }
   end
   UI.ContextMenu(items)

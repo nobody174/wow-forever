@@ -21,9 +21,8 @@ local function className(def)
   return def.class:sub(1, 1) .. def.class:sub(2):lower()
 end
 
-local function newButton(parent, width)
-  local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
-  R2F.UI.ThemeButton(b)
+local function newButton(parent, width, kind)
+  local b = R2F.UI.Button(parent, kind or "secondary")
   b:SetSize(width, 24)
   return b
 end
@@ -79,7 +78,7 @@ function Tab.Build(f)
   ui.note = newText(f, "R2FBody", "body")
   ui.note:SetPoint("TOPLEFT", ui.head1, "BOTTOMLEFT", 0, -8)
 
-  ui.setupBtn = newButton(f, 190)
+  ui.setupBtn = newButton(f, 190, "primary")
   ui.setupBtn:SetPoint("TOPLEFT", ui.note, "BOTTOMLEFT", 0, -12)
   ui.setupBtn:SetScript("OnClick", function()
     local def = R2F.Setup.ForClass()

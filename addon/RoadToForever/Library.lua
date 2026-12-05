@@ -258,8 +258,15 @@ function Library.Init()
   -- Main window size and opacity (top bar sliders).
   if type(s.menuScale) ~= "number" or s.menuScale < 0.5 or s.menuScale > 1.5 then s.menuScale = 1 end
   if type(s.menuAlpha) ~= "number" or s.menuAlpha < 0.3 or s.menuAlpha > 1 then s.menuAlpha = 1 end
-  -- UI theme (Theme.lua): a cut look becomes Azeroth, any other unknown value the default look.
-  s.theme = R2F.Theme and R2F.Theme.SavedKey(s.theme) or "classic"
+  -- UI look (Theme.lua). Every save before the Codex look carries "classic" whether the player chose it or not, so a
+  -- save without themeRev gets Codex once, and an existing one is told how to go back (Core.lua). A removed or unknown
+  -- value is the default look.
+  if s.themeRev == nil then
+    if s.theme ~= nil then Library.newLookNotice = true end
+    s.theme = R2F.Theme.DEFAULT
+    s.themeRev = R2F.Theme.REVISION
+  end
+  s.theme = R2F.Theme.SavedKey(s.theme)
   if s.slotsFirst ~= "character" and s.slotsFirst ~= "account" then s.slotsFirst = "character" end
   -- Talents tab: show build levels as if the Talented legacy perk (+5 points) is on. Display only.
   if type(s.talented) ~= "boolean" then s.talented = true end

@@ -13,7 +13,7 @@ Open it with `/r2f` (or the minimap button). It has these pages:
 
 - **Home**: a shortcut to the Macro Book, what to train next,
   a share card for your professions, and the quick settings (a few game options, the minimap
-  button). The **Classic** / **Azeroth** buttons change the look (see Looks below).
+  button). The **Codex** / **Classic** buttons change the look (see Looks below).
 - **Builds & talents**: a talent calculator for every class. Click freely without spending
   anything, pick any class by its icon (try your friend's Warrior while you play a Priest),
   save the build, share it with teammates who also have the addon, start from our
@@ -38,7 +38,7 @@ Open it with `/r2f` (or the minimap button). It has these pages:
 
 ### Looks
 
-Two looks for the window: Classic (the original) and Azeroth Reforged, switched with the two buttons on Home. The size and
+Two looks for the window: Codex (the default: dark stone, leather and bronze) and Classic (the game's own style), switched with the two buttons on Home. The size and
 opacity of the window are set at the top. The waypoint arrow has two looks too: Gilded and Flat (Tweaks > Waypoint arrow).
 
 It also keeps spell ranks right in the macros it makes: on WoW Forever a plain spell name can
@@ -123,5 +123,5 @@ your report. `/r2f copychat` is handy for copying Lua errors out of chat.
 Many macros are community macros from [ForeverDB](https://foreverdb.net/),
 [60.tools](https://www.60.tools/) and [foreverwow](https://foreverwow.com/).
 
-The Azeroth Reforged look uses two free fonts bundled with the addon (licence files in
-`media/fonts`): Cinzel and Alegreya Sans.
+The Codex look uses three free font families bundled with the addon under the SIL Open Font License (licence files in
+`media/fonts`): Cinzel, Marcellus SC and Alegreya Sans. Its textures are drawn by our own script (`addon/art/make_codex.py`).

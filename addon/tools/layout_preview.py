@@ -8,7 +8,7 @@ With --check it also looks for layout bugs and exits 1 if there are any. Limits 
 reason) live in addon/tools/layout_budget.json.
 
 Usage (repo root):
-  python addon/tools/layout_preview.py [--scale 1.0] [--skin classic|azeroth|codex|all|...] [--page talents]
+  python addon/tools/layout_preview.py [--scale 1.0] [--skin codex|classic|all] [--page talents]
                                        [--class PRIEST --spec 1] [--check] [--addon DIR] [--out DIR]
 
 What it cannot see: real font metrics (text widths are estimates), texture contents, combat, timing.
@@ -34,7 +34,7 @@ except ImportError:
 
 BUDGET = os.path.join(HERE, "layout_budget.json")
 SCREEN = (1920, 1080)
-DEFAULT_SKINS = ["classic", "azeroth"]   # the two looks that stay (codex replaces azeroth in phase 3)
+DEFAULT_SKINS = ["classic", "codex"]
 BUTTONS = ("Button", "CheckButton")
 
 
@@ -369,7 +369,7 @@ def draw(path, root_seq, nodes, ui_h):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--scale", type=float, default=1.0, help="UI scale (0.64, 1.0, 1.5)")
-    ap.add_argument("--skin", help="a look's key, codex, or all (default: classic and azeroth)")
+    ap.add_argument("--skin", help="a look's key, codex, or all (default: classic and codex)")
     ap.add_argument("--page", help="only this page id (wildcards allowed, e.g. gameplay-*)")
     ap.add_argument("--class", dest="cls", default="PRIEST")
     ap.add_argument("--spec", type=int, default=1, choices=(1, 2, 3))
@@ -387,11 +387,6 @@ def main():
         probe = start("classic", args.scale, cls)
         skins = probe.eval("(function() local s = {} for _, t in ipairs(R2F.Theme.LIST) do s[#s + 1] = t.key end "
                            "return table.concat(s, ',') end)()").split(",")
-    elif args.skin == "codex":
-        probe = start("classic", args.scale, cls)
-        skins = ["codex" if probe.eval("R2F.Theme.IsValid('codex')") else "azeroth"]
-        if skins != ["codex"]:
-            print("note: there is no codex look yet, using azeroth (its base)")
     else:
         skins = [args.skin] if args.skin else DEFAULT_SKINS
 

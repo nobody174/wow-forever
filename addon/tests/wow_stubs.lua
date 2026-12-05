@@ -711,7 +711,7 @@ for _, name in ipairs({
   "SetTextInsets", "SetValueStep",
   "SetMinMaxValues",
   -- Mr.BiZ (v0.30.0): FontString:SetWordWrap (real widget method, nothing to model)
-  "SetWordWrap", "SetHorizTile", "SetVertTile", "SetThumbTexture",
+  "SetWordWrap", "SetHorizTile", "SetVertTile",
 }) do methods[name] = noop end
 local MT = { __index = methods }
 
@@ -777,6 +777,7 @@ function methods:GetThumbTexture()
   end
   return self.__thumb
 end
+function methods:SetThumbTexture(file) self:GetThumbTexture().__tex = file end
 function methods:SetValue(v) self.__value = v end
 function methods:GetValue() return self.__value or 0 end
 function methods:SetEnabled(v) self.__enabled = not not v end
@@ -863,6 +864,7 @@ function CreateFrame(kind, name, parent, template)
     return newObject(kind, name, parent)
   end
   local f = newObject(kind, name, parent)
+  f.__template = template
   if template == "PortraitFrameTemplate" or template == "ButtonFrameTemplate" then
     f.CloseButton = newObject("Button", nil, f)
     f.PortraitContainer = { portrait = newObject("Texture") }

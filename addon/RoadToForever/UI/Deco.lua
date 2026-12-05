@@ -1,711 +1,500 @@
--- UI/Deco.lua: the decoration of a look: image slices (media/<set>/) when they are installed, else coloured rectangles and
--- one round dot texture.
+-- UI/Deco.lua: the skins of our widgets and window: Codex (our textures, media/codex) and Classic (the game's own art).
 --
--- Today one decoration exists, "azeroth" (Azeroth Reforged): a stone-coloured gradient panel, a gold double frame line,
--- round corner gems, a banner behind the window title, gradient "stone" navigation buttons with a gem, group headings with
--- a fading gold underline and a darker inset behind the pages. Every piece is a texture on our own main window; Deco.Apply
--- shows them for a theme with `deco = "azeroth"` and hides them for any other. Nothing is written into the game's frames.
--- Gradients use Texture:SetGradient (guarded: without it the piece is flat, in the middle colour).
+-- Every function takes one of OUR frames and dresses it; a look change repaints all of them (Deco.Refresh). A skin changes
+-- textures, tints and fonts only: no widget is added, moved or resized by a look. Nothing is written into the game's
+-- frames. Colours are roles of Theme.lua. Without the exported textures (Images.lua) everything stays Classic.
 
 local _, R2F = ...
 
 local Deco = {}
 R2F.Deco = Deco
 
-local DOT = "Interface\\AddOns\\RoadToForever\\media\\dot"
+local IMG = "Interface\\AddOns\\RoadToForever\\media\\codex\\codex_"
+local STOCK_KNOB = "Interface\\Buttons\\UI-SliderBar-Button-Horizontal"
 
-local pieces = {}        -- every texture we made, to show / hide together
-local built
-local selectedKey
+function Deco.On()
+  local th = R2F.Theme.Get()
+  return th.skin == "codex" and R2F.Images ~= nil and R2F.Images.codex == true
+end
 
-local function tex(parent, layer, sub)
+local painters = {}       -- one function per dressed widget; each takes "is Codex on"
+
+local function register(paint)
+  painters[#painters + 1] = paint
+  paint(Deco.On())
+end
+
+function Deco.Refresh()
+  local on = Deco.On()
+  for _, paint in ipairs(painters) do paint(on) end
+end
+
+R2F.Theme.OnChange(function() Deco.Refresh() end)
+
+local function tex(parent, layer, sub, name, tile)
   local t = parent:CreateTexture(nil, layer or "BACKGROUND", nil, sub or 0)
-  pieces[#pieces + 1] = t
+  if name then
+    if tile then
+      t:SetTexture(IMG .. name, "REPEAT", "REPEAT")
+      t:SetHorizTile(true)
+      t:SetVertTile(true)
+    else
+      t:SetTexture(IMG .. name)
+    end
+  end
   t:Hide()
   return t
 end
 
-local function flat(t, c, a)
-  t:SetColorTexture(c[1], c[2], c[3], a or 1)
+local function tint(t, role)
+  local c = R2F.Theme.Role(R2F.Theme.Get(), role)
+  t:SetVertexColor(c[1], c[2], c[3], c[4] or 1)
 end
 
--- orientation "VERTICAL" (lo = bottom, hi = top) or "HORIZONTAL" (lo = left, hi = right); alphas optional.
-local function gradient(t, orientation, lo, hi, alo, ahi)
-  local function middle()
-    flat(t, { (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2, (lo[3] + hi[3]) / 2 }, ((alo or 1) + (ahi or 1)) / 2)
-  end
-  if not (t.SetGradient and _G.CreateColor) then return middle() end
-  local ok = pcall(function()
-    t:SetColorTexture(1, 1, 1, 1)
-    t:SetGradient(orientation, _G.CreateColor(lo[1], lo[2], lo[3], alo or 1), _G.CreateColor(hi[1], hi[2], hi[3], ahi or 1))
-  end)
-  if not ok then middle() end
+local function fill(t, role, alpha)
+  local c = R2F.Theme.Role(R2F.Theme.Get(), role)
+  t:SetColorTexture(c[1], c[2], c[3], (c[4] or 1) * (alpha or 1))
 end
 
--- Four thin lines forming a box `inset` px inside `rel`'s edge. The textures belong to `frame` (a region cannot own a texture);
--- `rel` is the frame or texture they are anchored to. Returns them as a list.
-local function box(frame, rel, inset, thickness, layer, sub)
-  local out = {}
-  local spec = {
-    { "TOPLEFT", inset, -inset, "TOPRIGHT", -inset, -inset, true },
-    { "BOTTOMLEFT", inset, inset, "BOTTOMRIGHT", -inset, inset, true },
-    { "TOPLEFT", inset, -inset, "BOTTOMLEFT", inset, inset, false },
-    { "TOPRIGHT", -inset, -inset, "BOTTOMRIGHT", -inset, inset, false },
-  }
-  for _, sp in ipairs(spec) do
-    local t = tex(frame, layer, sub)
-    t:SetPoint(sp[1], rel, sp[1], sp[2], sp[3])
-    t:SetPoint(sp[4], rel, sp[4], sp[5], sp[6])
-    if sp[7] then t:SetHeight(thickness) else t:SetWidth(thickness) end
-    out[#out + 1] = t
-  end
-  return out
+local function setShown(list, shown)
+  for _, t in ipairs(list) do t:SetShown(shown and true or false) end
 end
 
--- ---------------------------------------------------------------------------
--- Image mode: the exported slices of media/azeroth (converted by addon/art/slices_to_tga.py, flagged in Images.lua). Used when
--- R2F.Images.azeroth is true; without them every piece above is drawn from rectangles as before. Sizes of the art: corner 64x64
--- (frame depth 16, gem socket centre at 10, 10), edge strips 64x16 / 16x64, gem 32x32, banner 256x64, buttons 128x32 with
--- 16 px caps, slider track 128x16 with 8 px caps, knob 32x32, divider 128x8, tiles 256x256.
--- ---------------------------------------------------------------------------
-local IMG = "Interface\\AddOns\\RoadToForever\\media\\azeroth\\"
-local IMGROOT = "Interface\\AddOns\\RoadToForever\\media\\"
--- Art of the shared pieces (buttons, switches, check boxes, sliders) of the image set in use (azeroth until another is chosen).
-local function P(name)
-  local set = Deco.set or "azeroth"
-  return IMGROOT .. set .. "\\" .. set .. "_" .. name
-end
-local imgPieces = {}
-local BTN_CAP = 16 / 128          -- cap width in texture coordinates
-local TRACK_CAP = 8 / 128
-
-local function itex(parent, layer, sub)
-  local t = parent:CreateTexture(nil, layer or "BACKGROUND", nil, sub or 0)
-  imgPieces[#imgPieces + 1] = t
-  t:Hide()
-  return t
-end
-
-
--- The image set of a theme (its `deco` token) when the slices of that set are installed, else nil.
-local function imageSet(th)
-  if th.deco and R2F.Images and R2F.Images[th.deco] == true then return th.deco end
-  return nil
-end
-
--- A three-part bar (left cap, stretchy middle, right cap) on `parent`, filled from one texture file; `capw` is the cap's
--- display width in px, `cap` its width in texture coordinates. Returns { parts, set = function(file) }.
-local function threeSlice(parent, layer, sub, capw, cap, rel)
-  rel = rel or parent
-  local l, m, r = itex(parent, layer, sub), itex(parent, layer, sub), itex(parent, layer, sub)
-  l:SetPoint("TOPLEFT", rel, "TOPLEFT", 0, 0)
-  l:SetPoint("BOTTOMLEFT", rel, "BOTTOMLEFT", 0, 0)
+-- A three-part bar (left cap, stretched middle, right cap) over `parent`. `capw` is the cap's width on screen, `cap` its
+-- width in texture coordinates.
+local function threeSlice(parent, layer, sub, capw, cap)
+  local l, m, r = tex(parent, layer, sub), tex(parent, layer, sub), tex(parent, layer, sub)
+  l:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, 0)
+  l:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", 0, 0)
   l:SetWidth(capw)
   l:SetTexCoord(0, cap, 0, 1)
-  r:SetPoint("TOPRIGHT", rel, "TOPRIGHT", 0, 0)
-  r:SetPoint("BOTTOMRIGHT", rel, "BOTTOMRIGHT", 0, 0)
+  r:SetPoint("TOPRIGHT", parent, "TOPRIGHT", 0, 0)
+  r:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", 0, 0)
   r:SetWidth(capw)
   r:SetTexCoord(1 - cap, 1, 0, 1)
   m:SetPoint("TOPLEFT", l, "TOPRIGHT", 0, 0)
   m:SetPoint("BOTTOMRIGHT", r, "BOTTOMLEFT", 0, 0)
   m:SetTexCoord(cap, 1 - cap, 0, 1)
   local bar = { parts = { l, m, r } }
-  function bar.set(file)
-    for _, t in ipairs(bar.parts) do t:SetTexture(file) end
+  function bar.set(name)
+    for _, t in ipairs(bar.parts) do t:SetTexture(IMG .. name) end
   end
   return bar
 end
 
-local NAV_ICON = { home = "home", plan = "plan", talents = "talents", training = "talents", macros = "macros",
-  gameplay = "tweaks", setup = "gear" }
--- The group heading images (word baked in) and how wide the word is, so the fading line can start after it.
-local HEAD_IMG = { JOURNEY = { "azeroth_head_journey", 76 }, CHARACTER = { "azeroth_head_character", 100 },
-                   UI = { "azeroth_head_ui", 17 } }
--- Sidebar label colours of the design: #CDBF9C normal, #FFF0C4 hover, #FFF3CC selected.
-local NAV_TEXT = { normal = { 0.804, 0.749, 0.612 }, hover = { 1, 0.941, 0.769 }, selected = { 1, 0.953, 0.8 } }
-
-local function buildImages(frame, ctx, d)
-  local i = { nav = {}, heads = {}, sliders = {} }
-  d.img = i
-  -- Tiles: the stone panel over the whole window and the darker inset behind the pages.
-  i.panel = itex(frame, "BACKGROUND", 1)
-  i.panel:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -4)
-  i.panel:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
-  i.panel:SetTexture(IMG .. "azeroth_panel", "REPEAT", "REPEAT")
-  i.panel:SetHorizTile(true)
-  i.panel:SetVertTile(true)
-  i.inset = itex(frame, "BACKGROUND", 2)
-  i.inset:SetPoint("TOPLEFT", d.insetEdge, "TOPLEFT", 0, 0)
-  i.inset:SetPoint("BOTTOMRIGHT", d.insetEdge, "BOTTOMRIGHT", 0, 0)
-  i.inset:SetTexture(IMG .. "azeroth_inset", "REPEAT", "REPEAT")
-  i.inset:SetHorizTile(true)
-  i.inset:SetVertTile(true)
-  -- Frame: four corners (one art, mirrored by texture coordinates) and four tiled edge strips between them.
-  i.corners = {}
-  for _, c in ipairs({
-    { "TOPLEFT", 0, 1, 0, 1 }, { "TOPRIGHT", 1, 0, 0, 1 }, { "BOTTOMLEFT", 0, 1, 1, 0 }, { "BOTTOMRIGHT", 1, 0, 1, 0 },
-  }) do
-    local t = itex(frame, "BORDER", 1)
-    t:SetSize(64, 64)
-    t:SetPoint(c[1], frame, c[1], 0, 0)
-    t:SetTexture(IMG .. "azeroth_corner")
-    t:SetTexCoord(c[2], c[3], c[4], c[5])
-    i.corners[#i.corners + 1] = t
-  end
-  local top = itex(frame, "BORDER", 0)
-  top:SetPoint("TOPLEFT", frame, "TOPLEFT", 64, 0)
-  top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -64, 0)
-  top:SetHeight(16)
-  top:SetTexture(IMG .. "azeroth_edge_h", "REPEAT", "REPEAT")
-  top:SetHorizTile(true)
-  local bottom = itex(frame, "BORDER", 0)
-  bottom:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 64, 0)
-  bottom:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -64, 0)
-  bottom:SetHeight(16)
-  bottom:SetTexture(IMG .. "azeroth_edge_h", "REPEAT", "REPEAT")
-  bottom:SetHorizTile(true)
-  bottom:SetTexCoord(0, 1, 1, 0)
-  local left = itex(frame, "BORDER", 0)
-  left:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -64)
-  left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, 64)
-  left:SetWidth(16)
-  left:SetTexture(IMG .. "azeroth_edge_v", "REPEAT", "REPEAT")
-  left:SetVertTile(true)
-  local right = itex(frame, "BORDER", 0)
-  right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, -64)
-  right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, 64)
-  right:SetWidth(16)
-  right:SetTexture(IMG .. "azeroth_edge_v", "REPEAT", "REPEAT")
-  right:SetVertTile(true)
-  right:SetTexCoord(1, 0, 0, 1)
-  i.edges = { top, bottom, left, right }
-  -- Corner gems sit on the empty sockets (centre 10, 10 in the corner art), a little larger than the socket.
-  i.gems = {}
-  for _, g in ipairs({
-    { "TOPLEFT", 10, -10 }, { "TOPRIGHT", -10, -10 }, { "BOTTOMLEFT", 10, 10 }, { "BOTTOMRIGHT", -10, 10 },
-  }) do
-    local t = itex(frame, "OVERLAY", 1)
-    t:SetSize(24, 24)
-    t:SetPoint("CENTER", frame, g[1], g[2], g[3])
-    t:SetTexture(IMG .. "azeroth_gem")
-    i.gems[#i.gems + 1] = t
-  end
-  -- The ornate gold frame (one 9-slice, finials in the corners) in place of the corner and edge pieces above.
-  i.frameArt = Deco.NineSlice(frame, frame, frame, 32, 0.25, "BORDER", 1, true)
-  i.frameArt.set(IMG .. "azeroth_frame_ornate")
-  -- Crest: the pointed banner hangs 22 px above the top edge, centred; the title sits on it. `banner` is its anchor.
-  i.banner = itex(frame, "BORDER", 3)
-  i.banner:SetColorTexture(0, 0, 0, 0)
-  i.banner:SetSize(320, 64)
-  i.banner:SetPoint("TOP", frame, "TOP", 0, 22)
-  i.crest = threeSlice(frame, "BORDER", 3, 64, 0.25, i.banner)
-  i.crest.set(IMG .. "azeroth_crest")
-  -- Sidebar buttons: three-slice bar per state plus the gem.
-  for key, b in pairs(ctx.nav) do
-    local n = { bar = threeSlice(b, "BACKGROUND", 1, 16, BTN_CAP), key = key }
-    n.gem = itex(b, "ARTWORK", 2)
-    n.gem:SetSize(12, 12)
-    n.gem:SetPoint("RIGHT", b, "RIGHT", -4, 0)
-    n.icon = itex(b, "ARTWORK", 2)
-    n.icon:SetSize(18, 18)
-    n.icon:SetPoint("LEFT", b, "LEFT", 10, 0)
-    n.icon:SetTexture(IMG .. "azeroth_icon_" .. (NAV_ICON[key] or "home"))
-    n.btn = b
-    i.nav[key] = n
-    if b.HookScript then
-      b:HookScript("OnEnter", function() n.hover = true Deco.RefreshNav() end)
-      b:HookScript("OnLeave", function() n.hover = false Deco.RefreshNav() end)
-    end
-  end
-  -- Group headings: the fading gold line.
-  for _, h in ipairs(ctx.heads) do
-    local line = itex(frame, "ARTWORK", 1)
-    line:SetHeight(6)
-    line:SetPoint("LEFT", h, "RIGHT", 8, 0)
-    line:SetTexture(IMG .. "azeroth_divider")
-    local word = itex(frame, "ARTWORK", 2)
-    word:SetSize(128, 16)
-    word:SetPoint("LEFT", h, "LEFT", -1, 0)
-    local spec = HEAD_IMG[(h.GetText and h:GetText() or ""):upper()]
-    if spec then word:SetTexture(IMG .. spec[1]) end
-    i.heads[#i.heads + 1] = { fs = h, line = line, word = word, wordWidth = spec and spec[2], sideW = ctx.sideW }
-  end
-end
-
--- Slider track and knob (the top bar's Size and Opacity). `sl` is our own slider; the template's own track textures are hidden
--- while the images are on and put back otherwise.
-local DEFAULT_KNOB = "Interface\\Buttons\\UI-SliderBar-Button-Horizontal"
-function Deco.AddSlider(frame, sl)
-  local d = frame.r2fDeco
-  if not (d and d.img) then return end
-  local own = {}
-  if sl.GetRegions then
-    for _, region in ipairs({ sl:GetRegions() }) do
-      if region.IsObjectType and region:IsObjectType("Texture") then own[#own + 1] = region end
-    end
-  end
-  local knob = sl.GetThumbTexture and sl:GetThumbTexture()
-  local track = threeSlice(sl, "BACKGROUND", 1, 8, TRACK_CAP)
-  track.parts[1]:ClearAllPoints()
-  track.parts[1]:SetPoint("LEFT", sl, "LEFT", 0, 0)
-  track.parts[1]:SetSize(8, 10)
-  track.parts[3]:ClearAllPoints()
-  track.parts[3]:SetPoint("RIGHT", sl, "RIGHT", 0, 0)
-  track.parts[3]:SetSize(8, 10)
-  track.parts[2]:ClearAllPoints()
-  track.parts[2]:SetPoint("LEFT", track.parts[1], "RIGHT", 0, 0)
-  track.parts[2]:SetPoint("RIGHT", track.parts[3], "LEFT", 0, 0)
-  track.parts[2]:SetHeight(10)
-  track.set(P("slider_track"))
-  -- The amber filled part, clipped to the value: its width follows the slider.
-  local fill = threeSlice(sl, "ARTWORK", 0, 8, TRACK_CAP)
-  fill.parts[1]:ClearAllPoints()
-  fill.parts[1]:SetPoint("LEFT", sl, "LEFT", 0, 0)
-  fill.parts[1]:SetSize(8, 10)
-  fill.parts[3]:ClearAllPoints()
-  fill.parts[3]:SetPoint("LEFT", fill.parts[1], "RIGHT", 0, 0)
-  fill.parts[3]:SetSize(8, 10)
-  fill.parts[2]:ClearAllPoints()
-  fill.parts[2]:SetPoint("LEFT", fill.parts[1], "RIGHT", 0, 0)
-  fill.parts[2]:SetHeight(10)
-  fill.set(P("slider_fill"))
-  local s = { sl = sl, own = own, track = track, fill = fill, knob = knob,
-              knobFile = knob and knob.GetTexture and knob:GetTexture() or DEFAULT_KNOB }
-  function s.updateFill()
-    local lo, hi = 0, 1
-    if sl.GetMinMaxValues then lo, hi = sl:GetMinMaxValues() end
-    local w = (sl.GetWidth and sl:GetWidth() or 84)
-    local frac = (lo and hi and hi > lo and sl.GetValue) and (sl:GetValue() - lo) / (hi - lo) or 0
-    local px = math.max(0, math.min(w, w * frac))
-    -- the cap of the fill sits at its right end: left cap, plain middle, then the right cap at the value
-    fill.parts[2]:SetWidth(math.max(0, px - 16))
-    fill.parts[3]:ClearAllPoints()
-    fill.parts[3]:SetPoint("LEFT", fill.parts[2], "RIGHT", 0, 0)
-    for _, t in ipairs(fill.parts) do t:SetShown(Deco.imagesOn and px > 0) end
-  end
-  if sl.HookScript then sl:HookScript("OnValueChanged", function() s.updateFill() end) end
-  d.img.sliders[#d.img.sliders + 1] = s
-end
-
--- A game button (UIPanelButtonTemplate) drawn from the button art: the template's own art is hidden while the images are on.
--- `primary` = the gold call-to-action look. Art follows the button's state (normal, hover, disabled).
-local imgButtons = {}
-local function buttonArt(e)
-  local kind = e.primary and "btn_primary" or "btn_normal"
-  if e.btn.IsEnabled and not e.btn:IsEnabled() then return P("btn_disabled") end
-  if e.hover then return P(e.primary and "btn_primary_hover" or "btn_hover") end
-  return P(kind)
-end
-function Deco.AddButton(btn, primary)
-  local bar = threeSlice(btn, "BACKGROUND", 1, 16, BTN_CAP)
-  local entry = { btn = btn, bar = bar, art = {}, primary = primary }
-  bar.set(buttonArt(entry))
-  for _, key in ipairs({ "Left", "Middle", "Right" }) do
-    if btn[key] then entry.art[#entry.art + 1] = btn[key] end
-  end
-  imgButtons[#imgButtons + 1] = entry
-  local function refresh() bar.set(buttonArt(entry)) end
-  if btn.HookScript then
-    btn:HookScript("OnEnter", function() entry.hover = true refresh() end)
-    btn:HookScript("OnLeave", function() entry.hover = false refresh() end)
-    btn:HookScript("OnEnable", refresh)
-    btn:HookScript("OnDisable", refresh)
-  end
-  entry.refresh = refresh
-  if Deco.imagesOn then Deco.RefreshButtons() end
-end
-
-function Deco.RefreshButtons()
-  for _, e in ipairs(imgButtons) do
-    local on = Deco.imagesOn == true
-    for _, region in ipairs(e.art) do region:SetAlpha(on and 0 or 1) end
-    local hl = e.btn.GetHighlightTexture and e.btn:GetHighlightTexture()
-    if hl and hl.SetAlpha then hl:SetAlpha(on and 0 or 1) end
-    e.refresh()
-    for _, t in ipairs(e.bar.parts) do t:SetShown(on) end
-    -- The gold primary button carries dark text on the gold art.
-    local fs = e.primary and e.btn.GetFontString and e.btn:GetFontString()
-    if fs then
-      if on then
-        fs:SetTextColor(0.165, 0.102, 0.008)
-      else
-        R2F.Theme.PaintText(fs, "heading")
-      end
-    end
-  end
-end
-
--- Switches and tick boxes (UI.Switch / UI.BlackBox) drawn from images: `own` are the code-drawn parts to hide meanwhile.
-local imgSwitches = {}
-function Deco.StyleSwitch(b, own, knob, small)
-  local e = { b = b, own = own, knob = knob, small = small, w = b:GetWidth(), h = b:GetHeight() }
-  e.track = threeSlice(b, "BACKGROUND", 1, 11, 16 / 64)
-  e.kn = itex(b, "ARTWORK", 3)
-  e.kn:SetSize(22, 22)
-  e.kn:SetTexture(P("switch_knob"))
-  e.box = itex(b, "ARTWORK", 3)
-  e.box:SetAllPoints(b)
-  imgSwitches[#imgSwitches + 1] = e
-  function e.paint()
-    local on = b.GetChecked and b:GetChecked() and true or false
-    if small then
-      e.box:SetTexture(P(on and "check_on" or "check_off"))
-    else
-      e.track.set(P(on and "switch_on" or "switch_off"))
-      e.kn:ClearAllPoints()
-      if on then e.kn:SetPoint("RIGHT", b, "RIGHT", -1, 0) else e.kn:SetPoint("LEFT", b, "LEFT", 1, 0) end
-      e.kn:SetTexture(P("switch_knob"))
-      if on then e.kn:SetVertexColor(1, 0.78, 0.35, 1) else e.kn:SetVertexColor(1, 1, 1, 1) end
-    end
-  end
-  b.r2fImgPaint = e.paint
-  if Deco.imagesOn then Deco.RefreshSwitches() end
-end
-
-function Deco.RefreshSwitches()
-  local on = Deco.imagesOn == true
-  for _, e in ipairs(imgSwitches) do
-    -- Hide, not fade: the code-drawn parts set their own alpha when recoloured (SetVertexColor), which would undo a fade.
-    for _, t in ipairs(e.own) do t:SetShown(not on) end
-    if e.knob then e.knob:SetShown(not on) end
-    if not e.small then e.b:SetSize(on and 44 or e.w, on and 22 or e.h) end
-    for _, t in ipairs(e.track.parts) do t:SetShown(on and not e.small) end
-    e.kn:SetShown(on and not e.small)
-    e.box:SetShown(on and e.small == true)
-    if on then e.paint() elseif e.b.r2fPaint then e.b.r2fPaint() end
-  end
-end
-
--- A 3x3 slice of one square texture drawn between two regions (corner `capw` px, `cap` of the texture), centre included.
-function Deco.NineSlice(parent, from, to, capw, cap, layer, sub, noCentre)
+-- A 3 x 3 slice of one square texture around `rel` (corner `capw` on screen, `cap` of the texture).
+function Deco.NineSlice(parent, rel, capw, cap, layer, sub, noCentre, name)
   local xs = { 0, cap, 1 - cap, 1 }
   local bar = { parts = {} }
   for row = 1, 3 do
     for col = 1, 3 do
       if not (noCentre and row == 2 and col == 2) then
-        local t = parent:CreateTexture(nil, layer or "BACKGROUND", nil, sub or 0)
-        imgPieces[#imgPieces + 1] = t
+        local t = tex(parent, layer, sub, name)
         t:SetTexCoord(xs[col], xs[col + 1], xs[row], xs[row + 1])
-        if col == 1 then t:SetPoint("LEFT", from, "LEFT", 0, 0) t:SetWidth(capw) end
-        if col == 3 then t:SetPoint("RIGHT", to, "RIGHT", 0, 0) t:SetWidth(capw) end
-        if row == 1 then t:SetPoint("TOP", from, "TOP", 0, 0) t:SetHeight(capw) end
-        if row == 3 then t:SetPoint("BOTTOM", to, "BOTTOM", 0, 0) t:SetHeight(capw) end
-        if col == 2 then t:SetPoint("LEFT", from, "LEFT", capw, 0) t:SetPoint("RIGHT", to, "RIGHT", -capw, 0) end
-        if row == 2 then t:SetPoint("TOP", from, "TOP", 0, -capw) t:SetPoint("BOTTOM", to, "BOTTOM", 0, capw) end
-        t:Hide()
+        -- Corner points only: a side point (LEFT, TOP) also pins the middle of the other axis, which would
+        -- override the cell's own size and stretch a corner over half the frame.
+        local v = (row == 3) and "BOTTOM" or "TOP"
+        local h = (col == 3) and "RIGHT" or "LEFT"
+        local x = (col == 2) and capw or 0
+        local y = (row == 2) and -capw or 0
+        t:SetPoint(v .. h, rel, v .. h, x, y)
+        if col == 2 then t:SetPoint(v .. "RIGHT", rel, v .. "RIGHT", -capw, y) else t:SetWidth(capw) end
+        if row == 2 then t:SetPoint("BOTTOM" .. h, rel, "BOTTOM" .. h, x, capw) else t:SetHeight(capw) end
+        if row == 2 and col == 2 then t:SetPoint("BOTTOMRIGHT", rel, "BOTTOMRIGHT", -capw, capw) end
         bar.parts[#bar.parts + 1] = t
       end
     end
   end
-  function bar.set(file)
-    for _, t in ipairs(bar.parts) do t:SetTexture(file) end
-  end
   return bar
 end
 
--- The picture of a look's own close button, when its images are on: nil otherwise (the button then draws itself).
-function Deco.CloseArt(hot)
-  if not (Deco.imagesOn and Deco.set == "azeroth") then return nil end
-  return IMG .. (hot and "azeroth_close_hover" or "azeroth_close_normal")
+-- ---------------------------------------------------------------------------
+-- Buttons: primary (the one main action of a screen), secondary (everything else), danger (removes or resets) and
+-- segment (one of two to four choices). Classic: the game's red button, secondary and unchosen segments greyed.
+-- ---------------------------------------------------------------------------
+local function font(b, method, name)
+  if b[method] and _G[name] then b[method](b, _G[name]) end
 end
 
--- Azeroth Reforged's nested Home panel: four 32 px corners, edges TILED in 64 px pieces (the dashed gold line must not stretch)
--- and a stretched flat centre, from x, y (the page's top left) at the fixed size w x h. np.show(true / false) toggles it.
-function Deco.NestedPanel(parent, x, y, w, h)
-  local np = { parts = {} }
-  local function piece(l, r, t, b, px, py, pw, ph)
-    local tx = itex(parent, "BACKGROUND", 3)
-    tx:SetTexture(IMG .. "azeroth_panel_nested")
-    tx:SetTexCoord(l, r, t, b)
-    tx:SetSize(pw, ph)
-    tx:SetPoint("TOPLEFT", parent, "TOPLEFT", px, py)
-    np.parts[#np.parts + 1] = tx
+local function enabled(b)
+  if not b.IsEnabled then return true end
+  return b:IsEnabled() and true or false
+end
+
+local function look(e)
+  if e.kind == "segment" then return e.selected and "primary" or "secondary" end
+  return e.kind
+end
+
+local function paintButton(e, on)
+  local b, kind = e.btn, look(e)
+  local live = enabled(b)
+  e.bar.set("btn_" .. kind)
+  e.hover.set("btn_" .. kind .. "_hover")
+  setShown(e.bar.parts, on)
+  -- The HIGHLIGHT layer is drawn by the game while the mouse is over the button: no script that a caller could replace.
+  setShown(e.hover.parts, on and live)
+  for _, t in ipairs(e.bar.parts) do
+    if t.SetDesaturated then t:SetDesaturated(on and not live) end
+    tint(t, (not live) and "off" or (e.down and "pressed" or "art"))
   end
-  piece(0, 0.25, 0, 0.25, x, y, 32, 32)
-  piece(0.75, 1, 0, 0.25, x + w - 32, y, 32, 32)
-  piece(0, 0.25, 0.75, 1, x, y - h + 32, 32, 32)
-  piece(0.75, 1, 0.75, 1, x + w - 32, y - h + 32, 32, 32)
-  local px = 0
-  while px < w - 64 do
-    local len = math.min(64, w - 64 - px)
-    piece(0.25, 0.25 + len / 128, 0, 0.25, x + 32 + px, y, len, 32)
-    piece(0.25, 0.25 + len / 128, 0.75, 1, x + 32 + px, y - h + 32, len, 32)
-    px = px + len
+  local grey = not on and (e.kind == "secondary" or (e.kind == "segment" and not e.selected))
+  for _, region in ipairs(e.art) do
+    region:SetAlpha(on and 0 or 1)
+    if region.SetDesaturated then region:SetDesaturated(grey) end
+    tint(region, grey and "stockGrey" or "art")
   end
-  local py = 0
-  while py < h - 64 do
-    local len = math.min(64, h - 64 - py)
-    piece(0, 0.25, 0.25, 0.25 + len / 128, x, y - 32 - py, 32, len)
-    piece(0.75, 1, 0.25, 0.25 + len / 128, x + w - 32, y - 32 - py, 32, len)
-    py = py + len
+  local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+  if hl and hl.SetAlpha then hl:SetAlpha(on and 0 or 1) end
+  local normal = "R2FButton"
+  if on and kind ~= "primary" then normal = "R2FButtonPlain" end
+  if not on and e.kind == "segment" and not e.selected then normal = "R2FButtonHover" end
+  font(b, "SetNormalFontObject", normal)
+  font(b, "SetHighlightFontObject", on and "R2FButton" or "R2FButtonHover")
+  font(b, "SetDisabledFontObject", "R2FButtonOff")
+  if e.mark then
+    fill(e.mark, "accentTex")
+    e.mark:SetShown(e.kind == "segment" and e.selected == true)
   end
-  piece(0.25, 0.75, 0.25, 0.75, x + 32, y - 32, w - 64, h - 64)
-  function np.show(on)
-    for _, t in ipairs(np.parts) do
-      t:SetAlpha(Deco.alpha or 1)
-      t:SetShown(on == true)
+end
+
+function Deco.Button(b, kind)
+  if b.r2fSkin then
+    Deco.SetKind(b, kind)
+    return b
+  end
+  local e = { btn = b, kind = kind or "secondary", art = {} }
+  for _, key in ipairs({ "Left", "Middle", "Right" }) do
+    if b[key] then e.art[#e.art + 1] = b[key] end
+  end
+  e.bar = threeSlice(b, "BACKGROUND", 1, 8, 16 / 128)
+  e.hover = threeSlice(b, "HIGHLIGHT", 1, 8, 16 / 128)
+  if e.kind == "segment" then
+    e.mark = b:CreateTexture(nil, "OVERLAY")
+    e.mark:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 6, 1)
+    e.mark:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -6, 1)
+    e.mark:SetHeight(2)
+    e.mark:Hide()
+    b.mark = e.mark
+  end
+  b.r2fSkin = e
+  if b.SetPushedTextOffset then b:SetPushedTextOffset(0, -1) end
+  local function repaint() paintButton(e, Deco.On()) end
+  if b.HookScript then
+    b:HookScript("OnEnable", repaint)
+    b:HookScript("OnDisable", repaint)
+    b:HookScript("OnMouseDown", function() e.down = true repaint() end)
+    b:HookScript("OnMouseUp", function() e.down = false repaint() end)
+    b:HookScript("OnHide", function() e.down = false end)
+    b:HookScript("OnShow", repaint)
+  end
+  register(function(on) paintButton(e, on) end)
+  return b
+end
+
+function Deco.SetKind(b, kind)
+  local e = b.r2fSkin
+  if not (e and kind) then return end
+  e.kind = kind
+  paintButton(e, Deco.On())
+end
+
+-- ---------------------------------------------------------------------------
+-- Tabs: not buttons. Text on the band; the chosen one is a raised tab with a small diamond under it (Codex) or a gold
+-- bar under it (Classic). `nav` = the sidebar entries, whose Classic highlight MainWindow draws itself.
+-- ---------------------------------------------------------------------------
+local function paintTab(e, on)
+  local b, sel = e.btn, e.selected == true
+  e.bar.set(sel and "tab_on" or "tab_off")
+  setShown(e.bar.parts, on and (sel or not e.nav))
+  setShown(e.hover.parts, on and not sel)
+  local mark = e.mark
+  mark:ClearAllPoints()
+  if on then
+    mark:SetTexture(IMG .. "tab_mark")
+    tint(mark, "art")
+    mark:SetSize(9, 9)
+    if e.nav then mark:SetPoint("RIGHT", b, "RIGHT", -8, 0) else mark:SetPoint("BOTTOM", b, "BOTTOM", 0, -3) end
+  else
+    fill(mark, "accentTex")
+    mark:SetHeight(3)
+    mark:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 6, 1)
+    mark:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -6, 1)
+  end
+  mark:SetShown(sel and (on or not e.nav))
+  if e.nav then
+    if b.r2fText then R2F.Theme.PaintText(b.r2fText, sel and "tabOn" or "tab") end
+  else
+    font(b, "SetNormalFontObject", sel and "R2FTabOn" or "R2FTab")
+    font(b, "SetHighlightFontObject", "R2FTabOn")
+  end
+end
+
+function Deco.Tab(b, nav)
+  if b.r2fSkin then return b end
+  local e = { btn = b, nav = nav == true }
+  e.bar = threeSlice(b, "BACKGROUND", 1, 8, 16 / 128)
+  e.hover = threeSlice(b, "HIGHLIGHT", 1, 8, 16 / 128)
+  e.hover.set("btn_secondary_hover")
+  for _, t in ipairs(e.hover.parts) do t:SetAlpha(0.35) end
+  e.mark = b:CreateTexture(nil, "OVERLAY", nil, 3)
+  e.mark:Hide()
+  b.mark, b.r2fSkin = e.mark, e
+  register(function(on) paintTab(e, on) end)
+  return b
+end
+
+-- The chosen tab or segment.
+function Deco.SetSelected(b, sel)
+  local e = b.r2fSkin
+  if not e then return end
+  e.selected = sel and true or false
+  if e.bar and e.nav ~= nil then paintTab(e, Deco.On()) else paintButton(e, Deco.On()) end
+end
+
+-- ---------------------------------------------------------------------------
+-- Close button: the game's red X in Classic, a small secondary plate with an X in Codex. One widget.
+-- ---------------------------------------------------------------------------
+function Deco.Close(b)
+  if b.r2fClose then return b end
+  local plate = CreateFrame("Frame", nil, b)
+  plate:SetPoint("TOPLEFT", b, "TOPLEFT", 5, -5)
+  plate:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -5, 5)
+  plate:EnableMouse(false)
+  local bar = threeSlice(plate, "BACKGROUND", 1, 6, 16 / 128)
+  bar.set("btn_secondary")
+  local hover = threeSlice(b, "HIGHLIGHT", 1, 6, 16 / 128)
+  hover.set("btn_secondary_hover")
+  for _, t in ipairs(hover.parts) do t:SetAlpha(0.5) end
+  local x = plate:CreateFontString(nil, "OVERLAY", "R2FButtonPlain")
+  x:SetPoint("CENTER", plate, "CENTER", 0, 0)
+  x:SetText("X")
+  b.r2fClose = { bar = bar, x = x }
+  register(function(on)
+    setShown(bar.parts, on)
+    setShown(hover.parts, on)
+    x:SetShown(on)
+    for _, get in ipairs({ "GetNormalTexture", "GetPushedTexture", "GetHighlightTexture", "GetDisabledTexture" }) do
+      local t = b[get] and b[get](b)
+      if t and t.SetAlpha then t:SetAlpha(on and 0 or 1) end
+    end
+  end)
+  return b
+end
+
+-- ---------------------------------------------------------------------------
+-- Check box: UI.Switch keeps its size and hit area; Codex draws a framed square with a gold tick instead of the pill.
+-- ---------------------------------------------------------------------------
+function Deco.Switch(b, own, knob)
+  local box = b:CreateTexture(nil, "ARTWORK", nil, 3)
+  box:SetSize(18, 18)
+  box:SetPoint("CENTER", b, "CENTER", 0, 0)
+  box:Hide()
+  b.r2fBox = box
+  local function paint(on)
+    box:SetTexture(IMG .. (b:GetChecked() and "check_on" or "check_off"))
+    box:SetShown(on)
+    setShown(own, not on)
+    knob:SetShown(not on)
+  end
+  b.r2fSkinPaint = function() paint(Deco.On()) end
+  register(paint)
+end
+
+-- ---------------------------------------------------------------------------
+-- Text field: Codex shows a recessed plate and a blue line round it while it has the keyboard.
+-- ---------------------------------------------------------------------------
+local function lines(frame, layer, sub)
+  local out = {}
+  for _, spec in ipairs({
+    { "TOPLEFT", "TOPRIGHT", true }, { "BOTTOMLEFT", "BOTTOMRIGHT", true },
+    { "TOPLEFT", "BOTTOMLEFT", false }, { "TOPRIGHT", "BOTTOMRIGHT", false },
+  }) do
+    local t = frame:CreateTexture(nil, layer, nil, sub)
+    t:SetPoint(spec[1], frame, spec[1], 0, 0)
+    t:SetPoint(spec[2], frame, spec[2], 0, 0)
+    if spec[3] then t:SetHeight(1) else t:SetWidth(1) end
+    t:Hide()
+    out[#out + 1] = t
+  end
+  return out
+end
+
+function Deco.Input(edit)
+  if edit.r2fInput then return edit end
+  local art = {}
+  for _, key in ipairs({ "Left", "Middle", "Right" }) do
+    if edit[key] then art[#art + 1] = edit[key] end
+  end
+  local bar = threeSlice(edit, "BACKGROUND", 1, 8, 16 / 128)
+  bar.set("input")
+  local focus = lines(edit, "BORDER", 2)
+  local e = { bar = bar, focus = focus }
+  edit.r2fInput = e
+  local function paint(on)
+    setShown(bar.parts, on)
+    for _, region in ipairs(art) do region:SetAlpha(on and 0 or 1) end
+    if edit.SetBackdropBorderColor then edit:SetBackdropBorderColor(1, 1, 1, on and 0 or 1) end
+    for _, t in ipairs(focus) do
+      fill(t, "focus")
+      t:SetShown(on and e.has == true)
     end
   end
-  return np
+  if edit.HookScript then
+    edit:HookScript("OnEditFocusGained", function() e.has = true paint(Deco.On()) end)
+    edit:HookScript("OnEditFocusLost", function() e.has = false paint(Deco.On()) end)
+  end
+  register(paint)
+  return edit
 end
 
--- A themed panel behind a region of any tab (the Talents board): Azeroth Reforged's nested stone panel; Classic draws
--- nothing. x, y = top left from the page's top left (y negative downwards). Shown by Home.Layout after every look change.
-local tabPanels = {}
-function Deco.TabPanel(parent, x, y, w, h)
-  local p = { azeroth = Deco.NestedPanel(parent, x, y, w, h) }
-  tabPanels[#tabPanels + 1] = p
+-- ---------------------------------------------------------------------------
+-- Slider: a thin recessed track and a bronze diamond knob, no tick marks. `sl.r2fTicks` (our own) are hidden in Codex.
+-- ---------------------------------------------------------------------------
+function Deco.Slider(sl)
+  if sl.r2fSlider then return sl end
+  local knob = sl.GetThumbTexture and sl:GetThumbTexture()
+  local own = {}
+  if sl.GetRegions then
+    for _, region in ipairs({ sl:GetRegions() }) do
+      if region ~= knob and region.IsObjectType and region:IsObjectType("Texture") then own[#own + 1] = region end
+    end
+  end
+  local knobFile = (knob and knob.GetTexture and knob:GetTexture()) or STOCK_KNOB
+  local track = threeSlice(sl, "BACKGROUND", 1, 8, 8 / 128)
+  track.set("slider_track")
+  sl.r2fSlider = { track = track }
+  register(function(on)
+    setShown(track.parts, on)
+    for _, region in ipairs(own) do region:SetAlpha(on and 0 or 1) end
+    if sl.SetThumbTexture then
+      sl:SetThumbTexture(on and (IMG .. "slider_knob") or knobFile)
+      local t = sl.GetThumbTexture and sl:GetThumbTexture()
+      if t then
+        local size = on and 18 or 32
+        t:SetSize(size, size)
+        tint(t, "thumb")
+      end
+    end
+    for _, t in ipairs(sl.r2fTicks or {}) do t:SetShown(not on) end
+  end)
+  return sl
+end
+
+-- ---------------------------------------------------------------------------
+-- Icon slot: a game icon, cropped, inside our own frame (Codex) or inside the game's slot art `border` (Classic).
+-- ---------------------------------------------------------------------------
+function Deco.Slot(owner, icon, border, size)
+  local frame = owner:CreateTexture(nil, "OVERLAY", nil, 1)
+  frame:SetTexture(IMG .. "slot")
+  frame:SetSize(size + 8, size + 8)
+  frame:SetPoint("CENTER", icon, "CENTER", 0, 0)
+  frame:Hide()
+  owner.r2fSlot = frame
+  register(function(on)
+    frame:SetShown(on)
+    border:SetAlpha(on and 0 or 1)
+    if on then icon:SetTexCoord(0.07, 0.93, 0.07, 0.93) else icon:SetTexCoord(0, 1, 0, 1) end
+  end)
+  return frame
+end
+
+-- ---------------------------------------------------------------------------
+-- The three frame tiers: "hairline" (a 1 px line), "panel" (bronze with corner studs) and "relic" (double line with a
+-- gem on top; one per screen). x, y = top left inside `parent`. Codex only: Classic draws none.
+-- ---------------------------------------------------------------------------
+local TIERS = {
+  panel = { art = "frame_panel", capw = 16 },
+  relic = { art = "frame_relic", capw = 24 },
+}
+
+function Deco.Panel(parent, tier, x, y, w, h, sub)
+  local p = { tier = tier, parts = {}, wanted = true }
+  local rect = parent:CreateTexture(nil, "BACKGROUND", nil, sub or -6)
+  rect:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
+  rect:SetSize(w, h)
+  rect:Hide()
+  p.rect = rect
+  local style = TIERS[tier]
+  if style then
+    p.parts = Deco.NineSlice(parent, rect, style.capw, 0.25, "BACKGROUND", sub or -6, false, style.art).parts
+    if tier == "relic" then
+      local gem = tex(parent, "BORDER", 3, "gem")
+      gem:SetSize(18, 18)
+      gem:SetPoint("CENTER", rect, "TOP", 0, -2)
+      p.gem = gem
+      p.parts[#p.parts + 1] = gem
+    end
+  else
+    p.tier = "hairline"
+    for _, spec in ipairs({
+      { "TOPLEFT", "TOPRIGHT", true }, { "BOTTOMLEFT", "BOTTOMRIGHT", true },
+      { "TOPLEFT", "BOTTOMLEFT", false }, { "TOPRIGHT", "BOTTOMRIGHT", false },
+    }) do
+      local t = tex(parent, "BACKGROUND", sub or -6)
+      t:SetPoint(spec[1], rect, spec[1], 0, 0)
+      t:SetPoint(spec[2], rect, spec[2], 0, 0)
+      if spec[3] then t:SetHeight(1) else t:SetWidth(1) end
+      p.parts[#p.parts + 1] = t
+    end
+  end
+  local function paint(on)
+    if p.tier == "hairline" then
+      for _, t in ipairs(p.parts) do fill(t, "hairline") end
+    end
+    setShown(p.parts, on and p.wanted)
+  end
+  function p.show(wanted)
+    p.wanted = wanted and true or false
+    paint(Deco.On())
+  end
+  register(paint)
   return p
 end
 
-function Deco.ShowTabPanels(azeroth)
-  for _, p in ipairs(tabPanels) do p.azeroth.show(azeroth == true) end
-end
+-- ---------------------------------------------------------------------------
+-- The main window: stone behind everything, leather under the top bar, a panel frame round the edge, the page area a
+-- shade deeper and a divider after each sidebar heading. ctx: { sideW, topH, heads = { heading font strings } }.
+-- ---------------------------------------------------------------------------
+local win
 
-function Deco.RefreshNav()
-  local frame = Deco.frame
-  local d = frame and frame.r2fDeco
-  if not (d and d.img and d.imagesActive) then return end
-  for key, n in pairs(d.img.nav) do
-    local sel = key == selectedKey
-    n.bar.set(IMG .. (sel and "azeroth_btn_selected" or (n.hover and "azeroth_btn_hover" or "azeroth_btn_normal")))
-    n.gem:SetTexture(IMG .. (sel and "azeroth_gem_on" or "azeroth_gem_off"))
-    local c = sel and NAV_TEXT.selected or (n.hover and NAV_TEXT.hover or NAV_TEXT.normal)
-    n.icon:SetVertexColor(c[1], c[2], c[3], 1)
-    if n.btn.r2fText then n.btn.r2fText:SetTextColor(c[1], c[2], c[3]) end
-  end
-end
-
--- Image mode on / off. Returns true when the images are in use (the caller then skips the rectangle look).
-local function applyImages(d, th, alpha)
-  local i = d.img
-  local set = imageSet(th)
-  local on = set ~= nil and i ~= nil
-  d.imagesActive = on
-  Deco.imagesOn = on
-  Deco.set = on and set or nil
-  for _, t in ipairs(imgPieces) do t:Hide() end
-  Deco.RefreshButtons()
-  Deco.RefreshSwitches()
-  for key, n in pairs(i and i.nav or {}) do
-    local fs = n.btn.r2fText
-    if fs then
-      fs:ClearAllPoints()
-      fs:SetPoint("LEFT", n.btn, "LEFT", on and 32 or 14, 0)
-      if d.label then fs:SetText(d.label(key)) end
-    end
-  end
-  for _, h in ipairs(i and i.heads or {}) do h.fs:SetAlpha(on and 0 or 1) end
-  for _, s in ipairs(i and i.sliders or {}) do
-    for _, region in ipairs(s.own) do region:SetAlpha(on and 0 or 1) end
-    for _, t in ipairs(s.track.parts) do t:SetHeight(10) end
-    if on then s.track.set(P("slider_track")) end
-    if s.knob then
-      if on then
-        s.sl:SetThumbTexture(P("slider_knob"))
-        s.knob = s.sl:GetThumbTexture()
-        if s.knob then
-          s.knob:SetSize(22, 22)
-          s.knob:SetVertexColor(1, 1, 1, 1)
-        end
-      else
-        s.sl:SetThumbTexture(s.knobFile)
-        s.knob = s.sl:GetThumbTexture()
-        if s.knob then s.knob:SetSize(32, 32) end
-      end
-    end
-    if on then for _, t in ipairs(s.track.parts) do t:Show() end end
-    if s.updateFill then s.updateFill() end
-  end
-  if not on then return false end
-  i.panel:SetAlpha(alpha)
-  i.inset:SetAlpha(alpha)
-  i.panel:Show()
-  i.inset:Show()
-  for _, t in ipairs(i.frameArt.parts) do t:Show() end
-  for _, t in ipairs(i.crest.parts) do t:Show() end
-  i.banner:Show()
-  for _, n in pairs(i.nav) do
-    for _, t in ipairs(n.bar.parts) do t:Show() end
-    n.gem:Show()
-    n.icon:Show()
-  end
-  for _, h in ipairs(i.heads) do
-    local w = h.wordWidth or ((h.fs.GetStringWidth and h.fs:GetStringWidth()) or 0)
-    h.line:ClearAllPoints()
-    h.line:SetPoint("LEFT", h.fs, "LEFT", w + 8, 0)
-    h.line:SetWidth(math.max(h.sideW - 22 - w - 8, 10))
-    h.line:Show()
-    if h.wordWidth then h.word:Show() end
-  end
-  Deco.RefreshNav()
-  return true
-end
-
--- ctx: { sideW, topH, nav = { key -> nav button }, heads = { group heading font strings } }
-function Deco.Build(frame, ctx)
-  if built then return end
-  built = true
-  local d = { nav = {}, heads = {}, label = ctx.label }
-  frame.r2fDeco = d
-  Deco.frame = frame
-
-  d.panel = tex(frame, "BACKGROUND", 1)
-  d.panel:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -4)
-  d.panel:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
-
-  -- The darker inset the pages sit in.
-  d.insetEdge = tex(frame, "BACKGROUND", 2)
-  d.insetEdge:SetPoint("TOPLEFT", frame, "TOPLEFT", ctx.sideW + 2, -(ctx.topH + 6))
-  d.insetEdge:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -8, 8)
-  d.insetFill = tex(frame, "BACKGROUND", 3)
-  d.insetFill:SetPoint("TOPLEFT", d.insetEdge, "TOPLEFT", 2, -2)
-  d.insetFill:SetPoint("BOTTOMRIGHT", d.insetEdge, "BOTTOMRIGHT", -2, 2)
-  d.insetLines = box(frame, d.insetEdge, 3, 1, "BACKGROUND", 4)
-
-  -- Gold double frame line: the window already draws the outer one (r2fRimLines, 2 px); this is the thin inner line.
-  d.frameInner = box(frame, frame, 6, 1, "ARTWORK", 0)
-
-  -- Corner gems.
-  d.gems = {}
-  for _, corner in ipairs({ { "TOPLEFT", 5, -5 }, { "TOPRIGHT", -5, -5 }, { "BOTTOMLEFT", 5, 5 }, { "BOTTOMRIGHT", -5, 5 } }) do
-    local ring = tex(frame, "OVERLAY", 1)
-    ring:SetTexture(DOT)
-    ring:SetSize(17, 17)
-    ring:SetPoint("CENTER", frame, corner[1], corner[2], corner[3])
-    local gem = tex(frame, "OVERLAY", 2)
-    gem:SetTexture(DOT)
-    gem:SetSize(11, 11)
-    gem:SetPoint("CENTER", frame, corner[1], corner[2], corner[3])
-    d.gems[#d.gems + 1] = { ring = ring, gem = gem }
-  end
-
-  -- Banner behind the title: gold edge, dark fill, a gem at each end.
-  d.bannerEdge = tex(frame, "ARTWORK", 1)
-  d.bannerEdge:SetSize(196, 34)
-  d.bannerEdge:SetPoint("TOPLEFT", frame, "TOPLEFT", 304, -8)
-  d.bannerFill = tex(frame, "ARTWORK", 2)
-  d.bannerFill:SetPoint("TOPLEFT", d.bannerEdge, "TOPLEFT", 2, -2)
-  d.bannerFill:SetPoint("BOTTOMRIGHT", d.bannerEdge, "BOTTOMRIGHT", -2, 2)
-  d.bannerGems = {}
-  for _, side in ipairs({ { "LEFT", -2 }, { "RIGHT", 2 } }) do
-    local g = tex(frame, "ARTWORK", 3)
-    g:SetTexture(DOT)
-    g:SetSize(9, 9)
-    g:SetPoint("CENTER", d.bannerEdge, side[1], side[2], 0)
-    d.bannerGems[#d.bannerGems + 1] = g
-  end
-
-  -- Navigation buttons: gradient stone, dark border, a gem at the right that lights up when selected.
-  for key, b in pairs(ctx.nav) do
-    local n = { grad = tex(b, "BACKGROUND", 1) }
-    n.grad:SetAllPoints(b)
-    n.border = box(b, b, 0, 1, "BORDER", 0)
-    n.gem = tex(b, "ARTWORK", 2)
-    n.gem:SetTexture(DOT)
-    n.gem:SetSize(8, 8)
-    n.gem:SetPoint("RIGHT", b, "RIGHT", -10, 0)
-    d.nav[key] = n
-  end
-
-  -- Group headings: a gold line that fades out to the right of the word.
+function Deco.Window(frame, ctx)
+  if win then return end
+  local d = { heads = {} }
+  d.stone = tex(frame, "BACKGROUND", 1, "stone", true)
+  d.stone:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+  d.stone:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
+  d.leather = tex(frame, "BACKGROUND", 2, "leather", true)
+  d.leather:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+  d.leather:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -2, -ctx.topH)
+  d.inset = tex(frame, "BACKGROUND", 3)
+  d.inset:SetPoint("TOPLEFT", frame, "TOPLEFT", ctx.sideW, -(ctx.topH + 1))
+  d.inset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
+  d.frame = Deco.NineSlice(frame, frame, 16, 0.25, "BORDER", 1, true, "frame_panel")
   for _, h in ipairs(ctx.heads) do
-    local line = tex(frame, "ARTWORK", 1)
-    line:SetHeight(1)
-    line:SetPoint("LEFT", h, "RIGHT", 8, 0)
+    local line = tex(frame, "ARTWORK", 1, "divider")
+    line:SetHeight(8)
+    line:SetPoint("LEFT", h, "RIGHT", 6, 0)
     d.heads[#d.heads + 1] = { fs = h, line = line, sideW = ctx.sideW }
   end
-  buildImages(frame, ctx, d)
+  win = d
+  frame.r2fDeco = d
 end
 
--- The banner plate is about 200 px wide: a long window title (Road to Forever: Tweaks) is scaled down to fit it.
-function Deco.FitTitle(frame)
-  local t = frame and frame.r2fTitle
-  if not (t and t.SetScale) then return end
-  t:SetScale(1)
-  local w = t.GetStringWidth and t:GetStringWidth() or 0
-  if Deco.set == "azeroth" and w > 250 then t:SetScale(250 / w) end
-end
-
-function Deco.Select(key)
-  selectedKey = key
-  Deco.RefreshNav()
-end
-
--- Show / recolour for theme th (th.deco == "azeroth"), or hide everything.
-local applyMain
-function Deco.Apply(frame, th, alpha)
-  Deco.alpha = alpha
-  applyMain(frame, th, alpha)
-end
-
-applyMain = function(frame, th, alpha)
+-- Called by MainWindow after every look change; alpha = the background opacity.
+function Deco.Apply(frame, alpha)
   local d = frame.r2fDeco
   if not d then return end
-  local a = alpha or 1
-  local imageMode = applyImages(d, th, a)
-  local on = th.deco == "azeroth"
-  if imageMode then
-    for _, t in ipairs(pieces) do t:Hide() end
-    for _, line in ipairs(frame.r2fRimLines or {}) do line:Hide() end
-    if frame.r2fBgTex then frame.r2fBgTex:Hide() end
-    if frame.r2fTitle then
-      frame.r2fTitle:ClearAllPoints()
-      frame.r2fTitle:SetPoint("CENTER", d.img.banner, "CENTER", 0, -2)
-    end
-    Deco.FitTitle(frame)
-    return
-  end
-  if not on then
-    for _, t in ipairs(pieces) do t:Hide() end
-    if frame.r2fBgTex then frame.r2fBgTex:Show() end
-    if frame.r2fLogo and frame.r2fTitle then
-      frame.r2fTitle:ClearAllPoints()
-      frame.r2fTitle:SetPoint("LEFT", frame.r2fLogo, "RIGHT", 8, 0)
-    end
-    return
-  end
-  if frame.r2fBgTex then frame.r2fBgTex:Hide() end
-  gradient(d.panel, "VERTICAL", th.panelBottom, th.panelTop, a, a)
-  d.panel:Show()
-  flat(d.insetEdge, th.stoneEdge, a)
-  gradient(d.insetFill, "VERTICAL", th.insetBottom, th.insetTop, a, a)
-  d.insetEdge:Show()
-  d.insetFill:Show()
-  for _, t in ipairs(d.insetLines) do flat(t, th.edgeOuter, 0.55 * a) t:Show() end
-  for _, t in ipairs(d.frameInner) do flat(t, th.edgeInner, 0.9) t:Show() end
-  for _, g in ipairs(d.gems) do
-    g.ring:SetTexture(DOT)
-    g.gem:SetTexture(DOT)
-    g.ring:SetVertexColor(th.stoneEdge[1], th.stoneEdge[2], th.stoneEdge[3], 1)
-    g.gem:SetVertexColor(th.gem[1], th.gem[2], th.gem[3], 1)
-    g.ring:Show()
-    g.gem:Show()
-  end
-  flat(d.bannerEdge, th.edgeInner)
-  flat(d.bannerFill, th.stoneEdge)
-  d.bannerEdge:Show()
-  d.bannerFill:Show()
-  for _, g in ipairs(d.bannerGems) do
-    g:SetVertexColor(th.gem[1], th.gem[2], th.gem[3], 1)
-    g:Show()
-  end
-  if frame.r2fTitle then
-    frame.r2fTitle:ClearAllPoints()
-    frame.r2fTitle:SetPoint("CENTER", d.bannerEdge, "CENTER", 0, 0)
-  end
-  for key, n in pairs(d.nav) do
-    local sel = key == selectedKey
-    gradient(n.grad, "VERTICAL", sel and { 0.18, 0.14, 0.07 } or th.stoneBottom, sel and { 0.32, 0.25, 0.12 } or th.stoneTop)
-    n.grad:Show()
-    for _, t in ipairs(n.border) do flat(t, sel and th.edgeInner or th.stoneEdge) t:Show() end
-    if sel then n.gem:SetVertexColor(1, 0.62, 0.18, 1) else n.gem:SetVertexColor(0.23, 0.18, 0.09, 1) end
-    n.gem:Show()
-  end
+  local on = Deco.On()
+  d.stone:SetAlpha(alpha)
+  d.leather:SetAlpha(alpha)
+  fill(d.inset, "inset", alpha)
+  setShown({ d.stone, d.leather, d.inset }, on)
+  setShown(d.frame.parts, on)
   for _, h in ipairs(d.heads) do
-    local w = h.sideW - 22 - ((h.fs.GetStringWidth and h.fs:GetStringWidth()) or 0) - 8
+    local w = h.sideW - 28 - ((h.fs.GetStringWidth and h.fs:GetStringWidth()) or 0)
     h.line:SetWidth(math.max(w, 10))
-    gradient(h.line, "HORIZONTAL", th.edgeOuter, th.edgeOuter, 1, 0)
-    h.line:Show()
+    h.line:SetShown(on)
   end
+  if frame.r2fBgTex then frame.r2fBgTex:SetShown(not on) end
 end

@@ -109,6 +109,7 @@ local function slider(f, name, x, y, width, min, max, step, onChange)
     if fs then fs:SetText("") end
   end
   sl:SetScript("OnValueChanged", onChange)
+  R2F.UI.Slider(sl)
   return sl
 end
 

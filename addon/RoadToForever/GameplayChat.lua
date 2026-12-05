@@ -109,7 +109,7 @@ local function build()
   local title = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   title:SetPoint("TOP", 0, -18)
   title:SetText(L.CC_TITLE)
-  local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+  local close = UI().CloseButton(f)
   close:SetPoint("TOPRIGHT", -4, -4)
 
   local scroll

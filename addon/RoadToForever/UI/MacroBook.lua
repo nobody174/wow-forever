@@ -155,12 +155,10 @@ local function buildMenu()
   m:SetFrameStrata("DIALOG")
   m:EnableMouse(true)
   m:Hide()
-  local function item(label, y, fn)
-    local b = CreateFrame("Button", nil, m, "UIPanelButtonTemplate")
-    R2F.UI.ThemeButton(b)
+  local function item(label, y, fn, kind)
+    local b = UI.Button(m, kind or "secondary", label)
     b:SetSize(160, 22)
     b:SetPoint("TOP", 0, y)
-    b:SetText(label)
     b:SetScript("OnClick", function() local id = m.id; m:Hide(); fn(id) end)
   end
   -- Remove from library. It asks first (UI.Confirm, the dialog Tidy up /
@@ -181,8 +179,8 @@ local function buildMenu()
       Library.Remove(id)
       R2F.Print(L.REMOVED:format(now.short))
       MacroBook.Refresh()
-    end)
-  end)
+    end, "danger")
+  end, "danger")
   item(L.MENU_COPY, -34, function(id)
     local e = Library.Get(id)
     if e then UI.ShowCopy(e.body) end
@@ -243,6 +241,7 @@ local function buildSlot(parent, i)
   border:SetTexture("Interface\\Buttons\\UI-Quickslot2")
   border:SetSize(64, 64)
   border:SetPoint("CENTER", 0, -1)
+  R2F.Deco.Slot(b, b.icon, border, 36)
   b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
   b:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
 
@@ -424,7 +423,7 @@ local function onTidy()
       R2F.Print(L.TIDY_DONE:format(n))
       MacroBook.Refresh()
     end)
-  end)
+  end, "danger")
 end
 
 -- Options (the old Settings tab's Macros section): where new macros go, and Remove all.
@@ -466,7 +465,7 @@ local function onRemoveAll()
       R2F.Print(msg)
       MacroBook.Refresh()
     end)
-  end)
+  end, nDel > 0 and "danger" or nil)
 end
 MacroBook.RemoveAll = onRemoveAll
 
@@ -545,10 +544,8 @@ local function build(f)
   end)
 
   local function button(label, w)
-    local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-    R2F.UI.ThemeButton(b)
+    local b = UI.Button(f, "secondary", label)
     b:SetSize(w, 22)
-    b:SetText(label)
     return b
   end
   ui.tidy = button(L.BTN_TIDY, 100)

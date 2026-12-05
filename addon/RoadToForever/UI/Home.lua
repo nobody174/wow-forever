@@ -80,6 +80,7 @@ local function entry(parent, y, icon, title, tab, w)
   border:SetTexture("Interface\\Buttons\\UI-Quickslot2")
   border:SetSize(78, 78)
   border:SetPoint("CENTER", b.icon, "CENTER", 0, -1)
+  R2F.Deco.Slot(b, b.icon, border, 44)
   b.name = b:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
   b.name:SetPoint("TOPLEFT", b.icon, "TOPRIGHT", 14, -4)
   b.name:SetText(title)
@@ -128,10 +129,8 @@ local function build(f)
   ui.shareText:SetText(L.HOME_PROFS_TIP)
   -- Export professions: same as /r2f profs and the profession
   -- window's Export button. Read-only, so it stays enabled in combat.
-  ui.profs = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-  R2F.UI.ThemeButton(ui.profs, true)
+  ui.profs = R2F.UI.Button(f, "secondary", L.HOME_PROFS)
   ui.profs:SetSize(160, 24)
-  ui.profs:SetText(L.HOME_PROFS)
   ui.profs:SetScript("OnClick", function() R2F.Professions.Export() end)
   ui.profs:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -157,8 +156,7 @@ local function build(f)
 end
 
 -- ---------------------------------------------------------------------------
--- Layouts. Both looks show the same things. `placeClassic` is the original arrangement of the 650 x 540 page; Azeroth
--- Reforged still has its own (`placeAzeroth`) until the two share one.
+-- Layout: one arrangement of the 650 x 540 page, for every look.
 -- ---------------------------------------------------------------------------
 local function at(el, x, y, w)
   el:ClearAllPoints()
@@ -166,75 +164,17 @@ local function at(el, x, y, w)
   if w then el:SetWidth(w) end
 end
 
-local function placeClassic()
+local function place()
   at(ui.head, 0, -2)
   at(ui.plan, 0, -52)
-  ui.plan:SetWidth(420)
-  ui.plan.sub:SetWidth(420 - 80)
   at(ui.trainHead, 340, -120)
   at(ui.trainNow, 344, -146, 300)
-  ui.trainNext:SetWidth(300)
   at(ui.shareHead, 340, -220)
   at(ui.shareText, 344, -248, 300)
   at(ui.profs, 344, -322)
   at(ui.nextTalentHead, 340, -374)
   at(ui.nextTalent, 344, -400, 300)
   at(ui.combat, 344, -354)
-  R2F.Settings.Place(nil, 300)
-end
-
--- Azeroth Reforged: a nested gold-dashed panel behind the page, the gear card top left; training, next talent and the share
--- card in a right column; the settings along the bottom. The page is 760 x 560.
-local function buildAzeroth()
-  local az = {}
-  az.panel = R2F.Deco.NestedPanel(page, 0, 0, 760, 560)
-  return az
-end
-
-local function placeAzeroth()
-  if not ui.az then ui.az = buildAzeroth() end
-  at(ui.head, 28, -22)
-  at(ui.plan, 28, -84)
-  ui.plan:SetWidth(400)
-  ui.plan.sub:SetWidth(400 - 80)
-  at(ui.trainHead, 460, -84)
-  at(ui.trainNow, 464, -110, 270)
-  ui.trainNext:SetWidth(270)
-  at(ui.nextTalentHead, 460, -200)
-  at(ui.nextTalent, 464, -224, 270)
-  at(ui.shareHead, 460, -296)
-  at(ui.shareText, 464, -322, 270)
-  at(ui.profs, 464, -392)
-  at(ui.combat, 30, -160)
-  R2F.Settings.Place({ quick = { 28, -200 }, minimap = { 460, -440 }, theme = { 560, -436 } }, 340)
-  ui.footer:ClearAllPoints()
-  ui.footer:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 30, 14)
-  ui.update:ClearAllPoints()
-  ui.update:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 30, 32)
-end
-
--- Called by MainWindow after every look change (and once the window is built): pick the layout of the look in use.
-function Home.Layout()
-  if not page then return end
-  local th = R2F.Theme.Get()
-  local D = R2F.Deco
-  local azeroth = th.home == "azeroth" and D.imagesOn == true and D.set == "azeroth"
-  if azeroth then
-    placeAzeroth()
-    R2F.MainWindow.SetPageSize("home", 760, 560)
-  else
-    placeClassic()
-    R2F.MainWindow.SetPageSize("home", Home.PAGE.w, Home.PAGE.h)
-  end
-  ui.profs:SetWidth(160)
-  D.ShowTabPanels(azeroth)
-  if ui.az then ui.az.panel.show(azeroth) end
-  if not azeroth then
-    ui.footer:ClearAllPoints()
-    ui.footer:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 0, 10)
-    ui.update:ClearAllPoints()
-    ui.update:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 0, 28)
-  end
 end
 
 -- Reads the TOC's own ## Version / ## Author so the footer can't drift out of
@@ -286,7 +226,7 @@ end
 function Home.Build(f)
   page = build(f)
   buildFooter(f)
-  placeClassic()
+  place()
   return page
 end
 

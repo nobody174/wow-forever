@@ -11,10 +11,15 @@ Gold dart, Block, Needle, Plate and Stone slab. Nothing here is built, tested, l
 | `addon/RoadToForever/media/fonts/` | their ten bundled fonts with the OFL licence files |
 | `addon/art/` | the Blender models of the cut arrows; `sources/` holds the PNG slices and the two cut arrow pictures |
 
+## Azeroth Reforged (parked in phase 3)
+Replaced by the Codex look. Its textures (`addon/RoadToForever/media/azeroth/`) and PNG slices (`addon/art/sources/azeroth/`)
+moved here. A saved `azeroth` look now loads as Codex. The variable Cinzel font it used is kept as a source in
+`addon/art/sources/codex/fonts/` (the addon ships a static SemiBold cut from it).
+
 ## Bringing it back
 The git tag `archive/themes` is the last commit where everything was wired in and its tests passed. The drawing code that
 lived inside shared files (`Theme.lua`, `UI/Deco.lua`, `UI/Home.lua`, `UI/MainWindow.lua`, `UI/Settings.lua`, `Nav.lua`,
 `Locale.lua`, the tests) is not copied here: `git diff archive/themes <the commit that parked it>` shows it.
 
-Saved settings: a player's saved cut look is now loaded as Azeroth Reforged, and a saved cut arrow as Gilded; the old value
+Saved settings: a player's saved cut look is now loaded as Codex, and a saved cut arrow as Gilded; the old value
 is overwritten.

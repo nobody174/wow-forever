@@ -65,40 +65,24 @@ local function refresh()
       local ok = Gameplay.Available(def)
       b:SetChecked(Gameplay.IsOn(def.key))
       b:SetEnabled(ok)
-      if ok then R2F.Theme.PaintText(b.r2fLabel, "body") else R2F.Theme.PaintText(b.r2fLabel, "dim") end
+      if ok then R2F.Theme.PaintText(b.r2fLabel, "body") else R2F.Theme.PaintText(b.r2fLabel, "disabled") end
     end
   end
   if sizeSlider then
     local d = R2F.Library.db.fct
     sizeSlider:SetValue(d.textScale * 100)
     sizeText:SetText(L.GP_ALERT_SIZE:format(d.textScale * 100 + 0.5))
-    for k, b in pairs(outlineButtons) do
-      local fs = b.GetFontString and b:GetFontString()
-      if fs then
-        if k == d.outline then R2F.Theme.PaintText(fs, "heading") else R2F.Theme.PaintText(fs, "body") end
-      end
-    end
+    for k, b in pairs(outlineButtons) do R2F.Deco.SetSelected(b, k == d.outline) end
   end
   if next(styleButtons) then
-    local look = R2F.Nav.Style()
-    for k, b in pairs(styleButtons) do
-      local fs = b.GetFontString and b:GetFontString()
-      if fs then
-        if k == look then R2F.Theme.PaintText(fs, "heading") else R2F.Theme.PaintText(fs, "body") end
-      end
-    end
-    local size = R2F.Nav.Size()
-    for k, b in pairs(arrowButtons) do
-      local fs = b.GetFontString and b:GetFontString()
-      if fs then
-        if k == size then R2F.Theme.PaintText(fs, "heading") else R2F.Theme.PaintText(fs, "body") end
-      end
-    end
+    local look, size = R2F.Nav.Style(), R2F.Nav.Size()
+    for k, b in pairs(styleButtons) do R2F.Deco.SetSelected(b, k == look) end
+    for k, b in pairs(arrowButtons) do R2F.Deco.SetSelected(b, k == size) end
   end
   local bagsOk = R2F.Bags.Available() and not R2F.InCombat()
   for _, b in ipairs(bagBoxes) do
     b:SetEnabled(bagsOk)
-    if bagsOk then R2F.Theme.PaintText(b.r2fLabel, "body") else R2F.Theme.PaintText(b.r2fLabel, "dim") end
+    if bagsOk then R2F.Theme.PaintText(b.r2fLabel, "body") else R2F.Theme.PaintText(b.r2fLabel, "disabled") end
   end
   if bagBoxes[1] then
     bagBoxes[1]:SetChecked(R2F.Bags.IsMovable())
@@ -182,19 +166,8 @@ end
 function Tab.ShowPage(key)
   if not pages[key] then key = Tab.PAGES[1].key end
   for k, p in pairs(pages) do p:SetShown(k == key) end
-  -- The page you are on stands out (gold text, a gold bar under it, the button kept lit) and stays
-  -- ENABLED: a greyed-out button reads as "not learned / not working".
-  for k, b in pairs(pageButtons) do
-    local on = (k == key)
-    b.mark:SetShown(on)
-    if b.LockHighlight then
-      if on then b:LockHighlight() else b:UnlockHighlight() end
-    end
-    local fs = b.GetFontString and b:GetFontString()
-    if fs then
-      if on then R2F.Theme.PaintText(fs, "heading") else R2F.Theme.PaintText(fs, "body") end
-    end
-  end
+  -- The page you are on is the chosen tab; it stays ENABLED: a greyed-out one reads as "not learned / not working".
+  for k, b in pairs(pageButtons) do R2F.Deco.SetSelected(b, k == key) end
   setContentHeight(pageHeight[key] or 100)
   scroll:SetVerticalScroll(0)
   R2F.Library.db.settings.gameplayPage = key
@@ -252,29 +225,18 @@ function Tab.Build(f)
 
   -- The page buttons along the top.
   for _, pg in ipairs(Tab.PAGES) do
-    local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-    R2F.UI.ThemeButton(b)
+    local b = UI.Button(f, "tab", L[pg.label])
     b:SetSize(100, 22)
-    b:SetText(L[pg.label])
     b:SetScript("OnClick", function() Tab.ShowPage(pg.key) end)
-    b.mark = b:CreateTexture(nil, "OVERLAY")
-    R2F.Theme.PaintTex(b.mark, "accentTex")
-    b.mark:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 6, 1)
-    b.mark:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -6, 1)
-    b.mark:SetHeight(3)
-    b.mark:Hide()
     pageButtons[pg.key] = b
   end
   Tab.LayoutPageButtons()
   -- Another theme can change the font (and so the width of every label): lay the buttons out again.
   R2F.Theme.OnChange(function() Tab.LayoutPageButtons() end)
 
-  local reset = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-
-  R2F.UI.ThemeButton(reset)
+  local reset = UI.Button(f, "danger", L.GP_RESET_PAGE)
   reset:SetSize(100, 22)
   reset:SetPoint("BOTTOMRIGHT", -20, 12)
-  reset:SetText(L.GP_RESET_PAGE)
   reset:SetScript("OnClick", function() Tab.ResetPage() end)
   reset:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOP")
@@ -323,6 +285,7 @@ function Tab.Build(f)
       for _, part in ipairs({ "Low", "High", "Text" }) do
         if sizeSlider[part] then sizeSlider[part]:SetText("") end
       end
+      UI.Slider(sizeSlider)
       sizeSlider:SetScript("OnValueChanged", function(_, v)
         local d = R2F.Library.db.fct
         v = math.max(50, math.min(250, math.floor(v / 10 + 0.5) * 10))
@@ -338,11 +301,9 @@ function Tab.Build(f)
       ol:SetText(L.GP_ALERT_OUTLINE)
       local bx = SIDE_X
       for _, k in ipairs({ "none", "thin", "thick" }) do
-        local ob = CreateFrame("Button", nil, c, "UIPanelButtonTemplate")
-        R2F.UI.ThemeButton(ob)
+        local ob = UI.Button(c, "segment", L["GP_OUTLINE_" .. k:upper()])
         ob:SetSize(64, 22)
         ob:SetPoint("TOPLEFT", bx, -82)
-        ob:SetText(L["GP_OUTLINE_" .. k:upper()])
         ob:SetScript("OnClick", function()
           R2F.Library.db.fct.outline = k
           Gameplay.ApplyAlertStyle()
@@ -365,11 +326,9 @@ function Tab.Build(f)
       al:SetText(L.NAV_SIZE)
       bx = LEFT + 4
       for _, k in ipairs(R2F.Nav.SIZE_ORDER) do
-        local ab = CreateFrame("Button", nil, c, "UIPanelButtonTemplate")
-        R2F.UI.ThemeButton(ab)
+        local ab = UI.Button(c, "segment", L["NAV_SIZE_" .. k:upper()])
         ab:SetSize(64, 22)
         ab:SetPoint("TOPLEFT", bx, y - 24)
-        ab:SetText(L["NAV_SIZE_" .. k:upper()])
         ab.navSize = k
         ab:SetScript("OnClick", function()
           R2F.Nav.SetSize(k)
@@ -385,11 +344,9 @@ function Tab.Build(f)
       bx = LEFT + 4
       local widths = { gilded = 66, flat = 54 }
       for _, k in ipairs(R2F.Nav.STYLE_ORDER) do
-        local sb = CreateFrame("Button", nil, c, "UIPanelButtonTemplate")
-        R2F.UI.ThemeButton(sb)
+        local sb = UI.Button(c, "segment", L["NAV_STYLE_" .. k:upper()])
         sb:SetSize(widths[k], 22)
         sb:SetPoint("TOPLEFT", bx, y - 76)
-        sb:SetText(L["NAV_STYLE_" .. k:upper()])
         sb:SetScript("OnClick", function()
           R2F.Nav.SetStyle(k)
           refresh()

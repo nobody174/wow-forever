@@ -881,8 +881,8 @@ OLD_DB_0_91 = """R2FDB = {
 
 def test_removed_looks():
     """Overhaul phase 2: a save that names a cut look or arrow loads safely; places and sizes are not touched."""
-    for theme, want in (("obsidian", "azeroth"), ("forge", "azeroth"), ("arcane", "azeroth"), ("scribe", "azeroth"),
-                        ("gnomish", "azeroth"), ("azeroth", "azeroth"), ("classic", "classic"), ("junk", "classic")):
+    for theme in ("obsidian", "forge", "arcane", "scribe", "gnomish", "azeroth", "classic", "junk"):
+        want = "codex"      # none of these saves has themeRev: phase 3 moves them all to Codex once
         for style, three in (("slab", True), ("dart", False)):
             lua = new_runtime()
             lua.execute(OLD_DB_0_91 % (theme, style, "true" if three else "false"))
@@ -3854,6 +3854,334 @@ def find_frames(lua, cond, var):
     return lua.eval("#" + var)
 
 
+def check_skins(lua):
+    """Overhaul phase 3: the two looks (Codex default, Classic), the widgets in both, textures and fonts."""
+    check(lua.eval("R2FDB.settings.theme") == "codex" and lua.eval("R2FDB.settings.themeRev") == 2, "the look defaults to Codex")
+    lua.execute("R2FDB.settings.theme = 'nope' R2F.Library.Init()")
+    check(lua.eval("R2FDB.settings.theme") == "codex", "an unknown look falls back to Codex")
+    check(lua_table_to_list(lua.eval("(function() local k = {} for i, t in ipairs(R2F.Theme.LIST) do k[i] = t.key end return k end)()"))
+          == ["codex", "classic"], "two looks: Codex and Classic")
+    for key in ("azeroth", "obsidian", "forge", "arcane", "scribe", "gnomish", "bogus"):
+        check(lua.eval("R2F.Theme.Set('%s')" % key) is False and lua.eval("R2FDB.settings.theme") == "codex",
+              "the look %s cannot be set" % key)
+    for key in ("classic", "codex"):
+        check(lua.eval("R2F.Theme.Set('%s')" % key) is True and lua.eval("R2FDB.settings.theme") == key, "look %s applies and is saved" % key)
+    # Classic's roles are EXACTLY the values the pages used to hardcode, and the game's own font colours.
+    OLD = {"heading": (1, 0.82, 0), "body": (1, 1, 1), "dim": (0.5, 0.5, 0.5), "note": (0.7, 0.7, 0.7),
+           "tagline": (0.75, 0.75, 0.75), "sub": (0.6, 0.6, 0.6), "group": (0.6, 0.6, 0.65)}
+    OLD_TEX = {"accentTex": (1, 0.82, 0, 1), "thumb": (1, 1, 1, 1), "tick": (0.75, 0.75, 0.78, 0.8),
+               "menu": (0, 0, 0, 0.9), "edit": (0, 0, 0, 0.8), "highlight": (1, 1, 1, 1)}
+    for role, want in list(OLD.items()) + list(OLD_TEX.items()):
+        got = [lua.eval("R2F.Theme.Role(R2F.Theme.Get('classic'), '%s')[%d]" % (role, i + 1)) for i in range(len(want))]
+        check(all(abs(g - w) < 1e-9 for g, w in zip(got, want)), "classic role %s equals the old hardcoded value %s: %s" % (role, want, got))
+    check(lua.eval("""(function() for role in pairs(R2F.Theme.CLASSIC_ROLES) do
+        if not R2F.Theme.Role(R2F.Theme.Get('codex'), role) then return role end end return true end)()""") is True,
+          "Codex defines every role Classic has")
+    lua.execute("R2F.Theme.Set('classic')")
+    for font, role in (("R2FHeading", "heading"), ("R2FBody", "body"), ("R2FDim", "dim"), ("R2FHeadingLarge", "heading"),
+                       ("R2FBodySmall", "body"), ("R2FDimSmall", "dim"), ("R2FHeadingSmall", "heading")):
+        col = [lua.eval("%s.__color[%d]" % (font, i)) for i in (1, 2, 3)]
+        check(all(abs(c - w) < 1e-9 for c, w in zip(col, OLD[role])), "classic font %s has the game's colour %s" % (font, OLD[role]))
+    lua.execute("""PT = CreateFrame('Frame'):CreateFontString() PTX = CreateFrame('Frame'):CreateTexture()
+      R2F.Theme.PaintText(PT, 'note') R2F.Theme.PaintTex(PTX, 'menu')""")
+    check(abs(lua.eval("PT.__color[1]") - 0.7) < 1e-9, "painted text starts in Classic's value")
+    lua.execute("R2F.Theme.Set('codex')")
+    check(abs(lua.eval("R2FBody.__color[1]") - 0xE9 / 255) < 1e-6 and abs(lua.eval("R2FHeading.__color[1]") - 0xE8 / 255) < 1e-6
+          and abs(lua.eval("PT.__color[1]") - 0xA8 / 255) < 1e-6 and abs(lua.eval("R2FTitle.__color[3]")) < 1e-6,
+          "Codex: vellum body, bronze-gold headings, dim vellum notes, quest gold title")
+    lua.execute("R2F.Theme.Set('classic')")
+    check(abs(lua.eval("PT.__color[1]") - 0.7) < 1e-9 and abs(lua.eval("R2FHeading.__color[2]") - 0.82) < 1e-9,
+          "back to Classic restores the old values")
+
+    # A nine-slice cell is pinned by corner points only. A side point (LEFT, TOP ...) would also pin the middle of the
+    # other axis and stretch a corner over half the frame.
+    lua.execute("""NS = CreateFrame('Frame') NSP = {} local made = NS.CreateTexture
+      NS.CreateTexture = function(self, ...) local t = made(self, ...) local set = t.SetPoint
+        t.SetPoint = function(s2, point, ...) NSP[#NSP + 1] = point return set(s2, point, ...) end return t end
+      R2F.Deco.NineSlice(NS, NS, 16, 0.25, 'BORDER')""")
+    points = lua_table_to_list(lua.eval("NSP"))
+    check(len(points) == 16 and all(p.startswith(("TOP", "BOTTOM")) and p.endswith(("LEFT", "RIGHT")) for p in points),
+          "nine-slice cells use corner points only: %s" % sorted(set(points)))
+
+    # No page may go back to a hardcoded text colour, a font that ignores the look, or a button of its own making.
+    import re as _re
+    ui_dir = os.path.join(ADDON, "UI")
+    bad = []
+    for fname in sorted(os.listdir(ui_dir)):
+        if not fname.endswith(".lua"):
+            continue
+        src = open(os.path.join(ui_dir, fname), encoding="utf-8").read()
+        for m in _re.finditer(r":SetTextColor\((?:1, 0\.82, 0|1, 1, 1|0\.5, 0\.5, 0\.5|0\.7, 0\.7, 0\.7|0\.75, 0\.75, 0\.75|0\.6, 0\.6, 0\.6|0\.6, 0\.6, 0\.65)\)", src):
+            bad.append("%s: %s" % (fname, m.group(0)))
+        for m in _re.finditer(r"\"(GameFont(?:Normal|Highlight|Disable)[A-Za-z]*)\"", src):
+            bad.append("%s: %s" % (fname, m.group(0)))
+        if fname != "Widgets.lua":
+            for m in _re.finditer(r"\"(UIPanelButtonTemplate|UIPanelCloseButton)\"", src):
+                bad.append("%s: %s (use UI.Button / UI.CloseButton)" % (fname, m.group(1)))
+        if fname == "Deco.lua":
+            for m in _re.finditer(r"Set(?:ColorTexture|VertexColor|TextColor)\(\s*[0-9][^)]*\)", src):
+                bad.append("%s: literal colour %s" % (fname, m.group(0)))
+    check(not bad, "UI/*.lua: colours, fonts and buttons all go through the look: %s" % bad[:5])
+
+    # Build every page, then look at the widgets in both looks.
+    for tab in ("training", "setup", "macros", "gameplay", "talents", "home"):
+        lua.execute("R2F.MainWindow.Show('%s')" % tab)
+    SHAPE = """(function() local out = {} for _, f in ipairs(TEST.allFrames) do
+        if f.__kind ~= 'Texture' and f.__kind ~= 'FontString' and f.__kind ~= 'Font' then
+          out[#out + 1] = table.concat({ f.__kind, tostring(f.__w), tostring(f.__h), tostring(f.__point and f.__point[4]),
+            tostring(f.__point and f.__point[5]) }, ':') end end return table.concat(out, ';') end)()"""
+    lua.execute("R2F.Theme.Set('codex')")
+    codex_shape = lua.eval(SHAPE)
+    lua.execute("R2F.Theme.Set('classic')")
+    check(lua.eval(SHAPE) == codex_shape and lua.eval("R2FMain:GetWidth()") == 820 and lua.eval("R2FMain:GetHeight()") == 664,
+          "a look changes no widget's size or place, and adds or removes none")
+    lua.execute("R2F.Theme.Set('codex')")
+
+    find_frames(lua, "f.__template == 'UIPanelButtonTemplate' and f.__parent and not f.r2fSkin "
+                     "and tostring(f.__parent.__name or ''):find('ContainerFrame') == nil", "RAW")
+    check(lua.eval("#RAW") == 0, "no stock button is left undressed after every page is built (%d)" % lua.eval("#RAW"))
+
+    def button(label_key, var):
+        n = find_frames(lua, "f.r2fSkin and f.__text == R2F.L.%s" % label_key, var)
+        check(n >= 1, "button %s exists" % label_key)
+
+    button("BTN_LEARN", "BL")
+    button("BTN_RESET_TALENTS", "BR")
+    button("BTN_COPY_LINK", "BC")
+    for var, kind in (("BL", "primary"), ("BR", "danger"), ("BC", "secondary")):
+        b = var + "[1]"
+        check(lua.eval(b + ".r2fSkin.kind") == kind
+              and lua.eval(b + ".r2fSkin.bar.parts[2].__tex").endswith("codex_btn_" + kind)
+              and lua.eval(b + ".r2fSkin.bar.parts[2].__shown") is True,
+              "Codex: %s button drawn from our %s art" % (var, kind))
+        check(lua.eval("(function() for _, r in ipairs(%s.r2fSkin.art) do if r.__alpha ~= 0 then return false end end return true end)()" % b),
+              "Codex: the game's red art of %s is hidden" % var)
+    lua.execute("R2F.Theme.Set('classic')")
+    for var in ("BL", "BR", "BC"):
+        check(lua.eval(var + "[1].r2fSkin.bar.parts[2].__shown") is False
+              and lua.eval("(function() for _, r in ipairs(%s[1].r2fSkin.art) do if r.__alpha ~= 1 then return false end end return true end)()" % var),
+              "Classic: %s shows the game's button art again" % var)
+    check(lua.eval("(function() local r = BC[1].r2fSkin.art[1] return r == nil or r.__desat == true end)()")
+          and lua.eval("(function() local r = BL[1].r2fSkin.art[1] return r == nil or r.__desat == false end)()"),
+          "Classic: a secondary button is greyed, the primary stays red")
+    lua.execute("R2F.Theme.Set('codex')")
+
+    # Tabs: the Tweaks pages and the sidebar.
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('bags')")
+    find_frames(lua, "f.r2fSkin and f.r2fSkin.nav == false", "TABS")
+    check(lua.eval("#TABS") == 8, "the eight Tweaks pages are tabs, not buttons (%d)" % lua.eval("#TABS"))
+    check(lua.eval("""(function() local on = 0 for _, b in ipairs(TABS) do
+        local sel = b.__text == R2F.L.GP_PAGE_BAGS
+        if b.mark.__shown ~= sel then return false end
+        if sel and not (b.r2fSkin.bar.parts[2].__tex:find('tab_on') and b.r2fSkin.bar.parts[2].__shown) then return false end
+        if not sel and not b.r2fSkin.bar.parts[2].__tex:find('tab_off') then return false end
+        if sel then on = on + 1 end end return on == 1 end)()"""), "Codex: only the chosen tab is raised and marked")
+    check(lua.eval("MTABS[4].r2fSel.__shown") is False and lua.eval("MTABS[4].r2fBar.__shown") is False
+          and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is True and lua.eval("MTABS[1].r2fSkin.bar.parts[2].__shown") is False,
+          "Codex: the chosen sidebar entry is a tab, without Classic's gold bar")
+    lua.execute("R2F.Theme.Set('classic')")
+    check(lua.eval("MTABS[4].r2fBar.__shown") is True and lua.eval("MTABS[1].r2fBar.__shown") is False
+          and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is False, "Classic: the gold bar marks the chosen sidebar entry")
+    check(lua.eval("(function() for _, b in ipairs(TABS) do if b.r2fSkin.bar.parts[2].__shown then return false end "
+                   "if b.mark.__shown ~= (b.__text == R2F.L.GP_PAGE_BAGS) then return false end end return true end)()"),
+          "Classic: tabs are plain text with the gold bar under the chosen one")
+
+    # The look switch on Home: a two-way segment.
+    lua.execute("R2F.MainWindow.Show('home')")
+    find_frames(lua, "f.r2fLook ~= nil", "LOOK")
+    lua.execute("BYLOOK = {} for _, f in ipairs(LOOK) do BYLOOK[f.r2fLook] = f end")
+    check(lua.eval("#LOOK") == 2 and lua.eval("BYLOOK.classic.__text") == "Classic" and lua.eval("BYLOOK.codex.__text") == "Codex",
+          "Home: a two-way look choice, Codex and Classic")
+    lua.execute("BYLOOK.codex:Click()")
+    check(lua.eval("R2FDB.settings.theme") == "codex" and lua.eval("BYLOOK.codex.mark.__shown") is True
+          and lua.eval("BYLOOK.classic.mark.__shown") is False
+          and lua.eval("BYLOOK.codex.r2fSkin.bar.parts[2].__tex").endswith("btn_primary")
+          and lua.eval("BYLOOK.classic.r2fSkin.bar.parts[2].__tex").endswith("btn_secondary"),
+          "the chosen segment is filled and underlined")
+
+    # Window chrome and the close button (one widget in both looks).
+    D = "R2FMain.r2fDeco"
+    check(lua.eval(D + ".stone.__shown") is True and lua.eval(D + ".leather.__shown") is True
+          and lua.eval(D + ".frame.parts[1].__shown") is True and lua.eval("R2FMain.r2fBgTex:IsShown()") is False
+          and lua.eval("R2FMain.r2fRimLines[1]:IsShown()") is False, "Codex: stone, leather and our frame; no flat fill, no rim line")
+    check(lua.eval("R2FMain.CloseButton.r2fClose.x.__shown") is True and lua.eval("R2FMain.r2fClose") is None,
+          "Codex: the one close button wears our plate")
+    lua.execute("R2FMain.CloseButton:Click()")
+    lua.execute("R2F.MainWindow.Show('home') BYLOOK.classic:Click()")
+    check(lua.eval(D + ".stone.__shown") is False and lua.eval(D + ".frame.parts[1].__shown") is False
+          and lua.eval("R2FMain.r2fBgTex:IsShown()") is True and lua.eval("R2FMain.CloseButton.r2fClose.x.__shown") is False,
+          "Classic: the original window")
+
+    # Check box, text field, slider, icon slot: Classic as before, ours in Codex.
+    lua.execute("R2F.MainWindow.Show('talents') find = nil")
+    find_frames(lua, "f.r2fBox ~= nil", "SW")
+    find_frames(lua, "f.r2fInput ~= nil", "IN")
+    lua.execute("SL = R2FMain.r2fSizeSlider")
+    check(lua.eval("SW[1].r2fBox.__shown") is False and lua.eval("IN[1].r2fInput.bar.parts[2].__shown") is False
+          and lua.eval("SL.r2fSlider.track.parts[2].__shown") is False and lua.eval("SL.r2fTicks[1].__shown") is True,
+          "Classic: pill switch, the game's text field and slider with ticks")
+    lua.execute("R2F.Theme.Set('codex') SW[1]:SetChecked(true)")
+    check(lua.eval("SW[1].r2fBox.__shown") is True and lua.eval("SW[1].r2fBox.__tex").endswith("check_on")
+          and lua.eval("SW[1].r2fTrack.parts[1].__shown") is False and lua.eval("SW[1].r2fKnob.__shown") is False,
+          "Codex: a framed square with a tick instead of the pill")
+    lua.execute("SW[1]:SetChecked(false)")
+    check(lua.eval("SW[1].r2fBox.__tex").endswith("check_off"), "Codex: unticked square")
+    lua.execute("TLINK = R2FTalentLink or R2FTalentLinkPlain")
+    check(lua.eval("TLINK.r2fInput.bar.parts[2].__shown") is True and lua.eval("TLINK.r2fInput.focus[1].__shown") is False,
+          "Codex: the link box is a recessed plate")
+    lua.execute("TLINK:Fire('OnEditFocusGained')")
+    check(lua.eval("TLINK.r2fInput.focus[1].__shown") is True, "Codex: a blue line round the field that has the keyboard")
+    lua.execute("TLINK:Fire('OnEditFocusLost')")
+    check(lua.eval("TLINK.r2fInput.focus[1].__shown") is False, "Codex: the focus line goes with the focus")
+    check(lua.eval("SL.r2fSlider.track.parts[2].__shown") is True and lua.eval("SL.r2fTicks[1].__shown") is False
+          and lua.eval("SL:GetThumbTexture().__tex").endswith("slider_knob"), "Codex: our slider track and knob, no ticks")
+    lua.execute("R2F.MainWindow.Show('home')")
+    find_frames(lua, "f.r2fSlot ~= nil", "SLOTS")
+    check(lua.eval("#SLOTS") >= 1 and lua.eval("SLOTS[1].r2fSlot.__shown") is True, "Codex: icons sit in our slot frame")
+
+    # The three frame tiers.
+    lua.execute("""HOST = CreateFrame('Frame')
+      T1 = R2F.Deco.Panel(HOST, 'hairline', 0, 0, 100, 40) T2 = R2F.Deco.Panel(HOST, 'panel', 0, 0, 100, 40)
+      T3 = R2F.Deco.Panel(HOST, 'relic', 0, 0, 100, 40)""")
+    check(lua.eval("#T1.parts") == 4 and lua.eval("#T2.parts") == 9 and lua.eval("#T3.parts") == 10 and lua.eval("T3.gem.__shown") is True
+          and lua.eval("T2.parts[1].__tex").endswith("frame_panel") and lua.eval("T3.parts[1].__tex").endswith("frame_relic"),
+          "three frame tiers: hairline, panel, relic with its gem")
+    lua.execute("T2.show(false)")
+    check(lua.eval("T2.parts[1].__shown") is False, "a panel can be switched off")
+    lua.execute("R2F.Theme.Set('classic')")
+    check(lua.eval("T1.parts[1].__shown") is False and lua.eval("T3.parts[1].__shown") is False, "Classic draws no panels")
+    lua.execute("R2F.Theme.Set('codex')")
+
+    # Confirm dialog: primary unless the question removes something. The quest log box is never skinned.
+    lua.execute("R2F.UI.Confirm('q', 'a', 'b', function() end, 'danger')")
+    find_frames(lua, "f.__parent == R2FConfirm and f.r2fSkin", "CF")
+    lua.execute("YES = R2FConfirm.yes")
+    check(lua.eval("YES.r2fSkin.kind") == "danger", "a removing question has a danger button")
+    lua.execute("R2F.UI.Confirm('q', 'a', 'b', function() end)")
+    check(lua.eval("YES.r2fSkin.kind") == "primary", "the next question is primary again")
+    lua.execute("R2FConfirm:Hide() BB = R2F.UI.BlackBox(CreateFrame('Frame'), 16) BB:SetChecked(true)")
+    check(lua.eval("BB.r2fBox") is None and lua.eval("BB.r2fSkin") is None
+          and abs(lua.eval("BB.r2fTick.__ctex[2]") - 0.52) < 1e-6, "the quest log box keeps Classic's colours in Codex")
+
+    # Textures: everything the code names exists, is a TGA with power-of-two sides, and matches the generator.
+    deco_src = open(os.path.join(ui_dir, "Deco.lua"), encoding="utf-8").read()
+    names = {"stone", "leather", "frame_panel", "frame_relic", "gem", "tab_on", "tab_off", "tab_mark", "check_on", "check_off",
+             "input", "slot", "slider_track", "slider_knob", "divider"}
+    names |= {"btn_%s%s" % (k, h) for k in ("primary", "secondary", "danger") for h in ("", "_hover")}
+    named = [n for n in sorted(names) if n.split("_")[0] != "btn" and ('"%s"' % n) not in deco_src]
+    check(not named, "every listed texture is used by the skin: %s" % named)
+    media = os.path.join(ADDON, "media", "codex")
+    sources = os.path.join(ROOT, "addon", "art", "sources", "codex")
+    bad = []
+    for n in sorted(names | {"glow"}):
+        tga = os.path.join(media, "codex_%s.tga" % n)
+        if not os.path.isfile(tga) or not os.path.isfile(os.path.join(sources, "codex_%s.png" % n)):
+            bad.append(n + " missing")
+            continue
+        head = open(tga, "rb").read(18)
+        w, h = head[12] + 256 * head[13], head[14] + 256 * head[15]
+        if w & (w - 1) or h & (h - 1) or head[2] != 2 or head[16] != 32:
+            bad.append("%s %dx%d type %d" % (n, w, h, head[2]))
+    check(not bad, "Codex textures: uncompressed 32-bit TGA, power-of-two sides, with PNG sources: %s" % bad)
+    try:
+        from PIL import Image, ImageChops
+    except ImportError:
+        print("note: Pillow is not installed, the texture sources were not compared with the generator")
+    else:
+        sys.path.insert(0, os.path.join(ROOT, "addon", "art"))
+        import make_codex
+        stale = []
+        for n, im in make_codex.textures().items():
+            have = Image.open(os.path.join(sources, n + ".png")).convert("RGBA")
+            if have.size != im.size or max(hi for _, hi in ImageChops.difference(have, im).getextrema()) > 3:
+                stale.append(n)
+            made = Image.open(os.path.join(media, n + ".tga")).convert("RGBA")
+            if made.size != im.size or ImageChops.difference(made.split()[3], have.split()[3]).getbbox():
+                stale.append(n + ".tga")
+        check(not stale, "texture sources and TGAs are what make_codex.py draws: %s" % stale)
+
+    # Fonts: Codex swaps the face and size of OUR font objects only; a refused file puts the game's font back.
+    lua.execute("""R2F.Theme.Set('classic') FONTCALLS = {} FONTOK = true
+      for _, n in ipairs({ 'GameFontNormal', 'GameFontNormalLarge', 'GameFontNormalSmall', 'GameFontHighlight', 'GameFontHighlightSmall',
+                           'GameFontDisable', 'GameFontDisableSmall' }) do _G[n].GetFont = function() return 'GAME.ttf', 10, '' end end
+      for n in pairs(R2F.Theme.FONTS) do
+        if _G[n] then
+          _G[n].SetFont = function(self, file, size, flags) FONTCALLS[n] = { file, size } return FONTOK end
+          _G[n].SetFontObject = function() end     -- as in the game: inheriting again does not undo a SetFont
+        end
+      end
+      R2F.Theme.Set('codex')""")
+    for name, face, size in (("R2FTitle", "Cinzel-SemiBold", 17), ("R2FHeadingLarge", "MarcellusSC", 14),
+                             ("R2FBody", "AlegreyaSans-Regular", 13), ("R2FDimSmall", "AlegreyaSans-Regular", 12),
+                             ("R2FButton", "AlegreyaSans-Bold", 12)):
+        check(face in lua.eval("FONTCALLS.%s[1]" % name) and lua.eval("FONTCALLS.%s[2]" % name) == size,
+              "Codex: %s is %s at %d" % (name, face, size))
+    check(lua.eval("(function() for n, s in pairs(R2F.Theme.FONTS) do if s[4] and s[4] < 12 then return n end end return true end)()") is True,
+          "nothing in Codex is smaller than 12")
+    lua.execute("FONTOK = false FONTCALLS = {} R2F.Theme.Set('codex')")
+    check(lua.eval("FONTCALLS.R2FBody[1]") == "GAME.ttf", "a font file the game refuses falls back to the game's own font")
+    lua.execute("FONTOK = true FONTCALLS = {} R2F.Theme.Set('classic')")
+    check(lua.eval("FONTCALLS.R2FBody[1]") == "GAME.ttf" and lua.eval("FONTCALLS.R2FBody[2]") == 10, "Classic puts the game's fonts back")
+    fonts = os.path.join(ADDON, "media", "fonts")
+    check(sorted(os.listdir(fonts)) == ["AlegreyaSans-Bold.ttf", "AlegreyaSans-Regular.ttf", "Cinzel-SemiBold.ttf",
+                                        "MarcellusSC-Regular.ttf", "OFL-AlegreyaSans.txt", "OFL-Cinzel.txt", "OFL-MarcellusSC.txt"],
+          "four fonts ship, with their licences: %s" % sorted(os.listdir(fonts)))
+    check(b"fvar" not in open(os.path.join(fonts, "Cinzel-SemiBold.ttf"), "rb").read(4096), "Cinzel is a static instance")
+
+    # Without the exported textures everything stays Classic art, and Theme is safe before the library exists.
+    lua.execute("R2F.Theme.Set('codex') R2F.Images.codex = false R2F.MainWindow.ApplyLook() R2F.Deco.Refresh()")
+    check(lua.eval(D + ".stone.__shown") is False and lua.eval("R2FMain.r2fRimLines[1]:IsShown()") is True,
+          "without the textures the window keeps flat colours and a thin rim")
+    lua.execute("R2F.Images.codex = true R2F.Theme.Set('codex')")
+    lua.execute("SAVED = R2F.Library.db R2F.Library.db = nil")
+    check(lua.eval("R2F.Theme.Get().key") == "codex" and lua.eval("R2F.Theme.Set('classic')") is False,
+          "Theme.Get falls back to Codex and Set is refused before the library has loaded")
+    lua.execute("R2F.Library.db = SAVED R2F.Theme.Set('codex') R2F.MainWindow.Show('home')")
+
+
+# Saved files from before the Codex look: every one of them carries a theme, chosen or not, and no themeRev.
+OLD_DB_0_92 = """R2FDB = {
+  settings = { theme = %r, %s lastTab = "home", menuScale = 1.1, menuAlpha = 0.9,
+               windowPos = { "CENTER", "CENTER", 111, -22 } },
+  nav = { x = 40, y = 250, size = "large", style = "gilded" },
+  gameplay = { arrow3d = false },
+}"""
+
+
+def test_codex_migration():
+    """Overhaul phase 3 (review 6.3): a save without themeRev gets Codex once and is told how to go back."""
+    def login(saved):
+        lua = new_runtime()
+        lua.execute(saved)
+        T = lua.eval("TEST")
+        T.fire("ADDON_LOADED", "RoadToForever")
+        T.fire("PLAYER_LOGIN")
+        return lua
+
+    def notices(lua):
+        return lua.eval("(function() local n = 0 for _, m in ipairs(TEST.chat) do "
+                        "if m:find(R2F.L.THEME_NEW_LOOK, 1, true) then n = n + 1 end end return n end)()")
+
+    for saved in ("classic", "azeroth"):
+        lua = login(OLD_DB_0_92 % (saved, ""))
+        check(lua.eval("R2FDB.settings.theme") == "codex" and lua.eval("R2FDB.settings.themeRev") == 2,
+              "migration: a %s save without themeRev gets Codex" % saved)
+        check(notices(lua) == 1, "migration (%s): one chat line about the new look (%d)" % (saved, notices(lua)))
+        check(lua.eval("R2FDB.settings.windowPos[3] == 111 and R2FDB.settings.menuScale == 1.1 and R2FDB.nav.y == 250 "
+                       "and R2F.Nav.Style() == 'flat'") is True, "migration (%s): places, sizes and the arrow are kept" % saved)
+        lua.execute("R2F.Theme.Set('classic') TEST.chat = {} R2F.Library.Init()")
+        lua.eval("TEST").fire("PLAYER_LOGIN")
+        check(lua.eval("R2FDB.settings.theme") == "classic" and notices(lua) == 0,
+              "migration (%s): Classic chosen afterwards stays, and the line is not repeated" % saved)
+    for saved, want in (("classic", "classic"), ("codex", "codex"), ("azeroth", "codex"), ("junk", "codex")):
+        lua = login(OLD_DB_0_92 % (saved, "themeRev = 2,"))
+        check(lua.eval("R2FDB.settings.theme") == want and notices(lua) == 0,
+              "a migrated save with %s loads as %s, without the line" % (saved, want))
+    lua = login("R2FDB = nil")
+    check(lua.eval("R2FDB.settings.theme") == "codex" and lua.eval("R2FDB.settings.themeRev") == 2 and notices(lua) == 0,
+          "a new install gets Codex and no line about a new look")
+
+
 def test_step6_ui(templates, fx):
     """Step 6: main window + tabs, Home counts, reparented Macro Book, minimap button + menu, slash commands."""
     lua = new_runtime(templates)
@@ -4074,8 +4402,8 @@ def test_step6_ui(templates, fx):
     heads = [lua.eval("R2F.MainWindow.NAV[%d].heading" % g) for g in (2, 3)]
     check(heads == ["NAV_CHARACTER", "NAV_UI"], "sidebar groups: character, UI: %s" % heads)
     lua.execute("MTABS[1]:Click()")
-    check(MW.CurrentTab() == "home" and lua.eval("MTABS[1].r2fBar.__shown") is True and lua.eval("MTABS[2].r2fBar.__shown") is False,
-          "clicking Home selects it (gold bar on the selected entry only)")
+    check(MW.CurrentTab() == "home" and lua.eval("MTABS[1].r2fSkin.selected") is True and lua.eval("MTABS[2].r2fSkin.selected") is False,
+          "clicking Home selects it (the selected entry only)")
     check(lua.eval("R2FDB.settings.lastTab") == "home", "last tab saved in R2FDB.settings.lastTab")
     title = lua.eval("R2F.MainWindow.Title()")
     check(title == "Road to Forever", "Home title: %r" % title)
@@ -4126,177 +4454,7 @@ def test_step6_ui(templates, fx):
     lua.execute("R2FDB.settings.menuScale = 9 R2FDB.settings.menuAlpha = 0 R2F.Library.Init()")
     check(lua.eval("R2FDB.settings.menuScale") == 1 and lua.eval("R2FDB.settings.menuAlpha") == 1, "bad size / opacity values are reset")
     lua.execute("R2F.MainWindow.ApplyLook()")
-    # Themes: default is classic, bad values fall back, every theme applies.
-    check(lua.eval("R2FDB.settings.theme") == "classic", "theme defaults to classic")
-    lua.execute("R2FDB.settings.theme = 'nope' R2F.Library.Init()")
-    check(lua.eval("R2FDB.settings.theme") == "classic", "unknown theme falls back to classic")
-    check(lua_table_to_list(lua.eval("(function() local k = {} for i, t in ipairs(R2F.Theme.LIST) do k[i] = t.key end return k end)()"))
-          == ["classic", "azeroth"], "two looks: Classic and Azeroth Reforged")
-    for key in ("obsidian", "forge", "arcane", "scribe", "gnomish"):
-        check(lua.eval("R2F.Theme.Set('%s')" % key) is False and lua.eval("R2FDB.settings.theme") == "classic",
-              "the cut look %s cannot be set" % key)
-    for key in ("azeroth", "classic"):
-        check(lua.eval("R2F.Theme.Set('%s')" % key) is True, "theme %s can be set" % key)
-        lua.execute("R2F.MainWindow.ApplyLook()")
-        check(lua.eval("R2FDB.settings.theme") == key, "theme %s is saved" % key)
-    check(lua.eval("R2F.Theme.Set('bogus')") is False and lua.eval("R2FDB.settings.theme") == "classic",
-          "setting an unknown theme is refused")
-    # Text-colour pass: Classic's roles are EXACTLY the values the pages used to hardcode, and the game's own font colours.
-    OLD = {"heading": (1, 0.82, 0), "body": (1, 1, 1), "dim": (0.5, 0.5, 0.5), "note": (0.7, 0.7, 0.7),
-           "tagline": (0.75, 0.75, 0.75), "sub": (0.6, 0.6, 0.6), "group": (0.6, 0.6, 0.65)}
-    OLD_TEX = {"accentTex": (1, 0.82, 0, 1), "thumb": (1, 1, 1, 1), "button": (1, 1, 1, 1), "tick": (0.75, 0.75, 0.78, 0.8),
-               "menu": (0, 0, 0, 0.9), "edit": (0, 0, 0, 0.8), "highlight": (1, 1, 1, 1)}
-    for role, want in list(OLD.items()) + list(OLD_TEX.items()):
-        got = [lua.eval("R2F.Theme.Role(R2F.Theme.Get('classic'), '%s')[%d]" % (role, i + 1)) for i in range(len(want))]
-        check(all(abs(g - w) < 1e-9 for g, w in zip(got, want)), "classic role %s equals the old hardcoded value %s: %s" % (role, want, got))
-    lua.execute("R2F.Theme.Set('classic')")
-    for font, role in (("R2FHeading", "heading"), ("R2FBody", "body"), ("R2FDim", "dim"), ("R2FHeadingLarge", "heading"),
-                       ("R2FBodySmall", "body"), ("R2FDimSmall", "dim"), ("R2FHeadingSmall", "heading")):
-        col = [lua.eval("%s.__color[%d]" % (font, i)) for i in (1, 2, 3)]
-        check(all(abs(c - w) < 1e-9 for c, w in zip(col, OLD[role])), "classic font %s has the game's colour %s" % (font, OLD[role]))
-    lua.execute("""PT = CreateFrame('Frame'):CreateFontString() PTX = CreateFrame('Frame'):CreateTexture()
-      R2F.Theme.PaintText(PT, 'note') R2F.Theme.PaintTex(PTX, 'menu')""")
-    check(abs(lua.eval("PT.__color[1]") - 0.7) < 1e-9, "painted text starts in Classic's value")
-    lua.execute("R2F.Theme.Set('azeroth')")
-    check(lua.eval("PT.__color[1]") != 0.7 and lua.eval("R2FBody.__color[1]") != 1 and lua.eval("R2FHeading.__color[2]") != 0.82,
-          "a theme change repaints painted text and the font objects")
-    lua.execute("R2F.Theme.Set('classic')")
-    check(abs(lua.eval("PT.__color[1]") - 0.7) < 1e-9 and abs(lua.eval("R2FHeading.__color[2]") - 0.82) < 1e-9,
-          "back to Classic restores the old values")
-    # No page may go back to a hardcoded grey / white / gold text colour or a font that ignores the theme.
-    import re as _re
-    ui_dir = os.path.join(HERE, "..", "RoadToForever", "UI")
-    bad = []
-    for fname in sorted(os.listdir(ui_dir)):
-        if not fname.endswith(".lua"):
-            continue
-        src = open(os.path.join(ui_dir, fname), encoding="utf-8").read()
-        for m in _re.finditer(r":SetTextColor\((?:1, 0\.82, 0|1, 1, 1|0\.5, 0\.5, 0\.5|0\.7, 0\.7, 0\.7|0\.75, 0\.75, 0\.75|0\.6, 0\.6, 0\.6|0\.6, 0\.6, 0\.65)\)", src):
-            bad.append("%s: %s" % (fname, m.group(0)))
-        for m in _re.finditer(r"\"(GameFont(?:Normal|Highlight|Disable)[A-Za-z]*)\"", src):
-            bad.append("%s: %s" % (fname, m.group(0)))
-    check(not bad, "no hardcoded text colours or game fonts left in UI/*.lua: %s" % bad[:5])
-    # Azeroth Reforged decoration (UI/Deco.lua) and its bundled fonts. First the code-drawn look (no image slices).
-    lua.execute("R2F.Images.azeroth = false R2F.Theme.Set('azeroth')")
-    D = "R2FMain.r2fDeco"
-    check(lua.eval("%s.panel:IsShown()" % D) is True and lua.eval("%s.bannerEdge:IsShown()" % D) is True
-          and lua.eval("%s.gems[1].gem:IsShown()" % D) is True and lua.eval("%s.frameInner[1]:IsShown()" % D) is True,
-          "azeroth: panel, banner, corner gems and the inner frame line are drawn")
-    check(lua.eval("R2FMain.r2fBgTex:IsShown()") is False, "azeroth: the flat panel colour is replaced by the gradient panel")
-    check(all(lua.eval("%s.nav.%s.grad:IsShown()" % (D, k)) is True for k in ("home", "talents", "training", "macros", "gameplay")),
-          "azeroth: every navigation button has its stone gradient")
-    check(lua.eval("R2FMain.r2fTitle.__point[2] == %s.bannerEdge" % D) is True, "azeroth: the title sits on the banner")
-    # Then the image look: the exported slices (media/azeroth) replace the rectangles.
-    lua.execute("R2F.Images.azeroth = true R2F.Theme.Set('azeroth')")
-    IM = "R2FMain.r2fDeco.img"
-    check(lua.eval("%s.panel:IsShown()" % IM) is True and lua.eval("%s.banner:IsShown()" % IM) is True
-          and all(lua.eval("%s.frameArt.parts[%d]:IsShown()" % (IM, k)) is True for k in range(1, 9))
-          and all(lua.eval("%s.crest.parts[%d]:IsShown()" % (IM, k)) is True for k in (1, 2, 3)),
-          "azeroth with images: tiles, the ornate frame and the crest are drawn")
-    check(lua.eval("%s.panel:IsShown()" % D) is False and lua.eval("%s.bannerEdge:IsShown()" % D) is False
-          and lua.eval("R2FMain.r2fRimLines[1]:IsShown()") is False,
-          "azeroth with images: the rectangle look and the plain rim line are hidden")
-    check(lua.eval("R2FMain.r2fTitle.__point[2] == %s.banner" % IM) is True, "azeroth with images: the title sits on the banner image")
-    cur = lua.eval("R2F.MainWindow.CurrentTab()")
-    other = "macros" if cur != "macros" else "home"
-    check("btn_selected" in lua.eval("%s.nav.%s.bar.parts[2].__tex" % (IM, cur)) and "gem_on" in lua.eval("%s.nav.%s.gem.__tex" % (IM, cur))
-          and "btn_normal" in lua.eval("%s.nav.%s.bar.parts[2].__tex" % (IM, other)) and "gem_off" in lua.eval("%s.nav.%s.gem.__tex" % (IM, other)),
-          "azeroth with images: the selected sidebar button (%s) and its gem are lit, the others are not" % cur)
-    check(len(lua_table_to_list(lua.eval("R2FMain.r2fDeco.img.sliders"))) == 2, "azeroth with images: both top-bar sliders are re-skinned")
-    check(all(lua.eval("%s.nav.%s.icon:IsShown()" % (IM, k)) is True for k in ("home", "talents", "training", "macros", "gameplay")),
-          "azeroth with images: every sidebar button has its icon")
-    check(all(lua.eval("%s.heads[%d].word:IsShown()" % (IM, k)) is True for k in (1, 2)),
-          "azeroth with images: the two group headings are the letter-spaced images")
-    check(lua.eval("R2F.Deco ~= nil") is True, "decoration module present")
-    lua.execute("R2F.Theme.Set('classic')")
-    check(lua.eval("%s.panel:IsShown()" % IM) is False and lua.eval("%s.banner:IsShown()" % IM) is False
-          and lua.eval("%s.nav.home.bar.parts[1]:IsShown()" % IM) is False, "another theme hides every image piece again")
-    import re as _re
-    deco_src = open(os.path.join(HERE, "..", "RoadToForever", "UI", "Deco.lua"), encoding="utf-8").read()
-    # The look switch on Home: two buttons, the one in use in the heading colour.
-    lua.execute("R2F.MainWindow.Show('home')")
-    find_frames(lua, "f.r2fLook ~= nil", "LOOK")
-    lua.execute("BYLOOK = {} for _, f in ipairs(LOOK) do BYLOOK[f.r2fLook] = f end")
-    check(lua.eval("#LOOK") == 2 and lua.eval("BYLOOK.classic.__text") == "Classic" and lua.eval("BYLOOK.azeroth.__text") == "Azeroth",
-          "Home: a two-way look choice, Classic and Azeroth")
-    lua.execute("BYLOOK.azeroth:Click()")
-    check(lua.eval("R2FDB.settings.theme") == "azeroth" and lua.eval("R2FMain:GetWidth()") == 980
-          and lua.eval("R2FMain.r2fClose:IsShown()") is True, "the Azeroth button switches the window")
-    lua.execute("R2FMain.r2fClose:Fire('OnClick')")
-    check(lua.eval("R2FMain:IsShown()") is False, "azeroth: our own close button hides the window")
-    lua.execute("R2F.MainWindow.Show('home') BYLOOK.classic:Click()")
-    check(lua.eval("R2FDB.settings.theme") == "classic" and lua.eval("R2FMain:GetWidth()") == 820
-          and lua.eval("R2FMain.r2fClose:IsShown()") is False and lua.eval("R2FMain.CloseButton:IsShown()") is True
-          and lua.eval("NAV.talents.r2fText.__text") == "Builds & talents",
-          "the Classic button brings back the original window")
-    check(lua.eval("R2F.ThemePicker") is None, "the gallery is gone")
-    fontsdir = os.path.join(HERE, "..", "RoadToForever", "media", "fonts")
-    check(sorted(os.listdir(fontsdir)) == ["AlegreyaSans-Regular.ttf", "Cinzel-Variable.ttf", "OFL-AlegreyaSans.txt", "OFL-Cinzel.txt"],
-          "only the two used fonts ship, with their licences: %s" % sorted(os.listdir(fontsdir)))
-    lua.execute("R2F.Images.azeroth = true")
-    # A long window title is scaled to fit the crest (250 px) in image mode.
-    lua.execute("""R2F.Images.azeroth = true R2F.Theme.Set('azeroth') TSCALE = nil
-      R2FMain.r2fTitle.GetStringWidth = function() return 300 end
-      R2FMain.r2fTitle.SetScale = function(self, v) TSCALE = v end
-      R2F.Deco.FitTitle(R2FMain)""")
-    check(abs(lua.eval("TSCALE") - 250 / 300.0) < 1e-6, "azeroth with images: a long title is scaled to fit the banner plate")
-    lua.execute("R2FMain.r2fTitle.GetStringWidth = nil R2FMain.r2fTitle.SetScale = nil")
-    lua.execute("R2F.Images.azeroth = false R2F.Theme.Set('azeroth')")
-    check(lua.eval("%s.panel:IsShown()" % D) is True and lua.eval("%s.panel:IsShown()" % IM) is False,
-          "without the image flag Azeroth falls back to the rectangle look")
-    # The flag is only on when every texture the code names exists as a game texture.
-    import re as _re
-    deco_src = open(os.path.join(HERE, "..", "RoadToForever", "UI", "Deco.lua"), encoding="utf-8").read()
-    names = set(_re.findall(r'"(azeroth_[a-z_]+)"', deco_src)) | set(_re.findall(r'IMG \.\. \(sel and "(azeroth_[a-z_]+)" or', deco_src))
-    names |= set(_re.findall(r'"(azeroth_[a-z_]+)"\)', deco_src))
-    names = {n for n in names if not n.endswith("_")}
-    names |= {"azeroth_icon_" + n for n in _re.findall(r'= "([a-z]+)"', deco_src[deco_src.index("local NAV_ICON"):deco_src.index("-- The group heading images")])}
-    missing = [n for n in sorted(names) if not os.path.exists(os.path.join(HERE, "..", "RoadToForever", "media", "azeroth", n + ".tga"))]
-    check(not missing, "every azeroth texture named in Deco.lua exists as a .tga in media/azeroth: %s" % missing)
-    lua.execute("R2F.Images.azeroth = true")
-    lua.execute("R2F.Theme.Set('classic')")
-    check(lua.eval("%s.panel:IsShown()" % D) is False and lua.eval("%s.bannerEdge:IsShown()" % D) is False
-          and lua.eval("%s.nav.home.grad:IsShown()" % D) is False and lua.eval("R2FMain.r2fBgTex:IsShown()") is True,
-          "another theme hides all of the azeroth decoration again")
-    lua.execute("R2F.Theme.Set('classic')")
-    check(lua.eval("%s.insetEdge:IsShown()" % D) is False, "classic shows none of the decoration")
-    # Fonts: azeroth swaps the face of OUR font objects only; a refused file puts the game's font back.
-    lua.execute("""FONTCALLS = {} FONTOK = true
-      for _, n in ipairs({ 'GameFontNormal', 'GameFontNormalLarge', 'GameFontNormalSmall', 'GameFontHighlight', 'GameFontHighlightSmall',
-                           'GameFontDisable', 'GameFontDisableSmall' }) do _G[n].GetFont = function() return 'GAME.ttf', 12, '' end end
-      for _, n in ipairs({ 'R2FHeading', 'R2FHeadingLarge', 'R2FHeadingSmall', 'R2FBody', 'R2FBodySmall', 'R2FDim', 'R2FDimSmall' }) do
-        _G[n].SetFont = function(self, file, size, flags) FONTCALLS[n] = { file, size } return FONTOK end
-        _G[n].SetFontObject = function() end     -- as in the game: inheriting again does not undo a SetFont
-      end
-      R2F.Theme.Set('azeroth')""")
-    check("Cinzel" in lua.eval("FONTCALLS.R2FHeading[1]") and lua.eval("FONTCALLS.R2FHeading[2]") == 12,
-          "azeroth: headings use the bundled Cinzel at the game font's size")
-    check("AlegreyaSans" in lua.eval("FONTCALLS.R2FBody[1]") and lua.eval("FONTCALLS.R2FBody[2]") == 13,
-          "azeroth: body text uses the bundled Alegreya Sans, one point larger")
-    lua.execute("FONTOK = false FONTCALLS = {} R2F.Theme.Set('classic') R2F.Theme.Set('azeroth')")
-    check(lua.eval("FONTCALLS.R2FBody[1]") == "GAME.ttf", "a font file the game refuses falls back to the game's own font")
-    lua.execute("FONTCALLS = {} R2F.Theme.Set('classic')")
-    check(lua.eval("FONTCALLS.R2FBody[1]") == "GAME.ttf" and lua.eval("FONTCALLS.R2FBody[2]") == 12
-          and lua.eval("FONTCALLS.R2FHeading[1]") == "GAME.ttf",
-          "classic puts the game's fonts back")
-    fonts_dir = os.path.join(HERE, "..", "RoadToForever", "media", "fonts")
-    check(all(os.path.exists(os.path.join(fonts_dir, f)) for f in ("Cinzel-Variable.ttf", "AlegreyaSans-Regular.ttf",
-                                                                 "OFL-Cinzel.txt", "OFL-AlegreyaSans.txt")),
-          "the bundled fonts ship with their licence files")
-    # The rim: classic keeps Blizzard's dialog border (no extra lines); the others hide it and draw a thin coloured line.
-    lua.execute("R2F.Theme.Set('classic')")
-    check(lua.eval("R2FMain.r2fRimLines[1]:IsShown()") is False, "classic: no extra rim line")
-    lua.execute("R2F.Images.azeroth = false R2F.Theme.Set('azeroth')")        # the drawn look, without the image slices
-    check(all(lua.eval("R2FMain.r2fRimLines[%d]:IsShown()" % i) is True for i in (1, 2, 3, 4)),
-          "azeroth without images: the thin rim line is drawn on all four sides")
-    check(lua.eval("R2FDB.settings.theme") == "azeroth", "Theme.Set recolours the window by itself (MainWindow listens)")
-    lua.execute("R2F.Images.azeroth = true")
-    lua.execute("R2F.Theme.Set('classic')")
-    # Theme.Get is safe before the library exists, and Set refuses to run without it.
-    lua.execute("SAVED = R2F.Library.db R2F.Library.db = nil")
-    check(lua.eval("R2F.Theme.Get().key") == "classic" and lua.eval("R2F.Theme.Set('azeroth')") is False,
-          "Theme.Get falls back to classic and Set is refused before the library has loaded")
-    lua.execute("R2F.Library.db = SAVED")
+    check_skins(lua)
     lua.execute("MTABS[3]:Click()")
     check(MW.CurrentTab() == "talents" and lua.eval("R2F.MacroBook.IsShown()") is False, "Talents tab hides the book")
     # Step 9 replaced the placeholder with the real tab (tested in test_talent_preview).
@@ -5021,7 +5179,8 @@ def test_talent_preview(templates):
     check(res.plan.learnable is True and lua.eval(btn["Learn this build"] + ".__enabled") is True,
           "%s: learnable build -> Learn this build enabled" % tag)
     find_frames(lua, "f.__kind == 'FontString' and f.__text == 'This build uses 21 points. You have 21 free. All 21 will be learned.'", "S21")
-    check(lua.eval("#S21") == 1 and lua.eval("S21[1].__color[1]") == 1 and lua.eval("S21[1].__color[2]") == 1,
+    check(lua.eval("#S21") == 1 and lua.eval("S21[1].__color[1] == R2F.Theme.Role(R2F.Theme.Get(), 'body')[1]") is True
+          and lua.eval("S21[1].__color[2] == R2F.Theme.Role(R2F.Theme.Get(), 'body')[2]") is True,
           "%s: learn line is white when there is no conflict" % tag)
     lua.execute(btn["Learn this build"] + ".__scripts.OnEnter(%s)" % btn["Learn this build"])
     check(lua_table_to_list(lua.eval("GameTooltip.lines")) == [L.TALENT_LEARN_TIP], "%s: Learn tooltip explains it" % tag)
@@ -7432,7 +7591,7 @@ def test_quick_settings(templates, fx):
     # ---- Combat gate ------------------------------------------------------------
     T.fire("PLAYER_REGEN_DISABLED")       # flag set; InCombatLockdown() still false here
     check(enabled() == [False, False, False], "boxes greyed out in combat")
-    check(lua.eval("QSB[1].r2fLabel.__color[1]") == 0.5, "labels grey while disabled")
+    check(lua.eval("QSB[1].r2fLabel.__color[1] == R2F.Theme.Role(R2F.Theme.Get(), 'disabled')[1]") is True, "labels grey while disabled")
     clear()
     lua.execute("QSB[2]:Fire('OnClick')")  # a click that lands anyway (between event and redraw)
     check(writes() == [] and errors() == [L.QS_COMBAT], "combat (event flag): click refused, nothing written: %s" % errors())
@@ -7996,6 +8155,7 @@ def main():
     test_corpse_arrow()
     test_arrow_3d()
     test_removed_looks()
+    test_codex_migration()
     test_talented_perk()
     test_repair_layout()
     test_repair_talent_retry()

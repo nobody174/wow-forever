@@ -21,7 +21,7 @@ It sits outside `RoadToForever/`, so it never ships.
    `QuickSettings` holds every CVar read and write.
 5. **Observation**: `Diagnostics`, `Version` (addon-message version check).
 6. **UI**: `UI/Widgets`, one file per tab (`Gameplay`, `Training`, `Settings`, `MacroBook`, `Home`, `TalentPanel`), the two looks
-   (`Theme` roles, generated `Images`, `UI/Deco` for Azeroth Reforged's art), then `MainWindow`. Cut looks: `archive/themes/`.
+   Codex and Classic (`Theme` colour and font roles, generated `Images`, `UI/Deco` the skin engine), then `MainWindow`. Cut looks: `archive/themes/`.
 
 ## Rules that hold everywhere
 - **Hooks only**: `hooksecurefunc` / `HookScript`; never replace a game function, never write into a game-owned table or frame field.
@@ -31,8 +31,11 @@ It sits outside `RoadToForever/`, so it never ships.
 - Input from other players (addon messages) is validated like pasted text and only saved, never applied.
 
 ## Adding things
-- **A tab**: `UI/<Name>.lua` with `Build(page)` and `Refresh()`, entries in `UI/MainWindow.lua` (TABS, TITLES, LABELS, NAV), `Deco*` nav icon/colour maps, `Locale` keys, toc line.
+- **A tab**: `UI/<Name>.lua` with `Build(page)` and `Refresh()`, entries in `UI/MainWindow.lua` (TABS, TITLES, LABELS, NAV), `Locale` keys, toc line.
 - **A reminder**: copy `Aspect.lua` (small) - `R2F.Reminders.NewIcon`, db defaults in `Library.lua`, a `Gameplay.Register`, an `Init` call in `Core.lua`.
+- **A widget**: make it with `UI.Button(parent, kind)` (primary, secondary, danger, segment, tab), `UI.Slider`, `UI.CloseButton`; skin switches, edit boxes,
+  icon slots and frames through `R2F.Deco`. A look changes textures, fonts and colours, never layout or which widgets exist.
+- **Codex art**: edit `art/make_codex.py`, run it, then `python addon/art/slices_to_tga.py codex` (writes `media/codex/` and `Images.lua`). TGA, power-of-two.
 - **Generated data**: change the source, run `python build.py`; the tests fail if the output is stale.
 - Tests: `addon/tests/run_tests.py` runs the real `.toc` under Lua stubs (`wow_stubs.lua`); CI also runs luacheck and `check_release_tree.py`.
 
@@ -43,7 +46,7 @@ scale, scroll areas, estimated text sizes), opens every tab, Tweaks page and own
 ```
 python addon/tools/layout_preview.py                     pictures, index.html and layout.json in addon/tools/out/ (not committed)
 python addon/tools/layout_preview.py --check             exit 1 on layout bugs
-  --scale 0.64|1.0|1.5   --skin classic|azeroth|codex|all   --page talents|gameplay-*|dialog-*
+  --scale 0.64|1.0|1.5   --skin classic|codex|all   --page talents|gameplay-*|dialog-*
   --class HUNTER --spec 2   --addon <other addon folder>   --out <folder>
 ```
 

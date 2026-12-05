@@ -1,6 +1,6 @@
 -- UI/MainWindow.lua: the one Road to Forever window.
 --
--- Flat 820 x 600 window (UI.FlatWindow): a top bar (logo + name, Size and
+-- Flat 820 x 664 window (UI.FlatWindow): a top bar (logo + name, Size and
 -- Opacity sliders, Reload UI, close), a sidebar on the left (Home; Character:
 -- Talents; Tools: Macros / Gameplay) and the
 -- page on the right. Each tab is a page frame; the window shows one at a time:
@@ -40,7 +40,7 @@ local LABELS = { home = "TAB_HOME", macros = "TAB_MACROS", talents = "TAB_TALENT
 local LOGO = "Interface\\AddOns\\RoadToForever\\media\\logo128"
 
 local frame
-local navHeads, pageCustom = {}, {}      -- sidebar group headings; pages with a size of their own
+local navHeads = {}      -- sidebar group headings
 local pages, tabButtons = {}, {}   -- tabButtons: key -> sidebar button
 local current            -- key of the page showing (kept while the window is closed)
 
@@ -80,7 +80,6 @@ local TOP_H, SIDE_W = 50, 150
 local PAGE_W, PAGE_H = 540, 500
 local PAGE_X = SIDE_W + math.floor((WIN_W - SIDE_W - PAGE_W) / 2)
 local PAGE_Y = -(TOP_H - 44)
-local curW = WIN_W          -- the window's width now: a theme can ask for a wider one (Theme token win.w)
 
 -- Sidebar order: a group heading (or none) and the tabs under it.
 MainWindow.NAV = {
@@ -110,6 +109,7 @@ local function buildNavButton(parent, key, y)
   fs:SetText(L[LABELS[key]])
   b.r2fKey, b.r2fSel, b.r2fBar, b.r2fText = key, sel, bar, fs
   b:SetScript("OnClick", function() MainWindow.SelectTab(key) end)
+  R2F.Deco.Tab(b, true)
   return b
 end
 
@@ -117,108 +117,16 @@ local selectedKey
 
 local function showSelected(key)
   selectedKey = key
-  R2F.Deco.Select(key)
   local th = R2F.Theme.Get()
-  local ac, tx = th.accent, th.text
+  local ac, own = th.accent, R2F.Deco.On()
   for k, b in pairs(tabButtons) do
     local on = k == key
+    -- Classic's highlight is the gold wash and side bar; Codex draws a tab (Deco.Tab), which also colours the label.
     b.r2fSel:SetColorTexture(ac[1], ac[2], ac[3], th.selAlpha)
     b.r2fBar:SetColorTexture(ac[1], ac[2], ac[3], 1)
-    if on then b.r2fSel:Show() b.r2fBar:Show() else b.r2fSel:Hide() b.r2fBar:Hide() end
-    if on then b.r2fText:SetTextColor(ac[1], ac[2], ac[3]) else b.r2fText:SetTextColor(tx[1], tx[2], tx[3]) end
+    if on and not own then b.r2fSel:Show() b.r2fBar:Show() else b.r2fSel:Hide() b.r2fBar:Hide() end
+    R2F.Deco.SetSelected(b, on)
   end
-end
-
--- Our own close button for the looks that ask for one (Theme token `close`): the same job as the game's red X (hide the
--- window), drawn from the look's picture, or from colour textures when there is none. Classic keeps the game's button.
-local function buildOwnClose(f)
-  local b = CreateFrame("Button", nil, f)
-  b:SetSize(32, 32)
-  b:SetPoint("TOPRIGHT", f, "TOPRIGHT", -12, -11)
-  b.r2fRing = b:CreateTexture(nil, "BACKGROUND", nil, 1)
-  b.r2fRing:SetAllPoints(b)
-  b.r2fFill = b:CreateTexture(nil, "BACKGROUND", nil, 2)
-  b.r2fFill:SetPoint("TOPLEFT", b, "TOPLEFT", 1, -1)
-  b.r2fFill:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -1, 1)
-  b.r2fX = b:CreateFontString(nil, "ARTWORK", "R2FHeading")
-  b.r2fX:SetPoint("CENTER", b, "CENTER", 0, 1)
-  b.r2fX:SetText("X")
-  b:SetScript("OnEnter", function(self) self.r2fHover = true if self.r2fPaint then self.r2fPaint() end end)
-  b:SetScript("OnLeave", function(self) self.r2fHover = false if self.r2fPaint then self.r2fPaint() end end)
-  b:SetScript("OnClick", function() f:Hide() end)
-  b:Hide()
-  return b
-end
-
-local function paintOwnClose(b, th)
-  local hot = b.r2fHover
-  -- The look's own close picture: the art carries the plate, we only draw the X.
-  local art = R2F.Deco and R2F.Deco.CloseArt and R2F.Deco.CloseArt(hot)
-  if art then
-    b.r2fRing:SetTexture(art)
-    b.r2fRing:SetVertexColor(1, 1, 1, 1)
-    b.r2fFill:SetTexture(nil)
-  else
-    local rc, sd = hot and th.accent or th.rim, th.side
-    b.r2fRing:SetColorTexture(rc[1], rc[2], rc[3], 1)
-    b.r2fFill:SetColorTexture(sd[1] * 0.6, sd[2] * 0.6, sd[3] * 0.6, 1)
-  end
-  local xc = hot and th.accent or th.text
-  b.r2fX:SetTextColor(xc[1], xc[2], xc[3])
-end
-
--- Where Size, Opacity and Reload UI sit: in the top bar, left of the close button.
-local function placeControls(th)
-  local f = frame
-  local own = th.close ~= nil
-  local rightPad = own and 44 or 36
-  local reload = f.r2fReload
-  reload:SetSize(84, 22)
-  reload:ClearAllPoints()
-  reload:SetPoint("TOPRIGHT", f, "TOPRIGHT", -rightPad, own and -14 or -11)
-  local base, step = rightPad + 84 + 8, 84 + 8
-  f.r2fSizeSlider.r2fPlace(curW - base - 2 * step, -5)
-  f.r2fOpacitySlider.r2fPlace(curW - base - step, -5)
-end
-
--- Pages sit in the content area right of the sidebar; in a wider window each stays centred there.
-local function placePages()
-  local wide = curW ~= WIN_W
-  local content = curW - SIDE_W
-  for key, p in pairs(pages) do
-    local custom = pageCustom[key]
-    p:ClearAllPoints()
-    if custom then
-      p:SetPoint("TOPLEFT", frame, "TOPLEFT", SIDE_W + (wide and math.floor((content - custom.w) / 2) or 12), -(TOP_H + 4))
-    else
-      p:SetPoint("TOPLEFT", frame, "TOPLEFT", wide and (SIDE_W + math.floor((content - PAGE_W) / 2)) or PAGE_X,
-        PAGE_Y - ((R2F.Theme.Get().pageDy) or 0))
-    end
-  end
-end
-
--- A page whose size changes with the look (Home): resize it and re-centre it.
-function MainWindow.SetPageSize(key, w, h)
-  local p = pages[key]
-  if not p then return end
-  pageCustom[key] = { w = w, h = h }
-  p:SetSize(w, h)
-  placePages()
-end
-
--- The window's size, close button and control placement for look th.
-local function applyShell(th)
-  curW = (th.win and th.win.w) or WIN_W
-  frame:SetSize(curW, WIN_H + ((th.win and th.win.extraH) or 0))
-  placePages()
-  local own = th.close ~= nil
-  if frame.CloseButton then frame.CloseButton:SetShown(not own) end
-  if frame.r2fClose then
-    frame.r2fClose:SetShown(own)
-    if own then paintOwnClose(frame.r2fClose, th) end
-    frame.r2fClose.r2fPaint = function() paintOwnClose(frame.r2fClose, R2F.Theme.Get()) end
-  end
-  placeControls(th)
 end
 
 -- Apply the saved size and opacity. The backdrop frame carries the opacity
@@ -236,21 +144,14 @@ function MainWindow.ApplyLook()
   -- Classic keeps Blizzard's dialog border exactly as it was. Other themes hide it (the dialog art is a fixed bronze
   -- texture that a tint only muddies) and show a thin line in the theme's rim colour instead.
   local classic = th.key == "classic"
-  applyShell(th)
+  local art = R2F.Deco.On()
   if frame.SetBackdropBorderColor then frame:SetBackdropBorderColor(1, 1, 1, classic and 1 or 0) end
   for _, line in ipairs(frame.r2fRimLines or {}) do
     line:SetColorTexture(th.rim[1], th.rim[2], th.rim[3], 1)
-    line:SetShown(not classic)
+    line:SetShown(not classic and not art)
   end
-  if frame.r2fTitle then
-    local tc = th.accent
-    frame.r2fTitle:SetTextColor(tc[1], tc[2], tc[3])
-  end
+  R2F.Deco.Apply(frame, R2F.Theme.PanelAlpha(th, st.menuAlpha))
   if selectedKey then showSelected(selectedKey) end
-  R2F.Deco.Apply(frame, th, R2F.Theme.PanelAlpha(th, st.menuAlpha))
-  if R2F.Home and R2F.Home.Layout then R2F.Home.Layout() end
-  -- The close button's picture depends on the image set, which Deco.Apply has just settled.
-  if frame.r2fClose and frame.r2fClose.r2fPaint then frame.r2fClose.r2fPaint() end
 end
 
 -- Any look change (the buttons on Home) recolours the window.
@@ -275,13 +176,6 @@ local function topSlider(parent, label, min, max, get, set, x)
   local knob = sl.GetThumbTexture and sl:GetThumbTexture()
   if knob then R2F.Theme.PaintVertex(knob, "thumb") end
   sl:SetWidth(84)
-  -- Where the label and bar sit: `px, py` from `rel`'s corner (default the window's top left). Themes move the pair.
-  function sl.r2fPlace(px, py, rel, point)
-    fs:ClearAllPoints()
-    fs:SetPoint("TOPLEFT", rel or parent, point or "TOPLEFT", px, py)
-    sl:ClearAllPoints()
-    sl:SetPoint("TOPLEFT", rel or parent, point or "TOPLEFT", px, py - 12)
-  end
   sl:SetMinMaxValues(min, max)
   sl:SetValueStep(STEP)
   if sl.SetObeyStepOnDrag then sl:SetObeyStepOnDrag(true) end
@@ -365,6 +259,7 @@ local function topSlider(parent, label, min, max, get, set, x)
     end
   end
   sl.r2fLabel = fs
+  R2F.UI.Slider(sl)
   return sl
 end
 
@@ -415,20 +310,17 @@ local function build()
   logo:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -7)
   logo:SetTexture(LOGO)
   f.r2fLogo = logo
-  local title = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
+  local title = f:CreateFontString(nil, "ARTWORK", "R2FTitle")
   title:SetPoint("LEFT", logo, "RIGHT", 8, 0)
   f.r2fTitle = title
 
-  local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+  local close = UI.CloseButton(f)
   close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -2, -2)
   f.CloseButton = close
-  f.r2fClose = buildOwnClose(f)
-  local reload = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  local reload = UI.Button(f, "secondary", L.MENU_RELOAD)
   reload:SetSize(84, 22)
   reload:SetPoint("TOPRIGHT", f, "TOPRIGHT", -36, -11)
-  reload:SetText(L.MENU_RELOAD)
   reload:SetScript("OnClick", function() ReloadUI() end)
-  UI.ThemeButton(reload)
   f.r2fReload = reload
   f.r2fSizeSlider = topSlider(f, L.WIN_SIZE, 50, 150,
     function() return settings().menuScale end,
@@ -459,17 +351,13 @@ local function build()
     end
   end
 
-  R2F.Deco.Build(f, { sideW = SIDE_W, topH = TOP_H, nav = tabButtons, heads = groupHeads,
-    label = function(key) return L[LABELS[key]] end })
-  R2F.Deco.AddSlider(f, f.r2fSizeSlider)
-  R2F.Deco.AddSlider(f, f.r2fOpacitySlider)
+  R2F.Deco.Window(f, { sideW = SIDE_W, topH = TOP_H, heads = groupHeads })
 
   for _, key in ipairs(MainWindow.TABS) do
     local p = CreateFrame("Frame", nil, f)
     local custom = (key == "home" and R2F.Home.PAGE)
       or (key == "talents" and R2F.TalentPanel.PAGE) or (key == "training" and R2F.TrainingTab.PAGE)
       or (key == "setup" and R2F.SetupTab.PAGE) or (key == "gameplay" and R2F.GameplayTab.PAGE)
-    pageCustom[key] = custom
     if custom then
       -- Home and some others use the whole content area.
       p:SetSize(custom.w, custom.h)
@@ -526,7 +414,6 @@ function MainWindow.SelectTab(key)
   end
   pages[key]:Show()
   frame.r2fTitle:SetText(L[TITLES[key]])
-  R2F.Deco.FitTitle(frame)
   showSelected(key)
   settings().lastTab = key
   if frame:IsShown() then refreshPage(key) end

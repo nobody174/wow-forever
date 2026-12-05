@@ -46,7 +46,7 @@ local function refresh()
     b:SetChecked(available and R2F.QuickSettings.IsOn(b.qsItem))
     local enabled = available and not combat
     b:SetEnabled(enabled)
-    if enabled then R2F.Theme.PaintText(b.r2fLabel, "body") else R2F.Theme.PaintText(b.r2fLabel, "dim") end
+    if enabled then R2F.Theme.PaintText(b.r2fLabel, "body") else R2F.Theme.PaintText(b.r2fLabel, "disabled") end
   end
 end
 
@@ -70,30 +70,11 @@ local function showQuickTip(b)
   GameTooltip:Show()
 end
 
--- Every element is placed from the origin of its block ("quick", "minimap", "theme"), so a Home layout can move a block
--- with Settings.Place. Classic origins are the ones below; elements keep their offset inside the block.
-local placed = {}
+-- Every element is placed from the origin of its block ("quick", "minimap", "theme") on the Home page.
 local ORIGIN = { quick = { LEFT, TOP }, minimap = { LEFT, TOP - 222 }, theme = { 130, TOP - 218 } }
-for _, o in pairs(ORIGIN) do o.home = { o[1], o[2] } end
 local function put(el, block, dx, dy)
-  placed[#placed + 1] = { el = el, block = block, dx = dx, dy = dy }
   el:ClearAllPoints()
   el:SetPoint("TOPLEFT", page, "TOPLEFT", ORIGIN[block][1] + dx, ORIGIN[block][2] + dy)
-end
-
--- origins: { quick = { x, y }, minimap = { x, y }, theme = { x, y } } in page coordinates (nil = Classic's places).
--- `width` is the text width of the Quick settings note.
-function Settings.Place(origins, width)
-  origins = origins or {}
-  for block, o in pairs(ORIGIN) do
-    local n = origins[block]
-    o[1], o[2] = n and n[1] or o.home[1], n and n[2] or o.home[2]
-  end
-  for _, p in ipairs(placed) do
-    p.el:ClearAllPoints()
-    p.el:SetPoint("TOPLEFT", page, "TOPLEFT", ORIGIN[p.block][1] + p.dx, ORIGIN[p.block][2] + p.dy)
-  end
-  if ui.qsNote then ui.qsNote:SetWidth(width or 300) end
 end
 
 local function heading(f, block, dx, dy, text)
@@ -133,7 +114,6 @@ local function buildQuick(f)
   note:SetJustifyH("LEFT")
   R2F.Theme.PaintText(note, "note")
   note:SetText(L.QS_NOTE)
-  ui.qsNote = note
 
   ui.quick = {}
   for i, item in ipairs(R2F.QuickSettings.ITEMS) do
@@ -153,18 +133,12 @@ local function buildQuick(f)
   end
 end
 
--- Look: two buttons side by side, the one in use in the heading style. Applying a look only recolours R2F frames.
-local LOOKS = { { key = "classic", label = "LOOK_CLASSIC", w = 76 }, { key = "azeroth", label = "LOOK_AZEROTH", w = 86 } }
+-- Look: a two-way segment, the one in use marked. Applying a look only repaints R2F frames.
+local LOOKS = { { key = "codex", label = "LOOK_CODEX", w = 82 }, { key = "classic", label = "LOOK_CLASSIC", w = 82 } }
 
 local function paintLooks()
   local current = R2F.Theme.Get().key
-  for _, b in ipairs(ui.looks) do
-    local role = b.r2fLook == current and "heading" or "body"
-    local font = _G[role == "heading" and "R2FHeading" or "R2FBody"]
-    if b.SetNormalFontObject and font then b:SetNormalFontObject(font) end
-    local fs = b.GetFontString and b:GetFontString()
-    if fs then R2F.Theme.PaintText(fs, role) end
-  end
+  for _, b in ipairs(ui.looks) do R2F.Deco.SetSelected(b, b.r2fLook == current) end
 end
 
 local function buildTheme(f)
@@ -172,12 +146,10 @@ local function buildTheme(f)
   ui.looks = {}
   local x = 0
   for _, look in ipairs(LOOKS) do
-    local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    local b = UI.Button(f, "segment", L[look.label])
     b:SetSize(look.w, 22)
     put(b, "theme", x, 0)
-    b:SetText(L[look.label])
     b.r2fLook = look.key
-    UI.ThemeButton(b)
     b:SetScript("OnClick", function(self)
       R2F.Theme.Set(self.r2fLook)
       paintLooks()

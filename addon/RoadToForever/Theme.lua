@@ -1,25 +1,49 @@
--- Road to Forever: UI themes.
+-- Road to Forever: UI looks.
 --
--- A theme is a table of colour tokens for the R2F-owned window shell (panel,
--- sidebar, rule, accent, rim). "classic" is the original look and the
--- default. Only tokens are stored here; the saved choice is
--- settings.theme (validated in Library.lua). Nothing is written into
--- Blizzard frames; the window reads the tokens when it applies its look.
+-- A look ("skin") is textures, fonts and colours; it never changes positions, sizes or which widgets exist.
+-- Two exist: "codex" (default: stone, leather and bronze, our own textures in media/codex) and "classic" (the game's
+-- own art). The saved choice is settings.theme (validated in Library.lua). Every colour of our windows is a token or a
+-- role in this file. Nothing is written into Blizzard frames.
 
 local _, R2F = ...
 
 local Theme = {}
 R2F.Theme = Theme
 
-Theme.DEFAULT = "classic"
+Theme.DEFAULT = "codex"
+Theme.REVISION = 2      -- settings.themeRev: a save without it gets the Codex look once (Library.lua)
 
--- Looks that were cut (kept in archive/themes). A saved one becomes Azeroth Reforged, the base of the look that replaces them.
-Theme.REMOVED = { obsidian = true, forge = true, arcane = true, scribe = true, gnomish = true }
+local function hex(v)
+  return { math.floor(v / 65536) / 255, math.floor(v / 256) % 256 / 255, v % 256 / 255 }
+end
 
--- bg/side/rule/accent/text: {r, g, b}. bgAlpha scales the window opacity
--- slider. rim colours the thin frame line (classic keeps Blizzard's dialog border).
--- on/off/swRim colour UI.Switch and UI.BlackBox (classic = the original green and greys).
+-- The Codex palette (the site's theme.css).
+local P = {
+  abyss = hex(0x07080B), stone900 = hex(0x0F0E0D), stone800 = hex(0x181614), stone700 = hex(0x23201C),
+  stone600 = hex(0x302B25), leather800 = hex(0x2A1A12), leather600 = hex(0x4A2C1C), bronze700 = hex(0x5C4527),
+  bronze500 = hex(0x8C6A3C), gold400 = hex(0xC9A45C), gold300 = hex(0xE8C77A), goldQuest = hex(0xFFD100),
+  slotEdge = hex(0x524A3F), vellum = hex(0xE9DFC7), vellumDim = hex(0xA89C83), inkFaint = hex(0x8A806D),
+  rubric = hex(0xB5653B), arcane = hex(0x7FB2FF), fel = hex(0x7CDB5A), warn = hex(0xE8A33D), blood = hex(0xC2413A),
+}
+Theme.PALETTE = P
+
+local MEDIA = "Interface\\AddOns\\RoadToForever\\media\\fonts\\"
+
+-- bg/side/rule/accent/text: {r, g, b}. bgAlpha scales the window opacity slider. rim colours the thin frame line used
+-- when a skin has neither the game's dialog border nor its own frame art. on/off/swRim colour the pill switch and the
+-- quest log tick box (always Classic's: it sits on a game window).
 Theme.LIST = {
+  {
+    key = "codex", name = "Codex", skin = "codex",
+    font = { title = MEDIA .. "Cinzel-SemiBold.ttf", heading = MEDIA .. "MarcellusSC-Regular.ttf",
+             body = MEDIA .. "AlegreyaSans-Regular.ttf", bold = MEDIA .. "AlegreyaSans-Bold.ttf" },
+    on = P.fel, off = P.stone900, swRim = P.bronze500,
+    bg = P.stone800, bgAlpha = 1,
+    side = P.stone900, sideAlpha = 0.55,
+    rule = P.bronze500, ruleAlpha = 0.8,
+    accent = P.gold300, selAlpha = 0.18,
+    text = P.vellum, rim = P.bronze500,
+  },
   {
     key = "classic", name = "Classic",
     on = { 0.13, 0.52, 0.21 }, off = { 0.04, 0.04, 0.05 }, swRim = { 0.45, 0.45, 0.48 },
@@ -29,28 +53,6 @@ Theme.LIST = {
     accent = { 1, 0.82, 0 }, selAlpha = 0.16,
     text = { 1, 1, 1 }, rim = { 1, 1, 1 },
   },
-  {
-    key = "azeroth", name = "Azeroth Reforged",
-    -- deco: the ornate frame of the design (gold double line, corner gems, banner title, gradient stone buttons), drawn from
-    -- coloured rectangles by UI/Deco.lua. font: bundled OFL fonts (media/fonts); a missing or refused file falls back to
-    -- the game's font.
-    deco = "azeroth",
-    -- Shell: a wider window, art close button, a nested Home panel (UI/Home.lua).
-    win = { w = 980, extraH = 40 }, pageDy = 14, close = "square", home = "azeroth",
-    font = { heading = "Interface\\AddOns\\RoadToForever\\media\\fonts\\Cinzel-Variable.ttf",
-             body = "Interface\\AddOns\\RoadToForever\\media\\fonts\\AlegreyaSans-Regular.ttf", bodyBump = 1 },
-    panelTop = { 0.23, 0.205, 0.17 }, panelBottom = { 0.145, 0.13, 0.1 },
-    edgeOuter = { 0.54, 0.415, 0.165 }, edgeInner = { 0.79, 0.64, 0.29 }, gem = { 1, 0.78, 0.32 },
-    stoneTop = { 0.24, 0.22, 0.185 }, stoneBottom = { 0.165, 0.15, 0.12 }, stoneEdge = { 0.06, 0.047, 0.03 },
-    insetTop = { 0.12, 0.105, 0.085 }, insetBottom = { 0.08, 0.07, 0.055 },
-    on = { 0.45, 0.58, 0.22 }, off = { 0.08, 0.07, 0.055 }, swRim = { 0.55, 0.45, 0.22 },
-    bg = { 0.17, 0.15, 0.125 }, bgAlpha = 1,
-    side = { 0.1, 0.085, 0.07 }, sideAlpha = 0.6,
-    rule = { 0.79, 0.64, 0.29 }, ruleAlpha = 0.6,
-    accent = { 0.945, 0.81, 0.48 }, selAlpha = 0.18,
-    text = { 0.91, 0.86, 0.72 }, rim = { 0.79, 0.64, 0.29 },
-  },
-
 }
 
 local byKey = {}
@@ -60,10 +62,9 @@ function Theme.IsValid(key)
   return type(key) == "string" and byKey[key] ~= nil
 end
 
--- The look a saved value stands for: itself when it exists, Azeroth for a cut look, else the default.
+-- The look a saved value stands for: itself when it exists, else (a removed or unknown one) the default.
 function Theme.SavedKey(key)
   if Theme.IsValid(key) then return key end
-  if type(key) == "string" and Theme.REMOVED[key] then return "azeroth" end
   return Theme.DEFAULT
 end
 
@@ -81,41 +82,41 @@ function Theme.PanelAlpha(t, a)
 end
 
 -- ---------------------------------------------------------------------------
--- Colour roles: every grey / white / gold text and every dark overlay of our windows is a role, not a literal.
--- Classic's roles are exactly the values the code used to hardcode (and Blizzard's own font colours); the other themes
--- derive theirs from their text / accent / bg tokens. Text, textures and backdrops painted through Paint* are repainted
--- on a theme change.
+-- Colour roles: every text colour and tint of our windows is a role, not a literal. Classic's roles are exactly the
+-- values the code used to hardcode (and Blizzard's own font colours). Text, textures and backdrops painted through
+-- Paint* are repainted on a look change.
 -- ---------------------------------------------------------------------------
+local function a(c, alpha) return { c[1], c[2], c[3], alpha or 1 } end
+
 local CLASSIC_ROLES = {
-  heading = { 1, 0.82, 0 }, body = { 1, 1, 1 }, dim = { 0.5, 0.5, 0.5 }, note = { 0.7, 0.7, 0.7 },
-  tagline = { 0.75, 0.75, 0.75 }, sub = { 0.6, 0.6, 0.6 }, group = { 0.6, 0.6, 0.65 },
-  accentTex = { 1, 0.82, 0, 1 }, thumb = { 1, 1, 1, 1 }, button = { 1, 1, 1, 1 },
-  highlight = { 1, 1, 1, 1 },
+  title = { 1, 0.82, 0 }, heading = { 1, 0.82, 0 }, body = { 1, 1, 1 }, dim = { 0.5, 0.5, 0.5 },
+  disabled = { 0.5, 0.5, 0.5 }, note = { 0.7, 0.7, 0.7 }, tagline = { 0.75, 0.75, 0.75 }, sub = { 0.6, 0.6, 0.6 },
+  group = { 0.6, 0.6, 0.65 }, tab = { 1, 1, 1 }, tabOn = { 1, 0.82, 0 }, buttonText = { 1, 0.82, 0 },
+  buttonPlain = { 1, 0.82, 0 }, buttonHover = { 1, 1, 1 },
+  accentTex = { 1, 0.82, 0, 1 }, thumb = { 1, 1, 1, 1 }, highlight = { 1, 1, 1, 1 },
   tick = { 0.75, 0.75, 0.78, 0.8 }, menu = { 0, 0, 0, 0.9 }, edit = { 0, 0, 0, 0.8 },
+  -- Tints of art: untouched, held down, greyed out, and the game's red button greyed to a second rank.
+  art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
+  stockGrey = { 0.72, 0.72, 0.76, 1 },
+  focus = { 1, 0.82, 0, 1 }, hairline = { 0.45, 0.45, 0.48, 1 }, inset = { 0, 0, 0, 0.25 },
 }
 Theme.CLASSIC_ROLES = CLASSIC_ROLES
 
-local function mix(a, b, t)
-  return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t }
-end
+local CODEX_ROLES = {
+  title = P.goldQuest, heading = P.gold300, body = P.vellum, dim = P.vellumDim, disabled = P.inkFaint,
+  note = P.vellumDim, tagline = P.vellumDim, sub = P.vellumDim, group = P.rubric, tab = P.vellumDim,
+  tabOn = P.gold300, buttonText = P.gold300, buttonPlain = P.vellum, buttonHover = P.gold300,
+  accentTex = a(P.gold400), thumb = { 1, 1, 1, 1 }, highlight = a(P.gold300), tick = a(P.bronze700, 0.8),
+  menu = a(P.stone900, 0.95), edit = a(P.stone900, 0.9),
+  art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
+  stockGrey = { 0.72, 0.72, 0.76, 1 },
+  focus = a(P.arcane), hairline = a(P.bronze700), inset = a(P.abyss, 0.45),
+}
+local ROLES = { classic = CLASSIC_ROLES, codex = CODEX_ROLES }
 
--- The colour {r, g, b[, a]} of a role in theme t.
+-- The colour {r, g, b[, a]} of a role in look t.
 function Theme.Role(t, role)
-  if t.key == "classic" then return CLASSIC_ROLES[role] end
-  local text, bg, accent, side = t.text, t.bg, t.accent, t.side
-  if role == "heading" then return accent end
-  if role == "body" then return text end
-  if role == "dim" then return mix(text, bg, 0.55) end
-  if role == "note" then return mix(text, bg, 0.3) end
-  if role == "tagline" then return mix(text, bg, 0.22) end
-  if role == "sub" then return mix(text, bg, 0.42) end
-  if role == "group" then return mix(text, bg, 0.4) end
-  if role == "accentTex" or role == "thumb" or role == "highlight" then return { accent[1], accent[2], accent[3], 1 } end
-  if role == "button" then local c = mix({ 1, 1, 1 }, accent, 0.45) return { c[1], c[2], c[3], 1 } end
-  if role == "tick" then local c = mix(text, bg, 0.35) return { c[1], c[2], c[3], 0.8 } end
-  if role == "menu" then return { side[1], side[2], side[3], 0.92 } end
-  if role == "edit" then return { bg[1], bg[2], bg[3], 0.85 } end
-  return CLASSIC_ROLES[role]
+  return ROLES[t.key][role]
 end
 
 local function roleColor(role)
@@ -148,13 +149,25 @@ function Theme.PaintTex(t, role) painted.tex[t] = role applyTex(t, role) end
 function Theme.PaintVertex(t, role) painted.vertex[t] = role applyVertex(t, role) end
 function Theme.PaintBackdrop(f, role) painted.backdrop[f] = role applyBackdrop(f, role) end
 
--- Our own font objects (copies of the game's, never the game's own): same face, size and shadow, colour from the theme.
--- Text created with R2FBody / R2FHeading / R2FDim (and the Small / Large sizes) follows the theme with no per-string work.
+-- Our own font objects (copies of the game's, never the game's own). Classic keeps the game's face, size and shadow;
+-- Codex swaps in the bundled faces (media/fonts) at its own sizes, 12 being the smallest. Player names and other free
+-- text from the game keep the game's fonts.
+-- name -> { game font to copy, colour role, Codex face, Codex size }
 Theme.FONTS = {
-  R2FHeading = { "GameFontNormal", "heading" }, R2FHeadingLarge = { "GameFontNormalLarge", "heading" },
-  R2FHeadingSmall = { "GameFontNormalSmall", "heading" }, R2FBody = { "GameFontHighlight", "body" },
-  R2FBodySmall = { "GameFontHighlightSmall", "body" }, R2FDim = { "GameFontDisable", "dim" },
-  R2FDimSmall = { "GameFontDisableSmall", "dim" },
+  R2FTitle = { "GameFontNormalLarge", "title", "title", 17 },
+  R2FHeading = { "GameFontNormal", "heading", "heading", 13 },
+  R2FHeadingLarge = { "GameFontNormalLarge", "heading", "heading", 14 },
+  R2FHeadingSmall = { "GameFontNormalSmall", "heading", "heading", 12 },
+  R2FBody = { "GameFontHighlight", "body", "body", 13 },
+  R2FBodySmall = { "GameFontHighlightSmall", "body", "body", 12 },
+  R2FDim = { "GameFontDisable", "dim", "body", 12 },
+  R2FDimSmall = { "GameFontDisableSmall", "dim", "body", 12 },
+  R2FButton = { "GameFontNormal", "buttonText", "bold", 12 },
+  R2FButtonPlain = { "GameFontNormal", "buttonPlain", "bold", 12 },
+  R2FButtonHover = { "GameFontHighlight", "buttonHover", "bold", 12 },
+  R2FButtonOff = { "GameFontDisable", "disabled", "bold", 12 },
+  R2FTab = { "GameFontHighlight", "tab", "bold", 12 },
+  R2FTabOn = { "GameFontNormal", "tabOn", "bold", 12 },
   R2FNumber = { "NumberFontNormalHuge", "heading" },
 }
 local fontObjects = {}
@@ -172,14 +185,14 @@ end
 buildFonts()
 function Theme.FontObject(name) return fontObjects[name] end
 
--- A theme with a font swaps the face of our own font objects (never the game's); the size is the game font's, plus `bodyBump` for
--- the body face (a smaller x-height needs a point more). A refused file puts the game's font back.
-local function setFace(f, parent, face, bump)
+-- A look with fonts swaps the face and size of our own font objects (never the game's). A refused file, or a look without
+-- fonts, puts the game's font back.
+local function setFace(f, parent, face, size)
   local ok = false
   if face and parent and parent.GetFont and f.SetFont then
-    local fok, file, size, flags = pcall(parent.GetFont, parent)
-    if fok and file and size then
-      local sok, res = pcall(f.SetFont, f, face, size + (bump or 0), flags)
+    local fok, file, gameSize, flags = pcall(parent.GetFont, parent)
+    if fok and file and gameSize then
+      local sok, res = pcall(f.SetFont, f, face, size or gameSize, flags)
       ok = sok and res ~= false
     end
   end
@@ -187,8 +200,8 @@ local function setFace(f, parent, face, bump)
     -- Inheriting again is not enough in the game: a face set with SetFont stays, so the game font's own is set back too.
     if f.SetFontObject then f:SetFontObject(parent) end
     if parent.GetFont and f.SetFont then
-      local fok, file, size, flags = pcall(parent.GetFont, parent)
-      if fok and file and size then pcall(f.SetFont, f, file, size, flags) end
+      local fok, file, own, flags = pcall(parent.GetFont, parent)
+      if fok and file and own then pcall(f.SetFont, f, file, own, flags) end
     end
   end
   return ok
@@ -199,8 +212,7 @@ local function paintFonts()
   for name, spec in pairs(Theme.FONTS) do
     local f = fontObjects[name]
     if f then
-      local face = t.font and t.font[spec[2] == "heading" and "heading" or "body"]
-      setFace(f, _G[spec[1]], face, spec[2] ~= "heading" and t.font and t.font.bodyBump or 0)
+      setFace(f, _G[spec[1]], t.font and spec[3] and t.font[spec[3]], spec[4])
       if f.SetTextColor then
         local c = roleColor(spec[2])
         f:SetTextColor(c[1], c[2], c[3])

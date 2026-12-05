@@ -1,6 +1,6 @@
 """Turn a theme's PNG slices into the 32-bit TGA textures the game loads, and write the flag file that switches the image look on.
 
-    python addon/art/slices_to_tga.py azeroth        # addon/art/sources/azeroth/*.png -> addon/RoadToForever/media/azeroth/*.tga + Images.lua
+    python addon/art/slices_to_tga.py codex          # addon/art/sources/codex/*.png -> addon/RoadToForever/media/codex/*.tga + Images.lua
 
 The game cannot read PNG. Every side must be a power of two (checked here). Alpha is kept as it is; fully transparent pixels get the
 colour of their nearest opaque neighbour so a stretched or tiled edge shows no dark halo. `Images.lua` (generated, never hand-edit)
@@ -45,7 +45,7 @@ def bleed(im):
 # The game draws a texture value v as v ** (1 / Gamma) (measured: the owner's Gamma setting was 1.5, and the exponent measured
 # from his screenshots was 0.67 = 1 / 1.5). The artwork is made for the default Gamma 1.0, so it is NOT pre-darkened. If a
 # theme ever needs it, put a number here: 1.5 darkens for a player at Gamma 1.5. 1.0 = off.
-GAMMA = {"azeroth": 1.0}
+GAMMA = {"codex": 1.0}
 
 
 def pre_darken(im, gamma):
@@ -65,7 +65,7 @@ def convert(theme):
         w, h = im.size
         ok = lambda n: n in POW2 or n in SMALL_OK
         if not (ok(w) and ok(h)):
-            raise SystemExit("%s is %dx%d: each side must be 8, 16, 32, 64, 128 or 256" % (png.name, w, h))
+            raise SystemExit("%s is %dx%d: each side must be a power of two" % (png.name, w, h))
         pre_darken(bleed(im), GAMMA.get(theme, 1.0)).save(out / (png.stem + ".tga"), "TGA", orientation=1)
         names.append(png.stem)
     return names
@@ -82,7 +82,7 @@ def write_flags():
 
 
 if __name__ == "__main__":
-    for theme in sys.argv[1:] or [d.name for d in SRC.iterdir() if d.is_dir()]:
+    for theme in sys.argv[1:] or [d.name for d in SRC.iterdir() if d.is_dir() and list(d.glob("*.png"))]:
         n = convert(theme)
         print("%s: %d textures" % (theme, len(n)))
     print("images on for:", ", ".join(write_flags()))

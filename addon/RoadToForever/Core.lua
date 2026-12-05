@@ -19,6 +19,10 @@ end
 
 handlers.PLAYER_LOGIN = function()
   R2F.playerClass = select(2, UnitClass("player"))
+  if R2F.Library.newLookNotice then
+    R2F.Library.newLookNotice = nil
+    R2F.Print(R2F.L.THEME_NEW_LOOK)
+  end
   -- The macros that ship inside the addon (MacroData.lua) go into the library first.
   R2F.Bundle.Run()
   R2F.Talents.RegisterShare()

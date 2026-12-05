@@ -2,5 +2,5 @@
 local _, R2F = ...
 
 R2F.Images = {
-  azeroth = true,
+  codex = true,
 }

@@ -81,7 +81,7 @@ local function build()
   title:SetPoint("TOP", 0, -18)
   title:SetText(L.IMPORT_TITLE)
 
-  local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+  local close = UI.CloseButton(f)
   close:SetPoint("TOPRIGHT", -4, -4)
 
   local scroll
@@ -105,18 +105,14 @@ local function build()
   replaceBox:SetPoint("BOTTOMLEFT", 26, 46)
   replaceBox:SetScript("OnClick", refresh)
 
-  importBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-
-  R2F.UI.ThemeButton(importBtn)
+  importBtn = UI.Button(f, "primary")
   importBtn:SetSize(110, 22)
   importBtn:SetPoint("BOTTOMRIGHT", f, "BOTTOM", -6, 18)
   importBtn:SetText(L.BTN_IMPORT)
   importBtn:SetScript("OnClick", doImport)
   importBtn:Disable()
 
-  local cancel = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-
-  R2F.UI.ThemeButton(cancel)
+  local cancel = UI.Button(f, "secondary")
   cancel:SetSize(110, 22)
   cancel:SetPoint("BOTTOMLEFT", f, "BOTTOM", 6, 18)
   cancel:SetText(L.BTN_CANCEL)

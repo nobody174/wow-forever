@@ -3903,6 +3903,21 @@ def check_skins(lua):
     check(len(points) == 16 and all(p.startswith(("TOP", "BOTTOM")) and p.endswith(("LEFT", "RIGHT")) for p in points),
           "nine-slice cells use corner points only: %s" % sorted(set(points)))
 
+    # Codex hides the game's art under our buttons and tabs, and keeps it hidden through hover, press and repaint.
+    lua.execute("""R2F.Theme.Set('codex')
+      SB = R2F.UI.Button(UIParent, 'secondary', 'x')
+      if not SB.Left then SB = CreateFrame('Button', nil, UIParent) SB.Left = SB:CreateTexture() SB.Middle = SB:CreateTexture()
+        SB.Right = SB:CreateTexture() R2F.Deco.Button(SB, 'secondary') end
+      ST = CreateFrame('Button', nil, UIParent) ST:SetHighlightTexture('x') R2F.Deco.Tab(ST, true) R2F.Deco.Refresh()""")
+    check(lua.eval("SB.Left:GetAlpha() == 0 and SB.Middle:GetAlpha() == 0 and SB.Right:GetAlpha() == 0") is True,
+          "Codex: the stock button art is hidden")
+    check(lua.eval("ST:GetHighlightTexture() ~= nil and ST:GetHighlightTexture():GetAlpha() == 0") is True,
+          "Codex: a tab shows no stock highlight")
+    lua.execute("R2F.Theme.Set('classic')")
+    check(lua.eval("SB.Left:GetAlpha() == 1 and ST:GetHighlightTexture():GetAlpha() == 1") is True,
+          "Classic: the stock button art and highlight are back")
+    lua.execute("R2F.Theme.Set('codex')")
+
     # No page may go back to a hardcoded text colour, a font that ignores the look, or a button of its own making.
     import re as _re
     ui_dir = os.path.join(ADDON, "UI")

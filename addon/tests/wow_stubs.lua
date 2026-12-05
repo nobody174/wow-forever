@@ -703,7 +703,7 @@ for _, name in ipairs({
   "SetSize", "SetWidth", "SetHeight", "SetPoint", "ClearAllPoints", "SetAllPoints",
   "SetFrameStrata", "SetToplevel", "SetMovable", "RegisterForDrag",
   "SetClampedToScreen", "StartMoving", "StopMovingOrSizing", "SetBackdrop",
-  "SetBackdropColor", "SetJustifyH", "SetTexCoord", "SetHighlightTexture",
+  "SetBackdropColor", "SetJustifyH", "SetTexCoord",
   "SetPushedTexture", "SetDisabledTexture", "SetCheckedTexture", "RegisterForClicks",
   "SetMultiLine", "SetAutoFocus", "SetFontObject", "SetFont", "SetMaxLetters", "SetMaxBytes",
   "SetScrollChild", "SetFocus", "ClearFocus", "HighlightText",
@@ -814,6 +814,8 @@ end
 function methods:GetNumPoints() return self.__point and 1 or 0 end
 function methods:SetNormalTexture(t) self.__normal = self.__normal or newObject("Texture"); self.__normal.__tex = t end
 function methods:GetNormalTexture() return self.__normal end
+function methods:SetHighlightTexture(t) self.__highlight = self.__highlight or newObject("Texture"); self.__highlight.__tex = t end
+function methods:GetHighlightTexture() return self.__highlight end
 function methods:SetCheckedTexture(t) self.__checkedTex = self.__checkedTex or newObject("Texture"); self.__checkedTex.__tex = t end
 function methods:GetCheckedTexture() return self.__checkedTex end
 function methods:SetBlendMode(m) self.__blend = m end
@@ -831,7 +833,8 @@ function methods:SetColorTexture(r, g, b, a) self.__ctex = { r, g, b, a } end
 function methods:SetTexture(t) self.__tex = t end
 function methods:SetDesaturated(v) self.__desat = v end
 function methods:SetTextColor(r, g, b) self.__color = { r, g, b } end
-function methods:SetVertexColor(r, g, b) self.__vertex = { r, g, b } end
+-- As in the game, a texture's vertex colour carries its alpha: a fourth argument overrides SetAlpha.
+function methods:SetVertexColor(r, g, b, a) self.__vertex = { r, g, b } if a then self.__alpha = a end end
 -- Step 10: the guided glow's pulse. T.frameMethods.CreateAnimationGroup = nil
 -- simulates a client without it (the fallback runtime does).
 function methods:CreateAnimationGroup()

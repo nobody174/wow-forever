@@ -140,9 +140,10 @@ local function paintButton(e, on)
   end
   local grey = not on and (e.kind == "secondary" or (e.kind == "segment" and not e.selected))
   for _, region in ipairs(e.art) do
-    region:SetAlpha(on and 0 or 1)
     if region.SetDesaturated then region:SetDesaturated(grey) end
     tint(region, grey and "stockGrey" or "art")
+    -- After the tint: a texture's vertex colour carries its alpha, so tinting last would show the stock art again.
+    region:SetAlpha(on and 0 or 1)
   end
   local hl = b.GetHighlightTexture and b:GetHighlightTexture()
   if hl and hl.SetAlpha then hl:SetAlpha(on and 0 or 1) end
@@ -222,6 +223,9 @@ local function paintTab(e, on)
     mark:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -6, 1)
   end
   mark:SetShown(sel and (on or not e.nav))
+  -- The sidebar entries carry the game's blue-white highlight for Classic; Codex has its own hover.
+  local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+  if hl and hl.SetAlpha then hl:SetAlpha(on and 0 or 1) end
   if e.nav then
     if b.r2fText then R2F.Theme.PaintText(b.r2fText, sel and "tabOn" or "tab") end
   else

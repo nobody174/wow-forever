@@ -39,6 +39,13 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 - Tests 31920 passed, 0 failed (31438 before). Release tree ok (101 files). luacheck: 61 files, 0 warnings.
 - Layout findings: Priest 7 to 4, Shaman 10 to 7. No new ones. Left: Home training lines (both classes); two Shaman reminder labels (3 findings across the two looks).
 
+### In-game screenshots (2026-12-05)
+- Fonts, textures, frames, tabs, sliders, check boxes and Classic look as intended.
+- Fault: in Codex the game's red button still showed under secondary buttons (see-through plate), so they looked close to danger. Cause: tinting the hidden stock art with a four-value vertex colour set its alpha back to 1. Fixed; the test stubs now behave like the game here.
+- Fault: a hovered sidebar entry showed the game's blue highlight. Fixed.
+- Seen, left for later phases: stock backdrop on the Import dialog (9); Home's cut "Train now" line (5); the look buttons crowd the "Minimap" heading (also before this phase); the two lines under "Next point" on Talents sit close.
+- Tests after the fix: 31926 passed, 0 failed; release tree and luacheck clean; layout findings unchanged. Re-test: 5.117.
+
 ### Screenshots wanted
 In Codex: Home; Builds & talents (own class, build on board); Training; Macros; Setup; Tweaks > Waypoint arrow and Alerts; a confirm dialog and the Import dialog. In Classic: Home and Tweaks > Waypoint arrow.
 

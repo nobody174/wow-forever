@@ -5,7 +5,8 @@
 - **New look, Codex:** dark stone, leather and bronze with its own fonts, buttons, tabs, check boxes, sliders and frames. The main button of a page, ordinary buttons and reset or delete buttons now look different from each other. It replaces Azeroth Reforged.
 - Everyone starts on Codex once after the update; Classic is one click away on Home and your choice is remembered.
 - Classic: secondary buttons are greyed, so the main button stands out.
-- Removing macros and deleting a saved talent loadout use the danger button in their confirmation.
+- Ordinary buttons are stone with a gold label; only removing, resetting, deleting and replacing are red (including Import while "Replace my library" is ticked).
+- Our own close button in Codex.
 - Training lines on Home are still cut off; that is a later step.
 
 ## 0.92.0 (2026-12-05)

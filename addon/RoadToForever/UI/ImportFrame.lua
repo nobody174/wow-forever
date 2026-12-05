@@ -19,7 +19,13 @@ local function playerClass()
   return R2F.playerClass or select(2, UnitClass("player"))
 end
 
+-- Replacing the library throws entries away, so the button says so.
+local function paintImport()
+  R2F.Deco.SetKind(importBtn, replaceBox:GetChecked() and "danger" or "primary")
+end
+
 local function refresh()
+  paintImport()
   local text = edit:GetText() or ""
   parsed = nil
   if text:match("^%s*$") then
@@ -138,6 +144,7 @@ local function build()
   f:SetScript("OnShow", function()
     edit:SetText("")
     replaceBox:SetChecked(false)
+    paintImport()
     preview:SetText("")
     hint:Show()
     importBtn:Disable()

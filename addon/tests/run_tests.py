@@ -11,6 +11,7 @@ Exit code 0 = every check passed.
 """
 import base64
 import json
+import glob
 import os
 import re
 import subprocess
@@ -3854,6 +3855,66 @@ def find_frames(lua, cond, var):
     return lua.eval("#" + var)
 
 
+# Danger (the only red button) is for destroying something. Every place that may use it, and nowhere else.
+DANGER_SOURCES = {          # file -> lines of source that name the kind
+    "UI/Gameplay.lua": 1,   # Reset page
+    "UI/TalentPanel.lua": 2,  # Reset; the delete-loadout question
+    "UI/MacroBook.lua": 4,  # Remove (menu item and its question), Tidy up and Remove all questions
+    "UI/ImportFrame.lua": 1,  # Import while "replace my library" is ticked
+    "Macros.lua": 1,        # replacing the player's edited macro
+}
+
+
+def check_button_kinds(lua):
+    import re as _re
+    found = {}
+    for path in glob.glob(os.path.join(ADDON, "**", "*.lua"), recursive=True):
+        rel = os.path.relpath(path, ADDON).replace(os.sep, "/")
+        if rel in ("UI/Deco.lua", "UI/Widgets.lua", "Theme.lua"):
+            continue                              # the widgets themselves
+        with open(path, encoding="utf-8") as fh:
+            n = sum(1 for line in fh if _re.search(r'"danger"', line.split("--")[0]))
+        if n:
+            found[rel] = n
+    check(found == DANGER_SOURCES, "the danger button is used only where listed: %s" % found)
+    lua.execute("R2F.Theme.Set('codex') R2F.MainWindow.Show('talents') R2F.MainWindow.Show('gameplay')"
+                " R2F.MainWindow.Show('home') R2F.ImportFrame.Show()")
+    labels = lua_table_to_list(lua.eval("""(function() local out = {}
+      for _, f in ipairs(TEST.allFrames) do
+        if type(f.r2fSkin) == 'table' and f.r2fSkin.kind == 'danger' and f ~= (R2FConfirm and R2FConfirm.yes) then
+          out[#out + 1] = f:GetText() or '' end end
+      table.sort(out) return out end)()"""))
+    allowed = {lua.eval("R2F.L.GP_RESET_PAGE"), lua.eval("R2F.L.BTN_RESET_TALENTS"), lua.eval("R2F.L.MENU_REMOVE")}
+    check(len(labels) >= 2 and set(labels) <= allowed, "no other button on screen is red: %s" % labels)
+    check(lua.eval("(function() for _, f in ipairs(TEST.allFrames) do if type(f.r2fSkin) == 'table' and f.GetText and"
+                   " (f:GetText() == R2F.L.MENU_RELOAD or f:GetText() == R2F.L.HOME_PROFS) and f.r2fSkin.kind ~= 'secondary'"
+                   " then return false end end return true end)()") is True, "Reload UI and Export are secondary")
+    lua.execute("R2FImport:Hide()")
+    lua.execute("""CB = R2F.UI.CloseButton(UIParent) R2F.Deco.Refresh()""")
+    check(lua.eval("CB.r2fClose.face:IsShown() and CB.r2fClose.face.__tex:find('codex_close') ~= nil") is True,
+          "Codex: our own close button")
+    lua.execute("R2F.Theme.Set('classic')")
+    check(lua.eval("CB.r2fClose.face:IsShown()") is False, "Classic: the game's close button")
+    lua.execute("R2F.Theme.Set('codex')")
+
+
+def check_codex_colours():
+    """The button faces, measured: primary bronze, secondary neutral stone and opaque, danger the only red one."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("  (button colour check skipped: no Pillow)")
+        return
+    def face(name):
+        im = Image.open(os.path.join(ADDON, "media", "codex", "codex_btn_%s.tga" % name)).convert("RGBA")
+        return im.getpixel((64, 16))
+    for suffix in ("", "_hover"):
+        p, s, d = face("primary" + suffix), face("secondary" + suffix), face("danger" + suffix)
+        check(s[3] == 255 and s[0] - s[2] < 20 and s[0] < 90, "secondary%s is opaque dark stone: %s" % (suffix, s))
+        check(p[1] > p[2] and p[1] >= p[0] * 0.65 and p[0] - p[2] >= 30, "primary%s is bronze: %s" % (suffix, p))
+        check(d[1] < d[0] * 0.5, "danger%s is red: %s" % (suffix, d))
+
+
 def check_skins(lua):
     """Overhaul phase 3: the two looks (Codex default, Classic), the widgets in both, textures and fonts."""
     check(lua.eval("R2FDB.settings.theme") == "codex" and lua.eval("R2FDB.settings.themeRev") == 2, "the look defaults to Codex")
@@ -3917,6 +3978,9 @@ def check_skins(lua):
     check(lua.eval("SB.Left:GetAlpha() == 1 and ST:GetHighlightTexture():GetAlpha() == 1") is True,
           "Classic: the stock button art and highlight are back")
     lua.execute("R2F.Theme.Set('codex')")
+
+    check_button_kinds(lua)
+    check_codex_colours()
 
     # No page may go back to a hardcoded text colour, a font that ignores the look, or a button of its own making.
     import re as _re
@@ -4019,12 +4083,12 @@ def check_skins(lua):
     check(lua.eval(D + ".stone.__shown") is True and lua.eval(D + ".leather.__shown") is True
           and lua.eval(D + ".frame.parts[1].__shown") is True and lua.eval("R2FMain.r2fBgTex:IsShown()") is False
           and lua.eval("R2FMain.r2fRimLines[1]:IsShown()") is False, "Codex: stone, leather and our frame; no flat fill, no rim line")
-    check(lua.eval("R2FMain.CloseButton.r2fClose.x.__shown") is True and lua.eval("R2FMain.r2fClose") is None,
+    check(lua.eval("R2FMain.CloseButton.r2fClose.face.__shown") is True and lua.eval("R2FMain.r2fClose") is None,
           "Codex: the one close button wears our plate")
     lua.execute("R2FMain.CloseButton:Click()")
     lua.execute("R2F.MainWindow.Show('home') BYLOOK.classic:Click()")
     check(lua.eval(D + ".stone.__shown") is False and lua.eval(D + ".frame.parts[1].__shown") is False
-          and lua.eval("R2FMain.r2fBgTex:IsShown()") is True and lua.eval("R2FMain.CloseButton.r2fClose.x.__shown") is False,
+          and lua.eval("R2FMain.r2fBgTex:IsShown()") is True and lua.eval("R2FMain.CloseButton.r2fClose.face.__shown") is False,
           "Classic: the original window")
 
     # Check box, text field, slider, icon slot: Classic as before, ours in Codex.

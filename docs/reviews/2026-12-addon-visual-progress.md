@@ -6,7 +6,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 |---|---|---|
 | 1 | Repair | **done** (5.112 confirmed 2026-12-05) |
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
-| 3 | Codex foundation | **waiting for in-game test** (not released) |
+| 3 | Codex foundation | **done** after the button fix (2026-12-05, not released); re-test 5.116 to 5.119 open |
 | 4 to 10 | | not started |
 
 ## Phase 3: Codex foundation
@@ -45,6 +45,21 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 - Fault: a hovered sidebar entry showed the game's blue highlight. Fixed.
 - Seen, left for later phases: stock backdrop on the Import dialog (9); Home's cut "Train now" line (5); the look buttons crowd the "Minimap" heading (also before this phase); the two lines under "Next point" on Talents sit close.
 - Tests after the fix: 31926 passed, 0 failed; release tree and luacheck clean; layout findings unchanged. Re-test: 5.117.
+
+### Button fix (after the second look at the screenshots)
+- Secondary is an opaque stone face with a bronze rim and a gold300 label (the review's 8.6 asked for see-through stone and a vellum label; the owner asked for this instead). Primary stays bronze, danger is the only red one with a vellum label, the chosen segment is bronze.
+- Codex has its own close button (`codex_close`, `codex_close_hover`, a glow under the mouse). Two new textures: full client restart.
+- The layout preview now draws our Codex textures, so button colours can be judged without the game; a test measures the three faces.
+- A test fails if the danger kind appears anywhere outside the list below.
+
+| Kind | Buttons |
+|---|---|
+| Primary | Learn this build; Import (turns danger while "Replace my library" is ticked); Setup's class-setup button; the accept button of ordinary questions (learn, class setup, general settings, reload) and of the name prompt and its Cancel's partner |
+| Secondary | Reload UI; Export professions; Load; Copy link; the two build-order arrows; Stop; Save loadout; Loadouts; Recommended; Share; Tidy up; Options; Copy text (macro menu); Setup's Undo, Save and Apply; Cancel / Keep in every dialog |
+| Danger | Talents Reset; Tweaks Reset page; macro menu Remove and its question; Tidy up and Remove all questions; delete-loadout question; replace-my-edited-macro question; Import with "Replace my library" ticked |
+| Segment | Codex / Classic; Tweaks choosers (outline, arrow size, arrow look) |
+| Tab | the sidebar entries; the Tweaks pages |
+| Left as the game's | buttons placed on Blizzard windows (bag sort, professions copy, mail) |
 
 ### Screenshots wanted
 In Codex: Home; Builds & talents (own class, build on board); Training; Macros; Setup; Tweaks > Waypoint arrow and Alerts; a confirm dialog and the Import dialog. In Classic: Home and Tweaks > Waypoint arrow.

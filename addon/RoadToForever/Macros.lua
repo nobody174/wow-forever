@@ -348,7 +348,7 @@ function Macros.Ensure(id)
   -- A different macro with this name, or ours after the player edited it.
   R2F.UI.Confirm(L.REPLACE_TEXT:format(e.short), L.BTN_REPLACE, L.BTN_KEEP, function()
     Macros.Replace(id)
-  end)
+  end, "danger")
   return false
 end
 

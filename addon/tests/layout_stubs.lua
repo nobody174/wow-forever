@@ -443,6 +443,9 @@ function Layout.snapshot(root)
           node.drawn = (o.__tex ~= nil or o.__ctex ~= nil) and not (o.__ctex and o.__ctex[4] == 0)
           node.tex = o.__tex and tostring(o.__tex) or nil
           if o.__ctex then node.color = { o.__ctex[1], o.__ctex[2], o.__ctex[3], o.__ctex[4] or 1 } end
+          if o.__texcoord then node.texcoord = { unpack(o.__texcoord) } end
+          if o.__vertex then node.vertex = { unpack(o.__vertex) } end
+          node.alpha, node.desat = o.__alpha, o.__desat or nil
         end
         if o.__kind == "FontString" and (o.__text or "") ~= "" then
           local es = methods.GetEffectiveScale(o)

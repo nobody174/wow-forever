@@ -92,7 +92,7 @@ local CLASSIC_ROLES = {
   title = { 1, 0.82, 0 }, heading = { 1, 0.82, 0 }, body = { 1, 1, 1 }, dim = { 0.5, 0.5, 0.5 },
   disabled = { 0.5, 0.5, 0.5 }, note = { 0.7, 0.7, 0.7 }, tagline = { 0.75, 0.75, 0.75 }, sub = { 0.6, 0.6, 0.6 },
   group = { 0.6, 0.6, 0.65 }, tab = { 1, 1, 1 }, tabOn = { 1, 0.82, 0 }, buttonText = { 1, 0.82, 0 },
-  buttonPlain = { 1, 0.82, 0 }, buttonHover = { 1, 1, 1 },
+  buttonPlain = { 1, 0.82, 0 }, buttonHover = { 1, 1, 1 }, buttonDanger = { 1, 0.82, 0 }, glow = { 1, 0.82, 0, 0.35 },
   accentTex = { 1, 0.82, 0, 1 }, thumb = { 1, 1, 1, 1 }, highlight = { 1, 1, 1, 1 },
   tick = { 0.75, 0.75, 0.78, 0.8 }, menu = { 0, 0, 0, 0.9 }, edit = { 0, 0, 0, 0.8 },
   -- Tints of art: untouched, held down, greyed out, and the game's red button greyed to a second rank.
@@ -105,7 +105,8 @@ Theme.CLASSIC_ROLES = CLASSIC_ROLES
 local CODEX_ROLES = {
   title = P.goldQuest, heading = P.gold300, body = P.vellum, dim = P.vellumDim, disabled = P.inkFaint,
   note = P.vellumDim, tagline = P.vellumDim, sub = P.vellumDim, group = P.rubric, tab = P.vellumDim,
-  tabOn = P.gold300, buttonText = P.gold300, buttonPlain = P.vellum, buttonHover = P.gold300,
+  tabOn = P.gold300, buttonText = P.gold300, buttonPlain = P.gold300, buttonHover = P.gold300,
+  buttonDanger = P.vellum, glow = a(P.gold300, 0.35),
   accentTex = a(P.gold400), thumb = { 1, 1, 1, 1 }, highlight = a(P.gold300), tick = a(P.bronze700, 0.8),
   menu = a(P.stone900, 0.95), edit = a(P.stone900, 0.9),
   art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
@@ -165,6 +166,7 @@ Theme.FONTS = {
   R2FButton = { "GameFontNormal", "buttonText", "bold", 12 },
   R2FButtonPlain = { "GameFontNormal", "buttonPlain", "bold", 12 },
   R2FButtonHover = { "GameFontHighlight", "buttonHover", "bold", 12 },
+  R2FButtonDanger = { "GameFontNormal", "buttonDanger", "bold", 12 },
   R2FButtonOff = { "GameFontDisable", "disabled", "bold", 12 },
   R2FTab = { "GameFontHighlight", "tab", "bold", 12 },
   R2FTabOn = { "GameFontNormal", "tabOn", "bold", 12 },

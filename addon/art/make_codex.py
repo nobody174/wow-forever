@@ -127,9 +127,9 @@ def gem():
     return over(im, diamond(32, 32, 16, 16, 5, rgb(LEATHER600)))
 
 
-def plate(top, bottom, edge, fill_alpha=255):
+def plate(top, bottom, edge):
     """A button, 128 x 32 with 16 px caps: 2 px border (it is shown about two thirds as tall), square corners."""
-    im = vgrad(128, 32, top, bottom, fill_alpha)
+    im = vgrad(128, 32, top, bottom)
     frame_rect(im, (0, 0, 128, 32), 2, rgb(edge))
     light = blank(128, 32)
     ImageDraw.Draw(light).line((2, 2, 125, 2), fill=(255, 235, 190, 34))
@@ -141,11 +141,21 @@ def buttons():
     return {
         "codex_btn_primary": plate(PRIMARY[0], PRIMARY[1], GOLD400),
         "codex_btn_primary_hover": plate(lift(PRIMARY[0], 22), lift(PRIMARY[1], 16), GOLD300),
-        "codex_btn_secondary": plate(STONE800, STONE900, BRONZE500, 150),
-        "codex_btn_secondary_hover": plate(STONE600, STONE700, GOLD300),
+        "codex_btn_secondary": plate(STONE600, STONE800, BRONZE500),
+        "codex_btn_secondary_hover": plate(lift(STONE600, 18), STONE700, GOLD300),
         "codex_btn_danger": plate(DANGER[0], DANGER[1], BRONZE500),
         "codex_btn_danger_hover": plate(lift(DANGER[0], 22), lift(DANGER[1], 14), GOLD300),
     }
+
+
+def close(hover):
+    """The close button: a square stone face, bronze rim (gold under the mouse) and a gold X."""
+    im = vgrad(64, 64, lift(STONE600, 18) if hover else STONE600, STONE700 if hover else STONE800)
+    frame_rect(im, (0, 0, 64, 64), 2, rgb(ABYSS))
+    frame_rect(im, (2, 2, 62, 62), 4, rgb(GOLD300 if hover else BRONZE500))
+    for bar in (((18, 24), (24, 18), (46, 40), (40, 46)), ((40, 18), (46, 24), (24, 46), (18, 40))):
+        over(im, poly(64, 64, bar, rgb(GOLD300 if hover else GOLD400)))
+    return im
 
 
 def tab(on):
@@ -234,6 +244,7 @@ def textures():
         "codex_tab_mark": tab_mark(), "codex_check_off": check(False), "codex_check_on": check(True),
         "codex_input": text_input(), "codex_slot": slot(), "codex_glow": glow(), "codex_divider": divider(),
         "codex_slider_track": slider_track(), "codex_slider_knob": slider_knob(),
+        "codex_close": close(False), "codex_close_hover": close(True),
     }
     out.update(buttons())
     return out

@@ -11,7 +11,8 @@ Usage (repo root):
   python addon/tools/layout_preview.py [--scale 1.0] [--skin codex|classic|all] [--page talents]
                                        [--class PRIEST --spec 1] [--check] [--addon DIR] [--out DIR]
 
-What it cannot see: real font metrics (text widths are estimates), texture contents, combat, timing.
+Our own Codex textures are drawn in the PNGs (with Pillow); the game's art is only a box.
+What it cannot see: real font metrics (text widths are estimates), the game's textures, combat, timing.
 Needs: lupa (as for the tests); Pillow is optional.
 """
 import argparse
@@ -111,7 +112,8 @@ def pages(lua, cls, spec):
 
 
 def to_py(node):
-    return {k: (list(v.values()) if k in ("color", "textColor") else v) for k, v in node.items()}
+    return {k: (list(v.values()) if k in ("color", "textColor", "texcoord", "vertex") else v)
+            for k, v in node.items()}
 
 
 def capture(lua, open_code, window):
@@ -326,14 +328,73 @@ def font(size):
     return ImageFont.load_default()
 
 
+def own_texture(n):
+    """The TGA of one of our Codex textures, or None (the game's art cannot be drawn)."""
+    tex = (n.get("tex") or "").replace("\\", "/")
+    if not Image or n["kind"] != "Texture" or "RoadToForever/media/codex/" not in tex:
+        return None
+    path = os.path.join(run_tests.ADDON, "media", "codex", tex.split("/")[-1] + ".tga")
+    return path if os.path.isfile(path) else None
+
+
+def texture_image(n, size, scale):
+    """The texture as the game would show it: cropped (or tiled), sized, tinted, faded."""
+    src = Image.open(own_texture(n)).convert("RGBA")
+    w, h = size
+    name = n["tex"].replace("\\", "/").split("/")[-1]
+    if name in ("codex_stone", "codex_leather"):
+        tile = src.resize((max(1, round(src.width * scale)), max(1, round(src.height * scale))))
+        out = Image.new("RGBA", size)
+        for x in range(0, w, tile.width):
+            for y in range(0, h, tile.height):
+                out.paste(tile, (x, y))
+    else:
+        c = n.get("texcoord")
+        if c and len(c) >= 4:
+            src = src.crop((round(c[0] * src.width), round(c[2] * src.height),
+                            max(round(c[0] * src.width) + 1, round(c[1] * src.width)),
+                            max(round(c[2] * src.height) + 1, round(c[3] * src.height))))
+        out = src.resize(size, Image.BILINEAR)
+    if n.get("desat"):
+        out = Image.merge("RGBA", [out.convert("L")] * 3 + [out.split()[3]])
+    tint = list(n.get("vertex") or [])[:3] or [1, 1, 1]
+    alpha = n.get("alpha")
+    gains = tint + [1 if alpha is None else alpha]
+    return Image.merge("RGBA", [band.point(lambda v, g=g: min(255, round(v * g))) for band, g in zip(out.split(), gains)])
+
+
+LAYERS = {"BACKGROUND": 0, "BORDER": 1, "ARTWORK": 2, "OVERLAY": 3}
+
+
+def paint_order(items):
+    """Frames' own art under their children's: parent depth, then draw layer, then creation."""
+    by = {n["seq"]: n for n, _, _, _ in items}
+
+    def depth(n):
+        d, p = 0, by.get(n.get("parent"))
+        while p:
+            d, p = d + 1, by.get(p.get("parent"))
+        return d
+    return sorted(items, key=lambda i: (depth(i[0]), LAYERS.get(i[0].get("layer"), 2), i[0]["seq"]))
+
+
 def draw(path, root_seq, nodes, ui_h):
     items = list(shapes(root_seq, nodes))
     if Image:
         img = Image.new("RGB", SCREEN, (18, 18, 22))
         d = ImageDraw.Draw(img)
         fonts = {}
+        # Our own textures first (the HIGHLIGHT layer only shows under the mouse), then the outlines and text on top.
+        for n, _, _, _ in paint_order(items):
+            box, k = box_px(n, ui_h)
+            size = (box[2] - box[0], box[3] - box[1])
+            if n.get("layer") != "HIGHLIGHT" and own_texture(n) and size[0] > 0 and size[1] > 0:
+                layer = texture_image(n, size, k)
+                img.paste(layer, (box[0], box[1]), layer)
         for n, colour, _, _ in items:
             box, k = box_px(n, ui_h)
+            if own_texture(n):
+                continue
             if n["kind"] == "FontString":
                 size = max(7, round(n.get("fontSize", 12) * k))
                 f = fonts.setdefault(size, font(size))
@@ -423,7 +484,7 @@ def main():
             name = draw(os.path.join(args.out, "%s-%s" % (skin, page)), root, nodes, ui_h)
             index.append((skin, page, name, found))
             for n in nodes:
-                for k in ("textColor", "color"):
+                for k in ("textColor", "color", "texcoord", "vertex", "alpha", "desat"):
                     n.pop(k, None)
                 for k in ("l", "b", "r", "t", "textW", "fontSize"):
                     if k in n:

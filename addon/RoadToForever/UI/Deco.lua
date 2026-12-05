@@ -109,7 +109,7 @@ function Deco.NineSlice(parent, rel, capw, cap, layer, sub, noCentre, name)
 end
 
 -- ---------------------------------------------------------------------------
--- Buttons: primary (the one main action of a screen), secondary (everything else), danger (removes or resets) and
+-- Buttons: primary (the one main action of a screen), secondary (everything else), danger (destroys something) and
 -- segment (one of two to four choices). Classic: the game's red button, secondary and unchosen segments greyed.
 -- ---------------------------------------------------------------------------
 local function font(b, method, name)
@@ -149,6 +149,7 @@ local function paintButton(e, on)
   if hl and hl.SetAlpha then hl:SetAlpha(on and 0 or 1) end
   local normal = "R2FButton"
   if on and kind ~= "primary" then normal = "R2FButtonPlain" end
+  if on and kind == "danger" then normal = "R2FButtonDanger" end
   if not on and e.kind == "segment" and not e.selected then normal = "R2FButtonHover" end
   font(b, "SetNormalFontObject", normal)
   font(b, "SetHighlightFontObject", on and "R2FButton" or "R2FButtonHover")
@@ -257,27 +258,25 @@ function Deco.SetSelected(b, sel)
 end
 
 -- ---------------------------------------------------------------------------
--- Close button: the game's red X in Classic, a small secondary plate with an X in Codex. One widget.
+-- Close button: the game's red X in Classic; in Codex our own square with a bronze rim, a gold X and a glow under the
+-- mouse. One widget.
 -- ---------------------------------------------------------------------------
 function Deco.Close(b)
   if b.r2fClose then return b end
-  local plate = CreateFrame("Frame", nil, b)
-  plate:SetPoint("TOPLEFT", b, "TOPLEFT", 5, -5)
-  plate:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -5, 5)
-  plate:EnableMouse(false)
-  local bar = threeSlice(plate, "BACKGROUND", 1, 6, 16 / 128)
-  bar.set("btn_secondary")
-  local hover = threeSlice(b, "HIGHLIGHT", 1, 6, 16 / 128)
-  hover.set("btn_secondary_hover")
-  for _, t in ipairs(hover.parts) do t:SetAlpha(0.5) end
-  local x = plate:CreateFontString(nil, "OVERLAY", "R2FButtonPlain")
-  x:SetPoint("CENTER", plate, "CENTER", 0, 0)
-  x:SetText("X")
-  b.r2fClose = { bar = bar, x = x }
+  local function square(layer, sub, name, size)
+    local t = tex(b, layer, sub, name)
+    t:SetPoint("CENTER", b, "CENTER", 0, 0)
+    t:SetSize(size, size)
+    return t
+  end
+  local face = square("ARTWORK", 2, "close", 22)
+  local hover = square("HIGHLIGHT", 1, "close_hover", 22)
+  local glow = square("HIGHLIGHT", 2, "glow", 34)
+  glow:SetBlendMode("ADD")
+  b.r2fClose = { face = face, hover = hover, glow = glow }
   register(function(on)
-    setShown(bar.parts, on)
-    setShown(hover.parts, on)
-    x:SetShown(on)
+    setShown({ face, hover, glow }, on)
+    if on then tint(glow, "glow") end
     for _, get in ipairs({ "GetNormalTexture", "GetPushedTexture", "GetHighlightTexture", "GetDisabledTexture" }) do
       local t = b[get] and b[get](b)
       if t and t.SetAlpha then t:SetAlpha(on and 0 or 1) end

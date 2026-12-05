@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (owner; overhaul phase 3 re-tests)
+- 5.116 Codex after the update; 5.117 Codex widgets and dialogs; 5.118 Classic still complete; 5.119 nothing moved. All done.
+
 ## 2026-12-05 (owner, screenshot; overhaul phase 4, third round)
 - 5.121 Settings page: opacity applies on release and is kept after a reload. (The Reload UI button was not named; the automated test covers it.)
 - 5.122 The combat band shows "changes are paused" on a window kept open in a fight.

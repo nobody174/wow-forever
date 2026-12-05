@@ -6,7 +6,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 |---|---|---|
 | 1 | Repair | **done** (5.112 confirmed 2026-12-05) |
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
-| 3 | Codex foundation | **done** after the button fix (2026-12-05, not released); re-test 5.116 to 5.119 open |
+| 3 | Codex foundation | **done** after the button fix (re-tests 5.116 to 5.119 confirmed 2026-12-05, not released) |
 | 4 | Shell | **done** (confirmed in game 2026-12-05, not released) |
 | 5 to 10 | | not started |
 

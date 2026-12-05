@@ -207,7 +207,7 @@ local function buildCell(parent, x, y)
   b.badge:SetTexture("Interface\\TalentFrame\\TalentFrame-RankBorder")
   b.badge:SetSize(22, 22)
   b.badge:SetPoint("CENTER", b, "BOTTOMRIGHT", 0, 0)
-  b.rank = b:CreateFontString(nil, "OVERLAY", "R2FHeadingSmall")
+  b.rank = b:CreateFontString(nil, "OVERLAY", "R2FBodySmall")
   b.rank:SetPoint("CENTER", b.badge, "CENTER", 0, 0)
   b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
   b:SetScript("OnEnter", function(self) cellTooltip(self) if chainLight then chainLight(self, true) end end)
@@ -474,7 +474,7 @@ local function build(f)
   -- (plan.learnable), out of combat, while no run is active. The tooltip shows while disabled too
   -- (SetMotionScriptsWhileDisabled) so "why is it grey" has an answer.
   ui.learn = button(f, L.BTN_LEARN, 130, "primary")
-  ui.learn:SetPoint("BOTTOMRIGHT", -20, 1)
+  ui.learn:SetPoint("BOTTOMRIGHT", -20, 6)
   ui.learn:SetEnabled(false)
   if ui.learn.SetMotionScriptsWhileDisabled then ui.learn:SetMotionScriptsWhileDisabled(true) end
   ui.learn:SetScript("OnClick", function() TalentPanel.Learn() end)
@@ -497,7 +497,7 @@ local function build(f)
 
   -- Reset, loadouts, recommended builds, sharing.
   ui.clear = button(f, L.BTN_RESET_TALENTS, 58, "danger")
-  ui.clear:SetPoint("BOTTOMLEFT", 24, 1)
+  ui.clear:SetPoint("BOTTOMLEFT", 24, 6)
   ui.clear:SetScript("OnClick", function() TalentPanel.Clear() end)
   tip(ui.clear, L.BTN_RESET_TALENTS, L.TALENT_CLEAR_TIP)
   ui.saveLoadout = button(f, L.BTN_SAVE_LOADOUT, 84)

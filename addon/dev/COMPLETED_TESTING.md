@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (owner; overhaul phase 4, first round)
+- 5.122 (part): the window closed when a fight started and opened again when it was over. Screenshots of every tab in Codex, and Home, Talents and the settings page in Classic: nothing sticks out of the window. Found: a stray ornament under the Macros tab, Classic's bottom buttons on the border, hard-to-read rank numbers (fixed; 5.123).
+
 ## 2026-12-05 (closed without an in-game test)
 - 5.114 A saved cut look: covered by automated test, not tested in game (nobody on our accounts or team used a removed look; `test_removed_looks`).
 

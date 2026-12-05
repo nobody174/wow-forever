@@ -231,8 +231,7 @@ def divider():
     for x in range(256):
         a = int(255 * min(1.0, min(x, 255 - x) / 90.0))
         d.line((x, 7, x, 8), fill=rgb(BRONZE500, a))
-    over(im, diamond(256, 16, 128, 8, 7, rgb(BRONZE500)))
-    return over(im, diamond(256, 16, 128, 8, 3.5, rgb(GOLD300)))
+    return im   # a plain line: an ornament in the middle sat under one tab and looked like a second "selected" mark
 
 
 def tab_mark():

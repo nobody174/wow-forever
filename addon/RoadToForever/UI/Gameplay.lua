@@ -21,7 +21,7 @@ local Tab = {}
 R2F.GameplayTab = Tab
 
 -- The scroll view and its bar stay inside the content rectangle (UI.CONTENT).
-local SCROLL_W, SCROLL_H = 612, 388
+local SCROLL_W, SCROLL_H = 612, 384
 local SIDE_X = 352   -- the Alerts page's second column (the alert text options)
 
 local page
@@ -235,7 +235,7 @@ function Tab.Build(f)
 
   local reset = UI.Button(f, "danger", L.GP_RESET_PAGE)
   reset:SetSize(100, 22)
-  reset:SetPoint("BOTTOMRIGHT", -20, 2)
+  reset:SetPoint("BOTTOMRIGHT", -20, 6)
   reset:SetScript("OnClick", function() Tab.ResetPage() end)
   reset:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOP")

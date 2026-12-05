@@ -7,7 +7,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 1 | Repair | **done** (5.112 confirmed 2026-12-05) |
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
 | 3 | Codex foundation | **done** after the button fix (2026-12-05, not released); re-test 5.116 to 5.119 open |
-| 4 | Shell | **waiting for in-game test** (not released; 5.120 to 5.122) |
+| 4 | Shell | **waiting for in-game test** (not released; 5.120 to 5.123) |
 | 5 to 10 | | not started |
 
 ## Phase 3: Codex foundation
@@ -91,6 +91,12 @@ In Codex: Home; Builds & talents (own class, build on board); Training; Macros; 
 
 ### Screenshots wanted
 In Codex: Home; Talents (own class, build on board); Training; Macros; Setup; Tweaks > Class icons and Waypoint arrow; the settings page; the window kept open in a fight (band). In Classic: Home, Talents and the settings page.
+
+### First in-game round (2026-12-05, screenshots)
+- Every page fits in both looks; the window closed in a fight and reopened afterwards.
+- Fixed: the divider's centre ornament sat under the Macros tab and looked like a second selected mark; bottom buttons raised clear of Classic's border; talent rank numbers use the body font.
+- Still open: the band when the window is kept open, the drag position after `/reload`, size 150% (5.120 to 5.123). Home's cut "Next" line is phase 5.
+- Checks after the fixes: 32347 passed, 0 failed; release tree ok; luacheck 0 warnings; layout findings Priest 4, Shaman 4 (unchanged).
 
 ## Rule for every later phase
 Run `python addon/tools/layout_preview.py --check` (see [ARCHITECTURE.md](../../addon/ARCHITECTURE.md)) and attach the PNGs

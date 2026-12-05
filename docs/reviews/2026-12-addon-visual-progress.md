@@ -9,7 +9,33 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 3 | Codex foundation | **done** after the button fix (re-tests 5.116 to 5.119 confirmed 2026-12-05; released as 0.93.0) |
 | 4 | Shell | **done** (confirmed in game 2026-12-05; released as 0.93.0) |
 | 5 | Traveller's Page | **waiting for in-game test** (5.124 to 5.128) |
-| 6 to 10 | | not started |
+| 6 | Talents and class identity | **waiting for in-game test** (5.130 to 5.134) |
+| 7 to 10 | | not started |
+
+## Phase 6: Talents and class identity
+
+Started at the owner's request with phase 5 still waiting (5.124 to 5.129 open).
+
+### Done
+- Art pipeline (`addon/art/specs_css.py`, `make_spec_art.py`): 27 paintings and a 27-sigil atlas from the site's art; `build.py` writes `SpecData.lua`.
+- Talents: leading tree with relic frame, spec-hue rim and full brightness; ledger line; "Save current..." in Loadouts; Reset apart from Learn; a reason when Learn is greyed; Codex cells in our slot.
+- Title bar sigil, Home plate painting, class colour on the tab mark and plate edge.
+
+### Deviations and corrections to the review
+- 8.5: paintings are 256 x 256, not 256 x 512 (27 of those would be about 10.6 MB and break the 15 MB budget). The whole addon is 13.0 MB.
+- Section 9: `specs.css` has no class sigils, so with no points the logo and class circle stay.
+- Macros section tabs do not exist yet (phase 9); scroll thumbs in class colour wait for phase 7; the art crossfade for phase 10.
+- Classic keeps the game's tree paintings and node art; the leading tree is only brighter there.
+- Menu buttons carry no arrow glyph (not certain the bundled faces have it).
+
+### Needs in-game verification
+- 24-bit TGA at 256 x 256 on client 16001; desaturating and tinting the tab mark.
+
+### Checks (2026-12-05)
+- Tests 33474 passed, 0 failed. Release tree ok (136 files). luacheck 64 files, 0 warnings. Layout findings: Priest 0 -> 0, Shaman 0 -> 0.
+
+### Screenshots wanted
+Talents in Codex (own class with a build, another class), Talents in Classic, Home with spent talents, the title bar, the Loadouts menu.
 
 ## Phase 5: Traveller's Page
 

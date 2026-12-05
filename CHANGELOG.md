@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-05 (addon overhaul phase 6: Talents and class identity, unreleased)
+- 27 spec paintings (256 x 256, 24-bit TGA) and a sigil atlas from the site's own art (`addon/art/make_spec_art.py`); hues, scrims and cells generated into `SpecData.lua` by `build.py` from `specs.css`. Addon 13.0 MB (budget 15).
+- New `Spec.lua`; Talents: leading tree (relic frame, hue rim), ledger line, button regroup, Codex cells; title bar sigil, Home plate art, class-colour tab mark and plate edge.
+- Waiting for the in-game round (5.130 to 5.134), as is phase 5 (5.124 to 5.129).
+
 ## 2026-12-05 (addon overhaul phase 5: Traveller's Page, unreleased)
 - Home rewritten: character plate, Train now card, Next talent card, three shortcuts, version footer; one gold frame on the card that wants action.
 - Settings page holds everything: look, combat, minimap, macros, maintenance, alts, class setup. Setup tab removed; Quick settings are the new Tweaks > Game page. `/r2f settings` opens the settings page.

@@ -20,6 +20,18 @@ No new or removed files in 5.124 to 5.129: `/reload` is enough after copying.
 - **5.128 Tooltip and Talents:** the minimap button's tooltip shows a "Train now" line and your next talent point when there are any. On Talents, the "reached at level" line is easy to read (11 does not look like II).
 
 - **5.129 Followed build:** on Talents put a build on your own class (Recommended builds), then open Home: if your talents fit the build (a new or low character, or after a reset), "Next talent point" shows the talent, its icon and level, and the minimap tooltip names it; it is still there after `/reload`. With talents the build does not use, Home says so instead. Clicking another class's circle does not change what you follow.
+
+**5.130 to 5.134 need a full client restart** (new files and textures).
+
+- **5.130 Spec paintings (unreleased):** on Talents in Codex all three trees show a painting (no green or black squares). Load a recommended build: the tree with the most points gets the gold relic frame, a coloured rim and the brighter painting. Click points into another tree until it passes: the frame moves. Reset: no tree leads. Look at another class's circle: its paintings, and the title bar sigil stays yours. Screenshot, please, of your class and one other.
+
+- **5.131 Identity:** with talent points spent, the title bar shows your leading spec's sigil in its colour (the old logo with none spent). The Home plate has a faint band of the spec painting that leaves the text easy to read, and its left edge and the mark under the chosen tab are your class colour.
+
+- **5.132 Talent cells:** in Codex cells sit in the bronze slot; partly filled ones have a gold frame and number, maxed ones a green number, locked ones are grey. The next-point pulse still shows. Classic looks as before, with the leading tree framed less and brighter.
+
+- **5.133 Buttons and ledger:** under the trees one line reads like "0 / 34 / 17 · 51 spent, 0 left · level 60". Loadouts holds "Save current..." (name it, load it back). Reset is apart from Learn. With an empty board a line says why Learn is greyed.
+
+- **5.134 Size and speed:** switching between class circles shows each painting without a noticeable hitch.
 - **5.107 Clearcasting warning (unreleased, 2026-12-02, needs the Elemental Focus talent):** when Clearcasting procs, a "CLEARCASTING!" icon with one raid warning sound should appear, in and out of combat, and vanish once the proc is used up. In combat the buff is hidden, so it is guessed from a shock's mana cost (Earth Shock; not Lightning Bolt, Maelstrom Weapon cuts that by 20% per stack): if it fails, `/r2f debug clearcasting` in a fight with the proc up and send all lines (include the shock cost line). Tweaks/Reminders tab or `/r2f clearcasting lock` unlocks it for moving.
 
 - **5.108 New macro tabs and level 60 builds (0.90.0):** log in after updating and check the chat line about updated macros. Macros tab: your class shows General plus one tab per spec, with icons; drag a few new macros to a bar and cast them, starting with ones that use a cooldown and then a spell (Inner Focus, Nature's Swiftness, Presence of Mind). Macros you had already made should still work. Talents > Recommended: the list fits on screen, names start with the spec, and picking one fills the board.

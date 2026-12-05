@@ -9,6 +9,7 @@ user-facing release notes.
 - Home rewritten: character plate, Train now card, Next talent card, three shortcuts, version footer; one gold frame on the card that wants action.
 - Settings page holds everything: look, combat, minimap, macros, maintenance, alts, class setup. Setup tab removed; Quick settings are the new Tweaks > Game page. `/r2f settings` opens the settings page.
 - First login of a new install opens Home once (additive `settings.welcomed`); size 70 to 130%, opacity 70 to 100% with old values clamped; training and talent lines in the minimap tooltip.
+- Bug fix from the in-game round: `cdb.followLink` was read but never written since 0.56.2, so no next talent point ever showed; the board now saves it. New "your talents differ" state.
 - Layout check at 0 findings (Priest, Shaman, Hunter) and now blocking in CI. Waiting for the in-game round (5.124 to 5.128).
 
 ## 2026-12-05 (addon release 0.93.0: overhaul phases 3 and 4)

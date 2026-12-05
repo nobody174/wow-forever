@@ -9,6 +9,7 @@
 - Window size is 70 to 130% and background opacity 70 to 100%; older choices outside that move to the nearest value.
 - The minimap tooltip shows what you can train and your next talent point.
 - The "reached at level" line on Talents is easier to read.
+- Fixed: the next talent point never appeared on Home, in the tooltip or after a level-up, because the followed build was not saved. A build you put on your own class's board is now followed. With talents the build does not use, Home says so.
 
 ## 0.93.0 (2026-12-05)
 

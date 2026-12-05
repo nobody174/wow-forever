@@ -380,7 +380,7 @@ local function refreshTalent()
     c.at:SetText(L.HOME_TALENT_AT:format(np.level))
   else
     c.line:SetText(why == "complete" and L.HOME_TALENT_COMPLETE or why == "unreadable" and L.HOME_TALENT_UNREADABLE
-      or L.HOME_TALENT_PICK)
+      or why == "differs" and L.HOME_TALENT_DIFFERS or L.HOME_TALENT_PICK)
   end
   local waiting = type(free) == "number" and free > 0
   c.points:SetText(free == nil and L.HOME_POINTS_UNKNOWN

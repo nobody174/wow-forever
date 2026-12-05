@@ -223,3 +223,10 @@ Home in Classic and in Azeroth; Builds & talents and Tweaks > Waypoint arrow in 
 
 ### Screenshots wanted (0.91.0 plus this phase)
 Builds & talents (own class, build on board); Tweaks > Alerts, Class icons, Quests; Home in Classic and in Azeroth Reforged.
+
+### Phase 5, first in-game round (2026-12-05)
+
+- Screenshots seen: Home (Codex, Classic), settings page (class without a setup), Tweaks > Game, minimap tooltip.
+- Found: the followed build was never saved (since 0.56.2), so the next talent point could not show. Fixed; talents outside the build now give their own line on Home. Test 5.129.
+- Seen: the Tweaks scroll bar shows on pages that fit, in Codex, as odd small icons (also in an older Waypoint screenshot; look at in phase 7).
+- Still open: Home with a followed build, settings page on a Hunter or Druid.

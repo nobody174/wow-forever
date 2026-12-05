@@ -7466,6 +7466,26 @@ def test_talent_sandbox_ui(templates):
     check(lua.eval("R2F.TalentPanel.Class()") == "mage" and lua.eval("R2F.TalentCalc.Total(R2F.TalentPanel.Calc())") == 0,
           "%s: a class circle opens an empty board" % tag)
     lua.execute("R2F.TalentPanel.SetLink(LK)")
+    # The followed build, through the real board (it was never saved since 0.56.2, so no next point ever showed).
+    lua.execute("""R2FCharDB.followLink = nil
+      local mine = R2F.Talents.ClassId()
+      local b = R2F.TalentCalc.Recommended(mine)[1]
+      FL = R2F.Talents.SITE_URL .. mine .. '/' .. b.code .. '~' .. R2F.TalentCalc.Hash(mine)
+      R2F.TalentPanel.SetLink(FL)""")
+    check(lua.eval("R2FCharDB.followLink ~= nil and R2FCharDB.followLink == R2FCharDB.lastTalentLink") is True,
+          "%s: a build on your own board is the one you follow" % tag)
+    lua.execute("FOLLOWED = R2FCharDB.followLink R2F.TalentPanel.SelectClass('priest') R2F.TalentPanel.SelectClass(R2F.Talents.ClassId())")
+    check(lua.eval("R2FCharDB.followLink == FOLLOWED") is True, "%s: another class or an empty board keeps it" % tag)
+    lua.execute("""OP = R2F.Talents.Preview
+      R2F.Talents.Preview = function() return { plan = { trees = {}, conflicts = {} } } end""")
+    check(lua.eval("(R2F.Talents.NextPoint() or {}).point") == 1 and lua.eval("type(R2F.Talents.NextPointLine())") == "string",
+          "%s: the followed build gives a next point" % tag)
+    lua.execute("R2F.Talents.Preview = function() return { plan = { trees = {}, conflicts = { { kind = 'unused' } } } } end")
+    check(lua.eval("select(2, R2F.Talents.NextPoint())") == "differs", "%s: talents outside the build: no next point" % tag)
+    lua.execute("R2F.MainWindow.Show('home') R2F.Home.Refresh()")
+    check(lua.eval("R2F.Home.Controls().talent.line:GetText() == R2F.L.HOME_TALENT_DIFFERS") is True,
+          "%s: and Home says why" % tag)
+    lua.execute("R2F.Talents.Preview = OP R2F.MainWindow.Show('talents') R2F.TalentPanel.SetLink(LK)")
     check(lua.eval("R2F.TalentPanel.Class()") == "priest" and lua.eval("R2F.TalentCalc.Total(R2F.TalentPanel.Calc())") > 0,
           "%s: loading a link switches to its class" % tag)
     check("priest/" in lua.eval("R2FCharDB.lastTalentLink"), "%s: the board is remembered" % tag)

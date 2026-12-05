@@ -1139,7 +1139,8 @@ end
 
 -- The next point of the build you last put on the board on this character (the Talents tab saves it as
 -- cdb.followLink): { name, icon, rank, maxRank, point, level }. Otherwise nil and why: "none" (no build followed, or
--- not one for this class), "unreadable" (the game gives no talents yet), "complete" (every point of it is spent).
+-- not one for this class), "unreadable" (the game gives no talents yet), "differs" (you have points the build does
+-- not want, so there is no honest next point), "complete" (every point of it is spent).
 function Talents.NextPoint()
   local c = R2F.Library.cdb
   local link = c and c.followLink
@@ -1148,6 +1149,9 @@ function Talents.NextPoint()
   if not parsed or parsed.class ~= Talents.ClassId() then return nil, "none" end
   local res = Talents.Preview(link)
   if not (res and res.plan and not res.error) then return nil, Talents.ReadTrees() and "none" or "unreadable" end
+  for _, conflict in ipairs(res.plan.conflicts) do
+    if conflict.kind == "unused" then return nil, "differs" end
+  end
   local calc = R2F.TalentCalc.FromCode(parsed.class, parsed.code)
   if not calc then return nil, "none" end
   local name, i, t, k = R2F.TalentCalc.NextPoint(calc, res.plan.trees)

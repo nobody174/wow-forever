@@ -532,9 +532,13 @@ local function linkText()
   return Talents.SITE_URL .. Calc.Body(state.calc)
 end
 
+-- The board is remembered; a build with points on your own class's board is also the one you follow (the next talent
+-- point on Home, in the minimap tooltip and in the level-up line). Another class or an empty board leaves it alone.
 local function remember()
   local c = cdb()
-  if c then c.lastTalentLink = linkText() end
+  if not c then return end
+  c.lastTalentLink = linkText()
+  if state.class == Talents.ClassId() and Calc.Total(state.calc) > 0 then c.followLink = c.lastTalentLink end
 end
 
 -- Called once by MainWindow with the Talents page frame.

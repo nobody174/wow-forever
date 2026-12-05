@@ -314,6 +314,7 @@ function Library.Init()
   -- Talents tab: the last link previewed on this character,
   -- put back in the link box. Per character because a link is per class.
   if type(cdb.lastTalentLink) ~= "string" then cdb.lastTalentLink = nil end
+  if type(cdb.followLink) ~= "string" then cdb.followLink = nil end
   -- Professions: what Professions.lua read from the profession
   -- windows, keyed by profession name. Rebuilt each time a window opens.
   if type(cdb.professions) ~= "table" then cdb.professions = {} end

@@ -587,6 +587,7 @@ R2F.L = {
   HOME_TALENT_AT = "at level %d",
   HOME_TALENT_PICK = "Pick a build to see your next point.",
   HOME_TALENT_COMPLETE = "You have every point of the build you follow.",
+  HOME_TALENT_DIFFERS = "You have talents this build does not use. Reset them at a trainer to follow it.",
   HOME_TALENT_UNREADABLE = "The game has not given your talents yet. This fills in shortly.",
   HOME_POINTS_ONE = "1 talent point waiting",
   HOME_POINTS = "%d talent points waiting",

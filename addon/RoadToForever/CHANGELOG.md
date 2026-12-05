@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Your spec shows:** in Codex each talent tree has its own painting. The tree with the most points leads, with a gold frame, a rim in the spec's colour and full brightness.
+- The title bar wears your spec's sigil, the Home plate its painting, and the tab mark and plate edge your class colour.
+- Talents: one line for tree points, spent, left and level; "Save current..." moved into Loadouts; Reset sits apart from Learn; a line says why Learn is greyed.
+- Talent cells in Codex use our bronze slot: gold when partly filled, a green rank when maxed.
 - **A new Home page:** your class, spec, level and experience; a card with what to train now (icons, cost, next level); a card with your next talent point; shortcuts to macros, waypoint and reminders.
 - **All settings behind the cog:** look, combat, minimap, macros, alts, class setup, Reload UI and the profession export. The Setup tab is gone (five tabs now).
 - The game's quick settings moved to Tweaks > Game.

@@ -62,7 +62,7 @@ screen). It sends nothing else about you.
 1. On the site, tick macros in **Export macros** and copy the import string. In game, type
    `/r2f import` and paste it.
 2. For talents: open the **Builds & talents** tab and click a build together (or paste a link
-   from the site's calculator and press **Load**). **Save loadout**, **Share** it, or **Learn
+   from the site's calculator and press **Load**). **Loadouts > Save current**, **Share** it, or **Learn
    this build** (your own class, after a trainer reset).
 3. `/r2f copybuild` copies your current talents as a link for the site.
 4. Open each profession window once, then `/r2f profs` copies your recipes for the site's

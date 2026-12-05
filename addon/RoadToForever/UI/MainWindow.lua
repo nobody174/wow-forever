@@ -91,6 +91,17 @@ function MainWindow.Scale()
   return want
 end
 
+-- The title bar wears the sigil of your leading spec; the addon's logo while nothing is spent.
+function MainWindow.UpdateIdentity()
+  if not frame then return end
+  local logo = frame.r2fLogo
+  if not R2F.Spec.Sigil(logo, R2F.Spec.Own()) then
+    logo:SetTexture(LOGO)
+    logo:SetTexCoord(0, 1, 0, 1)
+    logo:SetVertexColor(1, 1, 1)
+  end
+end
+
 -- Apply the saved size and opacity. The backdrop frame carries the opacity
 -- (text and controls stay fully readable).
 function MainWindow.ApplyLook()
@@ -117,6 +128,7 @@ function MainWindow.ApplyLook()
   frame.r2fBand:SetShown(combat)
   R2F.Theme.PaintTex(frame.r2fBandTex, "band")
   if selectedKey then showSelected(selectedKey) end
+  MainWindow.UpdateIdentity()
 end
 
 -- Any look change (the choice behind the cog) recolours the window.
@@ -307,6 +319,7 @@ end
 -- CHARACTER_POINTS_CHANGED / PLAYER_LEVEL_UP: redraw the visible page (all
 -- all are throttled and no-ops while hidden).
 function MainWindow.RequestRefresh()
+  if MainWindow.IsShown() then MainWindow.UpdateIdentity() end
   R2F.MacroBook.RequestRefresh()
   R2F.Home.RequestRefresh()
   R2F.TalentPanel.RequestRefresh()

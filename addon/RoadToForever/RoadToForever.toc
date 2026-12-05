@@ -31,6 +31,8 @@ Bundle.lua
 Talents.lua
 TalentData.lua
 TalentCalc.lua
+SpecData.lua
+Spec.lua
 Professions.lua
 QuickSettings.lua
 Reminders.lua

@@ -334,7 +334,7 @@ def own_texture(n):
     tex = (n.get("tex") or "").replace("\\", "/")
     if not Image or n["kind"] != "Texture" or "RoadToForever/media/codex/" not in tex:
         return None
-    path = os.path.join(run_tests.ADDON, "media", "codex", tex.split("/")[-1] + ".tga")
+    path = os.path.join(run_tests.ADDON, "media", "codex", *tex.split("RoadToForever/media/codex/")[1].split("/")) + ".tga"
     return path if os.path.isfile(path) else None
 
 

@@ -174,6 +174,16 @@ end
 local function buildPlate(f)
   local p = card(f, 0, -4, UI.CONTENT.w, PLATE_H, function() go("talents") end)
   ui.plate = p
+  -- Codex: a band of your leading spec's painting, faded far enough that the words stay easy to read.
+  p.art = p:CreateTexture(nil, "BACKGROUND", nil, -4)
+  p.art:SetPoint("TOPLEFT", p, "TOPLEFT", 4, -4)
+  p.art:SetSize(UI.CONTENT.w - 8, PLATE_H - 8)
+  p.art:Hide()
+  -- The left edge in your class colour.
+  p.edge = p:CreateTexture(nil, "ARTWORK", nil, 2)
+  p.edge:SetPoint("TOPLEFT", p, "TOPLEFT", 4, -4)
+  p.edge:SetSize(3, PLATE_H - 8)
+  p.edge:Hide()
   p.crest = p:CreateTexture(nil, "ARTWORK")
   p.crest:SetSize(52, 52)
   p.crest:SetPoint("TOPLEFT", p, "TOPLEFT", 16, -22)
@@ -324,6 +334,16 @@ local function refreshPlate()
     p.crest:SetTexture(QUESTION)
     p.crest:SetTexCoord(0, 1, 0, 1)
   end
+  local class, tree = R2F.Spec.Own()
+  local painted = R2F.Deco.On() and R2F.Spec.Art(p.art, class, tree, true)
+  if painted then
+    p.art:SetTexCoord(0, 1, 0.12, 0.22)
+    p.art:SetAlpha(0.4)
+  end
+  p.art:SetShown(painted and true or false)
+  local cr, cg, cb = R2F.Spec.ClassColor()
+  if cr then p.edge:SetColorTexture(cr, cg, cb, 1) end
+  p.edge:SetShown(cr ~= nil)
   p.line:SetText(Home.PlateLine())
   local share, words = experience()
   local bar = not welcome and share ~= nil

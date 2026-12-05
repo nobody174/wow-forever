@@ -14,11 +14,13 @@
 --   hint line, or the status line in its place (yellow caution / red stop message)
 --   Arms  12           Fury  0            Protection  0
 --   [4 x 7 tree]       [4 x 7 tree]       [4 x 7 tree]
---   12 of 51 points spent, 39 left.  / needs level  / learn info
---   [Reset] [Save] [Loadouts] [Recommended] [Share]                  [Stop] [Learn this build]
+--   12 / 0 / 0 · 12 spent, 39 left · level 21                 [<] point 12 of 12 [>]
+--   next point / what learning would do, or why Learn is greyed
+--   [Loadouts] [Recommended] [Share]      [Reset]            [Stop] [Learn this build]
 --
--- Look: Blizzard textures only: the UI-EmptySlot-White ring behind each icon tinted per state,
--- TalentFrame-RankBorder for the rank badge, ButtonHilight-Square on hover.
+-- Look: the tree with the most points leads: relic frame, spec hue rim, painting at full brightness (Codex draws the
+-- site's spec paintings and our slot frame; Classic the game's paintings and node art). TalentFrame-RankBorder for the
+-- rank badge, ButtonHilight-Square on hover.
 
 local _, R2F = ...
 local L = R2F.L
@@ -32,7 +34,7 @@ local Calc = R2F.TalentCalc
 
 local TREES, COLS, ROWS = 3, 4, 7    -- Three trees, each a 4 x 7 grid
 local CELL, STEP_X, STEP_Y = 34, 42, 42   -- room between the rows for the prerequisite arrowheads
-local TREE_W, TREE_TOP, TREE_LEFT = 204, -74, 22
+local TREE_W, TREE_TOP, TREE_LEFT = 204, -78, 22
 
 local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
 local PICK_SIZE, PICK_STEP = 26, 31
@@ -70,7 +72,8 @@ local page
 local ui = {}
 local cells = {}           -- cells[tree][row][col]
 local heads = {}           -- heads[tree] = { name, counts, note }
-local art = {}             -- art[tree] = { pieces..., shade }
+local art = {}             -- art[tree] = { game pieces..., shade, spec, rim }
+local frames = {}          -- frames[tree] = { panel, relic }
 local picks = {}           -- picks[i] = class circle button
 local links = {}           -- prerequisite arrows: { bar, head } pairs, reused on every draw
 local linkFrame            -- above the cells, so the arrows are not hidden by their rings
@@ -86,14 +89,15 @@ local function ownClass()
   return Talents.ClassId()
 end
 
--- Colours (r, g, b) per talent state: the slot ring and the badge text.
-local GOLD, WHITE, GREEN = { 1, 0.82, 0 }, { 1, 1, 1 }, { 0.1, 1, 0.1 }
+-- Theme roles per talent state: the slot's tint and the rank number.
 local LOOK = {
-  full    = { slot = GOLD, badge = GOLD },                          -- all ranks taken
-  partial = { slot = GREEN, badge = GREEN },                        -- some ranks taken
-  open    = { slot = { 0.85, 0.85, 0.85 } },                        -- can take a point now
-  locked  = { slot = { 0.4, 0.4, 0.4 }, desat = true, dim = true }, -- tier points or prerequisite missing
+  full    = { slot = "slotFull", badge = "rankFull" },                    -- all ranks taken
+  partial = { slot = "slotPart", badge = "rankPart" },                    -- some ranks taken
+  open    = { slot = "slotOpen" },                                        -- can take a point now
+  locked  = { slot = "slotLocked", desat = true, dim = true },            -- tier points or prerequisite missing
 }
+
+local function roleColor(name) return R2F.Theme.Role(R2F.Theme.Get(), name) end
 
 -- ---------------------------------------------------------------------------
 -- The board
@@ -203,6 +207,12 @@ local function buildCell(parent, x, y)
       b.nextPulse = ag
     end
   end
+  -- Codex: our bronze slot frame, tinted by state, in place of the game's node art.
+  b.codex = b:CreateTexture(nil, "OVERLAY", nil, 1)
+  b.codex:SetTexture("Interface\\AddOns\\RoadToForever\\media\\codex\\codex_slot")
+  b.codex:SetSize(CELL + 4, CELL + 4)
+  b.codex:SetPoint("CENTER")
+  b.codex:Hide()
   b.badge = b:CreateTexture(nil, "OVERLAY")
   b.badge:SetTexture("Interface\\TalentFrame\\TalentFrame-RankBorder")
   b.badge:SetSize(22, 22)
@@ -221,18 +231,26 @@ local function setBadge(b, text, color)
   b.rank:SetText(text or "")
   b.badge:SetShown(text ~= nil)
   b.rank:SetShown(text ~= nil)
-  if text then b.rank:SetTextColor(color[1], color[2], color[3]) end
+  if text then
+    local c = roleColor(color)
+    b.rank:SetTextColor(c[1], c[2], c[3])
+  end
 end
 
 local function paintCell(b, e)
   b.entry = e
   b.icon:SetTexture("Interface\\Icons\\" .. (e.icon or "INV_Misc_QuestionMark"))
   local look = LOOK[e.state] or LOOK.locked
+  local codex, c = R2F.Deco.On(), roleColor(look.slot)
+  b.codex:SetShown(codex)
+  b.codex:SetVertexColor(c[1], c[2], c[3], c[4] or 1)
+  b.slot:SetShown(not codex)
   if b.frame then
     local kind = (e.state == "full" or e.state == "partial") and "yellow" or (e.state == "open" and "green" or "locked")
     setAtlas(b.frame, "talents-node-square-" .. kind, CELL, CELL)
+    b.frame:SetShown(not codex)
   else
-    b.slot:SetVertexColor(look.slot[1], look.slot[2], look.slot[3])
+    b.slot:SetVertexColor(c[1], c[2], c[3])
   end
   if b.nextGlow then
     if b.nextPulse then b.nextPulse:Stop() end
@@ -240,7 +258,7 @@ local function paintCell(b, e)
   end
   b.icon:SetDesaturated(look.desat or false)
   if look.dim then b.icon:SetVertexColor(0.55, 0.55, 0.55) else b.icon:SetVertexColor(1, 1, 1) end
-  if e.rank > 0 then setBadge(b, tostring(e.rank), look.badge or WHITE) else setBadge(b, nil) end
+  if e.rank > 0 then setBadge(b, tostring(e.rank), look.badge) else setBadge(b, nil) end
   b:Show()
 end
 
@@ -253,14 +271,18 @@ local function buildTrees(f)
   for t = 1, TREES do
     local x0 = TREE_LEFT + (t - 1) * TREE_W
     -- Frame around the heading and the grid (Codex only); it ends above the lines under the trees.
-    R2F.Deco.Panel(f, "panel", x0 + 2, TREE_TOP + 6, TREE_W - 4, 28 + (ROWS - 1) * STEP_Y + CELL + 6)
+    -- Both tiers are built; the leading tree shows the relic one (one per screen).
+    local ph = 28 + (ROWS - 1) * STEP_Y + CELL + 6
+    frames[t] = { panel = R2F.Deco.Panel(f, "panel", x0 + 2, TREE_TOP + 6, TREE_W - 4, ph),
+                  relic = R2F.Deco.Panel(f, "relic", x0 + 2, TREE_TOP + 6, TREE_W - 4, ph) }
+    frames[t].relic.show(false)
     local name = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
-    name:SetPoint("TOPLEFT", f, "TOPLEFT", x0 + 6, TREE_TOP)
+    name:SetPoint("TOPLEFT", f, "TOPLEFT", x0 + 14, TREE_TOP)
     name:SetJustifyH("LEFT")
     local counts = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
     counts:SetPoint("LEFT", name, "RIGHT", 6, 0)
     local note = f:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
-    note:SetPoint("TOPRIGHT", f, "TOPLEFT", x0 + TREE_W - 12, TREE_TOP - 2)
+    note:SetPoint("TOPRIGHT", f, "TOPLEFT", x0 + TREE_W - 18, TREE_TOP - 2)
     note:SetJustifyH("RIGHT")
     heads[t] = { name = name, counts = counts, note = note }
     -- The painting behind the tree (the game's four pieces), with a dark wash so the talents read over it.
@@ -282,6 +304,20 @@ local function buildTrees(f)
     shade:SetSize(aw, ah)
     shade:Hide()
     art[t].shade = shade
+    -- Codex: the spec's painting, and a rim in its hue round the leading tree.
+    local spec = f:CreateTexture(nil, "BACKGROUND", nil, 1)
+    spec:SetPoint("TOPLEFT", f, "TOPLEFT", x0 + 6, TREE_TOP - 16)
+    spec:SetSize(aw, ah)
+    spec:Hide()
+    art[t].spec = spec
+    art[t].rim = {}
+    for i, side in ipairs({ { 0, 0, aw, 1 }, { 0, ah - 1, aw, 1 }, { 0, 0, 1, ah }, { aw - 1, 0, 1, ah } }) do
+      local line = f:CreateTexture(nil, "BORDER", nil, 1)
+      line:SetPoint("TOPLEFT", f, "TOPLEFT", x0 + 6 + side[1], TREE_TOP - 16 - side[2])
+      line:SetSize(side[3], side[4])
+      line:Hide()
+      art[t].rim[i] = line
+    end
     cells[t] = {}
     -- Grid centred in the column: 4 cells, 42 px apart.
     local gx = x0 + math.floor((TREE_W - (CELL + (COLS - 1) * STEP_X)) / 2)
@@ -458,15 +494,12 @@ local function build(f)
   ui.stepText:SetWidth(172)
   ui.stepText:SetJustifyH("CENTER")
   ui.nextHint = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  ui.nextHint:SetPoint("TOPLEFT", 24, below - 30)
+  ui.nextHint:SetPoint("TOPLEFT", 24, below - 18)
   ui.nextHint:SetWidth(600)
   ui.nextHint:SetJustifyH("LEFT")
-  ui.level = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.level:SetPoint("TOPLEFT", ui.summary, "BOTTOMLEFT", 0, -1)
-  R2F.Theme.PaintText(ui.level, "note")
   -- Learning info: what learning this build would do on your character (your own class only).
   ui.learnInfo = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.learnInfo:SetPoint("TOPLEFT", 24, below - 46)
+  ui.learnInfo:SetPoint("TOPLEFT", 24, below - 34)
   ui.learnInfo:SetWidth(620)
   ui.learnInfo:SetJustifyH("LEFT")
 
@@ -495,30 +528,30 @@ local function build(f)
   ui.cancel:SetScript("OnClick", function() Talents.StopLearn() end)
   ui.cancel:Hide()
 
-  -- Reset, loadouts, recommended builds, sharing.
-  ui.clear = button(f, L.BTN_RESET_TALENTS, 58, "danger")
-  ui.clear:SetPoint("BOTTOMLEFT", 24, 6)
-  ui.clear:SetScript("OnClick", function() TalentPanel.Clear() end)
-  tip(ui.clear, L.BTN_RESET_TALENTS, L.TALENT_CLEAR_TIP)
-  ui.saveLoadout = button(f, L.BTN_SAVE_LOADOUT, 84)
-  ui.saveLoadout:SetPoint("LEFT", ui.clear, "RIGHT", 4, 0)
-  ui.saveLoadout:SetScript("OnClick", function() TalentPanel.SaveLoadout() end)
-  ui.loadouts = button(f, L.BTN_LOADOUTS, 74)
-  ui.loadouts:SetPoint("LEFT", ui.saveLoadout, "RIGHT", 4, 0)
+  -- Loadouts (saving among them), recommended builds, sharing; Reset on its own, away from Learn.
+  ui.loadouts = button(f, L.BTN_LOADOUTS, 90)
+  ui.loadouts:SetPoint("BOTTOMLEFT", 24, 6)
   ui.loadouts:SetScript("OnClick", function() TalentPanel.LoadoutsMenu() end)
-  ui.recommended = button(f, L.BTN_RECOMMENDED, 104)
+  ui.recommended = button(f, L.BTN_RECOMMENDED, 116)
   ui.recommended:SetPoint("LEFT", ui.loadouts, "RIGHT", 4, 0)
   ui.recommended:SetScript("OnClick", function() TalentPanel.RecommendedMenu() end)
   tip(ui.recommended, L.BTN_RECOMMENDED, L.TALENT_RECOMMENDED_TIP)
-  ui.share = button(f, L.BTN_SHARE, 56)
+  ui.share = button(f, L.BTN_SHARE, 70)
   ui.share:SetPoint("LEFT", ui.recommended, "RIGHT", 4, 0)
   ui.share:SetScript("OnClick", function() TalentPanel.ShareMenu() end)
+  ui.clear = button(f, L.BTN_RESET_TALENTS, 64, "danger")
+  ui.clear:SetPoint("BOTTOMLEFT", 336, 6)
+  ui.clear:SetScript("OnClick", function() TalentPanel.Clear() end)
+  tip(ui.clear, L.BTN_RESET_TALENTS, L.TALENT_CLEAR_TIP)
   return f
 end
 
 -- ---------------------------------------------------------------------------
 -- The board's state
 -- ---------------------------------------------------------------------------
+
+-- A look change redraws the cells and the trees (nothing to do while the page is hidden: showing it redraws).
+R2F.Theme.OnChange(function() TalentPanel.Refresh() end)
 
 -- Puts a class on the board with an empty (or the given) code. Returns true when a class was set.
 local function setBoard(classId, code)
@@ -714,6 +747,38 @@ local function drawArt()
   end
 end
 
+-- The leading tree (most points on the board): relic frame, hue rim, full brightness. Codex swaps the game's painting
+-- for the spec's own, with the spec's scrim over it.
+local function drawIdentity()
+  local points = {}
+  for t = 1, TREES do points[t] = Calc.Total(state.calc) > 0 and Calc.TreePoints(state.calc, t) or 0 end
+  local lead = R2F.Spec.Dominant(points)
+  TalentPanel.lead = lead
+  local codex = R2F.Deco.On()
+  for t = 1, TREES do
+    local mine = t == lead
+    frames[t].panel.show(not mine)
+    frames[t].relic.show(mine)
+    local painted = codex and R2F.Spec.Art(art[t].spec, state.class, t, mine)
+    art[t].spec:SetShown(painted and true or false)
+    if painted then
+      for _, tex in ipairs(art[t]) do tex:Hide() end
+      local c, info = roleColor("scrim"), R2F.Spec.Info(state.class, t)
+      art[t].shade:SetColorTexture(c[1], c[2], c[3], info.scrim * 0.8)
+      art[t].shade:Show()
+    else
+      local c = roleColor("scrim")
+      art[t].shade:SetColorTexture(c[1], c[2], c[3], mine and 0.2 or 0.45)
+      for _, tex in ipairs(art[t]) do tex:SetVertexColor(1, 1, 1, mine and 1 or 0.7) end
+    end
+    local hued = mine and R2F.Spec.Hue(art[t].rim[1], state.class, t, 0.9)
+    for _, line in ipairs(art[t].rim) do
+      if hued then R2F.Spec.Hue(line, state.class, t, 0.9) end
+      line:SetShown(hued and true or false)
+    end
+  end
+end
+
 -- The pulse on the next point of the build: your own class's next point you have not taken, else the next one the
 -- board is stepping to.
 local function markNext(plan)
@@ -763,6 +828,7 @@ local function drawTrees()
     end
   end
   drawArt()
+  drawIdentity()
   drawLinks(trees)
 end
 
@@ -772,7 +838,7 @@ function TalentPanel.Result() return state.result end
 -- The Learn / Stop buttons and the locks from the learning engine's state (while learning the button reads
 -- "Learning 7 / 21" and the board is locked): the board would show another build than the one being learned.
 local function setLocked(locked)
-  for _, w in ipairs({ ui.preview, ui.copy, ui.clear, ui.saveLoadout, ui.loadouts, ui.recommended, ui.share }) do
+  for _, w in ipairs({ ui.preview, ui.copy, ui.clear, ui.loadouts, ui.recommended, ui.share }) do
     w:SetEnabled(not locked)
   end
   for _, p in ipairs(picks) do p:SetEnabled(not locked) end
@@ -886,12 +952,13 @@ function TalentPanel.Refresh()
 
   local perk = R2F.Library.db.settings.talented == true
   ui.perk:SetChecked(perk)
-  ui.summary:SetText(L.TALENT_SB_SUMMARY:format(total, Calc.MAX_POINTS, Calc.MAX_POINTS - total))
+  -- The ledger: points per tree, spent and left, and the level the build needs.
+  local ledger = L.TALENT_LEDGER:format(Calc.TreePoints(state.calc, 1), Calc.TreePoints(state.calc, 2),
+    Calc.TreePoints(state.calc, 3), total, Calc.MAX_POINTS - total)
   if total > 0 then
-    ui.level:SetText((perk and L.TALENT_NEEDS_LEVEL_PERK or L.TALENT_NEEDS_LEVEL):format(total, Calc.Level(state.calc, perk)))
-  else
-    ui.level:SetText("")
+    ledger = ledger .. (perk and L.TALENT_LEDGER_LEVEL_PERK or L.TALENT_LEDGER_LEVEL):format(Calc.Level(state.calc, perk))
   end
+  ui.summary:SetText(ledger)
   if not own then
     ui.learnInfo:SetText(L.TALENT_PREVIEW_ONLY:format(className(state.class)))
     R2F.Theme.PaintText(ui.learnInfo, "note")
@@ -899,7 +966,13 @@ function TalentPanel.Refresh()
     ui.learnInfo:SetText(plan.summary)
     if plan.kind == "conflict" then ui.learnInfo:SetTextColor(1, 0.15, 0.15) else R2F.Theme.PaintText(ui.learnInfo, "body") end
   else
-    ui.learnInfo:SetText("")
+    -- Learn is greyed: say why next to it.
+    ui.learnInfo:SetText(total == 0 and L.TALENT_LEARN_EMPTY or "")
+    R2F.Theme.PaintText(ui.learnInfo, "note")
+  end
+  if own and plan and plan.learnable and R2F.InCombat() then
+    ui.learnInfo:SetText(L.TALENT_LEARN_COMBAT)
+    R2F.Theme.PaintText(ui.learnInfo, "warn")
   end
   applyLearnState(plan)
   local ft = Calc.Total(state.full)
@@ -1098,7 +1171,8 @@ function TalentPanel.LoadoutsMenu()
   local items = { { kind = "button", text = L.TALENT_LOAD_MINE, func = function()
     local link = Talents.MyBuildLink()
     if link then setLink(link) else R2F.Print(L.TALENT_READ_FAILED) end
-  end }, { kind = "divider" } }
+  end }, { kind = "button", text = L.TALENT_SAVE_CURRENT, func = function() TalentPanel.SaveLoadout() end },
+  { kind = "divider" } }
   if #list == 0 then
     items[#items + 1] = { kind = "title", text = L.TALENT_LOADOUT_NONE }
   else

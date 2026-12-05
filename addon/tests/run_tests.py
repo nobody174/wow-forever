@@ -917,7 +917,7 @@ def test_removed_looks():
                   and lua.eval("R2FDB.settings.menuScale == 1.2 and R2FDB.settings.menuAlpha == 0.8") is True,
                   "old save (%s): the arrow's place and size and the window size are kept; the old window spot goes once" % theme)
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(ADDON) for f in fs)
-    check(size < 12 * 1024 * 1024, "the addon folder is under 12 MB (%.1f MB)" % (size / 1048576.0))
+    check(size < 15 * 1000 * 1000, "the addon folder is under 15 MB (%.1f MB)" % (size / 1e6))
 
 
 def test_repair_layout():
@@ -4677,7 +4677,7 @@ def test_step6_ui(templates, fx):
     lua.execute("R2F.Home.Refresh()")
     check(lua.eval(points) == "" and lua.eval("R2F.Home.Controls().talent.isRelic") is False, "no free points: no line, no gold frame")
     lua.execute("R2F.MainWindow.SelectTab('talents') R2F.TalentPanel.Refresh()")
-    find_frames(lua, "f.__kind == 'FontString' and f.__text == '0 of 51 points spent, 51 left.'", "TPTS")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.TALENT_LEDGER:format(0, 0, 0, 0, 51)", "TPTS")
     check(lua.eval("#TPTS") >= 1, "the Talents page shows the sandbox points line")
     lua.execute("R2F.MainWindow.SelectTab('home') TEST.actions[80] = nil")
     T.fire("ACTIONBAR_SLOT_CHANGED")
@@ -5328,7 +5328,7 @@ def test_talent_preview(templates):
     btn = {}
     for i in range(1, lua.eval("#TBTN") + 1):
         btn[lua.eval("TBTN[%d].__text" % i)] = "TBTN[%d]" % i
-    for label in ("Load", "Copy link", "Learn this build", "Reset", "Save loadout", "Loadouts", "Recommended", "Share"):
+    for label in ("Load", "Copy link", "Learn this build", "Reset", "Loadouts", "Recommended", "Share"):
         check(label in btn, "%s: Talents tab has %r" % (tag, label))
     check("Preview" not in btn and "Copy my build" not in btn, "%s: the old Preview / Copy my build buttons are gone" % tag)
     find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.TALENT_LINK_PLACEHOLDER:format('warrior')", "PH")
@@ -5344,7 +5344,7 @@ def test_talent_preview(templates):
     # Click: +1, right-click -1.
     lua.execute(c(1, 1, 2) + ".__scripts.OnClick(" + c(1, 1, 2) + ", 'LeftButton')")
     check(lua.eval(c(1, 1, 2) + ".rank.__text") == "1" and lua.eval(total) == 1, "%s: left-click adds a point" % tag)
-    find_frames(lua, "f.__kind == 'FontString' and f.__text == '1 of 51 points spent, 50 left.'", "SUM1")
+    find_frames(lua, "f.__kind == 'FontString' and tostring(f.__text):find('1 spent, 50 left') ~= nil", "SUM1")
     check(lua.eval("#SUM1") == 1, "%s: summary counts the sandbox points" % tag)
     lua.execute(c(1, 1, 2) + ".__scripts.OnClick(" + c(1, 1, 2) + ", 'RightButton')")
     check(lua.eval(total) == 0, "%s: right-click takes it away" % tag)
@@ -8335,6 +8335,75 @@ def test_remove_from_library(templates, fx):
     T.fire("PLAYER_REGEN_ENABLED")
 
 
+def test_spec_identity():
+    """Overhaul phase 6: spec paintings, sigils and hues; the leading tree stands out; ledger and button row."""
+    sys.path.insert(0, os.path.join(ROOT, "addon", "art"))
+    import specs_css
+    with open(os.path.join(ADDON, "SpecData.lua"), encoding="utf-8", newline="") as f:
+        check(f.read().replace("\r\n", "\n") == specs_css.spec_data_lua(), "SpecData.lua matches specs.css (run python build.py)")
+    for sp in specs_css.read():
+        path = os.path.join(ADDON, "media", "codex", "art", sp["key"] + ".tga")
+        head = open(path, "rb").read(18) if os.path.isfile(path) else b""
+        check(len(head) == 18 and head[2] == 2 and head[12:17] == bytes((0, 1, 0, 1, 24)),
+              "spec art %s: uncompressed 256 x 256, 24-bit" % sp["key"])
+    with open(os.path.join(ADDON, "media", "codex", "codex_sigils.tga"), "rb") as f:
+        check(f.read(18)[12:17] == bytes((0, 2, 0, 1, 32)), "the sigil atlas is 512 x 256, 32-bit")
+    lua = new_runtime()
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    names = lua.eval("""(function() local bad = {}
+      for _, id in ipairs(R2F.TalentCalc.ORDER) do
+        for t, tree in ipairs(R2F.TalentCalc.Trees(id)) do
+          local want = id .. '-' .. tree.name:lower():gsub(' ', '-')
+          local info = R2F.Spec.Info(id, t)
+          if not info or info.key ~= want then bad[#bad + 1] = want end
+        end
+      end
+      return table.concat(bad, ' ') end)()""")
+    check(names == "", "every tree of the talent data has its own spec, in tree order: %s" % names)
+    check(lua.eval("R2F.Spec.Dominant({ 0, 0, 0 }) == nil and R2F.Spec.Dominant({ 3, 5, 5 }) == 2 and R2F.Spec.Dominant({ 1 }) == 1") is True,
+          "the leading tree: most points, the first of equals, none while empty")
+    lua.execute("R2F.MainWindow.Show('talents') R2F.TalentPanel.SelectClass('mage') R2F.TalentPanel.SelectClass('priest')")
+    def lead():
+        return lua.eval("R2F.TalentPanel.lead")
+    find_frames(lua, "f.__kind == 'Texture' and type(f.__tex) == 'string' and f.__tex:find('media\\\\codex\\\\art\\\\') ~= nil and f.__shown", "SART")
+    check(lead() is None and lua.eval("#SART") == 3, "an empty board: no tree leads, three paintings (%d)" % lua.eval("#SART"))
+    first = "(function() local c = R2F.TalentCalc.Recommended('priest') for _, b in ipairs(c) do if b.name:find('Shadow') then return b.code end end end)()"
+    lua.execute("R2F.TalentPanel.SetLink(R2F.Talents.SITE_URL .. 'priest/' .. %s .. '~' .. R2F.TalentCalc.Hash('priest'))" % first)
+    find_frames(lua, "f.__kind == 'Texture' and type(f.__tex) == 'string' and f.__tex:find('priest%-shadow') ~= nil", "SH")
+    check(lead() == 3 and lua.eval("#SH") >= 1 and lua.eval("SH[1].__vertex[1]") == 1, "a Shadow build: the third tree leads at full brightness")
+    find_frames(lua, "f.__kind == 'Texture' and type(f.__tex) == 'string' and f.__tex:find('priest%-holy') ~= nil", "HO")
+    check(abs(lua.eval("HO[1].__vertex[1]") - 0.7) < 1e-6, "the other trees are dimmed")
+    find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:find(' spent, ') ~= nil", "LED")
+    check(lua.eval("#LED") == 1 and "level" in lua.eval("LED[1].__text") and " / " in lua.eval("LED[1].__text"),
+          "one ledger line: tree points, spent, left, level")
+    lua.execute("R2F.TalentPanel.Clear()")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.TALENT_LEARN_EMPTY", "WHY")
+    check(lead() is None, "Reset: no tree leads")
+    lua.execute("R2F.TalentPanel.SelectClass(R2F.Talents.ClassId())")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.TALENT_LEARN_EMPTY", "WHY")
+    check(lua.eval("#WHY") == 1, "your own empty board says why Learn is greyed")
+    lua.execute("R2F.UI.ContextMenu = function(items) MENU = items end R2F.TalentPanel.LoadoutsMenu()")
+    check(lua.eval("MENU[2].text == R2F.L.TALENT_SAVE_CURRENT") is True and lua.eval("R2F.L.BTN_SAVE_LOADOUT") is None,
+          "saving is in the Loadouts menu")
+    # Title bar: your leading spec's sigil, the logo while nothing is spent.
+    lua.execute("R2F.Talents.ReadTrees = function() return { { { rank = 0 } }, { { rank = 0 } }, { { rank = 0 } } } end "
+                "R2F.MainWindow.UpdateIdentity()")
+    check(lua.eval("R2FMain.r2fLogo.__tex").endswith("logo128"), "nothing spent: the addon's logo")
+    lua.execute("R2F.Talents.ReadTrees = function() return { { { rank = 0 } }, { { rank = 9 } }, { { rank = 2 } } } end "
+                "R2F.MainWindow.UpdateIdentity() R2F.MainWindow.Show('home') R2F.Home.Refresh()")
+    cls = lua.eval("R2F.Talents.ClassId()")
+    check(lua.eval("R2FMain.r2fLogo.__tex").endswith("codex_sigils"), "spent points: the sigil of the leading spec")
+    check(lua.eval("R2F.Home.Controls().plate.art.__shown") is True
+          and lua.eval("R2F.Home.Controls().plate.art.__tex").endswith(lua.eval("R2F.Spec.Info('%s', 2).key" % cls)),
+          "the Home plate wears that spec's painting")
+    # Classic: same widgets, the game's own art.
+    lua.execute("R2F.Theme.Set('classic') R2F.Home.Refresh() R2F.MainWindow.Show('talents')")
+    find_frames(lua, "f.__kind == 'Texture' and type(f.__tex) == 'string' and f.__tex:find('media\\\\codex\\\\art\\\\') ~= nil and f.__shown", "SART")
+    check(lua.eval("#SART") == 0 and lua.eval("R2F.Home.Controls().plate.art.__shown") is False, "Classic: no spec paintings")
+
+
 def main():
     fx = fixtures()
     lua = new_runtime()
@@ -8398,6 +8467,7 @@ def main():
     test_talent_data_fresh()
     test_open_command()
     test_sell_batches_and_chat_secret()
+    test_spec_identity()
     test_talent_sandbox_ui(True)
     test_talent_sandbox_ui(False)
     test_talent_learning(True)

@@ -14,8 +14,8 @@ It sits outside `RoadToForever/`, so it never ships.
 
 ## Layers (load order)
 1. **Plumbing**: `Locale`, `Util` (shared helpers such as `isSecret`), `ItemApi`, `Base64`, `Library` (DB, macro library), `Import`.
-2. **Data**: generated, never hand-edit (see `docs/pipeline.md`): `MacroData`, `TalentData`, `TrainingData`. Hand-kept: `FlightData` (flight times learned by the flight timer, shipped as a fallback).
-3. **Features**: macros (`Ranks`, `Macros`, `Setup`, `General`, `Bundle`), talents (`Talents`, `TalentCalc`), `Professions`, waypoints (`Waypoint`, `Nav`), `Training`.
+2. **Data**: generated, never hand-edit (see `docs/pipeline.md`): `MacroData`, `TalentData`, `TrainingData`, `SpecData` (from the site's `specs.css`). Hand-kept: `FlightData` (flight times learned by the flight timer, shipped as a fallback).
+3. **Features**: macros (`Ranks`, `Macros`, `Setup`, `General`, `Bundle`), talents (`Talents`, `TalentCalc`, `Spec`: leading tree, painting, sigil, hue), `Professions`, waypoints (`Waypoint`, `Nav`), `Training`.
 4. **Tweaks and reminders**: `Gameplay` (the registry: `R2F.Gameplay.Register{key, group, title, tip}`), `GameplayExtras/Quests/Chat`, `ActionBars`, `Bags`,
    and the reminder family on `R2F.Reminders.NewIcon` (`Stance`, `Ammo`, `Repair`, `Pet`, `Aspect`, `Timers`, `Rested`, `CombatBanner`, `Tracking`, `Buffs`);
    `QuickSettings` holds every CVar read and write.
@@ -37,7 +37,7 @@ It sits outside `RoadToForever/`, so it never ships.
 - **A reminder**: copy `Aspect.lua` (small) - `R2F.Reminders.NewIcon`, db defaults in `Library.lua`, a `Gameplay.Register`, an `Init` call in `Core.lua`.
 - **A widget**: make it with `UI.Button(parent, kind)` (primary, secondary, danger, segment, tab), `UI.Slider`, `UI.CloseButton`; skin switches, edit boxes,
   icon slots and frames through `R2F.Deco`. A look changes textures, fonts and colours, never layout or which widgets exist.
-- **Codex art**: edit `art/make_codex.py`, run it, then `python addon/art/slices_to_tga.py codex` (writes `media/codex/` and `Images.lua`). TGA, power-of-two.
+- **Codex art**: edit `art/make_codex.py`, run it, then `python addon/art/slices_to_tga.py codex` (writes `media/codex/` and `Images.lua`). TGA, power-of-two. Spec paintings and sigils: `art/make_spec_art.py`, then the same converter.
 - **Generated data**: change the source, run `python build.py`; the tests fail if the output is stale.
 - Tests: `addon/tests/run_tests.py` runs the real `.toc` under Lua stubs (`wow_stubs.lua`); CI also runs luacheck and `check_release_tree.py`.
 

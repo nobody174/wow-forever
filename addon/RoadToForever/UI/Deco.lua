@@ -223,6 +223,12 @@ local function paintTab(e, on)
     mark:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 6, 1)
     mark:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -6, 1)
   end
+  -- The mark under the chosen tab takes your class colour.
+  local cr, cg, cb = R2F.Spec.ClassColor()
+  if mark.SetDesaturated then mark:SetDesaturated(on and cr ~= nil) end
+  if cr then
+    if on then mark:SetVertexColor(cr, cg, cb) else mark:SetColorTexture(cr, cg, cb, 1) end
+  end
   mark:SetShown(sel)
   font(b, "SetNormalFontObject", sel and "R2FTabOn" or "R2FTab")
   font(b, "SetHighlightFontObject", "R2FTabOn")

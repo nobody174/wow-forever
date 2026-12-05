@@ -4,7 +4,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 
 | # | Phase | State |
 |---|---|---|
-| 1 | Repair | done for planning (owner, 2026-12-04); 5.112 still open |
+| 1 | Repair | **done** (5.112 confirmed 2026-12-05) |
 | 2 | Theme and weight cut | **waiting for in-game test** (2026-12-04; 5.113 to 5.115) |
 | 3 to 10 | | not started |
 
@@ -52,7 +52,7 @@ of the game's slot art on Training).
 
 ### Open points
 - Nothing was run in the game.
-- 5.112 (phase 1) is still open.
+- 2026-12-05: the first screenshots sent for 5.113 and 5.115 showed the pre-phase-2 build (the game folder had not been updated), so those tests stay open.
 - Layout findings left, all older than this phase: Home training lines cut (both looks); "Apply my general settings" and "Save loadout" too wide in Azeroth; the Copy dialog hint (1 each side, estimate); two Shaman reminder labels past the Tweaks scroll area.
 
 ### Checks (2026-12-04)

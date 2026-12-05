@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (owner, chat and screenshot)
+- 5.112 Priest talents read: `/r2f talentcheck` matches (52 talents, 8 prerequisites), ignores only the parked Holy Specialization; Builds & talents shows no red line. Run on the build with the first stray-talent fix; the later, safer rule is rechecked with 5.113.
+
 ## 2026-12-04 (owner, screenshots; overhaul phase 1)
 - 5.109 Talents page fits (Classic).
 - 5.110 Tweaks fits: Alerts and Class icons inside the window, scroll bar included.

@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-05 (addon overhaul phase 4: Shell, unreleased)
+- The main window is 680 x 560: title bar, tab strip, combat band and one 656 x 480 page rectangle; every page reflowed onto it. New `UI/Options.lua` behind a cog (look, size, opacity, combat, Reload UI), size clamped to 85% of the screen height, close-in-combat on by default.
+- Saved data: additive `settings.combatClose`, `combatReopen`, `shellRev`; the saved window spot is cleared once, HUD positions untouched (tested).
+- Layout check at scale 1.0: only the two Home training lines are left (Priest and Shaman); the Shaman labels past the Tweaks scroll area are fixed. Waiting for the in-game round (5.120 to 5.122).
+
 ## 2026-12-05 (addon overhaul phase 3: Codex foundation, unreleased)
 - The Codex skin replaces Azeroth Reforged: palette and font roles in `Theme.lua`, a rewritten skin engine (`UI/Deco.lua`), widget kinds in `UI/Widgets.lua`, four bundled OFL fonts, 22 textures drawn by `addon/art/make_codex.py`. Classic stays complete; both share one layout.
 - Saved data: additive `settings.themeRev`; everyone moves to Codex once with one chat line; tested with a frozen 0.92.0 save.

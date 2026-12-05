@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-05", "title": "A smaller addon window", "text": "In the next Road to Forever addon release the window is smaller, with tabs along the top, a settings page behind a cog, and it gets out of the way when a fight starts (you can change that).", "link": "addons.html"},
     {"date": "2026-12-05", "title": "A new look is on the way", "text": "The next Road to Forever addon release brings the Codex look: dark stone, leather and bronze, with clearer buttons and tabs. The classic game style stays one click away.", "link": "addons.html"},
     {"date": "2026-12-05", "title": "Addon 0.92.0 is out", "text": "The Road to Forever addon now keeps its talent page and Tweaks pages inside the window, reads Priest talents again and no longer shows the launch countdown. It has two looks, Classic and Azeroth Reforged, and two waypoint arrows, and the download is much smaller.", "link": "addons.html"},
     {"date": "2026-12-04", "title": "A lighter addon", "text": "In its next release the Road to Forever addon keeps two looks, Classic and Azeroth Reforged, and two waypoint arrows, Gilded and Flat. The download gets much smaller, and a saved look or arrow that was removed switches over by itself.", "link": "addons.html"},

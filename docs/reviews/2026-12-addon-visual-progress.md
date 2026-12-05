@@ -7,7 +7,8 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 1 | Repair | **done** (5.112 confirmed 2026-12-05) |
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
 | 3 | Codex foundation | **done** after the button fix (2026-12-05, not released); re-test 5.116 to 5.119 open |
-| 4 to 10 | | not started |
+| 4 | Shell | **waiting for in-game test** (not released; 5.120 to 5.122) |
+| 5 to 10 | | not started |
 
 ## Phase 3: Codex foundation
 
@@ -63,6 +64,33 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 
 ### Screenshots wanted
 In Codex: Home; Builds & talents (own class, build on board); Training; Macros; Setup; Tweaks > Waypoint arrow and Alerts; a confirm dialog and the Import dialog. In Classic: Home and Tweaks > Waypoint arrow.
+
+## Phase 4: Shell
+
+### Done
+- `UI/MainWindow.lua`: 680 x 560; title bar 34 (logo, page name, cog, close), tab strip 26, combat band 14, one page rectangle `UI.CONTENT` 656 x 480. Sidebar and per-page sizes removed.
+- New `UI/Options.lua` behind the cog: Codex/Classic, Size, Opacity, close in combat (on), open again (off), Reload UI.
+- Size clamped to 85% of the screen height (the saved choice is kept). Window clamped to the screen.
+- Combat: closes by default; kept or opened in a fight it fades to 60% and shows the band. The per-page "In combat" lines are gone.
+- All pages reflowed. Saved data: additive `combatClose`, `combatReopen`, `shellRev`; `windowPos` cleared once; HUD positions untouched (tested).
+
+### Deviations and corrections to the review
+- Six tabs, not five: Setup stays until phase 5 folds it into Settings.
+- 7.7's Settings page is phase 5, but 7.1 moves controls there now: a first, small settings page exists. Quick settings and minimap switches stay on Home until phase 5.
+- 7.1's numbers do not fit with a 12px margin all round once the combat band has a fixed place: the bottom margin is 6px.
+- The title bar shows the addon logo; spec sigils are phase 6. Size and opacity ranges are unchanged (opacity floor: phase 5).
+- Talent rows are 42px apart (were 44). The talent hint line is shorter so it stays on one line.
+
+### Open points
+- Nothing was run in the game: the cog art, the band, closing in a fight and the clamp are only tested against stubs.
+- Done criterion "every page fits at UI scale 1.0": no page sticks out; the two Home training lines are still cut (phase 5), so the CI layout check stays non-blocking until then.
+
+### Checks (2026-12-05)
+- Tests 32347 passed, 0 failed. Release tree ok (106 files). luacheck: 62 files, 0 warnings.
+- Layout findings: Priest 4 to 4, Shaman 7 to 4. No new ones. Left: the Home training lines.
+
+### Screenshots wanted
+In Codex: Home; Talents (own class, build on board); Training; Macros; Setup; Tweaks > Class icons and Waypoint arrow; the settings page; the window kept open in a fight (band). In Classic: Home, Talents and the settings page.
 
 ## Rule for every later phase
 Run `python addon/tools/layout_preview.py --check` (see [ARCHITECTURE.md](../../addon/ARCHITECTURE.md)) and attach the PNGs

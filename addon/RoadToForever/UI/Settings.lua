@@ -27,9 +27,9 @@ R2F.Settings = Settings
 local page
 local ui = {}
 
--- Positions inside the Home page (650 wide): left column, right column.
+-- Positions inside the Home page: the left column.
 local LEFT = 0
-local TOP = -150
+local TOP = -116
 
 local function visible()
   return page ~= nil and page:IsVisible()
@@ -70,8 +70,8 @@ local function showQuickTip(b)
   GameTooltip:Show()
 end
 
--- Every element is placed from the origin of its block ("quick", "minimap", "theme") on the Home page.
-local ORIGIN = { quick = { LEFT, TOP }, minimap = { LEFT, TOP - 222 }, theme = { 130, TOP - 218 } }
+-- Every element is placed from the origin of its block ("quick", "minimap") on the Home page.
+local ORIGIN = { quick = { LEFT, TOP }, minimap = { LEFT, TOP - 236 } }
 local function put(el, block, dx, dy)
   el:ClearAllPoints()
   el:SetPoint("TOPLEFT", page, "TOPLEFT", ORIGIN[block][1] + dx, ORIGIN[block][2] + dy)
@@ -133,46 +133,10 @@ local function buildQuick(f)
   end
 end
 
--- Look: a two-way segment, the one in use marked. Applying a look only repaints R2F frames.
-local LOOKS = { { key = "codex", label = "LOOK_CODEX", w = 82 }, { key = "classic", label = "LOOK_CLASSIC", w = 82 } }
-
-local function paintLooks()
-  local current = R2F.Theme.Get().key
-  for _, b in ipairs(ui.looks) do R2F.Deco.SetSelected(b, b.r2fLook == current) end
-end
-
-local function buildTheme(f)
-  -- On the Minimap heading's row, right of it: the right column starts at x = 340 and the minimap switches sit below.
-  ui.looks = {}
-  local x = 0
-  for _, look in ipairs(LOOKS) do
-    local b = UI.Button(f, "segment", L[look.label])
-    b:SetSize(look.w, 22)
-    put(b, "theme", x, 0)
-    b.r2fLook = look.key
-    b:SetScript("OnClick", function(self)
-      R2F.Theme.Set(self.r2fLook)
-      paintLooks()
-    end)
-    b:SetScript("OnEnter", function(self)
-      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-      GameTooltip:SetText(L.SETTINGS_THEME_TIP, 1, 1, 1, 1, true)
-      GameTooltip:Show()
-    end)
-    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    ui.looks[#ui.looks + 1] = b
-    x = x + look.w + 4
-  end
-  -- Whoever changes the look, the buttons mark the one in use.
-  R2F.Theme.OnChange(paintLooks)
-  paintLooks()
-end
-
 -- Called once by Home.Build with the Home page frame.
 function Settings.Build(f)
   page = f
   buildMinimap(f)
-  buildTheme(f)
   buildQuick(f)
   return f
 end

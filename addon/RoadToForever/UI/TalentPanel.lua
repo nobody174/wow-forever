@@ -8,11 +8,10 @@
 -- (Stop appears), the stop / done message in the status line.
 -- The engine runs on events, not on this tab: closing the window doesn't stop a run.
 --
--- Layout (page = PAGE, 650 x 600):
+-- Layout (the page is UI.CONTENT):
 --   [class circles x 9]  Warrior (your class)                        [Talented perk]
---   Talent link [ talents.html#warrior/...              ] [Load]
---   hint line                                                        [Copy link]
---   status line (yellow caution / red stop message)
+--   Talent link [ talents.html#warrior/...              ] [Load] [Copy link]
+--   hint line, or the status line in its place (yellow caution / red stop message)
 --   Arms  12           Fury  0            Protection  0
 --   [4 x 7 tree]       [4 x 7 tree]       [4 x 7 tree]
 --   12 of 51 points spent, 39 left.  / needs level  / learn info
@@ -32,9 +31,8 @@ local Talents = R2F.Talents
 local Calc = R2F.TalentCalc
 
 local TREES, COLS, ROWS = 3, 4, 7    -- Three trees, each a 4 x 7 grid
-local CELL, STEP_X, STEP_Y = 34, 42, 44   -- 44 leaves room for the prerequisite arrowheads (was 38)
-local TREE_W, TREE_TOP = 204, -146
-TalentPanel.PAGE = { w = 650, h = 600 }   -- ends inside the 664 window (the page starts 54 down)
+local CELL, STEP_X, STEP_Y = 34, 42, 42   -- room between the rows for the prerequisite arrowheads
+local TREE_W, TREE_TOP, TREE_LEFT = 204, -74, 22
 
 local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
 local PICK_SIZE, PICK_STEP = 26, 31
@@ -253,9 +251,9 @@ local function buildTrees(f)
   linkFrame:SetFrameLevel(f:GetFrameLevel() + 10)
   linkFrame:EnableMouse(false)
   for t = 1, TREES do
-    local x0 = 10 + (t - 1) * TREE_W
+    local x0 = TREE_LEFT + (t - 1) * TREE_W
     -- Frame around the heading and the grid (Codex only); it ends above the lines under the trees.
-    R2F.Deco.Panel(f, "panel", x0 + 2, TREE_TOP + 8, TREE_W - 4, 24 + (ROWS - 1) * STEP_Y + CELL + 14)
+    R2F.Deco.Panel(f, "panel", x0 + 2, TREE_TOP + 6, TREE_W - 4, 28 + (ROWS - 1) * STEP_Y + CELL + 6)
     local name = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
     name:SetPoint("TOPLEFT", f, "TOPLEFT", x0 + 6, TREE_TOP)
     name:SetJustifyH("LEFT")
@@ -267,7 +265,7 @@ local function buildTrees(f)
     heads[t] = { name = name, counts = counts, note = note }
     -- The painting behind the tree (the game's four pieces), with a dark wash so the talents read over it.
     art[t] = {}
-    local aw, ah = TREE_W - 12, 30 + ROWS * STEP_Y
+    local aw, ah = TREE_W - 12, (ROWS - 1) * STEP_Y + CELL + 12
     for _, pc in ipairs(ART_PIECES) do
       local tex = f:CreateTexture(nil, "BACKGROUND", nil, 1)
       tex:SetSize(aw * pc[2], ah * pc[3])
@@ -290,7 +288,7 @@ local function buildTrees(f)
     for row = 1, ROWS do
       cells[t][row] = {}
       for col = 1, COLS do
-        cells[t][row][col] = buildCell(f, gx + (col - 1) * STEP_X, TREE_TOP - 24 - (row - 1) * STEP_Y)
+        cells[t][row][col] = buildCell(f, gx + (col - 1) * STEP_X, TREE_TOP - 22 - (row - 1) * STEP_Y)
       end
     end
   end
@@ -303,7 +301,7 @@ end
 local function buildPick(parent, i, id)
   local p = CreateFrame("CheckButton", nil, parent)
   p:SetSize(PICK_SIZE, PICK_SIZE)
-  p:SetPoint("TOPLEFT", parent, "TOPLEFT", 24 + (i - 1) * PICK_STEP, -20)
+  p:SetPoint("TOPLEFT", parent, "TOPLEFT", 24 + (i - 1) * PICK_STEP, -2)
   p:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
   UI.CheckedGlow(p)
   p.talentClass = id
@@ -404,7 +402,7 @@ local function build(f)
   ui.perk:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
   ui.label = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
-  ui.label:SetPoint("TOPLEFT", 24, -76)
+  ui.label:SetPoint("TOPLEFT", 24, -36)
   ui.label:SetText(L.TALENT_LINK_LABEL)
 
   ui.edit = buildLinkBox(f)
@@ -424,59 +422,59 @@ local function build(f)
 
   -- Copy link: the board's link for the site or Discord. Pure text, works in combat.
   ui.copy = button(f, L.BTN_COPY_LINK, 100)
-  ui.copy:SetPoint("TOPRIGHT", f, "TOPRIGHT", -20, -100)
+  ui.copy:SetPoint("LEFT", ui.preview, "RIGHT", 8, 0)
   ui.copy:SetScript("OnClick", function() TalentPanel.CopyLink() end)
 
   ui.hint = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.hint:SetPoint("TOPLEFT", 24, -104)
-  ui.hint:SetWidth(480)
+  ui.hint:SetPoint("TOPLEFT", 24, -54)
+  ui.hint:SetWidth(620)
   ui.hint:SetJustifyH("LEFT")
   R2F.Theme.PaintText(ui.hint, "note")
   ui.hint:SetText(L.TALENT_TAB_HINT)
 
   ui.status = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.status:SetPoint("TOPLEFT", 24, -128)
-  ui.status:SetWidth(600)
+  ui.status:SetPoint("TOPLEFT", 24, -54)  -- the hint's place: one line slot, never both
+  ui.status:SetWidth(620)
   ui.status:SetJustifyH("LEFT")
 
   buildTrees(f)
 
-  local below = TREE_TOP - 24 - (ROWS - 1) * STEP_Y - CELL - 14
+  local below = TREE_TOP - 22 - (ROWS - 1) * STEP_Y - CELL - 10
   ui.summary = f:CreateFontString(nil, "ARTWORK", "R2FBody")
   ui.summary:SetPoint("TOPLEFT", 24, below)
-  ui.summary:SetWidth(600)
+  ui.summary:SetWidth(390)
   ui.summary:SetJustifyH("LEFT")
   -- Build in order: walk the board through the build one point (= one level) at a time.
   ui.stepPrev = button(f, "<", 22)
-  ui.stepPrev:SetPoint("TOPLEFT", 436, below + 4)
+  ui.stepPrev:SetPoint("TOPLEFT", 420, below + 2)
   ui.stepPrev:SetScript("OnClick", function() TalentPanel.Step(-1) end)
   tip(ui.stepPrev, L.TALENT_STEP_PREV, L.TALENT_STEP_TIP)
   ui.stepNext = button(f, ">", 22)
-  ui.stepNext:SetPoint("TOPLEFT", 618, below + 4)
+  ui.stepNext:SetPoint("TOPLEFT", 618, below + 2)
   ui.stepNext:SetScript("OnClick", function() TalentPanel.Step(1) end)
   tip(ui.stepNext, L.TALENT_STEP_NEXT, L.TALENT_STEP_TIP)
   ui.stepText = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.stepText:SetPoint("TOPLEFT", 462, below - 1)
-  ui.stepText:SetWidth(152)
+  ui.stepText:SetPoint("TOPLEFT", 444, below - 3)
+  ui.stepText:SetWidth(172)
   ui.stepText:SetJustifyH("CENTER")
   ui.nextHint = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  ui.nextHint:SetPoint("TOPLEFT", 24, below - 38)
+  ui.nextHint:SetPoint("TOPLEFT", 24, below - 30)
   ui.nextHint:SetWidth(600)
   ui.nextHint:SetJustifyH("LEFT")
   ui.level = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  ui.level:SetPoint("TOPLEFT", ui.summary, "BOTTOMLEFT", 0, -3)
+  ui.level:SetPoint("TOPLEFT", ui.summary, "BOTTOMLEFT", 0, -1)
   R2F.Theme.PaintText(ui.level, "note")
   -- Learning info: what learning this build would do on your character (your own class only).
   ui.learnInfo = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.learnInfo:SetPoint("TOPLEFT", ui.level, "BOTTOMLEFT", 0, -20)
-  ui.learnInfo:SetWidth(600)
+  ui.learnInfo:SetPoint("TOPLEFT", 24, below - 46)
+  ui.learnInfo:SetWidth(620)
   ui.learnInfo:SetJustifyH("LEFT")
 
   -- Learn this build. Enabled only for your own class, a plan with zero conflicts and points to learn now
   -- (plan.learnable), out of combat, while no run is active. The tooltip shows while disabled too
   -- (SetMotionScriptsWhileDisabled) so "why is it grey" has an answer.
   ui.learn = button(f, L.BTN_LEARN, 130, "primary")
-  ui.learn:SetPoint("BOTTOMRIGHT", -20, 16)
+  ui.learn:SetPoint("BOTTOMRIGHT", -20, 1)
   ui.learn:SetEnabled(false)
   if ui.learn.SetMotionScriptsWhileDisabled then ui.learn:SetMotionScriptsWhileDisabled(true) end
   ui.learn:SetScript("OnClick", function() TalentPanel.Learn() end)
@@ -499,7 +497,7 @@ local function build(f)
 
   -- Reset, loadouts, recommended builds, sharing.
   ui.clear = button(f, L.BTN_RESET_TALENTS, 58, "danger")
-  ui.clear:SetPoint("BOTTOMLEFT", 24, 16)
+  ui.clear:SetPoint("BOTTOMLEFT", 24, 1)
   ui.clear:SetScript("OnClick", function() TalentPanel.Clear() end)
   tip(ui.clear, L.BTN_RESET_TALENTS, L.TALENT_CLEAR_TIP)
   ui.saveLoadout = button(f, L.BTN_SAVE_LOADOUT, 84)
@@ -576,6 +574,7 @@ function TalentPanel.Calc() return state.calc end
 
 local function showStatus(text, r, g, b)
   ui.status:SetText(text or "")
+  ui.hint:SetShown(text == nil or text == "")
   if text then ui.status:SetTextColor(r, g, b) end
 end
 

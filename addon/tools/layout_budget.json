@@ -4,22 +4,18 @@
  "main_window": {
   "max": {
    "classic": [
-    820,
-    664
+    680,
+    560
    ],
    "codex": [
-    820,
-    664
+    680,
+    560
    ],
    "*": [
-    820,
-    664
+    680,
+    560
    ]
-  },
-  "review_target_after_phase_4": [
-   680,
-   560
-  ]
+  }
  },
  "exceptions": [
   {

@@ -111,6 +111,19 @@ function UI.Slider(sl)
   return R2F.Deco.Slider(sl)
 end
 
+-- The one content rectangle of the main window: every page is built into a frame of this size (UI/MainWindow.lua).
+UI.CONTENT = { w = 656, h = 480 }
+
+--- The settings cog in the title bar: the game's options button, dressed by the skin.
+function UI.CogButton(parent)
+  local b = CreateFrame("Button", nil, parent)
+  b:SetSize(22, 22)
+  b:SetNormalTexture("Interface\\Buttons\\UI-OptionsButton")
+  b:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+  R2F.Deco.Cog(b)
+  return b
+end
+
 -- Our close button: the game's, dressed by the skin.
 function UI.CloseButton(parent)
   local b = CreateFrame("Button", nil, parent, "UIPanelCloseButton")
@@ -203,7 +216,7 @@ end
 
 -- Flat window (the main window since 0.31): a dialog-backdrop frame with no
 -- Blizzard portrait chrome, named `name`, movable, closes with Esc. The caller
--- builds its own top bar and sidebar. frame.r2fBg is the backdrop frame itself.
+-- builds its own title bar and tabs. frame.r2fBg is the backdrop frame itself.
 function UI.FlatWindow(name, width, height, saveKey)
   local f = UI.DialogFrame(name, UIParent)
   f:SetSize(width, height)

@@ -74,6 +74,7 @@ UI\Home.lua
 UI\TalentPanel.lua
 Images.lua
 UI\Deco.lua
+UI\Options.lua
 UI\MainWindow.lua
 Minimap.lua
 Core.lua

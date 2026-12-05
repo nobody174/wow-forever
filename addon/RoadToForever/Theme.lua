@@ -98,7 +98,7 @@ local CLASSIC_ROLES = {
   -- Tints of art: untouched, held down, greyed out, and the game's red button greyed to a second rank.
   art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
   stockGrey = { 0.72, 0.72, 0.76, 1 },
-  focus = { 1, 0.82, 0, 1 }, hairline = { 0.45, 0.45, 0.48, 1 }, inset = { 0, 0, 0, 0.25 },
+  band = { 0.55, 0.1, 0.1, 0.9 }, focus = { 1, 0.82, 0, 1 }, hairline = { 0.45, 0.45, 0.48, 1 }, inset = { 0, 0, 0, 0.25 },
 }
 Theme.CLASSIC_ROLES = CLASSIC_ROLES
 
@@ -109,6 +109,7 @@ local CODEX_ROLES = {
   buttonDanger = P.vellum, glow = a(P.gold300, 0.35),
   accentTex = a(P.gold400), thumb = { 1, 1, 1, 1 }, highlight = a(P.gold300), tick = a(P.bronze700, 0.8),
   menu = a(P.stone900, 0.95), edit = a(P.stone900, 0.9),
+  band = a(P.blood, 0.9),
   art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
   stockGrey = { 0.72, 0.72, 0.76, 1 },
   focus = a(P.arcane), hairline = a(P.bronze700), inset = a(P.abyss, 0.45),

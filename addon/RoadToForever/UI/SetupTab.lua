@@ -1,4 +1,4 @@
--- UI/SetupTab.lua: the Setup tab (sidebar group Character).
+-- UI/SetupTab.lua: the Setup tab.
 --
 -- Two blocks. "This character": Setup <class> (Setup.lua, re-runnable), Undo last setup, and whether the setup has run here.
 -- "All characters": Save / Apply my general settings (General.lua). The minimap menu only offers the class setup until it has
@@ -12,8 +12,6 @@ local Tab = {}
 R2F.SetupTab = Tab
 
 local WIDTH = 560
--- The whole content area, like Home, Training and the Talents tab (the default page starts under the old 44 px title bar).
-Tab.PAGE = { w = 640, h = 590 }
 local page
 local ui = {}
 
@@ -64,7 +62,6 @@ function Tab.Refresh()
   local has = R2F.General.Has()
   ui.applyBtn:SetEnabled(has and not combat)
   ui.generalStatus:SetText(has and L.SETUP_TAB_GENERAL_SAVED or L.SETUP_TAB_GENERAL_NONE)
-  ui.combat:SetShown(combat)
 end
 
 function Tab.Build(f)
@@ -114,11 +111,6 @@ function Tab.Build(f)
 
   ui.generalStatus = newText(f, "R2FDim", "dim")
   ui.generalStatus:SetPoint("TOPLEFT", ui.saveBtn, "BOTTOMLEFT", 0, -8)
-
-  ui.combat = newText(f, "R2FDim", "dim")
-  ui.combat:SetPoint("TOPLEFT", ui.generalStatus, "BOTTOMLEFT", 0, -14)
-  ui.combat:SetText(L.SETUP_TAB_IN_COMBAT)
-  ui.combat:Hide()
 
   Tab.Refresh()
 end

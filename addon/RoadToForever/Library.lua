@@ -255,7 +255,15 @@ function Library.Init()
     if type(tm.remindMissing) ~= "boolean" then tm.remindMissing = false end
   end
   local s = db.settings
-  -- Main window size and opacity (top bar sliders).
+  -- The window shrank and changed shape (shell revision 2): a saved spot from the old one is dropped, once.
+  -- HUD positions are not touched.
+  if s.shellRev == nil then
+    s.windowPos = nil
+    s.shellRev = 2
+  end
+  if type(s.combatClose) ~= "boolean" then s.combatClose = true end
+  if type(s.combatReopen) ~= "boolean" then s.combatReopen = false end
+  -- Main window size and opacity (behind the cog).
   if type(s.menuScale) ~= "number" or s.menuScale < 0.5 or s.menuScale > 1.5 then s.menuScale = 1 end
   if type(s.menuAlpha) ~= "number" or s.menuAlpha < 0.3 or s.menuAlpha > 1 then s.menuAlpha = 1 end
   -- UI look (Theme.lua). Every save before the Codex look carries "classic" whether the player chose it or not, so a
@@ -279,7 +287,7 @@ function Library.Init()
   -- Any tab of the main window (MainWindow.TABS), so a window last left on
   -- Plan / Gameplay / Settings reopens there.
   local TABS = { home = true, macros = true, talents = true, gameplay = true, training = true,
-                 setup = true }
+                 setup = true, options = true }
   if not TABS[s.lastTab] then s.lastTab = "home" end   -- includes the retired "settings"
   -- The Setup undo data used to live here, account wide (another character could undo it). It cannot be attributed to a
   -- character now, so it is dropped; the per-character copy is R2FCharDB.setupUndo.

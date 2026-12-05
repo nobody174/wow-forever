@@ -1,23 +1,19 @@
 -- UI/MainWindow.lua: the one Road to Forever window.
 --
--- Flat 820 x 664 window (UI.FlatWindow): a top bar (logo + name, Size and
--- Opacity sliders, Reload UI, close), a sidebar on the left (Home; Character:
--- Talents; Tools: Macros / Gameplay) and the
--- page on the right. Each tab is a page frame; the window shows one at a time:
---   Home    -> UI/Home.lua builds into it
---   Macros  -> UI/MacroBook.lua builds into it
---   Talents -> UI/TalentPanel.lua builds into it (link, preview, Copy my build,
---              Learn talents)
---   Gameplay-> UI/Gameplay.lua builds into it (features that act for you or
---              change the screen, plus the reminder icons' options)
---   (Settings is part of Home since 0.32: UI/Settings.lua builds the game, minimap and bag
---    switches into the Home page; /r2f settings opens Home.)
--- The pages are still the 540 x 500 layouts of the old book, centred in the
--- content area until they are reflowed one by one.
+-- 680 x 560: a title bar (logo, page name, settings cog, close), a strip of tabs under it, and one content rectangle
+-- (UI.CONTENT, 656 x 480) that every page is built into:
+--   Home     -> UI/Home.lua          Macros  -> UI/MacroBook.lua
+--   Talents  -> UI/TalentPanel.lua   Tweaks  -> UI/Gameplay.lua
+--   Training -> UI/Training.lua      Setup   -> UI/SetupTab.lua
+--   the cog  -> UI/Options.lua
+-- Both looks use this one layout.
 --
--- Saved in R2FDB.settings: windowPos (by UI.FlatWindow when dragged), lastTab,
--- menuScale (0.5 to 1.5) and menuAlpha (0.3 to 1). Esc closes it
--- (UISpecialFrames). Spellbook sounds.
+-- Size: the chosen size, lowered so the window never takes more than 85% of the screen's height. Combat: by default
+-- the window closes when a fight starts; kept open (or opened during one) it fades its background and shows a band
+-- that says changes are paused.
+--
+-- Saved in R2FDB.settings: windowPos (by UI.FlatWindow when dragged), lastTab, menuScale (0.5 to 1.5), menuAlpha
+-- (0.3 to 1), combatClose, combatReopen. Esc closes it (UISpecialFrames). Spellbook sounds.
 
 local _, R2F = ...
 local L = R2F.L
@@ -26,22 +22,23 @@ local UI = R2F.UI
 local MainWindow = {}
 R2F.MainWindow = MainWindow
 
-MainWindow.TABS = { "home", "macros", "talents", "gameplay", "training", "setup" }
-local TAB_INDEX = { home = 1, macros = 2, talents = 3, gameplay = 4, training = 5,
-                   setup = 6 }  -- membership check
+MainWindow.TABS = { "home", "talents", "training", "macros", "gameplay", "setup", "options" }
+local TAB_INDEX = {}  -- membership check
+for i, key in ipairs(MainWindow.TABS) do TAB_INDEX[key] = i end
+-- The tab strip, left to right; "options" opens from the cog.
+MainWindow.STRIP = { "home", "talents", "training", "macros", "gameplay", "setup" }
 -- Tabs that were folded into another one (the Settings tab became part of Home).
 local ALIAS = { settings = "home" }
 local TITLES = { home = "TITLE_HOME", macros = "TITLE_MACROS", talents = "TITLE_TALENTS",
                  gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING",
-                 setup = "TITLE_SETUP" }
+                 setup = "TITLE_SETUP", options = "TITLE_OPTIONS" }
 local LABELS = { home = "TAB_HOME", macros = "TAB_MACROS", talents = "TAB_TALENTS",
                  gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING",
                  setup = "TAB_SETUP" }
 local LOGO = "Interface\\AddOns\\RoadToForever\\media\\logo128"
 
 local frame
-local navHeads = {}      -- sidebar group headings
-local pages, tabButtons = {}, {}   -- tabButtons: key -> sidebar button
+local pages, tabButtons = {}, {}   -- tabButtons: key -> tab on the strip
 local current            -- key of the page showing (kept while the window is closed)
 
 local function settings() return R2F.Library.db.settings end
@@ -60,6 +57,8 @@ local function refreshPage(key)
     R2F.TrainingTab.Refresh()
   elseif key == "setup" then
     R2F.SetupTab.Refresh()
+  elseif key == "options" then
+    R2F.Options.Refresh()
   end
 end
 
@@ -72,61 +71,28 @@ end
 -- Layout
 -- ---------------------------------------------------------------------------
 
-local WIN_W, WIN_H = 820, 664   -- 36 taller than before: the Talents board's prerequisite arrows need room
-local TOP_H, SIDE_W = 50, 150
--- The pages were laid out for the old 540 x 500 book and keep that size until
--- they are reflowed; they sit centred in the content area, shifted up because
--- their first ~44 px were the old title bar.
-local PAGE_W, PAGE_H = 540, 500
-local PAGE_X = SIDE_W + math.floor((WIN_W - SIDE_W - PAGE_W) / 2)
-local PAGE_Y = -(TOP_H - 44)
-
--- Sidebar order: a group heading (or none) and the tabs under it.
-MainWindow.NAV = {
-  { tabs = { "home" } },
-  { heading = "NAV_CHARACTER", tabs = { "talents", "training", "setup" } },
-  { heading = "NAV_UI", tabs = { "macros", "gameplay" } },
-}
-
+local WIN_W, WIN_H = 680, 560
+local TOP_H, TAB_H, BAND_H = 34, 26, 14
+local PAGE_Y = -(TOP_H + TAB_H + BAND_H)
+local PAGE_X = math.floor((WIN_W - UI.CONTENT.w) / 2)
+local MAX_SCREEN = 0.85      -- the share of the screen's height the window may take
+local COMBAT_ALPHA = 0.6     -- the most opaque the background is in a fight
 local GOLD = { 1, 0.82, 0 }
 
-local function buildNavButton(parent, key, y)
-  local b = CreateFrame("Button", nil, parent)
-  b:SetSize(SIDE_W - 16, 26)
-  b:SetPoint("TOPLEFT", parent, "TOPLEFT", 8, y)
-  b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-  local sel = b:CreateTexture(nil, "BACKGROUND")
-  sel:SetAllPoints(b)
-  sel:SetColorTexture(GOLD[1], GOLD[2], GOLD[3], 0.16)
-  sel:Hide()
-  local bar = b:CreateTexture(nil, "ARTWORK")
-  bar:SetSize(3, 26)
-  bar:SetPoint("LEFT", b, "LEFT", 0, 0)
-  bar:SetColorTexture(GOLD[1], GOLD[2], GOLD[3], 1)
-  bar:Hide()
-  local fs = b:CreateFontString(nil, "ARTWORK", "R2FBody")
-  fs:SetPoint("LEFT", b, "LEFT", 14, 0)
-  fs:SetText(L[LABELS[key]])
-  b.r2fKey, b.r2fSel, b.r2fBar, b.r2fText = key, sel, bar, fs
-  b:SetScript("OnClick", function() MainWindow.SelectTab(key) end)
-  R2F.Deco.Tab(b, true)
-  return b
-end
-
 local selectedKey
+local reopen                 -- closed for a fight, to be opened after it
 
 local function showSelected(key)
   selectedKey = key
-  local th = R2F.Theme.Get()
-  local ac, own = th.accent, R2F.Deco.On()
-  for k, b in pairs(tabButtons) do
-    local on = k == key
-    -- Classic's highlight is the gold wash and side bar; Codex draws a tab (Deco.Tab), which also colours the label.
-    b.r2fSel:SetColorTexture(ac[1], ac[2], ac[3], th.selAlpha)
-    b.r2fBar:SetColorTexture(ac[1], ac[2], ac[3], 1)
-    if on and not own then b.r2fSel:Show() b.r2fBar:Show() else b.r2fSel:Hide() b.r2fBar:Hide() end
-    R2F.Deco.SetSelected(b, on)
-  end
+  for k, b in pairs(tabButtons) do R2F.Deco.SetSelected(b, k == key) end
+end
+
+-- The chosen size, lowered when the window would not fit the screen.
+function MainWindow.Scale()
+  local want = settings().menuScale
+  local h = UIParent.GetHeight and UIParent:GetHeight()
+  if type(h) == "number" and h > 0 then want = math.min(want, MAX_SCREEN * h / WIN_H) end
+  return want
 end
 
 -- Apply the saved size and opacity. The backdrop frame carries the opacity
@@ -134,15 +100,16 @@ end
 function MainWindow.ApplyLook()
   if not frame then return end
   local st = settings()
-  frame:SetScale(st.menuScale)
+  frame:SetScale(MainWindow.Scale())
   frame:SetBackdropColor(0, 0, 0, 0)
   local th = R2F.Theme.Get(st.theme)
-  local bg, sd, ru = th.bg, th.side, th.rule
-  frame.r2fBgTex:SetColorTexture(bg[1], bg[2], bg[3], R2F.Theme.PanelAlpha(th, st.menuAlpha))
-  frame.r2fSide:SetColorTexture(sd[1], sd[2], sd[3], th.sideAlpha * st.menuAlpha)
+  local bg, ru = th.bg, th.rule
+  local combat = R2F.InCombat()
+  local alpha = combat and math.min(st.menuAlpha, COMBAT_ALPHA) or st.menuAlpha
+  frame.r2fBgTex:SetColorTexture(bg[1], bg[2], bg[3], R2F.Theme.PanelAlpha(th, alpha))
   frame.r2fRule:SetColorTexture(ru[1], ru[2], ru[3], th.ruleAlpha)
-  -- Classic keeps Blizzard's dialog border exactly as it was. Other themes hide it (the dialog art is a fixed bronze
-  -- texture that a tint only muddies) and show a thin line in the theme's rim colour instead.
+  -- Classic keeps Blizzard's dialog border exactly as it was. Codex hides it (the dialog art is a fixed bronze texture
+  -- that a tint only muddies) and draws its own frame.
   local classic = th.key == "classic"
   local art = R2F.Deco.On()
   if frame.SetBackdropBorderColor then frame:SetBackdropBorderColor(1, 1, 1, classic and 1 or 0) end
@@ -150,118 +117,14 @@ function MainWindow.ApplyLook()
     line:SetColorTexture(th.rim[1], th.rim[2], th.rim[3], 1)
     line:SetShown(not classic and not art)
   end
-  R2F.Deco.Apply(frame, R2F.Theme.PanelAlpha(th, st.menuAlpha))
+  R2F.Deco.Apply(frame, R2F.Theme.PanelAlpha(th, alpha))
+  frame.r2fBand:SetShown(combat)
+  R2F.Theme.PaintTex(frame.r2fBandTex, "band")
   if selectedKey then showSelected(selectedKey) end
 end
 
--- Any look change (the buttons on Home) recolours the window.
+-- Any look change (the choice behind the cog) recolours the window.
 R2F.Theme.OnChange(function() MainWindow.ApplyLook() end)
-
--- Small labelled slider for the top bar. onApply(value) runs when the value
--- settles: while the mouse drags the thumb the window must not rescale under
--- it, so size changes apply on release.
-local STEP = 10
-local function topSlider(parent, label, min, max, get, set, x)
-  local fs = parent:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  fs:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -5)
-  R2F.Theme.PaintText(fs, "heading")
-  local function snap(v)
-    v = math.floor(v / STEP + 0.5) * STEP
-    return math.max(min, math.min(max, v))
-  end
-  local function caption(pct) fs:SetText(("%s %d%%"):format(label, pct)) end
-  caption(math.floor(get() * 100 + 0.5))
-  local sl = CreateFrame("Slider", nil, parent, "OptionsSliderTemplate")
-  sl:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -17)
-  local knob = sl.GetThumbTexture and sl:GetThumbTexture()
-  if knob then R2F.Theme.PaintVertex(knob, "thumb") end
-  sl:SetWidth(84)
-  sl:SetMinMaxValues(min, max)
-  sl:SetValueStep(STEP)
-  if sl.SetObeyStepOnDrag then sl:SetObeyStepOnDrag(true) end
-  for _, part in ipairs({ "Low", "High", "Text" }) do
-    if sl[part] then sl[part]:SetText("") end
-  end
-  -- The slider sits inside the window it scales, so changing the scale while
-  -- the thumb is held moves the bar under the cursor and the value runs away.
-  -- While the mouse button is down only the caption follows; the value is
-  -- applied once, when the button is released (checked in OnUpdate as well,
-  -- because OnMouseUp does not arrive when the cursor leaves the bar).
-  local function commit()
-    sl.r2fDown = false
-    local v = snap(sl:GetValue()) / 100
-    caption(math.floor(v * 100 + 0.5))
-    if math.abs(v - get()) > 0.001 then set(v) end
-  end
-  -- Only dragging the thumb changes the slider. A press anywhere else on the bar is undone: the
-  -- engine moves the bar to the click before our OnMouseDown runs, so nothing is ever applied from
-  -- OnValueChanged. The value is applied once, on release, and only when the press began on the thumb
-  -- (judged from where the thumb was before the press, i.e. from the applied value).
-  local TRACK_W = 84
-  local function pressedOnThumb()
-    local left, scale = sl:GetLeft(), sl:GetEffectiveScale()
-    if type(left) == "number" and type(scale) == "number" and scale > 0 and GetCursorPosition then
-      local cx = GetCursorPosition() / scale
-      local frac = (math.max(min, math.min(max, get() * 100)) - min) / (max - min)
-      return math.abs(cx - (left + 8 + (TRACK_W - 16) * frac)) <= 14
-    end
-    local thumb = sl.GetThumbTexture and sl:GetThumbTexture()
-    if not (thumb and thumb.IsMouseOver) then return true end
-    local ok, over = pcall(thumb.IsMouseOver, thumb)
-    return (not ok) or over == true
-  end
-  local function revert()
-    sl.r2fBlock, sl.r2fDown = false, false
-    local v = math.max(min, math.min(max, get() * 100))
-    sl:SetValue(v)
-    caption(math.floor(v + 0.5))
-  end
-  sl:SetScript("OnValueChanged", function(self, v)
-    if self.r2fBlock then
-      local keep = math.max(min, math.min(max, get() * 100))
-      if self:GetValue() ~= keep then self:SetValue(keep) end
-      return
-    end
-    caption(snap(v))
-  end)
-  sl:SetScript("OnMouseDown", function(self)
-    self.r2fBlock = not pressedOnThumb()
-    self.r2fDown = true
-    if self.r2fBlock then caption(math.floor(get() * 100 + 0.5)) end
-  end)
-  local function release(self)
-    if not self.r2fDown then return end
-    if self.r2fBlock then revert() else commit() end
-  end
-  sl:SetScript("OnMouseUp", release)
-  sl:SetScript("OnUpdate", function(self)
-    if self.r2fDown and not IsMouseButtonDown("LeftButton") then release(self) end
-  end)
-  sl:SetScript("OnHide", function(self) self.r2fDown, self.r2fBlock = false, false end)
-  -- Tick marks under the bar, one per step, with the end and middle values
-  -- written under them. The thumb's centre travels about 8 px in from each
-  -- end of the bar.
-  local n = (max - min) / STEP
-  sl.r2fTicks = {}
-  for i = 0, n do
-    local t = parent:CreateTexture(nil, "ARTWORK")
-    local major = (i == 0 or i == n or min + i * STEP == 100)
-    t:SetSize(1, major and 6 or 4)
-    local tx = 8 + (84 - 16) * i / n
-    t:SetPoint("TOP", sl, "BOTTOMLEFT", tx, 2)
-    R2F.Theme.PaintTex(t, "tick")
-    sl.r2fTicks[#sl.r2fTicks + 1] = t
-    if major then
-      local m = parent:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
-      m:SetPoint("TOP", sl, "BOTTOMLEFT", tx, -4)
-      m:SetText(tostring(min + i * STEP))
-      sl.r2fTicks[#sl.r2fTicks + 1] = m
-    end
-  end
-  sl.r2fLabel = fs
-  R2F.UI.Slider(sl)
-  return sl
-end
 
 -- ---------------------------------------------------------------------------
 -- Building
@@ -270,27 +133,20 @@ end
 local function build()
   local f = UI.FlatWindow("R2FMain", WIN_W, WIN_H, "windowPos")
 
-  -- Solid panel (opacity from the top bar slider); the dialog backdrop only
-  -- draws the rim.
+  -- Solid panel (opacity from the cog's slider); the dialog backdrop only draws the rim.
   local bgTex = f:CreateTexture(nil, "BACKGROUND")
   bgTex:SetPoint("TOPLEFT", f, "TOPLEFT", 4, -4)
   bgTex:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -4, 4)
   bgTex:SetColorTexture(0.07, 0.07, 0.09, 1)
   f.r2fBgTex = bgTex
-  -- Sidebar background and the line under the top bar.
-  local side = f:CreateTexture(nil, "BACKGROUND")
-  side:SetPoint("TOPLEFT", f, "TOPLEFT", 4, -TOP_H)
-  side:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 4, 4)
-  side:SetWidth(SIDE_W - 4)
-  side:SetColorTexture(0, 0, 0, 0.35)
-  f.r2fSide = side
+  -- The line under the tab strip.
   local rule = f:CreateTexture(nil, "ARTWORK")
-  rule:SetPoint("TOPLEFT", f, "TOPLEFT", 4, -TOP_H)
-  rule:SetPoint("TOPRIGHT", f, "TOPRIGHT", -4, -TOP_H)
+  rule:SetPoint("TOPLEFT", f, "TOPLEFT", 4, -(TOP_H + TAB_H))
+  rule:SetPoint("TOPRIGHT", f, "TOPRIGHT", -4, -(TOP_H + TAB_H))
   rule:SetHeight(1)
   rule:SetColorTexture(GOLD[1], GOLD[2], GOLD[3], 0.35)
   f.r2fRule = rule
-  -- Thin frame line for the non-classic themes (hidden for classic): two pixels just outside the panel.
+  -- Thin frame line for a look without its own frame art (hidden for both looks today).
   f.r2fRimLines = {}
   for _, spec in ipairs({
     { "TOPLEFT", 2, -2, "TOPRIGHT", -2, -2, true }, { "BOTTOMLEFT", 2, 2, "BOTTOMRIGHT", -2, 2, true },
@@ -304,10 +160,10 @@ local function build()
     f.r2fRimLines[#f.r2fRimLines + 1] = line
   end
 
-  -- Top bar: logo, name (real text), size + opacity sliders, Reload UI, close.
+  -- Title bar: logo, page name (real text), the settings cog, close.
   local logo = f:CreateTexture(nil, "ARTWORK")
-  logo:SetSize(30, 30)
-  logo:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -7)
+  logo:SetSize(24, 24)
+  logo:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -6)
   logo:SetTexture(LOGO)
   f.r2fLogo = logo
   local title = f:CreateFontString(nil, "ARTWORK", "R2FTitle")
@@ -315,57 +171,50 @@ local function build()
   f.r2fTitle = title
 
   local close = UI.CloseButton(f)
-  close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -2, -2)
+  close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -3, -2)
   f.CloseButton = close
-  local reload = UI.Button(f, "secondary", L.MENU_RELOAD)
-  reload:SetSize(84, 22)
-  reload:SetPoint("TOPRIGHT", f, "TOPRIGHT", -36, -11)
-  reload:SetScript("OnClick", function() ReloadUI() end)
-  f.r2fReload = reload
-  f.r2fSizeSlider = topSlider(f, L.WIN_SIZE, 50, 150,
-    function() return settings().menuScale end,
-    function(v) settings().menuScale = v MainWindow.ApplyLook() end, WIN_W - 36 - 84 - 8 - 2 * 92)
-  f.r2fOpacitySlider = topSlider(f, L.WIN_OPACITY, 30, 100,
-    function() return settings().menuAlpha end,
-    function(v) settings().menuAlpha = v MainWindow.ApplyLook() end, WIN_W - 36 - 84 - 8 - 92)
-  f.r2fSizeSlider:SetValue(settings().menuScale * 100)
-  f.r2fOpacitySlider:SetValue(settings().menuAlpha * 100)
+  local cog = UI.CogButton(f)
+  cog:SetPoint("TOPRIGHT", f, "TOPRIGHT", -38, -7)
+  cog:SetScript("OnClick", function() MainWindow.SelectTab("options") end)
+  cog:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+    GameTooltip:SetText(L.OPT_TIP, 1, 1, 1)
+    GameTooltip:Show()
+  end)
+  cog:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  f.r2fCog = cog
 
-  -- Sidebar.
-  local groupHeads = navHeads
-  local y = -(TOP_H + 12)
-  for _, group in ipairs(MainWindow.NAV) do
-    if group.heading then
-      y = y - 8
-      local h = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-      groupHeads[#groupHeads + 1] = h
-      h:SetPoint("TOPLEFT", f, "TOPLEFT", 16, y)
-      h.r2fY = y
-      h:SetText(L[group.heading]:upper())
-      R2F.Theme.PaintText(h, "group")
-      y = y - 18
-    end
-    for _, key in ipairs(group.tabs) do
-      tabButtons[key] = buildNavButton(f, key, y)
-      y = y - 28
-    end
+  -- The tab strip.
+  local x = PAGE_X
+  for _, key in ipairs(MainWindow.STRIP) do
+    local b = UI.Button(f, "tab", L[LABELS[key]])
+    b:SetSize(96, TAB_H - 2)
+    b:SetPoint("TOPLEFT", f, "TOPLEFT", x, -(TOP_H + 2))
+    b.r2fKey = key
+    b:SetScript("OnClick", function() MainWindow.SelectTab(key) end)
+    tabButtons[key] = b
+    x = x + 100
   end
 
-  R2F.Deco.Window(f, { sideW = SIDE_W, topH = TOP_H, heads = groupHeads })
+  -- "In combat": one fixed place under the tabs, on every page.
+  local band = CreateFrame("Frame", nil, f)
+  band:SetPoint("TOPLEFT", f, "TOPLEFT", 4, -(TOP_H + TAB_H))
+  band:SetPoint("TOPRIGHT", f, "TOPRIGHT", -4, -(TOP_H + TAB_H))
+  band:SetHeight(BAND_H)
+  local bandTex = band:CreateTexture(nil, "ARTWORK")
+  bandTex:SetAllPoints(band)
+  local bandText = band:CreateFontString(nil, "OVERLAY", "R2FBodySmall")
+  bandText:SetPoint("CENTER", band, "CENTER", 0, 0)
+  bandText:SetText(L.COMBAT_BAND)
+  band:Hide()
+  f.r2fBand, f.r2fBandTex, f.r2fBandText = band, bandTex, bandText
+
+  R2F.Deco.Window(f, { topH = TOP_H + TAB_H })
 
   for _, key in ipairs(MainWindow.TABS) do
     local p = CreateFrame("Frame", nil, f)
-    local custom = (key == "home" and R2F.Home.PAGE)
-      or (key == "talents" and R2F.TalentPanel.PAGE) or (key == "training" and R2F.TrainingTab.PAGE)
-      or (key == "setup" and R2F.SetupTab.PAGE) or (key == "gameplay" and R2F.GameplayTab.PAGE)
-    if custom then
-      -- Home and some others use the whole content area.
-      p:SetSize(custom.w, custom.h)
-      p:SetPoint("TOPLEFT", f, "TOPLEFT", SIDE_W + 12, -(TOP_H + 4))
-    else
-      p:SetSize(PAGE_W, PAGE_H)
-      p:SetPoint("TOPLEFT", f, "TOPLEFT", PAGE_X, PAGE_Y)
-    end
+    p:SetSize(UI.CONTENT.w, UI.CONTENT.h)
+    p:SetPoint("TOPLEFT", f, "TOPLEFT", PAGE_X, PAGE_Y)
     p:Hide()
     pages[key] = p
   end
@@ -375,9 +224,11 @@ local function build()
   R2F.GameplayTab.Build(pages.gameplay)
   R2F.TrainingTab.Build(pages.training)
   R2F.SetupTab.Build(pages.setup)
+  R2F.Options.Build(pages.options, f)
 
   f:SetScript("OnShow", function()
     UI.PlaySound("IG_SPELLBOOK_OPEN")
+    MainWindow.ApplyLook()       -- the screen or the fight may have changed since last time
     if current then refreshPage(current) end
   end)
   f:SetScript("OnHide", function()
@@ -421,6 +272,7 @@ end
 
 -- Open on `tab`, or on the tab used last.
 function MainWindow.Show(tab)
+  reopen = false
   MainWindow.SelectTab(tab or current or settings().lastTab)
   if not frame:IsShown() then frame:Show() end
 end
@@ -466,8 +318,19 @@ function MainWindow.RequestRefresh()
   R2F.Settings.RequestRefresh()
 end
 
--- PLAYER_REGEN_DISABLED / ENABLED.
+-- PLAYER_REGEN_DISABLED / ENABLED. Our own, non-secure window: hiding and showing it in a fight is allowed.
 function MainWindow.SetCombat()
+  local combat = R2F.InCombat()
+  if frame then
+    if combat and frame:IsShown() and settings().combatClose then
+      reopen = settings().combatReopen == true
+      frame:Hide()
+    elseif not combat and reopen then
+      reopen = false
+      frame:Show()
+    end
+    MainWindow.ApplyLook()
+  end
   R2F.MacroBook.SetCombat()
   R2F.Home.SetCombat()
   R2F.TalentPanel.SetCombat()

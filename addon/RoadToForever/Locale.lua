@@ -10,24 +10,31 @@ _G.R2F = R2F
 
 R2F.L = {
   ADDON_NAME = "Road to Forever",
-  -- Main window: sidebar group headings, top bar sliders
-  NAV_CHARACTER = "Character",
-  GAUGES_HEAD = "WINDOW GAUGES",
-  NAV_UI = "UI",
-  NAV_OPTIONS = "Options",
+  -- Main window: the window sliders (on the page behind the cog)
   WIN_SIZE = "Size",
   WIN_OPACITY = "Opacity",
-  -- Main window: title per tab, bottom tabs
+  -- Main window: title per tab, the tab strip
   TITLE_HOME = "Road to Forever",
   TITLE_MACROS = "Road to Forever: Macros",
   TITLE_TALENTS = "Road to Forever: Talents",
   TAB_HOME = "Home",
   TAB_MACROS = "Macros",
-  TAB_TALENTS = "Builds & talents",
+  TAB_TALENTS = "Talents",
   TALENT_ROW_NEXT = "next row in %d",
   TALENT_ROWS_OPEN = "all rows open",
   TITLE_TRAINING = "Road to Forever: Training",
   TITLE_SETUP = "Road to Forever: Setup",
+  TITLE_OPTIONS = "Road to Forever: Settings",
+  OPT_TIP = "Settings",
+  OPT_LOOK = "Look",
+  OPT_SIZE_NOTE = "The window never grows past 85% of your screen's height.",
+  OPT_COMBAT = "In combat",
+  OPT_COMBAT_CLOSE = "Close the window when a fight starts",
+  OPT_COMBAT_CLOSE_TIP = "Unticked, the window stays open, fades a little and says that changes are paused.",
+  OPT_COMBAT_REOPEN = "Open it again after the fight",
+  OPT_COMBAT_REOPEN_TIP = "Only if the window was open when the fight started.",
+  OPT_MAINTENANCE = "Maintenance",
+  COMBAT_BAND = "In combat: changes are paused",
   TAB_TRAINING = "Training",
   TAB_SETUP = "Setup",
   SETUP_TAB_THIS = "This character",
@@ -39,7 +46,6 @@ R2F.L = {
   SETUP_TAB_NO_LAYOUT = "This character has no Edit Mode layout of that name, so the setup is not offered here.",
   SETUP_TAB_DONE = "Setup done on this character.",
   SETUP_TAB_NOT_RUN = "Setup not run yet on this character.",
-  SETUP_TAB_IN_COMBAT = "Buttons are greyed out while you are in combat.",
   SETUP_TAB_GENERAL_NOTE = "Saves this character's camera, auto loot, names and nameplates, raid frames, combat text, which Action Bars "
     .. "are on and your chat windows (with their message types and channels), and applies them to any other character. "
     .. "Not included: graphics, sound, Edit Mode layouts, key bindings and what sits on the buttons (the account already shares "
@@ -542,7 +548,7 @@ R2F.L = {
   LOOK_CLASSIC = "Classic",
   LOOK_CODEX = "Codex",
   SETTINGS_THEME_TIP = "The look of this window. Codex is stone, leather and bronze; Classic is the original one.",
-  THEME_NEW_LOOK = "Road to Forever has a new look. Prefer the old one? Click Classic on the Home tab.",
+  THEME_NEW_LOOK = "Road to Forever has a new look. Prefer the old one? Click the cog at the top of the window, then Classic.",
   SETTINGS_STANCE = "Stance icon",
   BAGS_MOVABLE = "Movable bags",
   BAGS_MOVABLE_TIP = "Hold Shift and drag your backpack and bags (by the title or the empty background, not an item) to move them anywhere. The position is saved for this character. Bags never move in combat. Without Shift, the title works as the game's: click for its menu.",
@@ -606,8 +612,7 @@ R2F.L = {
   -- Talents tab: link box, preview, summary
   TALENT_LINK_LABEL = "Talent link",
   TALENT_LINK_PLACEHOLDER = "talents.html#%s/...",
-  TALENT_TAB_HINT = "Click a talent to add a point, right-click to take one away, Shift for all. "
-    .. "Nothing here changes your real talents.",
+  TALENT_TAB_HINT = "Click adds a point, right-click removes one, Shift for all. Your real talents don't change.",
   BTN_LOAD_LINK = "Load",
   BTN_COPY_LINK = "Copy link",
   BTN_LEARN = "Learn this build",

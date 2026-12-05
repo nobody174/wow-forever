@@ -38,8 +38,9 @@ Open it with `/r2f` (or the minimap button). It has these pages:
 
 ### Looks
 
-Two looks for the window: Codex (the default: dark stone, leather and bronze) and Classic (the game's own style), switched with the two buttons on Home. The size and
-opacity of the window are set at the top. The waypoint arrow has two looks too: Gilded and Flat (Tweaks > Waypoint arrow).
+Two looks for the window: Codex (the default: dark stone, leather and bronze) and Classic (the game's own style), chosen on the settings page behind the cog at the top of
+the window, together with the window's size and opacity, Reload UI, and what happens in a fight (by default the window
+closes when combat starts; it can open again afterwards, or stay open with a note that changes are paused). The waypoint arrow has two looks too: Gilded and Flat (Tweaks > Waypoint arrow).
 
 It also keeps spell ranks right in the macros it makes: on WoW Forever a plain spell name can
 resolve to a rank you haven't learned, so the addon writes in the highest rank you know.

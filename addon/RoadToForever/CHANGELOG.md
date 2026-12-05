@@ -7,6 +7,10 @@
 - Classic: secondary buttons are greyed, so the main button stands out.
 - Ordinary buttons are stone with a gold label; only removing, resetting, deleting and replacing are red (including Import while "Replace my library" is ticked).
 - Our own close button in Codex.
+- **A smaller window** (680 x 560) with the tabs along the top instead of a sidebar. It opens in the middle once after the update.
+- **A settings page behind the cog:** look, size, opacity, Reload UI and what happens in a fight.
+- **Combat:** the window now closes when a fight starts (can be switched off, or set to open again afterwards). Kept open, it fades and shows that changes are paused.
+- The window never takes more than 85% of your screen's height.
 - Training lines on Home are still cut off; that is a later step.
 
 ## 0.92.0 (2026-12-05)

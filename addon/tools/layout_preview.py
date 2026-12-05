@@ -99,6 +99,7 @@ def pages(lua, cls, spec):
         out.append(("gameplay-" + key, "R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage(%r)" % key, "R2FMain"))
     out.append(("training", "R2F.MainWindow.Show('training')", "R2FMain"))
     out.append(("setup", "R2F.MainWindow.Show('setup')", "R2FMain"))
+    out.append(("options", "R2F.MainWindow.Show('options')", "R2FMain"))
     out += [
         ("dialog-import", "R2F.ImportFrame.Show()", "R2FImport"),
         ("dialog-confirm", "R2F.General.Save() R2F.UI.Confirm(R2F.L.GENERAL_CONFIRM:format(table.concat(R2F.General.Describe(), '\\n')), "

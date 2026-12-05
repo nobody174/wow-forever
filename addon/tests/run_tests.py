@@ -798,7 +798,8 @@ def test_settings_tab(templates, fx):
     find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.SETTINGS_STANCE_SHOW", "SSB")
     check(lua.eval("R2FStanceScale ~= nil and R2FStanceScale:IsVisible()") is False
           and lua.eval("#SSB == 0 or not SSB[1]:IsVisible()") is True, "stance options are not on Home (15.4)")
-    # Combat greys the Quick settings switches.
+    # Combat greys the Quick settings switches (with the window kept open in a fight).
+    lua.execute("R2FDB.settings.combatClose = false")
     T.combat = True
     T.fire("PLAYER_REGEN_DISABLED")
     check(lua.eval("QSB[1]:IsEnabled()") is False, "combat greys the Quick settings switches")
@@ -896,9 +897,9 @@ def test_removed_looks():
             check(lua.eval("R2FDB.nav.style") == "gilded" and lua.eval("R2F.Nav.Style()") == ("gilded" if three else "flat"),
                   "old save: arrow %s (3D %s) loads as %s" % (style, three, "gilded" if three else "flat"))
             check(lua.eval("R2FDB.nav.x == 40 and R2FDB.nav.y == 250 and R2FDB.nav.size == 'large'") is True
-                  and lua.eval("R2FDB.settings.windowPos.x == 111 and R2FDB.settings.windowPos.y == -22") is True
+                  and lua.eval("R2FDB.settings.windowPos == nil and R2FDB.settings.shellRev == 2") is True
                   and lua.eval("R2FDB.settings.menuScale == 1.2 and R2FDB.settings.menuAlpha == 0.8") is True,
-                  "old save (%s): the arrow's place and size and the window's are kept" % theme)
+                  "old save (%s): the arrow's place and size and the window size are kept; the old window spot goes once" % theme)
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(ADDON) for f in fs)
     check(size < 12 * 1024 * 1024, "the addon folder is under 12 MB (%.1f MB)" % (size / 1048576.0))
 
@@ -911,15 +912,14 @@ def test_repair_layout():
     T.fire("PLAYER_LOGIN")
     lua.execute("R2F.MainWindow.Show('home')")
     ww, wh = lua.eval("R2FMain.__w"), lua.eval("R2FMain.__h")
-    for name, tab in (("TalentPanel", "talents"), ("GameplayTab", "gameplay")):
+    pw, ph = lua.eval("R2F.UI.CONTENT.w"), lua.eval("R2F.UI.CONTENT.h")
+    for tab in ("talents", "gameplay"):
         lua.execute("R2F.MainWindow.Show('%s')" % tab)
-        w, h = lua.eval("R2F.%s.PAGE.w" % name), lua.eval("R2F.%s.PAGE.h" % name)
         find_frames(lua, "f.__parent == R2FMain and f.__kind == 'Frame' and f.__w == %d and f.__h == %d and f.__shown "
-                         "and f.__point and f.__point[4] ~= nil" % (w, h), "PG")
+                         "and f.__point and f.__point[4] ~= nil" % (pw, ph), "PG")
         x, y = lua.eval("PG[1].__point[4]"), -lua.eval("PG[1].__point[5]")
-        check(x + w <= ww - 4 and y + h <= wh - 4, "repair: the %s page (%d,%d %dx%d) ends inside the %dx%d window" % (tab, x, y, w, h, ww, wh))
+        check(x + pw <= ww - 4 and y + ph <= wh - 4, "repair: the %s page (%d,%d %dx%d) ends inside the %dx%d window" % (tab, x, y, pw, ph, ww, wh))
     sf = "R2FGameplayScroll"
-    pw, ph = lua.eval("R2F.GameplayTab.PAGE.w"), lua.eval("R2F.GameplayTab.PAGE.h")
     right = lua.eval(sf + ".__point[2]") + lua.eval(sf + ".__w") + 28
     bottom = -lua.eval(sf + ".__point[3]") + lua.eval(sf + ".__h")
     check(right <= pw and bottom <= ph - 36, "repair: the Tweaks scroll view and its bar fit the page, above Reset page (%d, %d)" % (right, bottom))
@@ -1728,6 +1728,7 @@ def test_bags():
     check(lua.eval("R2FCharDB.bags.movable") is True and lua.eval("BM[1]:GetChecked()") is True, "15.3 clicking Movable bags turns it on")
     lua.execute("BL[1]:Click()")
     check(lua.eval("R2FCharDB.bags.lock") is True and lua.eval("BL[1]:GetChecked()") is True, "15.3 clicking Lock bags locks")
+    lua.execute("R2FDB.settings.combatClose = false")
     T.combat = True
     T.fire("PLAYER_REGEN_DISABLED")
     check(lua.eval("BM[1]:IsEnabled()") is False and lua.eval("BL[1]:IsEnabled()") is False, "15.3 the two boxes grey out in combat")
@@ -1763,8 +1764,8 @@ def test_reminders():
     # --- Tabs and class filter ------------------------------------------------------
     lua, T = reminder_runtime("WARRIOR")
     MW = lua.eval("R2F.MainWindow")
-    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 7)]
-    check(keys == ["home", "macros", "talents", "gameplay", "training", "setup"], "15.4/15.5/19 tab order: %s" % keys)
+    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 8)]
+    check(keys == ["home", "talents", "training", "macros", "gameplay", "setup", "options"], "15.4/15.5/19 tab order: %s" % keys)
     lua.execute('SlashCmdList.R2F("reminders")')
     lua.execute('R2F.GameplayTab.ShowPage("icons")')
     check(MW.CurrentTab() == "gameplay", "15.4 /r2f reminders (the old name) opens the Gameplay tab")
@@ -3531,6 +3532,7 @@ def test_ui_smoke(templates, fx):
     # Combat: Import/Tidy greyed out, In combat shown, drag refused.
     # Real event order: PLAYER_REGEN_DISABLED is handled while InCombatLockdown()
     # is still false; the UI must grey out anyway.
+    lua.execute("R2FDB.settings.combatClose = false")
     T.combat = False
     T.fire("PLAYER_REGEN_DISABLED")
     T.combat = True
@@ -3538,16 +3540,15 @@ def test_ui_smoke(templates, fx):
       for _, f in ipairs(TEST.allFrames) do
         if f.__kind == 'Button' and f.__text == 'Tidy up' then TIDY = f end
         if f.__kind == 'Button' and f.__text == 'Import' and f.__parent ~= R2FImport then BOOKIMPORT = f end
-        if f.__kind == 'FontString' and f.__text == 'In combat' then COMBATTEXT = f end
       end""")
-    check(lua.eval("TIDY.__enabled") is False and lua.eval("COMBATTEXT.__shown") is True,
-          "combat greys out Import/Tidy up and shows In combat")
+    check(lua.eval("TIDY.__enabled") is False and lua.eval("R2FMain.r2fBand:IsShown()") is True,
+          "combat greys out Import/Tidy up and shows the combat band")
     T.cursor = None
     lua.execute("SLOTS[4]:Fire('OnDragStart')")
     check(T.cursor is None, "drag in combat does nothing")
     T.combat = False
     T.fire("PLAYER_REGEN_ENABLED")
-    check(lua.eval("TIDY.__enabled") is True and lua.eval("COMBATTEXT.__shown") is False, "combat end re-enables")
+    check(lua.eval("TIDY.__enabled") is True and lua.eval("R2FMain.r2fBand:IsShown()") is False, "combat end re-enables")
 
     # Tidy up through the UI: the dragged macro is not on a bar -> offered and deleted.
     lua.execute("TIDY:Click()")
@@ -3865,6 +3866,72 @@ DANGER_SOURCES = {          # file -> lines of source that name the kind
 }
 
 
+def check_shell(lua):
+    """Overhaul phase 4: 680 x 560, a tab strip, the cog page, one content rectangle, the size clamp, combat."""
+    lua.execute("R2FDB.settings.menuScale = 1 R2F.MainWindow.Show('home')")
+    check(lua.eval("R2FMain:GetWidth()") == 680 and lua.eval("R2FMain:GetHeight()") == 560, "the window is 680 x 560")
+    check(lua_table_to_list(lua.eval("R2F.MainWindow.STRIP")) == ["home", "talents", "training", "macros", "gameplay", "setup"],
+          "the tab strip")
+    check(lua.eval("""(function() for _, key in ipairs(R2F.MainWindow.TABS) do R2F.MainWindow.Show(key) end
+      local n = 0 for _, f in ipairs(TEST.allFrames) do
+        if f.__parent == R2FMain and f.__kind == 'Frame' and f.__w == R2F.UI.CONTENT.w and f.__h == R2F.UI.CONTENT.h then n = n + 1 end
+      end return n end)()""") == 7, "every page is the one content rectangle")
+    lua.execute("R2F.MainWindow.Show('home') R2FMain.r2fCog:Click()")
+    check(lua.eval("R2F.MainWindow.CurrentTab()") == "options" and lua.eval("R2F.MainWindow.Title()") == "Road to Forever: Settings",
+          "the cog opens the settings page")
+    check(lua.eval("R2FMain.r2fSizeSlider:IsVisible() and R2FMain.r2fOpacitySlider:IsVisible() and R2FMain.r2fReload:IsVisible()"
+                   " and R2F.Options.Controls().looks[1]:IsVisible()") is True, "look, size, opacity and Reload are there")
+    # The size is lowered when the window would take more than 85% of the screen height.
+    lua.execute("OH = UIParent.GetHeight UIParent.GetHeight = function() return 768 end R2FDB.settings.menuScale = 1.5 R2F.MainWindow.ApplyLook()")
+    check(abs(lua.eval("R2FMain:GetScale()") - 0.85 * 768 / 560) < 1e-6 and lua.eval("R2FDB.settings.menuScale") == 1.5,
+          "150% on a 768-high screen is clamped; the choice is kept")
+    lua.execute("R2FDB.settings.menuScale = 1 R2F.MainWindow.ApplyLook()")
+    check(lua.eval("R2FMain:GetScale()") == 1, "100% fits and is left alone")
+    lua.execute("UIParent.GetHeight = OH")
+    # Combat, default: the window closes and stays closed.
+    check(lua.eval("R2FDB.settings.combatClose == true and R2FDB.settings.combatReopen == false") is True, "combat defaults")
+    T = lua.eval("TEST")
+    def fight(on):
+        T.combat = on
+        T.fire("PLAYER_REGEN_DISABLED" if on else "PLAYER_REGEN_ENABLED")
+    lua.execute("R2F.MainWindow.Show('home')")
+    fight(True)
+    check(lua.eval("R2F.MainWindow.IsShown()") is False, "a fight closes the window")
+    fight(False)
+    check(lua.eval("R2F.MainWindow.IsShown()") is False, "it stays closed afterwards")
+    # With "open it again".
+    lua.execute("R2FDB.settings.combatReopen = true R2F.MainWindow.Show('training')")
+    fight(True)
+    check(lua.eval("R2F.MainWindow.IsShown()") is False, "closed for the fight")
+    fight(False)
+    check(lua.eval("R2F.MainWindow.CurrentTab()") == "training", "and opened again on the same page")
+    lua.execute("R2F.MainWindow.Hide()")
+    fight(True)
+    fight(False)
+    check(lua.eval("R2F.MainWindow.IsShown()") is False, "a window that was closed is not opened by a fight")
+    # Opened during the fight, or kept open: the band.
+    fight(True)
+    lua.execute("R2F.MainWindow.Show('macros')")
+    check(lua.eval("R2FMain:IsShown() and R2FMain.r2fBand:IsShown()") is True
+          and lua.eval("R2FMain.r2fBandText:GetText()") == "In combat: changes are paused", "opened in a fight: the band")
+    fight(False)
+    check(lua.eval("R2FMain:IsShown() and not R2FMain.r2fBand:IsShown()") is True, "the band goes when the fight ends")
+    lua.execute("R2FDB.settings.combatClose = false R2FDB.settings.menuAlpha = 1 R2F.MainWindow.Show('home')")
+    fight(True)
+    check(lua.eval("R2FMain:IsShown() and R2FMain.r2fBand:IsShown()") is True
+          and abs(lua.eval("R2FMain.r2fDeco.stone:GetAlpha()") - 0.6) < 1e-6, "kept open: faded to 60% with the band")
+    fight(False)
+    check(abs(lua.eval("R2FMain.r2fDeco.stone:GetAlpha()") - 1) < 1e-6, "full again afterwards")
+    lua.execute("R2FDB.settings.combatClose = true R2FDB.settings.combatReopen = false")
+    # The one-time move off the old window spot never touches the HUD.
+    lua.execute("R2FDB.settings.shellRev = nil R2FDB.settings.windowPos = { 'CENTER', 'CENTER', 5, 6 } R2FDB.nav.x = 40 "
+                "R2F.Library.Init()")
+    check(lua.eval("R2FDB.settings.windowPos == nil and R2FDB.settings.shellRev == 2 and R2FDB.nav.x == 40") is True,
+          "the old window spot is dropped once, HUD places are kept")
+    lua.execute("R2FDB.settings.windowPos = { 'CENTER', 'CENTER', 5, 6 } R2F.Library.Init()")
+    check(lua.eval("R2FDB.settings.windowPos[3]") == 5, "a spot chosen after that is kept")
+
+
 def check_button_kinds(lua):
     import re as _re
     found = {}
@@ -3969,16 +4036,15 @@ def check_skins(lua):
       SB = R2F.UI.Button(UIParent, 'secondary', 'x')
       if not SB.Left then SB = CreateFrame('Button', nil, UIParent) SB.Left = SB:CreateTexture() SB.Middle = SB:CreateTexture()
         SB.Right = SB:CreateTexture() R2F.Deco.Button(SB, 'secondary') end
-      ST = CreateFrame('Button', nil, UIParent) ST:SetHighlightTexture('x') R2F.Deco.Tab(ST, true) R2F.Deco.Refresh()""")
+      R2F.Deco.Refresh()""")
     check(lua.eval("SB.Left:GetAlpha() == 0 and SB.Middle:GetAlpha() == 0 and SB.Right:GetAlpha() == 0") is True,
           "Codex: the stock button art is hidden")
-    check(lua.eval("ST:GetHighlightTexture() ~= nil and ST:GetHighlightTexture():GetAlpha() == 0") is True,
-          "Codex: a tab shows no stock highlight")
     lua.execute("R2F.Theme.Set('classic')")
-    check(lua.eval("SB.Left:GetAlpha() == 1 and ST:GetHighlightTexture():GetAlpha() == 1") is True,
-          "Classic: the stock button art and highlight are back")
+    check(lua.eval("SB.Left:GetAlpha() == 1") is True,
+          "Classic: the stock button art is back")
     lua.execute("R2F.Theme.Set('codex')")
 
+    check_shell(lua)
     check_button_kinds(lua)
     check_codex_colours()
 
@@ -4012,7 +4078,7 @@ def check_skins(lua):
     lua.execute("R2F.Theme.Set('codex')")
     codex_shape = lua.eval(SHAPE)
     lua.execute("R2F.Theme.Set('classic')")
-    check(lua.eval(SHAPE) == codex_shape and lua.eval("R2FMain:GetWidth()") == 820 and lua.eval("R2FMain:GetHeight()") == 664,
+    check(lua.eval(SHAPE) == codex_shape and lua.eval("R2FMain:GetWidth()") == 680 and lua.eval("R2FMain:GetHeight()") == 560,
           "a look changes no widget's size or place, and adds or removes none")
     lua.execute("R2F.Theme.Set('codex')")
 
@@ -4045,9 +4111,9 @@ def check_skins(lua):
           "Classic: a secondary button is greyed, the primary stays red")
     lua.execute("R2F.Theme.Set('codex')")
 
-    # Tabs: the Tweaks pages and the sidebar.
+    # Tabs: the Tweaks pages and the window's strip.
     lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('bags')")
-    find_frames(lua, "f.r2fSkin and f.r2fSkin.nav == false", "TABS")
+    find_frames(lua, "f.r2fSkin and f.r2fSkin.tab and f.r2fKey == nil", "TABS")
     check(lua.eval("#TABS") == 8, "the eight Tweaks pages are tabs, not buttons (%d)" % lua.eval("#TABS"))
     check(lua.eval("""(function() local on = 0 for _, b in ipairs(TABS) do
         local sel = b.__text == R2F.L.GP_PAGE_BAGS
@@ -4055,22 +4121,22 @@ def check_skins(lua):
         if sel and not (b.r2fSkin.bar.parts[2].__tex:find('tab_on') and b.r2fSkin.bar.parts[2].__shown) then return false end
         if not sel and not b.r2fSkin.bar.parts[2].__tex:find('tab_off') then return false end
         if sel then on = on + 1 end end return on == 1 end)()"""), "Codex: only the chosen tab is raised and marked")
-    check(lua.eval("MTABS[4].r2fSel.__shown") is False and lua.eval("MTABS[4].r2fBar.__shown") is False
-          and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is True and lua.eval("MTABS[1].r2fSkin.bar.parts[2].__shown") is False,
-          "Codex: the chosen sidebar entry is a tab, without Classic's gold bar")
+    check(lua.eval("MTABS[4].mark.__shown and MTABS[4].mark.__tex:find('tab_mark') ~= nil and not MTABS[1].mark.__shown") is True
+          and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is True,
+          "Codex: the strip's chosen tab is raised and marked")
     lua.execute("R2F.Theme.Set('classic')")
-    check(lua.eval("MTABS[4].r2fBar.__shown") is True and lua.eval("MTABS[1].r2fBar.__shown") is False
-          and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is False, "Classic: the gold bar marks the chosen sidebar entry")
+    check(lua.eval("MTABS[4].mark.__shown and not MTABS[1].mark.__shown") is True
+          and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is False, "Classic: the gold bar marks the chosen tab")
     check(lua.eval("(function() for _, b in ipairs(TABS) do if b.r2fSkin.bar.parts[2].__shown then return false end "
                    "if b.mark.__shown ~= (b.__text == R2F.L.GP_PAGE_BAGS) then return false end end return true end)()"),
           "Classic: tabs are plain text with the gold bar under the chosen one")
 
-    # The look switch on Home: a two-way segment.
-    lua.execute("R2F.MainWindow.Show('home')")
+    # The look switch on the cog page: a two-way segment.
+    lua.execute("R2F.MainWindow.Show('options')")
     find_frames(lua, "f.r2fLook ~= nil", "LOOK")
     lua.execute("BYLOOK = {} for _, f in ipairs(LOOK) do BYLOOK[f.r2fLook] = f end")
     check(lua.eval("#LOOK") == 2 and lua.eval("BYLOOK.classic.__text") == "Classic" and lua.eval("BYLOOK.codex.__text") == "Codex",
-          "Home: a two-way look choice, Codex and Classic")
+          "settings page: a two-way look choice, Codex and Classic")
     lua.execute("BYLOOK.codex:Click()")
     check(lua.eval("R2FDB.settings.theme") == "codex" and lua.eval("BYLOOK.codex.mark.__shown") is True
           and lua.eval("BYLOOK.classic.mark.__shown") is False
@@ -4086,7 +4152,7 @@ def check_skins(lua):
     check(lua.eval("R2FMain.CloseButton.r2fClose.face.__shown") is True and lua.eval("R2FMain.r2fClose") is None,
           "Codex: the one close button wears our plate")
     lua.execute("R2FMain.CloseButton:Click()")
-    lua.execute("R2F.MainWindow.Show('home') BYLOOK.classic:Click()")
+    lua.execute("R2F.MainWindow.Show('options') BYLOOK.classic:Click()")
     check(lua.eval(D + ".stone.__shown") is False and lua.eval(D + ".frame.parts[1].__shown") is False
           and lua.eval("R2FMain.r2fBgTex:IsShown()") is True and lua.eval("R2FMain.CloseButton.r2fClose.face.__shown") is False,
           "Classic: the original window")
@@ -4246,7 +4312,7 @@ def test_codex_migration():
         check(lua.eval("R2FDB.settings.theme") == "codex" and lua.eval("R2FDB.settings.themeRev") == 2,
               "migration: a %s save without themeRev gets Codex" % saved)
         check(notices(lua) == 1, "migration (%s): one chat line about the new look (%d)" % (saved, notices(lua)))
-        check(lua.eval("R2FDB.settings.windowPos[3] == 111 and R2FDB.settings.menuScale == 1.1 and R2FDB.nav.y == 250 "
+        check(lua.eval("R2FDB.settings.windowPos == nil and R2FDB.settings.menuScale == 1.1 and R2FDB.nav.y == 250 "
                        "and R2F.Nav.Style() == 'flat'") is True, "migration (%s): places, sizes and the arrow are kept" % saved)
         lua.execute("R2F.Theme.Set('classic') TEST.chat = {} R2F.Library.Init()")
         lua.eval("TEST").fire("PLAYER_LOGIN")
@@ -4470,16 +4536,11 @@ def test_step6_ui(templates, fx):
 
     # ---- Main window tabs ----------------------------------------------------
     n = find_frames(lua, "f.r2fKey ~= nil", "MTABS")
-    check(n == 6, "six sidebar entries")
+    check(n == 6, "six tabs on the strip")
     lua.execute("NAV = {} for _, f in ipairs(MTABS) do NAV[f.r2fKey] = f end "
                 "MTABS = {NAV.home, NAV.macros, NAV.talents, NAV.gameplay, NAV.training}")
-    labels = [lua.eval("MTABS[%d].r2fText.__text" % i) for i in range(1, 6)]
-    check(labels == ["Home", "Macros", "Builds & talents", "Tweaks", "Training"],
-          "sidebar labels %s" % labels)
-    order = [lua.eval("R2F.MainWindow.NAV[%d].tabs[%d]" % (g, t)) for g, t in ((1, 1), (2, 1), (2, 2), (3, 1), (3, 2))]
-    check(order == ["home", "talents", "training", "macros", "gameplay"], "sidebar order %s" % order)
-    heads = [lua.eval("R2F.MainWindow.NAV[%d].heading" % g) for g in (2, 3)]
-    check(heads == ["NAV_CHARACTER", "NAV_UI"], "sidebar groups: character, UI: %s" % heads)
+    labels = [lua.eval("MTABS[%d]:GetText()" % i) for i in range(1, 6)]
+    check(labels == ["Home", "Macros", "Talents", "Tweaks", "Training"], "tab labels %s" % labels)
     lua.execute("MTABS[1]:Click()")
     check(MW.CurrentTab() == "home" and lua.eval("MTABS[1].r2fSkin.selected") is True and lua.eval("MTABS[2].r2fSkin.selected") is False,
           "clicking Home selects it (the selected entry only)")
@@ -4507,9 +4568,9 @@ def test_step6_ui(templates, fx):
     check(lua.eval("R2FDB.settings.menuScale") == 1.2 and lua.eval("R2F.MainWindow.Frame().r2fSizeSlider:GetValue()") == 120,
           "pressing the bar away from the thumb changes nothing")
     T.thumbOver = True
-    # Real-client geometry: the thumb sits at left + 8 + 68 * fraction; a press 40 px away is ignored.
+    # Real-client geometry: the thumb sits at left + 8 + 144 * fraction; a press 40 px away is ignored.
     cur = lua.eval("R2FDB.settings.menuScale") * 100
-    thumb_x = 100 + 8 + 68 * (cur - 50) / 100
+    thumb_x = 100 + 8 + 144 * (cur - 50) / 100
     lua.execute("R2F.MainWindow.Frame().r2fSizeSlider.__left = 100")
     for dx, expect in ((40, False), (3, True)):
         T.cursorX = thumb_x + dx
@@ -4707,7 +4768,7 @@ def test_minimap_libdbicon(fx):
           "broken LibDBIcon copy -> falls back to our own button")
     # lastTab survives a reload: saved data from an earlier session decides /r2f's tab.
     lua4 = new_runtime()
-    lua4.execute("R2FDB = { settings = { lastTab = 'talents', windowPos = { 'TOPLEFT', 'TOPLEFT', 30, -40 } } }")
+    lua4.execute("R2FDB = { settings = { shellRev = 2, lastTab = 'talents', windowPos = { 'TOPLEFT', 'TOPLEFT', 30, -40 } } }")
     lua4.eval("TEST").fire("ADDON_LOADED", "RoadToForever")
     lua4.eval("TEST").fire("PLAYER_LOGIN")
     lua4.execute("SlashCmdList.R2F('')")
@@ -5305,6 +5366,7 @@ def test_talent_preview(templates):
     lua.execute("R2FCopy:Hide()")
 
     # ---- The sandbox works in combat (it is only a calculator) -----------------------
+    lua.execute("R2FDB.settings.combatClose = false")
     T.combat = True
     T.fire("PLAYER_REGEN_DISABLED")
     lua.execute(c(1, 1, 2) + ".__scripts.OnClick(" + c(1, 1, 2) + ", 'LeftButton')")
@@ -5364,7 +5426,7 @@ class LearnCtx:
         lua.execute("TEST.tabNames = { 'Arms', 'Fury', 'Protection' }")
         set_game_talents(lua, raw, warrior, ranks)
         T.talentPoints = points
-        lua.execute("R2F.MainWindow.Show('talents')")
+        lua.execute("R2FDB.settings.combatClose = false R2F.MainWindow.Show('talents')")   # the tab is watched through fights
         self.edit = "R2FTalentLink" if templates else "R2FTalentLinkPlain"
         find_frames(lua, "f.__kind == 'Button' and f.__text ~= nil and f.__text ~= ''", "LBTN")
         self.btn = {}
@@ -7668,6 +7730,7 @@ def test_quick_settings(templates, fx):
     lua.execute("GetCVarDefault = SAVED_DEF C_CVar = nil")
 
     # ---- Combat gate ------------------------------------------------------------
+    lua.execute("R2FDB.settings.combatClose = false")
     T.fire("PLAYER_REGEN_DISABLED")       # flag set; InCombatLockdown() still false here
     check(enabled() == [False, False, False], "boxes greyed out in combat")
     check(lua.eval("QSB[1].r2fLabel.__color[1] == R2F.Theme.Role(R2F.Theme.Get(), 'disabled')[1]") is True, "labels grey while disabled")
@@ -8202,6 +8265,7 @@ def test_remove_from_library(templates, fx):
     check(tip == [L.BTN_TIDY, L.TIDY_TIP, L.TIDY_TIP_LIBRARY], "%s: Tidy up tooltip: %s" % (tag, tip))
     check("aren't on any action bar" in L.TIDY_TIP and "haven't edited" in L.TIDY_TIP
           and "Remove from library" in L.TIDY_TIP_LIBRARY, "Tidy up tooltip explains it and contrasts Remove from library")
+    lua.execute("R2FDB.settings.combatClose = false")
     T.fire("PLAYER_REGEN_DISABLED")
     lua.execute("TIDYB[1]:Fire('OnEnter')")
     tip = lua_table_to_list(lua.eval("GameTooltip.lines"))
@@ -8750,7 +8814,6 @@ def test_setup():
     lua.execute("R2F.inCombat = true R2F.SetupTab.Refresh()")
     check(all(lua.eval("UI_.%s.__enabled" % b) is False for b in ("setupBtn", "undoBtn", "saveBtn", "applyBtn")),
           "setup tab: every button is greyed out in combat")
-    check(lua.eval("UI_.combat:IsShown()") is True, "setup tab: the combat line shows")
     lua.execute("R2F.inCombat = false R2F.SetupTab.Refresh()")
     lua.execute("TEST.chat = {} UI_.undoBtn:Click()")
     check(lua.eval("R2F.Setup.IsDone()") is False and lua.eval("UI_.undoBtn.__enabled") is False,

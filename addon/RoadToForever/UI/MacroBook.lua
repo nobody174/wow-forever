@@ -233,7 +233,7 @@ local function buildSlot(parent, i)
   local b = CreateFrame("Button", nil, parent)
   b:SetSize(36, 36)
   local col, row = (i - 1) % COLS, math.floor((i - 1) / COLS)
-  b:SetPoint("TOPLEFT", parent, "TOPLEFT", 32 + col * 240, -80 - row * 52)
+  b:SetPoint("TOPLEFT", parent, "TOPLEFT", 32 + col * 270, -42 - row * 52)
 
   b.icon = b:CreateTexture(nil, "BORDER")
   b.icon:SetAllPoints()
@@ -304,7 +304,7 @@ end
 local function buildTab(parent, i)
   local t = CreateFrame("CheckButton", nil, parent)
   t:SetSize(32, 32)
-  t:SetPoint("TOPLEFT", parent, "TOPRIGHT", 0, -48 - (i - 1) * 49)
+  t:SetPoint("TOPLEFT", parent, "TOPRIGHT", -62, -42 - (i - 1) * 49)
   local bg = t:CreateTexture(nil, "BACKGROUND")
   bg:SetTexture("Interface\\SpellBook\\SpellBook-SkillLineTab")
   bg:SetSize(64, 64)
@@ -355,7 +355,7 @@ local function buildPick(parent, i)
   -- A small extra gap after the first button: your own class is pinned
   -- there, apart from the classes you can only preview.
   local x = 70 + (i - 1) * PICK_STEP + (i > 1 and 8 or 0)
-  p:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -46)
+  p:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -6)
   p:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
   UI.CheckedGlow(p)
   p:SetScript("OnClick", function(self)
@@ -513,21 +513,18 @@ local function build(f)
   -- Other classes' macros, shown on the Universal tab, and the "previewing
   -- another class" note, on every tab of that class.
   local other = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  other:SetPoint("BOTTOMLEFT", 24, 76)
-  other:SetWidth(490)
+  other:SetPoint("BOTTOMLEFT", 24, 66)
+  other:SetWidth(560)
   other:SetJustifyH("LEFT")
   ui.other = other
 
   ui.char = f:CreateFontString(nil, "ARTWORK", "R2FBody")
-  ui.char:SetPoint("BOTTOMLEFT", 24, 52)
+  ui.char:SetPoint("BOTTOMLEFT", 24, 42)
   ui.acc = f:CreateFontString(nil, "ARTWORK", "R2FBody")
   ui.acc:SetPoint("LEFT", ui.char, "RIGHT", 20, 0)
-  ui.combat = f:CreateFontString(nil, "ARTWORK", "GameFontRed")
-  ui.combat:SetPoint("LEFT", ui.acc, "RIGHT", 20, 0)
-  ui.combat:SetText(L.IN_COMBAT)
 
   ui.next = pageButton(f, "Next")
-  ui.next:SetPoint("BOTTOMRIGHT", -16, 42)
+  ui.next:SetPoint("BOTTOMRIGHT", -16, 30)
   ui.prev = pageButton(f, "Prev")
   ui.prev:SetPoint("RIGHT", ui.next, "LEFT", -2, 0)
   ui.page = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
@@ -549,7 +546,7 @@ local function build(f)
     return b
   end
   ui.tidy = button(L.BTN_TIDY, 100)
-  ui.tidy:SetPoint("BOTTOMLEFT", 20, 16)
+  ui.tidy:SetPoint("BOTTOMLEFT", 20, 8)
   ui.tidy:SetScript("OnClick", onTidy)
   -- Tooltip also while greyed out in combat, so it can say why (Home's
   -- Quick settings boxes do the same).
@@ -694,7 +691,6 @@ local function refreshBottom()
   if char >= maxChar then ui.char:SetTextColor(1, 0.1, 0.1) else R2F.Theme.PaintText(ui.char, "body") end
   if acc >= maxAcc then ui.acc:SetTextColor(1, 0.1, 0.1) else R2F.Theme.PaintText(ui.acc, "body") end
   local combat = R2F.InCombat()
-  ui.combat:SetShown(combat)
   ui.tidy:SetEnabled(not combat)
 end
 

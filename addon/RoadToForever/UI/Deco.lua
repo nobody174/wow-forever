@@ -203,12 +203,12 @@ end
 
 -- ---------------------------------------------------------------------------
 -- Tabs: not buttons. Text on the band; the chosen one is a raised tab with a small diamond under it (Codex) or a gold
--- bar under it (Classic). `nav` = the sidebar entries, whose Classic highlight MainWindow draws itself.
+-- bar under it (Classic).
 -- ---------------------------------------------------------------------------
 local function paintTab(e, on)
   local b, sel = e.btn, e.selected == true
   e.bar.set(sel and "tab_on" or "tab_off")
-  setShown(e.bar.parts, on and (sel or not e.nav))
+  setShown(e.bar.parts, on)
   setShown(e.hover.parts, on and not sel)
   local mark = e.mark
   mark:ClearAllPoints()
@@ -216,28 +216,21 @@ local function paintTab(e, on)
     mark:SetTexture(IMG .. "tab_mark")
     tint(mark, "art")
     mark:SetSize(9, 9)
-    if e.nav then mark:SetPoint("RIGHT", b, "RIGHT", -8, 0) else mark:SetPoint("BOTTOM", b, "BOTTOM", 0, -3) end
+    mark:SetPoint("BOTTOM", b, "BOTTOM", 0, -3)
   else
     fill(mark, "accentTex")
     mark:SetHeight(3)
     mark:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 6, 1)
     mark:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -6, 1)
   end
-  mark:SetShown(sel and (on or not e.nav))
-  -- The sidebar entries carry the game's blue-white highlight for Classic; Codex has its own hover.
-  local hl = b.GetHighlightTexture and b:GetHighlightTexture()
-  if hl and hl.SetAlpha then hl:SetAlpha(on and 0 or 1) end
-  if e.nav then
-    if b.r2fText then R2F.Theme.PaintText(b.r2fText, sel and "tabOn" or "tab") end
-  else
-    font(b, "SetNormalFontObject", sel and "R2FTabOn" or "R2FTab")
-    font(b, "SetHighlightFontObject", "R2FTabOn")
-  end
+  mark:SetShown(sel)
+  font(b, "SetNormalFontObject", sel and "R2FTabOn" or "R2FTab")
+  font(b, "SetHighlightFontObject", "R2FTabOn")
 end
 
-function Deco.Tab(b, nav)
+function Deco.Tab(b)
   if b.r2fSkin then return b end
-  local e = { btn = b, nav = nav == true }
+  local e = { btn = b, tab = true }
   e.bar = threeSlice(b, "BACKGROUND", 1, 8, 16 / 128)
   e.hover = threeSlice(b, "HIGHLIGHT", 1, 8, 16 / 128)
   e.hover.set("btn_secondary_hover")
@@ -254,26 +247,24 @@ function Deco.SetSelected(b, sel)
   local e = b.r2fSkin
   if not e then return end
   e.selected = sel and true or false
-  if e.bar and e.nav ~= nil then paintTab(e, Deco.On()) else paintButton(e, Deco.On()) end
+  if e.tab then paintTab(e, Deco.On()) else paintButton(e, Deco.On()) end
 end
 
 -- ---------------------------------------------------------------------------
 -- Close button: the game's red X in Classic; in Codex our own square with a bronze rim, a gold X and a glow under the
--- mouse. One widget.
+-- mouse. One widget. The settings cog is the same square with a gear.
 -- ---------------------------------------------------------------------------
-function Deco.Close(b)
-  if b.r2fClose then return b end
+local function squareButton(b, art)
   local function square(layer, sub, name, size)
     local t = tex(b, layer, sub, name)
     t:SetPoint("CENTER", b, "CENTER", 0, 0)
     t:SetSize(size, size)
     return t
   end
-  local face = square("ARTWORK", 2, "close", 22)
-  local hover = square("HIGHLIGHT", 1, "close_hover", 22)
+  local face = square("ARTWORK", 2, art, 22)
+  local hover = square("HIGHLIGHT", 1, art .. "_hover", 22)
   local glow = square("HIGHLIGHT", 2, "glow", 34)
   glow:SetBlendMode("ADD")
-  b.r2fClose = { face = face, hover = hover, glow = glow }
   register(function(on)
     setShown({ face, hover, glow }, on)
     if on then tint(glow, "glow") end
@@ -282,6 +273,16 @@ function Deco.Close(b)
       if t and t.SetAlpha then t:SetAlpha(on and 0 or 1) end
     end
   end)
+  return { face = face, hover = hover, glow = glow }
+end
+
+function Deco.Close(b)
+  if not b.r2fClose then b.r2fClose = squareButton(b, "close") end
+  return b
+end
+
+function Deco.Cog(b)
+  if not b.r2fCog then b.r2fCog = squareButton(b, "cog") end
   return b
 end
 
@@ -456,30 +457,27 @@ function Deco.Panel(parent, tier, x, y, w, h, sub)
 end
 
 -- ---------------------------------------------------------------------------
--- The main window: stone behind everything, leather under the top bar, a panel frame round the edge, the page area a
--- shade deeper and a divider after each sidebar heading. ctx: { sideW, topH, heads = { heading font strings } }.
+-- The main window: stone behind everything, leather under the title and the tabs, a panel frame round the edge and a
+-- divider under the tab strip. ctx: { topH = height of the title bar and the strip }.
 -- ---------------------------------------------------------------------------
 local win
 
 function Deco.Window(frame, ctx)
   if win then return end
-  local d = { heads = {} }
+  local d = {}
   d.stone = tex(frame, "BACKGROUND", 1, "stone", true)
   d.stone:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
   d.stone:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
+  -- The leather band behind the title and the tabs.
   d.leather = tex(frame, "BACKGROUND", 2, "leather", true)
   d.leather:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
   d.leather:SetPoint("BOTTOMRIGHT", frame, "TOPRIGHT", -2, -ctx.topH)
-  d.inset = tex(frame, "BACKGROUND", 3)
-  d.inset:SetPoint("TOPLEFT", frame, "TOPLEFT", ctx.sideW, -(ctx.topH + 1))
-  d.inset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -4, 4)
   d.frame = Deco.NineSlice(frame, frame, 16, 0.25, "BORDER", 1, true, "frame_panel")
-  for _, h in ipairs(ctx.heads) do
-    local line = tex(frame, "ARTWORK", 1, "divider")
-    line:SetHeight(8)
-    line:SetPoint("LEFT", h, "RIGHT", 6, 0)
-    d.heads[#d.heads + 1] = { fs = h, line = line, sideW = ctx.sideW }
-  end
+  -- Under the tab strip: our divider, in place of the flat line.
+  d.divider = tex(frame, "ARTWORK", 1, "divider")
+  d.divider:SetHeight(8)
+  d.divider:SetPoint("TOPLEFT", frame, "TOPLEFT", 12, -(ctx.topH - 4))
+  d.divider:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -12, -(ctx.topH - 4))
   win = d
   frame.r2fDeco = d
 end
@@ -491,13 +489,9 @@ function Deco.Apply(frame, alpha)
   local on = Deco.On()
   d.stone:SetAlpha(alpha)
   d.leather:SetAlpha(alpha)
-  fill(d.inset, "inset", alpha)
-  setShown({ d.stone, d.leather, d.inset }, on)
+  setShown({ d.stone, d.leather }, on)
   setShown(d.frame.parts, on)
-  for _, h in ipairs(d.heads) do
-    local w = h.sideW - 28 - ((h.fs.GetStringWidth and h.fs:GetStringWidth()) or 0)
-    h.line:SetWidth(math.max(w, 10))
-    h.line:SetShown(on)
-  end
+  d.divider:SetShown(on)
+  if frame.r2fRule then frame.r2fRule:SetShown(not on) end
   if frame.r2fBgTex then frame.r2fBgTex:SetShown(not on) end
 end

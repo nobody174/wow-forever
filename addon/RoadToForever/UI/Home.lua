@@ -11,7 +11,7 @@
 -- never drift out of sync with the TOC the way a second hardcoded string
 -- would.
 --
--- Built into the page frame MainWindow hands it (650 x 540, Home.PAGE), like MacroBook.
+-- Built into the page frame MainWindow hands it (UI.CONTENT).
 
 local _, R2F = ...
 local L = R2F.L
@@ -22,9 +22,6 @@ R2F.Home = Home
 
 local page
 local ui = {}
-
--- Home uses the whole content area; MainWindow reads this.
-Home.PAGE = { w = 650, h = 540 }
 
 -- "N macros in your library, M on your bars". N = every imported macro, any
 -- class (the library is account-wide). M = real macros this addon made
@@ -66,7 +63,7 @@ end
 -- button, with the quest log's row highlight, so the click target is large.
 local function entry(parent, y, icon, title, tab, w)
   local b = CreateFrame("Button", nil, parent)
-  b:SetSize(w or 420, 56)
+  b:SetSize(w or 420, 64)   -- room for two lines under the name
   b:SetPoint("TOPLEFT", 0, y)
   b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
   -- Point at it: the glow takes the theme's colour (Classic keeps the game's own yellow-white).
@@ -101,7 +98,7 @@ local function build(f)
   ui.tagline:SetText(L.HOME_TAGLINE)
   R2F.Theme.PaintText(ui.tagline, "tagline")
 
-  ui.plan = entry(f, -52, "INV_Misc_Book_09", L.HOME_MACRO_CARD, "macros", 420)
+  ui.plan = entry(f, -46, "INV_Misc_Book_09", L.HOME_MACRO_CARD, "macros", 320)
 
   -- What to train next (Training.lua), right column.
   ui.trainHead = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
@@ -147,8 +144,6 @@ local function build(f)
   ui.nextTalent:SetJustifyH("LEFT")
   R2F.Theme.PaintText(ui.nextTalent, "heading")
   if ui.nextTalent.SetMaxLines then ui.nextTalent:SetMaxLines(3) end
-  ui.combat = f:CreateFontString(nil, "ARTWORK", "GameFontRed")
-  ui.combat:SetText(L.IN_COMBAT)
 
   -- The game / minimap / bag options.
   R2F.Settings.Build(f)
@@ -156,7 +151,7 @@ local function build(f)
 end
 
 -- ---------------------------------------------------------------------------
--- Layout: one arrangement of the 650 x 540 page, for every look.
+-- Layout: one arrangement of the content rectangle, for every look.
 -- ---------------------------------------------------------------------------
 local function at(el, x, y, w)
   el:ClearAllPoints()
@@ -166,15 +161,14 @@ end
 
 local function place()
   at(ui.head, 0, -2)
-  at(ui.plan, 0, -52)
-  at(ui.trainHead, 340, -120)
-  at(ui.trainNow, 344, -146, 300)
-  at(ui.shareHead, 340, -220)
-  at(ui.shareText, 344, -248, 300)
-  at(ui.profs, 344, -322)
-  at(ui.nextTalentHead, 340, -374)
-  at(ui.nextTalent, 344, -400, 300)
-  at(ui.combat, 344, -354)
+  at(ui.plan, 0, -46)
+  at(ui.trainHead, 340, -46)
+  at(ui.trainNow, 344, -72, 306)
+  at(ui.shareHead, 340, -156)
+  at(ui.shareText, 344, -182, 306)
+  at(ui.profs, 344, -250)
+  at(ui.nextTalentHead, 340, -300)
+  at(ui.nextTalent, 344, -326, 306)
 end
 
 -- Reads the TOC's own ## Version / ## Author so the footer can't drift out of
@@ -242,7 +236,6 @@ function Home.Refresh()
   ui.nextTalentHead:SetShown(ui.hasNext)
   local newer = R2F.Version.Newer()
   ui.update:SetText(newer and (L.HOME_UPDATE:format(newer) .. "  " .. R2F.Version.URL) or "")
-  ui.combat:SetShown(R2F.InCombat())
   R2F.Settings.Refresh()
 end
 

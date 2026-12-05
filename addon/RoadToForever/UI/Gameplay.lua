@@ -20,9 +20,8 @@ local Gameplay = R2F.Gameplay
 local Tab = {}
 R2F.GameplayTab = Tab
 
--- The page uses the whole content area (MainWindow reads PAGE); the scroll view and its bar stay inside it.
-Tab.PAGE = { w = 650, h = 600 }
-local SCROLL_W, SCROLL_H = 612, 452
+-- The scroll view and its bar stay inside the content rectangle (UI.CONTENT).
+local SCROLL_W, SCROLL_H = 612, 388
 local SIDE_X = 352   -- the Alerts page's second column (the alert text options)
 
 local page
@@ -202,14 +201,14 @@ end
 -- The page buttons along the top, each as wide as its label (a theme's font can be wider than the game's), wrapping to a
 -- second row; two rows fit above the page.
 function Tab.LayoutPageButtons()
-  local x, y = 12, -46
+  local x, y = 12, -2
   for _, pg in ipairs(Tab.PAGES) do
     local b = pageButtons[pg.key]
     if b then
       local fs = b.GetFontString and b:GetFontString()
       local textW = fs and fs.GetStringWidth and fs:GetStringWidth() or 0
       local w = math.min(170, math.max(84, math.ceil(textW) + 28))
-      if x + w > Tab.PAGE.w - 12 then x, y = 12, y - 26 end
+      if x + w > UI.CONTENT.w - 12 then x, y = 12, y - 26 end
       b:SetSize(w, 22)
       b:ClearAllPoints()
       b:SetPoint("TOPLEFT", x, y)
@@ -236,7 +235,7 @@ function Tab.Build(f)
 
   local reset = UI.Button(f, "danger", L.GP_RESET_PAGE)
   reset:SetSize(100, 22)
-  reset:SetPoint("BOTTOMRIGHT", -20, 12)
+  reset:SetPoint("BOTTOMRIGHT", -20, 2)
   reset:SetScript("OnClick", function() Tab.ResetPage() end)
   reset:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOP")
@@ -248,7 +247,7 @@ function Tab.Build(f)
   scroll = UI.TryTemplate("ScrollFrame", "R2FGameplayScroll", f, "UIPanelScrollFrameTemplate",
     function(s) return s.SetScrollChild ~= nil end) or CreateFrame("ScrollFrame", "R2FGameplayScrollPlain", f)
   scroll.scrollBarHideable = true   -- our own frame: no dead bar on a page that fits
-  scroll:SetPoint("TOPLEFT", 6, -102)
+  scroll:SetPoint("TOPLEFT", 6, -56)
   scroll:SetSize(SCROLL_W, SCROLL_H)
   content = CreateFrame("Frame", nil, scroll)
   content:SetSize(SCROLL_W, 100)
@@ -364,7 +363,7 @@ function Tab.Build(f)
       local general = function(def) return def.general == true end
       local endLeft = R2F.RemindersTab.BuildInto(c, LEFT + 2, -42, ICON_W, general, 1)
       local classOnly = function(def) return not general(def) end
-      local endRight = R2F.RemindersTab.BuildInto(c, LEFT + ICON_W + 130, -42, ICON_W, classOnly, 2)
+      local endRight = R2F.RemindersTab.BuildInto(c, LEFT + ICON_W + 112, -42, ICON_W, classOnly, 2)
       bottom = math.min(endLeft or -100, endRight or -100)
       -- Folding a class group in or out changes a column's height.
       R2F.RemindersTab.OnReflow = function()

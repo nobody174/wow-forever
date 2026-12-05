@@ -63,6 +63,11 @@ function Minimap_.FillTooltip(tt)
   if pts > 0 then
     tt:AddLine(pts == 1 and L.MM_TALENT_POINTS_ONE or L.MM_TALENT_POINTS:format(pts), 1, 1, 1)
   end
+  -- The same two "what next" answers as Home.
+  local train = R2F.Training.Summary()
+  if train then tt:AddLine(train, 1, 1, 1, true) end
+  local nextPoint = R2F.Talents.NextPointLine()
+  if nextPoint then tt:AddLine(L.HOME_NEXT_TALENT .. ": " .. nextPoint, 1, 1, 1, true) end
   tt:AddLine(L.MM_LEFT, 0.1, 1, 0.1)
   tt:AddLine(L.MM_RIGHT, 0.1, 1, 0.1)
   -- "Drag to move." only while it can be dragged (not when locked).
@@ -79,7 +84,7 @@ function Minimap_.OnClick(owner, mouseButton)
 end
 
 -- ---------------------------------------------------------------------------
--- Hide / lock (Settings tab, /r2f minimap)
+-- Hide / lock (settings page, /r2f minimap)
 -- ---------------------------------------------------------------------------
 
 -- Puts R2FDB.minimap on the button. Settings calls this after every change.
@@ -183,7 +188,7 @@ local function trackingItem(name)
 end
 
 -- The setup entry shows only for a class that has a setup, a character with its Edit Mode layout, and one that has not run it
--- yet (Setup.IsDone; undoing the setup brings it back). The Setup tab always offers it again.
+-- yet (Setup.IsDone; undoing the setup brings it back). The settings page always offers it again.
 function Minimap_.SetupDef()
   local setup = R2F.Setup and R2F.Setup.ForClass()
   if setup and R2F.Setup.Available(setup) and not R2F.Setup.IsDone() then return setup end
@@ -192,7 +197,7 @@ end
 
 -- The menu as data, so both menu backends draw the same thing (and the
 -- tests can check it): kind = title / button / check / divider.
--- Everything else (macros, talents, lock, hide, undo, general settings) lives in the main window: Home and the Setup tab.
+-- Everything else (macros, talents, lock, hide, undo, general settings) lives in the main window and its settings page.
 -- Sections are built first and joined with one divider each, so an absent section never leaves a doubled or leading divider.
 function Minimap_.MenuItems()
   local top = {

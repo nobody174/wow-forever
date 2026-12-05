@@ -1,4 +1,4 @@
--- QuickSettings.lua: the Home tab's Quick settings.
+-- QuickSettings.lua: the Quick settings on Tweaks > Game.
 --
 -- Three game settings the site offers as /console macros (data.py's
 -- Universal "Misc / UI" group), changed here directly with SetCVar instead,

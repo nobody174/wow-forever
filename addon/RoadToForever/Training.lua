@@ -269,7 +269,15 @@ local function cost(list)
   return c
 end
 
--- The Home lines: train now, and next.
+-- One line for the minimap tooltip: what can be trained now, nil when nothing is known or waiting.
+function Training.Summary(level)
+  local now, _, _, known = Training.Status(level)
+  if not known or #now == 0 then return nil end
+  local count = #now == 1 and L.HOME_TRAIN_ONE or L.HOME_TRAIN_COUNT:format(#now)
+  return L.MM_TRAIN:format(count, R2F.Gameplay.Money(cost(now)))
+end
+
+-- The two lines in full: train now, and next.
 function Training.Lines(level)
   local now, later, nextLevel, known = Training.Status(level)
   if not known then return L.TRAIN_UNKNOWN, nil end

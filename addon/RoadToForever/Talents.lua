@@ -1137,20 +1137,32 @@ function Talents.OnAddonMessage(prefix, msg, _, sender)
   if R2F.TalentPanel and R2F.TalentPanel.RequestRefresh then R2F.TalentPanel.RequestRefresh() end
 end
 
--- "Next talent point: X (point n, level L)" for the build you last put on the board on this character (the Talents
--- tab saves it as cdb.followLink). nil when there is none, it is not your class, or you have every point of it.
-function Talents.NextPointLine()
+-- The next point of the build you last put on the board on this character (the Talents tab saves it as
+-- cdb.followLink): { name, icon, rank, maxRank, point, level }. Otherwise nil and why: "none" (no build followed, or
+-- not one for this class), "unreadable" (the game gives no talents yet), "complete" (every point of it is spent).
+function Talents.NextPoint()
   local c = R2F.Library.cdb
   local link = c and c.followLink
-  if not link then return nil end
-  local res = Talents.Preview(link)
-  if not (res and res.plan and not res.error) then return nil end
+  if not link then return nil, "none" end
   local parsed = Talents.ParseLink(link)
-  local calc = parsed and R2F.TalentCalc.FromCode(parsed.class, parsed.code)
-  if not calc then return nil end
-  local name, i = R2F.TalentCalc.NextPoint(calc, res.plan.trees)
-  if not name then return nil end
-  return L.TALENT_NEXT_HOME:format(name, i, Talents.LevelFor(i, R2F.Library.db.settings.talented == true))
+  if not parsed or parsed.class ~= Talents.ClassId() then return nil, "none" end
+  local res = Talents.Preview(link)
+  if not (res and res.plan and not res.error) then return nil, Talents.ReadTrees() and "none" or "unreadable" end
+  local calc = R2F.TalentCalc.FromCode(parsed.class, parsed.code)
+  if not calc then return nil, "none" end
+  local name, i, t, k = R2F.TalentCalc.NextPoint(calc, res.plan.trees)
+  if not name then return nil, "complete" end
+  local data = R2F.TalentCalc.Trees(calc.class)[t].talents[k]
+  local live = res.plan.trees[t] and res.plan.trees[t].talents[k]
+  return { name = name, point = i, icon = data.i, rank = live and live.current or 0, maxRank = data.m,
+           level = Talents.LevelFor(i, R2F.Library.db.settings.talented == true) }
+end
+
+-- "Next talent point: X (point n, level L)" for chat and the minimap tooltip; nil when there is none.
+function Talents.NextPointLine()
+  local np = Talents.NextPoint()
+  if not np then return nil end
+  return L.TALENT_NEXT_HOME:format(np.name, np.point, np.level)
 end
 
 -- Preview: text -> result.

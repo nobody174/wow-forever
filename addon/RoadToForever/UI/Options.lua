@@ -1,8 +1,10 @@
--- UI/Options.lua: the page behind the cog in the title bar.
+-- UI/Options.lua: the settings page, behind the cog in the title bar.
 --
--- The window's own settings: look, size, background opacity, what happens when a fight starts, and Reload UI. (The game
--- and minimap switches are still on Home; they move here with the Settings page.) Writes R2FDB.settings only: theme,
--- menuScale, menuAlpha, combatClose, combatReopen.
+--   left   Look (Codex / Classic, size, background opacity) · In combat · Minimap · Macros · Maintenance
+--   right  Alts (general settings) · class setup, where the class has one (both built by UI/SetupTab.lua)
+--
+-- The game's own settings (Quick settings) are on Tweaks > Game. Writes R2FDB.settings (theme, menuScale, menuAlpha,
+-- combatClose, combatReopen, slotsFirst) and R2FDB.minimap; Import and Remove all are the Macros page's own actions.
 
 local _, R2F = ...
 local L = R2F.L
@@ -19,7 +21,7 @@ local function settings() return R2F.Library.db.settings end
 -- Small labelled slider. set(value) runs when the value
 -- settles: while the mouse drags the thumb the window must not rescale under
 -- it, so size changes apply on release.
-local STEP, TRACK_W = 10, 160
+local STEP, TRACK_W = 5, 140
 local function slider(parent, label, min, max, get, set, x, y)
   local fs = parent:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
   fs:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
@@ -141,6 +143,12 @@ function Options.Refresh()
   ui.reopen:SetChecked(settings().combatReopen == true)
   ui.reopen:SetEnabled(settings().combatClose == true)
   R2F.Theme.PaintText(ui.reopen.r2fLabel, settings().combatClose and "body" or "disabled")
+  for _, b in ipairs(ui.slots) do R2F.Deco.SetSelected(b, b.r2fSlots == settings().slotsFirst) end
+  local combat = R2F.InCombat()
+  ui.import:SetEnabled(not combat)
+  ui.removeAll:SetEnabled(not combat)
+  R2F.Settings.Refresh()
+  R2F.SetupTab.Refresh()
 end
 
 local function tip(b, text)
@@ -166,12 +174,12 @@ end
 -- Called once by MainWindow with the page frame; `window` is the main window, which keeps handles on the controls.
 function Options.Build(f, window)
   page = f
-  heading(f, -8, L.OPT_LOOK)
+  heading(f, -6, L.OPT_LOOK)
   ui.looks = {}
   for i, look in ipairs(LOOKS) do
     local b = UI.Button(f, "segment", L[look.label])
     b:SetSize(96, 22)
-    b:SetPoint("TOPLEFT", f, "TOPLEFT", 14 + (i - 1) * 100, -36)
+    b:SetPoint("TOPLEFT", f, "TOPLEFT", 14 + (i - 1) * 100, -30)
     b.r2fLook = look.key
     b:SetScript("OnClick", function(self)
       R2F.Theme.Set(self.r2fLook)
@@ -180,29 +188,74 @@ function Options.Build(f, window)
     tip(b, L.SETTINGS_THEME_TIP)
     ui.looks[i] = b
   end
-  window.r2fSizeSlider = slider(f, L.WIN_SIZE, 50, 150,
+  local Library = R2F.Library
+  window.r2fSizeSlider = slider(f, L.WIN_SIZE, Library.SCALE_MIN * 100, Library.SCALE_MAX * 100,
     function() return settings().menuScale end,
-    function(v) settings().menuScale = v R2F.MainWindow.ApplyLook() end, 14, -76)
-  window.r2fOpacitySlider = slider(f, L.WIN_OPACITY, 30, 100,
+    function(v) settings().menuScale = v R2F.MainWindow.ApplyLook() end, 14, -62)
+  window.r2fOpacitySlider = slider(f, L.WIN_OPACITY, Library.ALPHA_MIN * 100, 100,
     function() return settings().menuAlpha end,
-    function(v) settings().menuAlpha = v R2F.MainWindow.ApplyLook() end, 220, -76)
+    function(v) settings().menuAlpha = v R2F.MainWindow.ApplyLook() end, 172, -62)
   window.r2fSizeSlider:SetValue(settings().menuScale * 100)
   window.r2fOpacitySlider:SetValue(settings().menuAlpha * 100)
   local note = f:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
-  note:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -130)
-  note:SetWidth(600)
+  note:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -112)
+  note:SetWidth(310)
   note:SetJustifyH("LEFT")
   note:SetText(L.OPT_SIZE_NOTE)
 
-  heading(f, -168, L.OPT_COMBAT)
-  ui.close = toggle(f, -196, L.OPT_COMBAT_CLOSE, "combatClose", L.OPT_COMBAT_CLOSE_TIP)
-  ui.reopen = toggle(f, -222, L.OPT_COMBAT_REOPEN, "combatReopen", L.OPT_COMBAT_REOPEN_TIP)
+  heading(f, -142, L.OPT_COMBAT)
+  ui.close = toggle(f, -168, L.OPT_COMBAT_CLOSE, "combatClose", L.OPT_COMBAT_CLOSE_TIP)
+  ui.reopen = toggle(f, -192, L.OPT_COMBAT_REOPEN, "combatReopen", L.OPT_COMBAT_REOPEN_TIP)
 
-  heading(f, -266, L.OPT_MAINTENANCE)
+  R2F.Settings.BuildMinimap(f, 10, -222)
+
+  heading(f, -302, L.SETTINGS_MACROS)
+  local into = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
+  into:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -328)
+  into:SetText(L.SETTINGS_SLOTS)
+  ui.slots = {}
+  for i, spec in ipairs({ { "character", L.SETTINGS_SLOTS_CHAR }, { "account", L.SETTINGS_SLOTS_ACC } }) do
+    local b = UI.Button(f, "segment", spec[2])
+    b:SetSize(150, 22)
+    b:SetPoint("TOPLEFT", f, "TOPLEFT", 14 + (i - 1) * 154, -344)
+    b.r2fSlots = spec[1]
+    b:SetScript("OnClick", function(self)
+      settings().slotsFirst = self.r2fSlots
+      R2F.Print(self.r2fSlots == "account" and L.SLOTS_NOW_ACC or L.SLOTS_NOW_CHAR)
+      Options.Refresh()
+    end)
+    tip(b, L.SETTINGS_SLOTS_NOTE)
+    ui.slots[i] = b
+  end
+  ui.import = UI.Button(f, "secondary", L.BTN_IMPORT)
+  ui.import:SetSize(150, 22)
+  ui.import:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -372)
+  ui.import:SetScript("OnClick", function() R2F.ImportFrame.Show() end)
+  ui.removeAll = UI.Button(f, "danger", L.OPT_REMOVE_ALL)
+  ui.removeAll:SetSize(150, 22)
+  ui.removeAll:SetPoint("TOPLEFT", f, "TOPLEFT", 168, -372)
+  ui.removeAll:SetScript("OnClick", function() R2F.MacroBook.RemoveAll() end)
+  tip(ui.removeAll, L.BTN_REMOVE_ALL)
+
+  heading(f, -404, L.OPT_MAINTENANCE)
   window.r2fReload = UI.Button(f, "secondary", L.MENU_RELOAD)
-  window.r2fReload:SetSize(110, 22)
-  window.r2fReload:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -294)
+  window.r2fReload:SetSize(120, 22)
+  window.r2fReload:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -430)
   window.r2fReload:SetScript("OnClick", function() ReloadUI() end)
+  -- Export professions: same as /r2f profs and the profession window's Export button. Read-only.
+  ui.profs = UI.Button(f, "secondary", L.HOME_PROFS)
+  ui.profs:SetSize(180, 22)
+  ui.profs:SetPoint("TOPLEFT", f, "TOPLEFT", 138, -430)
+  ui.profs:SetScript("OnClick", function() R2F.Professions.Export() end)
+  tip(ui.profs, L.HOME_PROFS_TIP)
+  local version = f:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
+  version:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -460)
+  version:SetWidth(620)
+  version:SetJustifyH("LEFT")
+  version:SetText(R2F.Home.VersionLine())
+  ui.version = version
+
+  R2F.SetupTab.BuildInto(f, 346, -6, 300)
   R2F.Theme.OnChange(Options.Refresh)
   Options.Refresh()
 end

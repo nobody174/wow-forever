@@ -1,27 +1,34 @@
--- UI/Home.lua: the Home tab of the main window.
+-- UI/Home.lua: the Home tab, "what should I do now?".
 --
--- A headline (name + one line), a Macro Book card as one large entry (spellbook-slot
--- style: big icon in the quick-slot border, gold name, white line under it; click opens the
--- Macros tab), then the game and minimap options (UI/Settings.lua builds them into this page)
--- and a "Share with the site" card (Export professions). Macro import, slots and Remove all
--- live on the Macros page; the free talent points on the Talents page.
--- At the very bottom, a version/author footer, so the addon's version and
--- author can be seen in game. Reads the TOC's own
--- ## Version / ## Author fields through GetAddOnMetadata so the footer can
--- never drift out of sync with the TOC the way a second hardcoded string
--- would.
+--   [ character plate: class crest · spec and points · level · experience                                  ]
+--   [ Train now: spells, cost, icons, next level      ] [ Next talent point: icon, name, level            ]
+--   [ Macros: N on bars ]       [ Waypoint: none ]       [ Reminders: N on ]
+--   update line / version footer
+--
+-- No settings here (those are behind the cog) and no cut-off sentences: icons carry the lists, each with its tooltip.
+-- Every empty state is a sentence with a button. Cards are clickable as a whole. The gold "relic" frame goes to the
+-- card that wants action: training you can pay for, else free talent points, else neither.
 --
 -- Built into the page frame MainWindow hands it (UI.CONTENT).
 
 local _, R2F = ...
 local L = R2F.L
+local UI = R2F.UI
 local Library, Macros = R2F.Library, R2F.Macros
 
 local Home = {}
 R2F.Home = Home
 
+local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
+local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
+local PLATE_H = 96
+local CARD_Y, CARD_W, CARD_H = -108, 324, 260
+local ICONS, ICON, ICON_STEP = 7, 30, 38
+local SHORT_Y = -384
+
 local page
 local ui = {}
+local welcome = false    -- the first-login words, until the page is left
 
 -- "N macros in your library, M on your bars". N = every imported macro, any
 -- class (the library is account-wide). M = real macros this addon made
@@ -36,139 +43,216 @@ function Home.Counts()
   return inLibrary, onBars
 end
 
--- "Macro slots: 7 of 30 character, 12 of 120 account" (Macros.Counts).
-function Home.SlotLine()
-  local acc, maxAcc, char, maxChar = Macros.Counts()
-  return L.HOME_SLOTS_LINE:format(char, maxChar, acc, maxAcc)
+-- How many of this character's on-screen reminders are switched on.
+function Home.RemindersOn()
+  local n = 0
+  for _, def in ipairs(R2F.Reminders.ForPlayer()) do
+    if def.module and def.module.Db and def.module.Db().shown then n = n + 1 end
+  end
+  return n
 end
 
-function Home.MacroLine()
-  local n, m = Home.Counts()
-  return n == 1 and L.HOME_MACROS_COUNT_ONE:format(m) or L.HOME_MACROS_COUNT:format(n, m)
+-- "Discipline 33/18/0" from the real talents; nil while they can't be read or nothing is spent.
+function Home.SpecLine()
+  local trees = R2F.Talents.ReadTrees()
+  if not trees then return nil end
+  local sums, best, total = {}, 1, 0
+  for t, list in ipairs(trees) do
+    local n = 0
+    for _, x in ipairs(list) do n = n + (x.rank or 0) end
+    sums[t], total = n, total + n
+    if n > sums[best] then best = t end
+  end
+  if total == 0 then return nil end
+  return L.HOME_SPEC:format(R2F.Talents.TreeName(best), table.concat(sums, "/"))
 end
 
--- "5 free talent points", or "No free talent points". Same wording as the
--- minimap tooltip.
--- A client that gives no usable answer says so instead of "No free
--- talent points" (which is what hid 17 real points on WoW Forever).
-function Home.TalentLine()
-  local n = R2F.Talents.FreePointsInfo()
-  if n == nil then return L.HOME_TALENT_POINTS_UNKNOWN end
-  if n <= 0 then return L.HOME_NO_TALENT_POINTS end
-  return n == 1 and L.MM_TALENT_POINTS_ONE or L.MM_TALENT_POINTS:format(n)
+function Home.PlateLine()
+  local name = UnitClass("player")
+  local level = UnitLevel("player")
+  local spec = Home.SpecLine()
+  if spec then return L.HOME_PLATE_SPEC:format(name, spec, level) end
+  return L.HOME_PLATE:format(name, level)
 end
 
--- One big entry: a 44 px icon in the quick-slot border (the spellbook's look,
--- 5.3, scaled up), name and sub line to the right. The whole row is the
--- button, with the quest log's row highlight, so the click target is large.
-local function entry(parent, y, icon, title, tab, w)
-  local b = CreateFrame("Button", nil, parent)
-  b:SetSize(w or 420, 64)   -- room for two lines under the name
-  b:SetPoint("TOPLEFT", 0, y)
-  b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-  -- Point at it: the glow takes the theme's colour (Classic keeps the game's own yellow-white).
-  local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+-- share (0 to 1) and the words under the bar.
+local function experience()
+  local level = UnitLevel("player")
+  if level >= R2F.Training.CAP then return 1, L.HOME_XP_CAP end
+  local have, full = UnitXP and UnitXP("player"), UnitXPMax and UnitXPMax("player")
+  if type(have) ~= "number" or type(full) ~= "number" or full <= 0 then return nil end
+  local rested = GetXPExhaustion and GetXPExhaustion()
+  local share = math.max(0, math.min(1, have / full))
+  local words = L.HOME_XP:format(math.floor(share * 100))
+  if type(rested) == "number" and rested > 0 then words = words .. L.HOME_XP_RESTED end
+  return share, words
+end
+
+local function text(parent, font, x, y, w, role)
+  local fs = parent:CreateFontString(nil, "ARTWORK", font)
+  fs:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
+  fs:SetWidth(w)
+  fs:SetJustifyH("LEFT")
+  if role then R2F.Theme.PaintText(fs, role) end
+  return fs
+end
+
+local function go(tab, gameplayPage)
+  R2F.MainWindow.SelectTab(tab)
+  if gameplayPage then R2F.GameplayTab.ShowPage(gameplayPage) end
+end
+
+-- A card: one big button with a panel frame (and a relic frame to switch to).
+local function card(f, x, y, w, h, onClick)
+  local c = CreateFrame("Button", nil, f)
+  c:SetSize(w, h)
+  c:SetPoint("TOPLEFT", f, "TOPLEFT", x, y)
+  c.panel = R2F.Deco.Panel(c, "panel", 0, 0, w, h)
+  c.relic = R2F.Deco.Panel(c, "relic", 0, 0, w, h)
+  c.relic.show(false)
+  c:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+  local hl = c.GetHighlightTexture and c:GetHighlightTexture()
   if hl then R2F.Theme.PaintVertex(hl, "highlight") end
+  c:SetScript("OnClick", onClick)
+  return c
+end
+
+local function setRelic(c, on)
+  c.isRelic = on
+  c.panel.show(not on)
+  c.relic.show(on)
+end
+
+-- A spell icon in the slot frame, with its own tooltip. A click does what the card does.
+local function spellIcon(parent, x, y, size, onClick)
+  local b = CreateFrame("Button", nil, parent)
+  b:SetSize(size, size)
+  b:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
   b.icon = b:CreateTexture(nil, "BORDER")
-  b.icon:SetSize(44, 44)
-  b.icon:SetPoint("LEFT", 6, 0)
-  b.icon:SetTexture("Interface\\Icons\\" .. icon)
+  b.icon:SetAllPoints()
   local border = b:CreateTexture(nil, "OVERLAY")
   border:SetTexture("Interface\\Buttons\\UI-Quickslot2")
-  border:SetSize(78, 78)
+  border:SetSize(size * 1.75, size * 1.75)
   border:SetPoint("CENTER", b.icon, "CENTER", 0, -1)
-  R2F.Deco.Slot(b, b.icon, border, 44)
-  b.name = b:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  b.name:SetPoint("TOPLEFT", b.icon, "TOPRIGHT", 14, -4)
-  b.name:SetText(title)
-  b.sub = b:CreateFontString(nil, "ARTWORK", "R2FBody")
-  b.sub:SetPoint("TOPLEFT", b.name, "BOTTOMLEFT", 0, -6)
-  b.sub:SetWidth((w or 420) - 80)
-  b.sub:SetJustifyH("LEFT")
-  b.tab = tab
-  b:SetScript("OnClick", function() R2F.MainWindow.SelectTab(tab) end)
+  R2F.Deco.Slot(b, b.icon, border, size)
+  b:SetScript("OnClick", onClick)
+  b:SetScript("OnEnter", function(self)
+    if not self.tip then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    for i, line in ipairs(self.tip) do
+      if i == 1 then GameTooltip:AddLine(line, 1, 1, 1) else GameTooltip:AddLine(line, 1, 0.82, 0, true) end
+    end
+    GameTooltip:Show()
+  end)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
   return b
 end
 
-local function build(f)
-  ui.head = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  ui.head:SetText(L.ADDON_NAME)
-  ui.tagline = f:CreateFontString(nil, "ARTWORK", "R2FBody")
-  ui.tagline:SetPoint("TOPLEFT", ui.head, "BOTTOMLEFT", 0, -6)
-  ui.tagline:SetText(L.HOME_TAGLINE)
-  R2F.Theme.PaintText(ui.tagline, "tagline")
+local function iconRow(parent, y, onClick)
+  local row = {}
+  for i = 1, ICONS do row[i] = spellIcon(parent, 14 + (i - 1) * ICON_STEP, y, ICON, onClick) end
+  row.more = text(parent, "R2FBodySmall", 14 + ICONS * ICON_STEP, y - 9, 30, "note")
+  return row
+end
 
-  ui.plan = entry(f, -46, "INV_Misc_Book_09", L.HOME_MACRO_CARD, "macros", 320)
-
-  -- What to train next (Training.lua), right column.
-  ui.trainHead = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  ui.trainHead:SetText(L.TRAIN_HEAD)
-  ui.trainNow = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.trainNow:SetWidth(300)
-  ui.trainNow:SetJustifyH("LEFT")
-  ui.trainNext = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.trainNext:SetPoint("TOPLEFT", ui.trainNow, "BOTTOMLEFT", 0, -6)
-  ui.trainNext:SetWidth(300)
-  ui.trainNext:SetJustifyH("LEFT")
-  R2F.Theme.PaintText(ui.trainNext, "note")
-  -- At most two lines each, so the Share card below never gets covered.
-  for _, fs in ipairs({ ui.trainNow, ui.trainNext }) do
-    if fs.SetMaxLines then fs:SetMaxLines(2) end
+local function fillRow(row, list)
+  for i = 1, ICONS do
+    local b, e = row[i], list[i]
+    b:SetShown(e ~= nil)
+    if e then
+      b.icon:SetTexture(e.ic or (e.id and R2F.Training.Icon(e.id)) or QUESTION)
+      local tip = { e.r ~= "" and (e.n .. " (" .. e.r .. ")") or e.n, L.TRAIN_TIP_LEVEL:format(e.lvl or 0) }
+      if (e.cost or 0) > 0 then
+        tip[#tip + 1] = L.TRAIN_TIP_COST .. " " .. (e.estimate and "~" or "") .. R2F.Gameplay.Money(e.cost)
+      end
+      b.tip, b.entry = tip, e
+    end
   end
+  row.more:SetText(#list > ICONS and L.HOME_MORE:format(#list - ICONS) or "")
+end
 
-  -- Share with the site (right column, under the bag switches).
-  ui.shareHead = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  ui.shareHead:SetText(L.HOME_SHARE)
-  ui.shareText = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.shareText:SetWidth(300)
-  ui.shareText:SetJustifyH("LEFT")
-  R2F.Theme.PaintText(ui.shareText, "note")
-  ui.shareText:SetText(L.HOME_PROFS_TIP)
-  -- Export professions: same as /r2f profs and the profession
-  -- window's Export button. Read-only, so it stays enabled in combat.
-  ui.profs = R2F.UI.Button(f, "secondary", L.HOME_PROFS)
-  ui.profs:SetSize(160, 24)
-  ui.profs:SetScript("OnClick", function() R2F.Professions.Export() end)
-  ui.profs:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetText(L.HOME_PROFS, 1, 1, 1)
-    GameTooltip:AddLine(L.HOME_PROFS_TIP, nil, nil, nil, true)
+local function buildPlate(f)
+  local p = card(f, 0, -4, UI.CONTENT.w, PLATE_H, function() go("talents") end)
+  ui.plate = p
+  p.crest = p:CreateTexture(nil, "ARTWORK")
+  p.crest:SetSize(52, 52)
+  p.crest:SetPoint("TOPLEFT", p, "TOPLEFT", 16, -22)
+  p.line = text(p, "R2FHeadingLarge", 84, -18, 550)
+  p.barBack = p:CreateTexture(nil, "ARTWORK")
+  p.barBack:SetPoint("TOPLEFT", p, "TOPLEFT", 84, -46)
+  p.barBack:SetSize(420, 8)
+  R2F.Theme.PaintTex(p.barBack, "edit")
+  p.bar = p:CreateTexture(nil, "ARTWORK", nil, 1)
+  p.bar:SetPoint("TOPLEFT", p.barBack, "TOPLEFT", 0, 0)
+  p.bar:SetSize(1, 8)
+  R2F.Theme.PaintTex(p.bar, "accentTex")
+  p.xp = text(p, "R2FBodySmall", 84, -62, 550, "note")
+  p.welcome = text(p, "R2FBodySmall", 84, -40, 556, "body")
+  p.welcome:SetText(L.HOME_WELCOME)
+end
+
+local function buildTraining(f)
+  local open = function() go("training") end
+  local c = card(f, 0, CARD_Y, CARD_W, CARD_H, open)
+  ui.train = c
+  c.head = text(c, "R2FHeadingLarge", 14, -14, CARD_W - 28)
+  c.head:SetText(L.HOME_TRAIN_HEAD)
+  c.line = text(c, "R2FBody", 14, -40, CARD_W - 28)
+  c.now = iconRow(c, -84, open)
+  c.nextLabel = text(c, "R2FBodySmall", 14, -130, CARD_W - 28, "note")
+  c.later = iconRow(c, -152, open)
+  c.button = UI.Button(c, "secondary", L.HOME_OPEN_TRAINING)
+  c.button:SetSize(170, 24)
+  c.button:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 14, 16)
+  c.button:SetScript("OnClick", open)
+end
+
+local function openTalent()
+  go("talents")
+  if ui.talent.wantsBuild then R2F.TalentPanel.RecommendedMenu() end
+end
+
+local function buildTalent(f)
+  local c = card(f, CARD_W + 8, CARD_Y, CARD_W, CARD_H, openTalent)
+  ui.talent = c
+  c.head = text(c, "R2FHeadingLarge", 14, -14, CARD_W - 28)
+  c.head:SetText(L.HOME_NEXT_TALENT)
+  c.icon = spellIcon(c, 14, -44, 40, openTalent)
+  c.name = text(c, "R2FHeading", 68, -48, CARD_W - 82)
+  c.at = text(c, "R2FBodySmall", 68, -84, CARD_W - 82, "note")
+  c.line = text(c, "R2FBody", 14, -44, CARD_W - 28)
+  c.points = text(c, "R2FBody", 14, -130, CARD_W - 28)
+  R2F.Theme.PaintText(c.points, "warn")
+  c.button = UI.Button(c, "secondary", L.HOME_OPEN_BUILD)
+  c.button:SetSize(170, 24)
+  c.button:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 14, 16)
+  c.button:SetScript("OnClick", openTalent)
+end
+
+local function buildShortcuts(f)
+  ui.shortcuts = {}
+  local specs = {
+    { "macros", function() go("macros") end },
+    { "waypoint", function() go("gameplay", "arrow") end },
+    { "reminders", function() go("gameplay", "icons") end },
+  }
+  for i, spec in ipairs(specs) do
+    local b = UI.Button(f, "secondary")
+    b:SetSize(212, 28)
+    b:SetPoint("TOPLEFT", f, "TOPLEFT", (i - 1) * 222, SHORT_Y)
+    b:SetScript("OnClick", spec[2])
+    b.r2fShort = spec[1]
+    ui.shortcuts[spec[1]] = b
+  end
+  local w = ui.shortcuts.waypoint
+  w:SetScript("OnEnter", function(self)
+    local t = R2F.Nav.Target()
+    if not (t and t.label and t.label ~= "") then return end
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:AddLine(t.label, 1, 1, 1, true)
     GameTooltip:Show()
   end)
-  ui.profs:SetScript("OnLeave", function() GameTooltip:Hide() end)
-
-  ui.nextTalentHead = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  ui.nextTalentHead:SetText(L.HOME_NEXT_TALENT)
-  ui.nextTalent = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
-  ui.nextTalent:SetWidth(300)
-  ui.nextTalent:SetJustifyH("LEFT")
-  R2F.Theme.PaintText(ui.nextTalent, "heading")
-  if ui.nextTalent.SetMaxLines then ui.nextTalent:SetMaxLines(3) end
-
-  -- The game / minimap / bag options.
-  R2F.Settings.Build(f)
-  return f
-end
-
--- ---------------------------------------------------------------------------
--- Layout: one arrangement of the content rectangle, for every look.
--- ---------------------------------------------------------------------------
-local function at(el, x, y, w)
-  el:ClearAllPoints()
-  el:SetPoint("TOPLEFT", page, "TOPLEFT", x, y)
-  if w then el:SetWidth(w) end
-end
-
-local function place()
-  at(ui.head, 0, -2)
-  at(ui.plan, 0, -46)
-  at(ui.trainHead, 340, -46)
-  at(ui.trainNow, 344, -72, 306)
-  at(ui.shareHead, 340, -156)
-  at(ui.shareText, 344, -182, 306)
-  at(ui.profs, 344, -250)
-  at(ui.nextTalentHead, 340, -300)
-  at(ui.nextTalent, 344, -326, 306)
+  w:SetScript("OnLeave", function() GameTooltip:Hide() end)
 end
 
 -- Reads the TOC's own ## Version / ## Author so the footer can't drift out of
@@ -185,25 +269,27 @@ local function addonMetadata(field)
   return nil
 end
 
-local function buildFooter(f)
+-- "Road to Forever v0.93.0 · by ... · site": Home's footer, also on the settings page.
+function Home.VersionLine()
   local version, author = addonMetadata("Version"), addonMetadata("Author")
+  if version and author then return L.HOME_FOOTER:format(version, author) end
+  -- Missing metadata isn't a sign of anything broken (just an older/odd
+  -- API surface), so this stays a plain line, not an error state.
+  return L.HOME_FOOTER_FALLBACK
+end
+
+local function buildFooter(f)
   -- "Update available: 0.65.0" (Version.lua heard of a newer copy from your guild or group), above the footer.
   ui.update = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
   ui.update:SetPoint("BOTTOMLEFT", 0, 28)
-  ui.update:SetWidth(600)
+  ui.update:SetWidth(640)
   ui.update:SetJustifyH("LEFT")
   R2F.Theme.PaintText(ui.update, "heading")
   ui.footer = f:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
   ui.footer:SetPoint("BOTTOMLEFT", 0, 10)
   ui.footer:SetWidth(600)
   ui.footer:SetJustifyH("LEFT")
-  if version and author then
-    ui.footer:SetText(L.HOME_FOOTER:format(version, author))
-  else
-    -- Missing metadata isn't a sign of anything broken (just an older/odd
-    -- API surface), so this stays a plain line, not an error state.
-    ui.footer:SetText(L.HOME_FOOTER_FALLBACK)
-  end
+  ui.footer:SetText(Home.VersionLine())
   local hit = CreateFrame("Frame", nil, f)
   hit.r2fFooterHit = true  -- marks this frame for the test harness (find_frames)
   hit:SetAllPoints(ui.footer)
@@ -218,29 +304,124 @@ end
 
 -- Called once by MainWindow with the Home page frame.
 function Home.Build(f)
-  page = build(f)
+  page = f
+  buildPlate(f)
+  buildTraining(f)
+  buildTalent(f)
+  buildShortcuts(f)
   buildFooter(f)
-  place()
   return page
+end
+
+local function refreshPlate()
+  local p = ui.plate
+  local token = select(2, UnitClass("player"))
+  local coords = CLASS_ICON_TCOORDS and token and CLASS_ICON_TCOORDS[token]
+  if coords then
+    p.crest:SetTexture(CLASS_CIRCLES)
+    p.crest:SetTexCoord(unpack(coords))
+  else
+    p.crest:SetTexture(QUESTION)
+    p.crest:SetTexCoord(0, 1, 0, 1)
+  end
+  p.line:SetText(Home.PlateLine())
+  local share, words = experience()
+  local bar = not welcome and share ~= nil
+  p.welcome:SetShown(welcome)
+  p.barBack:SetShown(bar)
+  p.bar:SetShown(bar and share > 0)
+  if bar then p.bar:SetWidth(math.max(1, 420 * share)) end
+  p.xp:SetShown(not welcome)
+  p.xp:SetText(words or "")
+end
+
+-- The training card; returns true when something there can be paid for right now.
+local function refreshTraining()
+  local c = ui.train
+  local level = UnitLevel("player")
+  local now, later, nextLevel, known = R2F.Training.Status(level)
+  local cost, payable = 0, false
+  local money = GetMoney and GetMoney() or 0
+  for _, e in ipairs(now) do
+    cost = cost + (e.cost or 0)
+    if (e.cost or 0) <= money then payable = true end
+  end
+  if not known then
+    c.line:SetText(L.HOME_TRAIN_UNKNOWN)
+    now, later, nextLevel = {}, {}, nil
+  elseif #now > 0 then
+    c.line:SetText((#now == 1 and L.HOME_TRAIN_ONE or L.HOME_TRAIN_COUNT:format(#now)) .. "  \194\183  "
+      .. R2F.Gameplay.Money(cost))
+  elseif level >= R2F.Training.CAP then
+    c.line:SetText(L.HOME_TRAIN_DONE)
+  else
+    c.line:SetText(L.TRAIN_NOW_NONE)
+  end
+  fillRow(c.now, now)
+  c.nextLabel:SetText(nextLevel and L.HOME_TRAIN_NEXT:format(nextLevel) or "")
+  fillRow(c.later, nextLevel and later or {})
+  return payable
+end
+
+-- The talent card; returns true when free points are waiting.
+local function refreshTalent()
+  local c = ui.talent
+  local np, why = R2F.Talents.NextPoint()
+  local free = R2F.Talents.FreePointsInfo()
+  c.wantsBuild = why == "none"
+  c.icon:SetShown(np ~= nil)
+  c.name:SetShown(np ~= nil)
+  c.at:SetShown(np ~= nil)
+  c.line:SetShown(np == nil)
+  if np then
+    c.icon.icon:SetTexture(np.icon and ("Interface\\Icons\\" .. np.icon) or QUESTION)
+    c.icon.tip = { np.name, L.HOME_TALENT_AT:format(np.level) }
+    c.name:SetText(L.HOME_TALENT_NAME:format(np.name, np.rank, np.maxRank))
+    c.at:SetText(L.HOME_TALENT_AT:format(np.level))
+  else
+    c.line:SetText(why == "complete" and L.HOME_TALENT_COMPLETE or why == "unreadable" and L.HOME_TALENT_UNREADABLE
+      or L.HOME_TALENT_PICK)
+  end
+  local waiting = type(free) == "number" and free > 0
+  c.points:SetText(free == nil and L.HOME_POINTS_UNKNOWN
+    or waiting and (free == 1 and L.HOME_POINTS_ONE or L.HOME_POINTS:format(free)) or "")
+  c.button:SetText(c.wantsBuild and L.BTN_RECOMMENDED_BUILDS or L.HOME_OPEN_BUILD)
+  return waiting
+end
+
+local function refreshShortcuts()
+  local _, onBars = Home.Counts()
+  ui.shortcuts.macros:SetText(L.HOME_SHORT_MACROS:format(onBars))
+  ui.shortcuts.waypoint:SetText(R2F.Nav.Target() and L.HOME_SHORT_WAYPOINT_SET or L.HOME_SHORT_WAYPOINT_NONE)
+  ui.shortcuts.reminders:SetText(L.HOME_SHORT_REMINDERS:format(Home.RemindersOn()))
 end
 
 function Home.Refresh()
   if not page or not page:IsVisible() then return end
-  ui.plan.sub:SetText(L.HOME_MACRO_CARD_SUB)
-  local now, nxt = R2F.Training.Lines()
-  ui.trainNow:SetText(now)
-  ui.trainNext:SetText(nxt or "")
-  local np = R2F.Talents.NextPointLine()
-  ui.nextTalent:SetText(np or "")
-  ui.hasNext = np ~= nil
-  ui.nextTalentHead:SetShown(ui.hasNext)
+  refreshPlate()
+  local payable = refreshTraining()
+  local waiting = refreshTalent()
+  setRelic(ui.train, payable)
+  setRelic(ui.talent, not payable and waiting)
+  refreshShortcuts()
   local newer = R2F.Version.Newer()
   ui.update:SetText(newer and (L.HOME_UPDATE:format(newer) .. "  " .. R2F.Version.URL) or "")
-  R2F.Settings.Refresh()
 end
 
--- PLAYER_REGEN_DISABLED / ENABLED: redraw at once (the button must grey out
--- before the first click in combat).
+-- The first login: the plate greets the player until Home is left.
+function Home.Welcome()
+  welcome = true
+  Home.Refresh()
+end
+
+function Home.OnHide()
+  welcome = false
+end
+
+-- The controls, for the tests.
+function Home.Controls() return ui end
+
+-- PLAYER_REGEN_DISABLED / ENABLED.
 Home.SetCombat = Home.Refresh
 
 -- UPDATE_MACROS / ACTIONBAR_SLOT_CHANGED: the latter fires once per slot (a

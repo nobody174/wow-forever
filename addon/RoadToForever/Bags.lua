@@ -1,6 +1,6 @@
 -- Bags.lua: movable bags (does what the Forever Bag Mover addon does).
 --
--- Two Quick settings on the Settings tab: Movable bags (take over the bag windows'
+-- Two settings on Tweaks > Bags: Movable bags (take over the bag windows'
 -- position) and Lock bags (keep the position, stop dragging). Stored per character in
 -- R2FCharDB.bags:
 --   movable, lock   booleans

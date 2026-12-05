@@ -76,7 +76,8 @@ def start(skin, scale, cls):
 
 def pages(lua, cls, spec):
     """(page id, Lua that opens it, global name of the window to capture)."""
-    out = [("home", "R2F.MainWindow.Show('home')", "R2FMain")]
+    out = [("home", "R2F.MainWindow.Show('home')", "R2FMain"),
+           ("home-welcome", "R2F.MainWindow.Show('home') R2F.Home.Welcome()", "R2FMain")]
     show_talents = """
       R2F.MainWindow.Show('talents') R2F.TalentPanel.SelectClass(%(c)r)
       local best, points
@@ -98,7 +99,6 @@ def pages(lua, cls, spec):
     for key in keys.split(","):
         out.append(("gameplay-" + key, "R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage(%r)" % key, "R2FMain"))
     out.append(("training", "R2F.MainWindow.Show('training')", "R2FMain"))
-    out.append(("setup", "R2F.MainWindow.Show('setup')", "R2FMain"))
     out.append(("options", "R2F.MainWindow.Show('options')", "R2FMain"))
     out += [
         ("dialog-import", "R2F.ImportFrame.Show()", "R2FImport"),

@@ -4,16 +4,15 @@
 -- (UI.CONTENT, 656 x 480) that every page is built into:
 --   Home     -> UI/Home.lua          Macros  -> UI/MacroBook.lua
 --   Talents  -> UI/TalentPanel.lua   Tweaks  -> UI/Gameplay.lua
---   Training -> UI/Training.lua      Setup   -> UI/SetupTab.lua
---   the cog  -> UI/Options.lua
+--   Training -> UI/Training.lua      the cog -> UI/Options.lua (with UI/Settings.lua and UI/SetupTab.lua)
 -- Both looks use this one layout.
 --
 -- Size: the chosen size, lowered so the window never takes more than 85% of the screen's height. Combat: by default
 -- the window closes when a fight starts; kept open (or opened during one) it fades its background and shows a band
 -- that says changes are paused.
 --
--- Saved in R2FDB.settings: windowPos (by UI.FlatWindow when dragged), lastTab, menuScale (0.5 to 1.5), menuAlpha
--- (0.3 to 1), combatClose, combatReopen. Esc closes it (UISpecialFrames). Spellbook sounds.
+-- Saved in R2FDB.settings: windowPos (by UI.FlatWindow when dragged), lastTab, menuScale (0.7 to 1.3), menuAlpha
+-- (0.7 to 1), combatClose, combatReopen. Esc closes it (UISpecialFrames). Spellbook sounds.
 
 local _, R2F = ...
 local L = R2F.L
@@ -22,19 +21,17 @@ local UI = R2F.UI
 local MainWindow = {}
 R2F.MainWindow = MainWindow
 
-MainWindow.TABS = { "home", "talents", "training", "macros", "gameplay", "setup", "options" }
+MainWindow.TABS = { "home", "talents", "training", "macros", "gameplay", "options" }
 local TAB_INDEX = {}  -- membership check
 for i, key in ipairs(MainWindow.TABS) do TAB_INDEX[key] = i end
 -- The tab strip, left to right; "options" opens from the cog.
-MainWindow.STRIP = { "home", "talents", "training", "macros", "gameplay", "setup" }
--- Tabs that were folded into another one (the Settings tab became part of Home).
-local ALIAS = { settings = "home" }
+MainWindow.STRIP = { "home", "talents", "training", "macros", "gameplay" }
+-- Tabs that were folded into the settings page.
+local ALIAS = { settings = "options", setup = "options" }
 local TITLES = { home = "TITLE_HOME", macros = "TITLE_MACROS", talents = "TITLE_TALENTS",
-                 gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING",
-                 setup = "TITLE_SETUP", options = "TITLE_OPTIONS" }
+                 gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING", options = "TITLE_OPTIONS" }
 local LABELS = { home = "TAB_HOME", macros = "TAB_MACROS", talents = "TAB_TALENTS",
-                 gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING",
-                 setup = "TAB_SETUP" }
+                 gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING" }
 local LOGO = "Interface\\AddOns\\RoadToForever\\media\\logo128"
 
 local frame
@@ -55,8 +52,6 @@ local function refreshPage(key)
     R2F.GameplayTab.Refresh()
   elseif key == "training" then
     R2F.TrainingTab.Refresh()
-  elseif key == "setup" then
-    R2F.SetupTab.Refresh()
   elseif key == "options" then
     R2F.Options.Refresh()
   end
@@ -65,6 +60,7 @@ end
 local function pageHidden(key)
   if key == "macros" then R2F.MacroBook.OnHide() end
   if key == "talents" then R2F.TalentPanel.OnHide() end
+  if key == "home" then R2F.Home.OnHide() end
 end
 
 -- ---------------------------------------------------------------------------
@@ -188,12 +184,12 @@ local function build()
   local x = PAGE_X
   for _, key in ipairs(MainWindow.STRIP) do
     local b = UI.Button(f, "tab", L[LABELS[key]])
-    b:SetSize(96, TAB_H - 2)
+    b:SetSize(124, TAB_H - 2)
     b:SetPoint("TOPLEFT", f, "TOPLEFT", x, -(TOP_H + 2))
     b.r2fKey = key
     b:SetScript("OnClick", function() MainWindow.SelectTab(key) end)
     tabButtons[key] = b
-    x = x + 100
+    x = x + 128
   end
 
   -- "In combat": one fixed place under the tabs, on every page.
@@ -223,7 +219,6 @@ local function build()
   R2F.TalentPanel.Build(pages.talents)
   R2F.GameplayTab.Build(pages.gameplay)
   R2F.TrainingTab.Build(pages.training)
-  R2F.SetupTab.Build(pages.setup)
   R2F.Options.Build(pages.options, f)
 
   f:SetScript("OnShow", function()
@@ -335,4 +330,5 @@ function MainWindow.SetCombat()
   R2F.Home.SetCombat()
   R2F.TalentPanel.SetCombat()
   R2F.Settings.SetCombat()
+  R2F.Options.Refresh()
 end

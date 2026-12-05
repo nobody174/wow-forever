@@ -461,7 +461,7 @@ local function build(f)
   ui.nextHint:SetPoint("TOPLEFT", 24, below - 30)
   ui.nextHint:SetWidth(600)
   ui.nextHint:SetJustifyH("LEFT")
-  ui.level = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
+  ui.level = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
   ui.level:SetPoint("TOPLEFT", ui.summary, "BOTTOMLEFT", 0, -1)
   R2F.Theme.PaintText(ui.level, "note")
   -- Learning info: what learning this build would do on your character (your own class only).

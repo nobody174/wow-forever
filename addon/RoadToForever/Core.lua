@@ -51,6 +51,14 @@ handlers.PLAYER_LOGIN = function()
   R2F.Gameplay.InitCharacters()
   R2F.Gameplay.Init()
   R2F.Bags.Init()
+  -- The very first login: open Home once with a short welcome (not in a fight: it waits for the next login).
+  local st = R2F.Library.db.settings
+  if st.welcomed == false and not R2F.InCombat() then
+    st.welcomed = true
+    R2F.MainWindow.Show("home")
+    R2F.Home.Welcome()
+    R2F.Print(R2F.L.WELCOME_CHAT)
+  end
 end
 
 -- Combat: grey out the Import / Tidy up buttons, show "In combat" (drags are
@@ -137,9 +145,9 @@ handlers.CRAFT_UPDATE = function() R2F.Professions.OnUpdate("craft") end
 handlers.TRADE_SKILL_LIST_UPDATE = function() R2F.Professions.OnUpdate("trade") end
 handlers.TRADE_SKILL_DATA_SOURCE_CHANGED = function() R2F.Professions.OnUpdate("trade") end
 -- A CVar changed (/console, Blizzard's options, another addon, or our own
--- Quick settings): redraw Home's boxes from the live values. They
--- are also re-read every time the Home tab opens, so a client without this
--- event only loses the live update while Home is already showing.
+-- Quick settings): redraw the Quick settings boxes from the live values. They
+-- are also re-read every time Tweaks > Game opens, so a client without this
+-- event only loses the live update while that page is already showing.
 handlers.CVAR_UPDATE = function() R2F.Settings.RequestRefresh() end
 -- The game refusing a protected call from an addon (args: addon name,
 -- function). Only ours matters; for LearnTalent it switches addon learning off for the session.

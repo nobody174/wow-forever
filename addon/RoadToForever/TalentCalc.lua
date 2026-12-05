@@ -313,7 +313,7 @@ function Calc.NextPoint(calc, planTrees)
     seen[t] = seen[t] or {}
     seen[t][k] = (seen[t][k] or 0) + 1
     local e = planTrees[t] and planTrees[t].talents[k]
-    if seen[t][k] > (e and e.rank or 0) then return Calc.Trees(calc.class)[t].talents[k].n, i end
+    if seen[t][k] > (e and e.rank or 0) then return Calc.Trees(calc.class)[t].talents[k].n, i, t, k end
   end
   return nil
 end

@@ -23,11 +23,10 @@ R2F.L = {
   TALENT_ROW_NEXT = "next row in %d",
   TALENT_ROWS_OPEN = "all rows open",
   TITLE_TRAINING = "Road to Forever: Training",
-  TITLE_SETUP = "Road to Forever: Setup",
   TITLE_OPTIONS = "Road to Forever: Settings",
   OPT_TIP = "Settings",
   OPT_LOOK = "Look",
-  OPT_SIZE_NOTE = "The window never grows past 85% of your screen's height.",
+  OPT_SIZE_NOTE = "Never taller than 85% of your screen.",
   OPT_COMBAT = "In combat",
   OPT_COMBAT_CLOSE = "Close the window when a fight starts",
   OPT_COMBAT_CLOSE_TIP = "Unticked, the window stays open, fades a little and says that changes are paused.",
@@ -36,20 +35,16 @@ R2F.L = {
   OPT_MAINTENANCE = "Maintenance",
   COMBAT_BAND = "In combat: changes are paused",
   TAB_TRAINING = "Training",
-  TAB_SETUP = "Setup",
-  SETUP_TAB_THIS = "This character",
-  SETUP_TAB_ALL = "All characters",
   SETUP_TAB_NOTE = "Action Bars 2 to 6 and auto loot on, your saved Edit Mode layout of that name made active, our macros placed on the "
     .. "buttons listed for the class (a button that already holds something is never overwritten), and the keys on those buttons "
     .. "checked against your key bindings (read only; the Druid setup sets its own bindings). Nothing runs in combat.",
-  SETUP_TAB_NONE = "There is no setup for this class.",
   SETUP_TAB_NO_LAYOUT = "This character has no Edit Mode layout of that name, so the setup is not offered here.",
   SETUP_TAB_DONE = "Setup done on this character.",
   SETUP_TAB_NOT_RUN = "Setup not run yet on this character.",
   SETUP_TAB_GENERAL_NOTE = "Saves this character's camera, auto loot, names and nameplates, raid frames, combat text, which Action Bars "
     .. "are on and your chat windows (with their message types and channels), and applies them to any other character. "
     .. "Not included: graphics, sound, Edit Mode layouts, key bindings and what sits on the buttons (the account already shares "
-    .. "the first three; the buttons are per class, see Setup above).",
+    .. "the first three; the buttons are per class).",
   SETUP_TAB_GENERAL_SAVED = "Saved settings found on your account.",
   SETUP_TAB_GENERAL_NONE = "Nothing saved yet: set one character up the way you like it, then press Save.",
   TRAIN_PAGE_NOW = "Train now",
@@ -175,7 +170,7 @@ R2F.L = {
   -- Long name lists in popups are cut short (the dialog grows with its text).
   LIST_MORE = "%s and %d more",
 
-  -- Settings tab
+  -- Settings page and its blocks
   SETTINGS_TITLE = "Settings",
   SETTINGS_SLOTS = "New macros go to:",
   SETTINGS_SLOTS_CHAR = "Character slots first",
@@ -218,8 +213,6 @@ R2F.L = {
   RANKS_SYNC_DONE = "raised spell ranks in %d macros.",
   RANKS_SYNC_DONE_ONE = "raised spell ranks in 1 macro.",
   RANKS_SYNC_QUEUED = "you're in combat; spell ranks in your macros will be raised when combat ends.",
-  HOME_MACRO_CARD = "Macro Book",
-  HOME_MACRO_CARD_SUB = "Your class macros, ready to drag to your bars.",
   -- Waypoint arrow (Nav.lua)
   NAV_SET = "arrow: %s",
   NAV_3D_TITLE = "3D arrow",
@@ -231,7 +224,6 @@ R2F.L = {
   NAV_CORPSE_TIP = "When you die (or release your spirit) the arrow points at your corpse; when you are alive again the arrow you had before comes back. Only works on the map you are standing on.",
   NAV_CORPSE_HINT = "Dead? The arrow points at your corpse.",
   -- What to train next (Training.lua)
-  TRAIN_HEAD = "Training",
   TRAIN_UNKNOWN = "Open your class trainer once (with Unavailable shown) and this lists what to train now and next.",
   TRAIN_NOW = "Train now: %d spells, %s (%s)",
   TRAIN_NOW_ONE = "Train now: 1 spell, %s (%s)",
@@ -560,19 +552,12 @@ R2F.L = {
   BAGS_NONE = "no bag windows found (ContainerFrame1 and ContainerFrameCombinedBags are both missing).",
   BAGS_STATE = "movable bags %s, lock bags %s.",
   HOME_NEXT = "What's next",
-  HOME_TAGLINE = "Your companion on the road to Forever.",
-  HOME_SHARE = "Share with the site",
   BAGS_TITLE = "Bags",
   BTN_MACRO_OPTIONS = "Options",
   HOME_SLOTS = "Macro slots",
-  HOME_SLOTS_LINE = "%d of %d character slots, %d of %d account slots used",
   HOME_MACROS = "Macro Book",
-  HOME_MACROS_COUNT = "%d macros in your library, %d on your bars",
-  HOME_MACROS_COUNT_ONE = "1 macro in your library, %d on your bars",
   HOME_TALENTS = "Talents",
-  HOME_NO_TALENT_POINTS = "No free talent points",
   -- The client gave no usable free-points answer (not the same as 0).
-  HOME_TALENT_POINTS_UNKNOWN = "Free talent points: couldn't read them",
   HOME_IMPORT = "Import macros",
   HOME_IMPORT_HINT = "Pick macros on the Macros page of the Road to Forever site, click Copy import string, "
     .. "then click Import macros and paste it.",
@@ -580,9 +565,46 @@ R2F.L = {
   -- Version/author footer at the bottom of Home. %s/%s = version, author.
   HOME_FOOTER = "Road to Forever v%s \194\183 by %s \194\183 nobody174.github.io/wow-forever",
   HOME_FOOTER_FALLBACK = "Road to Forever \194\183 nobody174.github.io/wow-forever",
+  HOME_PLATE = "%s  \194\183  Level %d",
+  HOME_PLATE_SPEC = "%s  \194\183  %s  \194\183  Level %d",
+  HOME_SPEC = "%s %s",
+  HOME_XP = "Experience: %d%%",
+  HOME_XP_RESTED = ", rested",
+  HOME_XP_CAP = "Level cap reached.",
+  HOME_WELCOME = "Welcome to Road to Forever. This page shows what to do next.\n"
+    .. "Your class macros are ready on the Macros tab: drag them to your bars.\n"
+    .. "The cog at the top has the settings.",
+  WELCOME_CHAT = "welcome. Type /r2f or click the minimap button to open the window again.",
+  HOME_TRAIN_HEAD = "Train now",
+  HOME_TRAIN_UNKNOWN = "Visit your class trainer once and this fills in.",
+  HOME_TRAIN_ONE = "1 spell",
+  HOME_TRAIN_COUNT = "%d spells",
+  HOME_TRAIN_DONE = "Nothing waiting. Go play.",
+  HOME_TRAIN_NEXT = "Next at level %d:",
+  HOME_OPEN_TRAINING = "Open training",
+  HOME_MORE = "+%d",
+  HOME_TALENT_NAME = "%s (%d/%d)",
+  HOME_TALENT_AT = "at level %d",
+  HOME_TALENT_PICK = "Pick a build to see your next point.",
+  HOME_TALENT_COMPLETE = "You have every point of the build you follow.",
+  HOME_TALENT_UNREADABLE = "The game has not given your talents yet. This fills in shortly.",
+  HOME_POINTS_ONE = "1 talent point waiting",
+  HOME_POINTS = "%d talent points waiting",
+  HOME_POINTS_UNKNOWN = "Free talent points: couldn't read them",
+  HOME_OPEN_BUILD = "Open build",
+  BTN_RECOMMENDED_BUILDS = "Recommended builds",
+  HOME_SHORT_MACROS = "Macros: %d on bars",
+  HOME_SHORT_WAYPOINT_NONE = "Waypoint: none",
+  HOME_SHORT_WAYPOINT_SET = "Waypoint: set",
+  HOME_SHORT_REMINDERS = "Reminders: %d on",
+  MM_TRAIN = "Train now: %s, %s",
+  GP_PAGE_GAME = "Game",
+  OPT_REMOVE_ALL = "Remove all macros",
+  SETUP_ALTS = "Alts",
+  SETUP_HEAD = "%s setup",
   HOME_FOOTER_TIP = "Macros and talent builds from the Road to Forever site.",
 
-  -- Quick settings (Settings tab): game settings via SetCVar, no macro
+  -- Quick settings (Tweaks > Game): game settings via SetCVar, no macro
   QS_TITLE = "Quick settings",
   QS_NOTE = "These change your game settings directly. No macro or macro slot needed.",
   QS_ZOOM = "Max camera zoom",
@@ -603,7 +625,7 @@ R2F.L = {
   QS_UNAVAILABLE = "Your game doesn't have this setting.",
   QS_NO_DEFAULT = "Couldn't read the game's default for this setting, so it was left as it is.",
   QS_NOT_ACCEPTED = "The game didn't accept that setting.",
-  BOOK_QUICK_SETTINGS = "Zoom, guild names and PvP titles are Quick settings on the Home tab, so no macro is needed.",
+  BOOK_QUICK_SETTINGS = "Zoom, guild names and PvP titles are under Tweaks > Game, so no macro is needed.",
 
   -- Talent export (Copy my build)
   TALENT_COPY_HINT = "Press Ctrl+C, then paste it in your browser or Discord.",
@@ -836,7 +858,7 @@ R2F.L = {
     "/r2ft or /r2f talents  the Talents tab",
     "/bizway <x> <y> [label]  point the arrow at a spot in your zone (also /bizway <zone> <x> <y>, /bizway clear, /bizway size large); Alt + right-click on the world map does the same",
     "/r2f gameplay  the Tweaks tab (automatic features, screen, reminders)",
-    "/r2f settings  the settings on Home",
+    "/r2f settings  the settings page",
     "/r2f import  paste a macro import string from the site",
     "/r2f copybuild  copy your talents as a link for the site",
     "/r2f talentcheck  compare your class's talent tree in the game with the Road to Forever data (the game wins)",

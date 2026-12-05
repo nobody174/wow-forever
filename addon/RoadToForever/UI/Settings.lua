@@ -1,20 +1,15 @@
--- UI/Settings.lua: the game and minimap options that live on the Home page.
+-- UI/Settings.lua: the game and minimap switches.
 --
--- (Until 0.32 this was the Settings tab. Macro slots + Remove all moved to the Macros page's
--- Options menu; what is left is built into the Home page frame.)
---   left   Quick settings -> switches that change game settings with SetCVar (QuickSettings.lua)
---          Minimap        -> Show / Lock the minimap button (R2FDB.minimap.hide / .lock,
---                            LibDBIcon's format), then R2F.Minimap.Apply(). The minimap
---                            button's own menu and /r2f minimap change the same values and
---                            call Settings.Refresh.
---   right  Bags           -> Movable bags / Lock bags (Bags.lua)
+--   Quick settings -> switches that change game settings with SetCVar (QuickSettings.lua); on Tweaks > Game.
+--   Minimap        -> Show / Lock the minimap button (R2FDB.minimap.hide / .lock, LibDBIcon's format), then
+--                     R2F.Minimap.Apply(); on the settings page behind the cog. The minimap button's own menu and
+--                     /r2f minimap change the same values and call Settings.Refresh.
 --
--- Only the Quick settings and bag switches are greyed out in combat (they change CVars / bag
--- frames). The minimap switches only write SavedVariables.
+-- Only the Quick settings are greyed out in combat (they change CVars). The minimap switches only write
+-- SavedVariables.
 --
--- Quick settings read the LIVE CVar every time the page is drawn (opened, combat
--- change, CVAR_UPDATE), never GetChecked after the click, so a refused change
--- snaps the switch back.
+-- Quick settings read the LIVE CVar every time they are drawn (opened, combat change, CVAR_UPDATE), never
+-- GetChecked after the click, so a refused change snaps the switch back.
 
 local _, R2F = ...
 local L = R2F.L
@@ -24,22 +19,21 @@ local Library = R2F.Library
 local Settings = {}
 R2F.Settings = Settings
 
-local page
-local ui = {}
+local ui = { quick = {} }
 
--- Positions inside the Home page: the left column.
-local LEFT = 0
-local TOP = -116
+local function shown(b) return b ~= nil and b:IsVisible() end
 
 local function visible()
-  return page ~= nil and page:IsVisible()
+  return shown(ui.show) or shown(ui.quick[1])
 end
 
 local function refresh()
   if not visible() then return end
-  local mm = Library.db.minimap
-  ui.show:SetChecked(not mm.hide)
-  ui.lock:SetChecked(mm.lock == true)
+  if ui.show then
+    local mm = Library.db.minimap
+    ui.show:SetChecked(not mm.hide)
+    ui.lock:SetChecked(mm.lock == true)
+  end
   local combat = R2F.InCombat()
   for _, b in ipairs(ui.quick) do
     local available = R2F.QuickSettings.Available(b.qsItem)
@@ -70,26 +64,24 @@ local function showQuickTip(b)
   GameTooltip:Show()
 end
 
--- Every element is placed from the origin of its block ("quick", "minimap") on the Home page.
-local ORIGIN = { quick = { LEFT, TOP }, minimap = { LEFT, TOP - 236 } }
-local function put(el, block, dx, dy)
-  el:ClearAllPoints()
-  el:SetPoint("TOPLEFT", page, "TOPLEFT", ORIGIN[block][1] + dx, ORIGIN[block][2] + dy)
+local function at(el, f, x, y)
+  el:SetPoint("TOPLEFT", f, "TOPLEFT", x, y)
 end
 
-local function heading(f, block, dx, dy, text)
+local function heading(f, x, y, text)
   local h = f:CreateFontString(nil, "ARTWORK", "R2FHeadingLarge")
-  put(h, block, dx, dy)
+  at(h, f, x, y)
   h:SetText(text)
   return h
 end
 
-local function buildMinimap(f)
-  heading(f, "minimap", 0, 0, L.SETTINGS_MINIMAP)
+-- The minimap block at (x, y) of frame f.
+function Settings.BuildMinimap(f, x, y)
+  heading(f, x, y, L.SETTINGS_MINIMAP)
   -- Values are flipped from the saved setting, then the boxes are redrawn
   -- from it (refresh), instead of reading GetChecked after the click.
   ui.show = UI.CheckButton(f, L.SETTINGS_MINIMAP_SHOW)
-  put(ui.show, "minimap", 4, -28)
+  at(ui.show, f, x + 4, y - 26)
   ui.show:SetScript("OnClick", function()
     local mm = Library.db.minimap
     mm.hide = not mm.hide
@@ -97,7 +89,7 @@ local function buildMinimap(f)
     applyMinimap()
   end)
   ui.lock = UI.CheckButton(f, L.SETTINGS_MINIMAP_LOCK)
-  put(ui.lock, "minimap", 4, -54)
+  at(ui.lock, f, x + 4, y - 50)
   ui.lock:SetScript("OnClick", function()
     local mm = Library.db.minimap
     mm.lock = not mm.lock
@@ -106,19 +98,19 @@ local function buildMinimap(f)
   end)
 end
 
-local function buildQuick(f)
-  heading(f, "quick", 0, 0, L.QS_TITLE)
+-- The quick settings block at (x, y) of frame f; returns the y under it.
+function Settings.BuildQuick(f, x, y)
+  heading(f, x, y, L.QS_TITLE)
   local note = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  put(note, "quick", 4, -28)
-  note:SetWidth(300)
+  at(note, f, x + 4, y - 26)
+  note:SetWidth(440)
   note:SetJustifyH("LEFT")
   R2F.Theme.PaintText(note, "note")
   note:SetText(L.QS_NOTE)
 
-  ui.quick = {}
   for i, item in ipairs(R2F.QuickSettings.ITEMS) do
     local b = UI.CheckButton(f, item.label)
-    put(b, "quick", 4, -70 - (i - 1) * 26)
+    at(b, f, x + 4, y - 64 - (i - 1) * 28)
     b.qsItem = item
     -- Tooltips still show while the box is greyed out (combat / missing),
     -- so the player can see why.
@@ -131,37 +123,29 @@ local function buildQuick(f)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)
     ui.quick[i] = b
   end
+  return y - 64 - #R2F.QuickSettings.ITEMS * 28
 end
 
--- Called once by Home.Build with the Home page frame.
-function Settings.Build(f)
-  page = f
-  buildMinimap(f)
-  buildQuick(f)
-  return f
-end
-
--- Open the main window on the Home page (the old floating panel's Show / Toggle).
+-- Open the settings page (the old floating panel's Show / Toggle).
 function Settings.Show()
-  R2F.MainWindow.Show("home")
+  R2F.MainWindow.Show("options")
 end
 
 function Settings.Toggle()
-  R2F.MainWindow.Toggle("home")
+  R2F.MainWindow.Toggle("options")
 end
 
 function Settings.IsShown()
-  return R2F.MainWindow.CurrentTab() == "home"
+  return R2F.MainWindow.CurrentTab() == "options"
 end
 
--- PLAYER_REGEN_DISABLED / ENABLED: grey out / re-enable Remove all and
--- the Quick settings boxes.
+-- PLAYER_REGEN_DISABLED / ENABLED: grey out / re-enable the Quick settings boxes.
 function Settings.SetCombat()
   refresh()
 end
 
 -- Redraw the boxes after the minimap menu, /r2f minimap or the stance
--- commands changed a value; also MainWindow when the tab is selected.
+-- commands changed a value; also when a page with these switches is shown.
 Settings.Refresh = refresh
 
 -- CVAR_UPDATE: a game setting changed elsewhere. Throttled to one redraw per

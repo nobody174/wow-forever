@@ -78,7 +78,7 @@ read_globals = {
   "CraftOnlyShowMakeable", "ExpandCraftSkillLine", "ExpandTradeSkillSubClass", "GetActiveTitle",
   "GetCraftDisplaySkillLine", "GetCraftInfo", "GetCraftItemLink", "GetCraftNumReagents",
   "GetCraftReagentInfo", "GetCraftReagentItemLink", "GetCraftSkillLine", "GetGossipActiveQuests",
-  "GetInventoryItemDurability", "GetXPExhaustion", "UnitXPMax", "GetInventoryItemID", "GetMoney", "GetNormalizedRealmName", "GetNumActiveQuests", "GetNumAvailableQuests",
+  "GetInventoryItemDurability", "GetXPExhaustion", "UnitXP", "UnitXPMax", "GetInventoryItemID", "GetMoney", "GetNormalizedRealmName", "GetNumActiveQuests", "GetNumAvailableQuests",
   "GetNumCrafts", "GetNumGossipActiveQuests", "GetNumGossipAvailableQuests", "GetNumGroupMembers",
   "GetNumLootItems", "GetNumQuestChoices", "GetNumSpellTabs", "GetNumTradeSkills", "GetPlayerInfoByGUID",
   "GetQuestItemLink", "GetQuestReward", "GetRealmName", "GetRepairAllCost", "GetShapeshiftForm",

@@ -65,6 +65,8 @@ def new_runtime(templates=True, before_load=None):
     assert lua.eval("_VERSION") == "Lua 5.1", lua.eval("_VERSION")
     stubs = os.path.join(HERE, "wow_stubs.lua").replace("\\", "/")
     lua.execute('assert(loadfile("%s"))()' % stubs)
+    # An install that has been used before: the first-login welcome (test_welcome) would open the window in every test.
+    lua.execute("R2FDB = {}")
     if before_load:
         lua.execute(before_load)
     if not templates:
@@ -764,47 +766,61 @@ def test_settings_tab(templates, fx):
     res = lua.eval("function(s) local a, b = R2F.Import.Parse(s) return a, b end")(fx["warriorUniversal"]["string"])[0]
     lua.eval("R2F.Library.Apply")(res.records, 1)
 
-    # --- /r2f settings opens Home (the Settings tab was folded into it) -------------
-    lua.execute('SlashCmdList.R2F("settings")')
-    check(MW.IsShown() is True and MW.CurrentTab() == "home", "%s: /r2f settings opens Home" % tag)
+    # --- /r2f settings opens the settings page (the Settings and Setup tabs were folded into it) ---------
+    lua.execute("R2F.MainWindow.Hide() SlashCmdList.R2F('settings')")
+    check(MW.IsShown() is True and MW.CurrentTab() == "options", "%s: /r2f settings opens the settings page" % tag)
     title = lua.eval("R2F.MainWindow.Title()")
-    check(title == "Road to Forever", "%s: Home title: %r" % (tag, title))
-    check(lua.eval("R2FDB.settings.lastTab") == "home", "the retired settings tab is remembered as home")
-    lua.execute("R2FDB.settings.lastTab = 'settings' R2F.Library.Init()")
-    check(lua.eval("R2FDB.settings.lastTab") == "home", "a saved lastTab of 'settings' becomes home")
+    check(title == "Road to Forever: Settings", "%s: settings title: %r" % (tag, title))
+    for old in ("settings", "setup"):
+        lua.execute("R2FDB.settings.lastTab = '%s' R2F.Library.Init()" % old)
+        check(lua.eval("R2FDB.settings.lastTab") == "options", "a saved lastTab of '%s' becomes the settings page" % old)
     lua.execute("R2F.MainWindow.SelectTab('macros')")
     check(lua.eval("R2F.Settings.IsShown()") is False, "Settings.IsShown() false on another tab")
 
-    # --- Home: headline, the plan entry, the options, share card ---------------------
+    # --- Home: plate, two cards, three shortcuts, nothing to set -------------------
     lua.execute("R2F.MainWindow.SelectTab('home')")
-    find_frames(lua, "f.__kind == 'Button' and f.tab ~= nil and f.sub ~= nil", "HOME")
-    check(lua.eval("#HOME") == 1 and lua.eval("HOME[1].tab") == "macros", "%s: Home has the one Macro Book entry" % tag)
-    check(font_text(lua, "^Road to Forever$") == "Road to Forever" and font_text(lua, "^" + lua.eval("R2F.L.HOME_TAGLINE") + "$") is not None,
-          "Home headline and tagline")
-    acc_n, acc_max, char_n, char_max = lua.eval("R2F.Macros.Counts()")
-    check(lua.eval("R2F.Home.SlotLine()") == "%d of %d character slots, %d of %d account slots used" % (char_n, char_max, acc_n, acc_max),
-          "slot line helper: %r" % lua.eval("R2F.Home.SlotLine()"))
+    ui = "R2F.Home.Controls()"
+    check(lua.eval("%s.plate.line:GetText()" % ui).endswith("Level %d" % lua.eval("UnitLevel('player')")), "%s: the plate names class and level" % tag)
+    check(lua.eval("%s.train:IsVisible() and %s.talent:IsVisible()" % (ui, ui)) is True, "%s: both cards" % tag)
+    check(lua.eval("%s.talent.line:GetText()" % ui) == lua.eval("R2F.L.HOME_TALENT_PICK")
+          and lua.eval("%s.talent.button.__text" % ui) == lua.eval("R2F.L.BTN_RECOMMENDED_BUILDS"),
+          "%s: no followed build: a sentence and a button" % tag)
+    lua.execute("%s.shortcuts.macros:Click()" % ui)
+    check(MW.CurrentTab() == "macros", "%s: the macros shortcut opens the Macros tab" % tag)
+    for short, page in (("waypoint", "arrow"), ("reminders", "icons")):
+        lua.execute("R2F.MainWindow.SelectTab('home') %s.shortcuts.%s:Click()" % (ui, short))
+        check(MW.CurrentTab() == "gameplay" and lua.eval("R2FDB.settings.gameplayPage") == page, "%s: the %s shortcut" % (tag, short))
+    lua.execute("R2F.MainWindow.SelectTab('home')")
     find_frames(lua, "f.qsItem ~= nil", "QSB")
-    check(lua.eval("#QSB") == 6 and lua.eval("QSB[1]:IsVisible()") is True,
-          "%s: Quick settings switches are on the Home page" % tag)
-    for key in ("QS_TITLE", "SETTINGS_MINIMAP", "HOME_SHARE"):
-        check(font_text(lua, "^" + lua.eval("R2F.L.%s" % key) + "$") is not None, "Home has the %s heading" % key)
-    find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel", "CBS")
-    labels = {lua.eval("CBS[%d].r2fLabel.__text" % i) for i in range(1, lua.eval("#CBS") + 1)}
-    for key in ("SETTINGS_MINIMAP_SHOW", "SETTINGS_MINIMAP_LOCK", "QS_ZOOM", "QS_GUILD", "QS_PVP"):
-        check(lua.eval("R2F.L.%s" % key) in labels, "Home has the %s control" % key)
-    find_frames(lua, "f.__kind == 'Button' and f.__text == R2F.L.HOME_PROFS and f.__shown", "PROFS")
-    check(lua.eval("#PROFS") == 1, "Export professions is on Home")
-    find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.SETTINGS_STANCE_SHOW", "SSB")
-    check(lua.eval("R2FStanceScale ~= nil and R2FStanceScale:IsVisible()") is False
-          and lua.eval("#SSB == 0 or not SSB[1]:IsVisible()") is True, "stance options are not on Home (15.4)")
-    # Combat greys the Quick settings switches (with the window kept open in a fight).
+    check(lua.eval("#QSB") == 6 and lua.eval("QSB[1]:IsVisible()") is False, "%s: no settings on Home" % tag)
+
+    # --- The settings page and Tweaks > Game ---------------------------------------
+    lua.execute("R2F.MainWindow.Show('options')")
+    for key in ("OPT_LOOK", "OPT_COMBAT", "SETTINGS_MINIMAP", "SETTINGS_MACROS", "OPT_MAINTENANCE", "SETUP_ALTS"):
+        check(font_text(lua, "^" + lua.eval("R2F.L.%s" % key) + "$") is not None, "the settings page has the %s heading" % key)
+    find_frames(lua, "f.__kind == 'Button' and f.__text == R2F.L.HOME_PROFS and f:IsVisible()", "PROFS")
+    check(lua.eval("#PROFS") == 1, "Export professions is on the settings page")
+    lua.execute("R2F.Options.Controls().slots[2]:Click()")
+    check(lua.eval("R2FDB.settings.slotsFirst") == "account", "settings page: account slots first")
+    lua.execute("R2F.Options.Controls().slots[1]:Click()")
+    check(lua.eval("R2FDB.settings.slotsFirst") == "character", "settings page: character slots first")
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('game')")
+    check(lua.eval("QSB[1]:IsVisible() and QSB[6]:IsVisible()") is True, "%s: Quick settings are on Tweaks > Game" % tag)
+    check(font_text(lua, "^" + lua.eval("R2F.L.QS_TITLE") + "$") is not None, "Game page heading")
+    find_frames(lua, "f.__kind == 'Button' and f.__text == R2F.L.GP_RESET_PAGE", "RST")
+    if lua.eval("#RST") == 1:
+        check(lua.eval("RST[1]:IsVisible()") is False, "no Reset on the Game page")
+    # Combat greys the Quick settings switches and the settings page's write buttons.
     lua.execute("R2FDB.settings.combatClose = false")
     T.combat = True
     T.fire("PLAYER_REGEN_DISABLED")
     check(lua.eval("QSB[1]:IsEnabled()") is False, "combat greys the Quick settings switches")
+    lua.execute("R2F.MainWindow.Show('options')")
+    check(lua.eval("R2F.Options.Controls().removeAll:IsEnabled() or R2F.Options.Controls().import:IsEnabled()") is False,
+          "combat greys Import and Remove all")
     T.combat = False
     T.fire("PLAYER_REGEN_ENABLED")
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('game')")
     check(lua.eval("QSB[1]:IsEnabled()") is True, "after combat they are enabled again")
     # The old floating panel and its button are gone.
     check(lua.eval("R2FSettings == nil"), "no floating Settings panel")
@@ -932,12 +948,13 @@ def test_repair_layout():
     check(lua.eval(sf + ".ScrollBar:IsShown()") is True, "repair: the scroll bar shows on a page that does not fit")
     lua.execute("R2F.GameplayTab.ShowPage('alerts')")
     check(lua.eval(sf + ".ScrollBar:IsShown()") is False, "repair: and goes again")
-    # No followed build: the heading stays hidden after a layout pass (it used to come back on every look change).
+    # No followed build: the talent card says so after a layout pass too.
     lua.execute("R2F.MainWindow.Show('home') R2F.Home.Refresh() R2F.MainWindow.ApplyLook()")
-    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.HOME_NEXT_TALENT", "NH")
-    check(lua.eval("#NH") == 1 and lua.eval("NH[1].__shown") is False, "repair: no empty Next talent point heading")
-    lua.execute("R2F.Talents.NextPointLine = function() return 'a point' end R2F.Home.Refresh() R2F.MainWindow.ApplyLook()")
-    check(lua.eval("NH[1].__shown") is True, "repair: the heading shows when there is a next point")
+    check(lua.eval("R2F.Home.Controls().talent.name:IsShown()") is False, "repair: no empty talent lines")
+    lua.execute("R2F.Talents.NextPoint = function() return { name = 'A Point', icon = 'x', rank = 1, maxRank = 5, level = 12 } end "
+                "R2F.Home.Refresh() R2F.MainWindow.ApplyLook()")
+    check(lua.eval("R2F.Home.Controls().talent.name:GetText()") == "A Point (1/5)"
+          and lua.eval("R2F.Home.Controls().talent.at:GetText()") == "at level 12", "repair: the next point shows when there is one")
     check(lua.eval("R2F.Home.LAUNCH_AT == nil and R2F.Home.UpdateCountdown == nil and R2F.L.HOME_COUNTDOWN_LIVE == nil") is True,
           "repair: the countdown is gone")
     find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and (f.__text:lower():find('launch') or f.__text:find('Forever is live'))", "LT")
@@ -1764,8 +1781,8 @@ def test_reminders():
     # --- Tabs and class filter ------------------------------------------------------
     lua, T = reminder_runtime("WARRIOR")
     MW = lua.eval("R2F.MainWindow")
-    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 8)]
-    check(keys == ["home", "talents", "training", "macros", "gameplay", "setup", "options"], "15.4/15.5/19 tab order: %s" % keys)
+    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 7)]
+    check(keys == ["home", "talents", "training", "macros", "gameplay", "options"], "15.4/15.5/19 tab order: %s" % keys)
     lua.execute('SlashCmdList.R2F("reminders")')
     lua.execute('R2F.GameplayTab.ShowPage("icons")')
     check(MW.CurrentTab() == "gameplay", "15.4 /r2f reminders (the old name) opens the Gameplay tab")
@@ -3431,7 +3448,7 @@ def test_ui_smoke(templates, fx):
     lua = new_runtime(templates)
     T = lua.eval("TEST")
     T.fire("ADDON_LOADED", "SomeOtherAddon")
-    check(lua.eval("R2FDB") is None, "other addons' ADDON_LOADED is ignored")
+    check(lua.eval("next(R2FDB) == nil"), "other addons' ADDON_LOADED is ignored")
     T.fire("ADDON_LOADED", "RoadToForever")
     T.fire("PLAYER_LOGIN")
     check(lua.eval("R2F.playerClass") == "WARRIOR", "class read on PLAYER_LOGIN")
@@ -3761,8 +3778,8 @@ def test_step5_ui(templates, fx):
       end""")
     check(lua.eval("SETBTN == nil"), "%s: no Settings button in the Macro Book (15.2)" % tag)
     lua.execute("R2F.Settings.Show()")
-    check(lua.eval("R2F.MainWindow.CurrentTab()") == "home" and lua.eval("R2F.Settings.IsShown()") is True
-          and lua.eval("R2FSettings == nil"), "%s: Settings opens on the Home page" % tag)
+    check(lua.eval("R2F.MainWindow.CurrentTab()") == "options" and lua.eval("R2F.Settings.IsShown()") is True
+          and lua.eval("R2FSettings == nil"), "%s: Settings opens the settings page" % tag)
     lua.execute("""
       CHECKS = {}
       for _, f in ipairs(TEST.allFrames) do
@@ -3859,6 +3876,7 @@ def find_frames(lua, cond, var):
 # Danger (the only red button) is for destroying something. Every place that may use it, and nowhere else.
 DANGER_SOURCES = {          # file -> lines of source that name the kind
     "UI/Gameplay.lua": 1,   # Reset page
+    "UI/Options.lua": 1,    # Remove all (the Macros page's own action, with its question)
     "UI/TalentPanel.lua": 2,  # Reset; the delete-loadout question
     "UI/MacroBook.lua": 4,  # Remove (menu item and its question), Tidy up and Remove all questions
     "UI/ImportFrame.lua": 1,  # Import while "replace my library" is ticked
@@ -3870,12 +3888,12 @@ def check_shell(lua):
     """Overhaul phase 4: 680 x 560, a tab strip, the cog page, one content rectangle, the size clamp, combat."""
     lua.execute("R2FDB.settings.menuScale = 1 R2F.MainWindow.Show('home')")
     check(lua.eval("R2FMain:GetWidth()") == 680 and lua.eval("R2FMain:GetHeight()") == 560, "the window is 680 x 560")
-    check(lua_table_to_list(lua.eval("R2F.MainWindow.STRIP")) == ["home", "talents", "training", "macros", "gameplay", "setup"],
+    check(lua_table_to_list(lua.eval("R2F.MainWindow.STRIP")) == ["home", "talents", "training", "macros", "gameplay"],
           "the tab strip")
     check(lua.eval("""(function() for _, key in ipairs(R2F.MainWindow.TABS) do R2F.MainWindow.Show(key) end
       local n = 0 for _, f in ipairs(TEST.allFrames) do
         if f.__parent == R2FMain and f.__kind == 'Frame' and f.__w == R2F.UI.CONTENT.w and f.__h == R2F.UI.CONTENT.h then n = n + 1 end
-      end return n end)()""") == 7, "every page is the one content rectangle")
+      end return n end)()""") == 6, "every page is the one content rectangle")
     lua.execute("R2F.MainWindow.Show('home') R2FMain.r2fCog:Click()")
     check(lua.eval("R2F.MainWindow.CurrentTab()") == "options" and lua.eval("R2F.MainWindow.Title()") == "Road to Forever: Settings",
           "the cog opens the settings page")
@@ -3932,6 +3950,28 @@ def check_shell(lua):
     check(lua.eval("R2FDB.settings.windowPos[3]") == 5, "a spot chosen after that is kept")
 
 
+def test_welcome():
+    """The first login of a new install opens Home once with a welcome; an upgrade never does."""
+    def login(before):
+        lua = new_runtime(before_load=before)
+        T = lua.eval("TEST")
+        T.fire("ADDON_LOADED", "RoadToForever")
+        T.fire("PLAYER_LOGIN")
+        return lua, T
+    lua, T = login("R2FDB = nil")
+    check(lua.eval("R2F.MainWindow.IsShown()") is True and lua.eval("R2F.MainWindow.CurrentTab()") == "home", "welcome: a new install opens Home")
+    check(lua.eval("R2F.Home.Controls().plate.welcome:IsShown()") is True and lua.eval("R2FDB.settings.welcomed") is True, "welcome: the words, and remembered")
+    check(sum(lua.eval("R2F.L.WELCOME_CHAT") in c for c in chat_lines(lua)) == 1, "welcome: one chat line")
+    lua.execute("R2F.MainWindow.SelectTab('macros') R2F.MainWindow.SelectTab('home')")
+    check(lua.eval("R2F.Home.Controls().plate.welcome:IsShown()") is False, "welcome: gone once the page was left")
+    for before, why in (("R2FDB = { settings = {} }", "upgrade"), ("R2FDB = { settings = { welcomed = true } }", "second login")):
+        lua, T = login(before)
+        check(lua.eval("R2F.MainWindow.IsShown()") is False and not any(lua.eval("R2F.L.WELCOME_CHAT") in c for c in chat_lines(lua)),
+              "welcome: nothing on an %s" % why)
+    lua, T = login("R2FDB = nil TEST.combat = true")
+    check(lua.eval("R2F.MainWindow.IsShown()") is False and lua.eval("R2FDB.settings.welcomed") is False, "welcome: waits when the first login is in a fight")
+
+
 def check_button_kinds(lua):
     import re as _re
     found = {}
@@ -3951,7 +3991,8 @@ def check_button_kinds(lua):
         if type(f.r2fSkin) == 'table' and f.r2fSkin.kind == 'danger' and f ~= (R2FConfirm and R2FConfirm.yes) then
           out[#out + 1] = f:GetText() or '' end end
       table.sort(out) return out end)()"""))
-    allowed = {lua.eval("R2F.L.GP_RESET_PAGE"), lua.eval("R2F.L.BTN_RESET_TALENTS"), lua.eval("R2F.L.MENU_REMOVE")}
+    allowed = {lua.eval("R2F.L.GP_RESET_PAGE"), lua.eval("R2F.L.BTN_RESET_TALENTS"), lua.eval("R2F.L.MENU_REMOVE"),
+               lua.eval("R2F.L.OPT_REMOVE_ALL")}
     check(len(labels) >= 2 and set(labels) <= allowed, "no other button on screen is red: %s" % labels)
     check(lua.eval("(function() for _, f in ipairs(TEST.allFrames) do if type(f.r2fSkin) == 'table' and f.GetText and"
                    " (f:GetText() == R2F.L.MENU_RELOAD or f:GetText() == R2F.L.HOME_PROFS) and f.r2fSkin.kind ~= 'secondary'"
@@ -4069,7 +4110,7 @@ def check_skins(lua):
     check(not bad, "UI/*.lua: colours, fonts and buttons all go through the look: %s" % bad[:5])
 
     # Build every page, then look at the widgets in both looks.
-    for tab in ("training", "setup", "macros", "gameplay", "talents", "home"):
+    for tab in ("training", "options", "macros", "gameplay", "talents", "home"):
         lua.execute("R2F.MainWindow.Show('%s')" % tab)
     SHAPE = """(function() local out = {} for _, f in ipairs(TEST.allFrames) do
         if f.__kind ~= 'Texture' and f.__kind ~= 'FontString' and f.__kind ~= 'Font' then
@@ -4114,7 +4155,7 @@ def check_skins(lua):
     # Tabs: the Tweaks pages and the window's strip.
     lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('bags')")
     find_frames(lua, "f.r2fSkin and f.r2fSkin.tab and f.r2fKey == nil", "TABS")
-    check(lua.eval("#TABS") == 8, "the eight Tweaks pages are tabs, not buttons (%d)" % lua.eval("#TABS"))
+    check(lua.eval("#TABS") == 9, "the nine Tweaks pages are tabs, not buttons (%d)" % lua.eval("#TABS"))
     check(lua.eval("""(function() local on = 0 for _, b in ipairs(TABS) do
         local sel = b.__text == R2F.L.GP_PAGE_BAGS
         if b.mark.__shown ~= sel then return false end
@@ -4379,7 +4420,7 @@ def test_step6_ui(templates, fx):
     # Tooltip (12.2).
     lua.execute("R2FMinimapButton:Fire('OnEnter')")
     lines = lua_table_to_list(lua.eval("GameTooltip.lines"))
-    check(lines == ["Road to Forever", "0 macros in your library", L.MM_LEFT, L.MM_RIGHT, L.MM_DRAG],
+    check([l for l in lines if not l.startswith("Train now: ")] == ["Road to Forever", "0 macros in your library", L.MM_LEFT, L.MM_RIGHT, L.MM_DRAG],
           "minimap tooltip lines: %s" % lines)
     T.talentPoints = 5
     lua.execute("R2FDB.minimap.lock = true R2FMinimapButton:Fire('OnEnter')")
@@ -4428,7 +4469,7 @@ def test_step6_ui(templates, fx):
         if f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.SETTINGS_MINIMAP_LOCK then LOCKBOX = f end
         if f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.SETTINGS_MINIMAP_SHOW then SHOWBOX = f end
       end""")
-    # Lock and Hide are on Home (Settings block); the functions stay for it and for /r2f minimap.
+    # Lock and Hide are on the settings page; the functions stay for it and for /r2f minimap.
     lua.execute("R2F.Minimap.ToggleLock()")
     check(lua.eval("R2FDB.minimap.lock") is True and lua.eval("LOCKBOX:GetChecked()") is True, "ToggleLock locks and the Settings panel follows")
     # Damage meter toggle (0.63.1): only when the client has the damageMeterEnabled setting; it flips that CVar.
@@ -4536,7 +4577,7 @@ def test_step6_ui(templates, fx):
 
     # ---- Main window tabs ----------------------------------------------------
     n = find_frames(lua, "f.r2fKey ~= nil", "MTABS")
-    check(n == 6, "six tabs on the strip")
+    check(n == 5, "five tabs on the strip")
     lua.execute("NAV = {} for _, f in ipairs(MTABS) do NAV[f.r2fKey] = f end "
                 "MTABS = {NAV.home, NAV.macros, NAV.talents, NAV.gameplay, NAV.training}")
     labels = [lua.eval("MTABS[%d]:GetText()" % i) for i in range(1, 6)]
@@ -4556,13 +4597,13 @@ def test_step6_ui(templates, fx):
     check(lua.eval("TEST.reloaded") == 2, "top bar Reload UI button reloads")
     lua.execute("local sl = R2F.MainWindow.Frame().r2fSizeSlider sl:Fire('OnMouseDown') sl:SetValue(120) sl:Fire('OnValueChanged', 120) sl:Fire('OnMouseUp')")
     check(lua.eval("R2FDB.settings.menuScale") == 1.2 and lua.eval("R2FMain.__scale") == 1.2, "size slider sets the window scale")
-    lua.execute("local sl = R2F.MainWindow.Frame().r2fOpacitySlider sl:Fire('OnMouseDown') sl:SetValue(40) sl:Fire('OnValueChanged', 40)")
+    lua.execute("local sl = R2F.MainWindow.Frame().r2fOpacitySlider sl:Fire('OnMouseDown') sl:SetValue(80) sl:Fire('OnValueChanged', 80)")
     check(lua.eval("R2FDB.settings.menuAlpha") == 1, "opacity does not change while the thumb is held")
     lua.execute("local sl = R2F.MainWindow.Frame().r2fOpacitySlider sl:Fire('OnMouseUp')")
-    check(lua.eval("R2FDB.settings.menuAlpha") == 0.4, "opacity applies on release")
+    check(lua.eval("R2FDB.settings.menuAlpha") == 0.8, "opacity applies on release")
     # A press away from the thumb is undone; the window never changes size.
     T.thumbOver = False
-    lua.execute("local sl = R2F.MainWindow.Frame().r2fSizeSlider sl:Fire('OnMouseDown') sl:SetValue(150) sl:Fire('OnValueChanged', 150)")
+    lua.execute("local sl = R2F.MainWindow.Frame().r2fSizeSlider sl:Fire('OnMouseDown') sl:SetValue(130) sl:Fire('OnValueChanged', 130)")
     T.mouseDown = False
     lua.execute("R2F.MainWindow.Frame().r2fSizeSlider:Fire('OnUpdate', 0.1)")
     check(lua.eval("R2FDB.settings.menuScale") == 1.2 and lua.eval("R2F.MainWindow.Frame().r2fSizeSlider:GetValue()") == 120,
@@ -4570,12 +4611,12 @@ def test_step6_ui(templates, fx):
     T.thumbOver = True
     # Real-client geometry: the thumb sits at left + 8 + 144 * fraction; a press 40 px away is ignored.
     cur = lua.eval("R2FDB.settings.menuScale") * 100
-    thumb_x = 100 + 8 + 144 * (cur - 50) / 100
+    thumb_x = 100 + 8 + 124 * (cur - 70) / 60
     lua.execute("R2F.MainWindow.Frame().r2fSizeSlider.__left = 100")
     for dx, expect in ((40, False), (3, True)):
         T.cursorX = thumb_x + dx
         T.mouseDown = True
-        lua.execute("local sl = R2F.MainWindow.Frame().r2fSizeSlider sl:Fire('OnMouseDown') sl:SetValue(50) sl:Fire('OnValueChanged', 50)")
+        lua.execute("local sl = R2F.MainWindow.Frame().r2fSizeSlider sl:Fire('OnMouseDown') sl:SetValue(70) sl:Fire('OnValueChanged', 70)")
         check(lua.eval("R2F.MainWindow.Frame().r2fSizeSlider.r2fBlock") is (not expect), "press %+d px from the thumb %s" % (dx, "drags" if expect else "is ignored"))
         T.mouseDown = False
         lua.execute("R2F.MainWindow.Frame().r2fSizeSlider:Fire('OnUpdate', 0.1)")
@@ -4592,7 +4633,11 @@ def test_step6_ui(templates, fx):
     lua.execute("R2F.MainWindow.Frame().r2fSizeSlider:Fire('OnUpdate', 0.1)")
     check(lua.eval("R2FDB.settings.menuScale") == 0.8, "size applies once when the button is released outside the bar")
     lua.execute("R2FDB.settings.menuScale = 9 R2FDB.settings.menuAlpha = 0 R2F.Library.Init()")
-    check(lua.eval("R2FDB.settings.menuScale") == 1 and lua.eval("R2FDB.settings.menuAlpha") == 1, "bad size / opacity values are reset")
+    check(lua.eval("R2FDB.settings.menuScale") == 1.3 and lua.eval("R2FDB.settings.menuAlpha") == 0.7, "values outside the ranges move to the nearest end")
+    lua.execute("R2FDB.settings.menuScale = 0.5 R2FDB.settings.menuAlpha = 0.3 R2F.Library.Init()")
+    check(lua.eval("R2FDB.settings.menuScale") == 0.7 and lua.eval("R2FDB.settings.menuAlpha") == 0.7, "an old save's smaller window and fainter background are raised")
+    lua.execute("R2FDB.settings.menuScale = 'x' R2FDB.settings.menuAlpha = nil R2F.Library.Init()")
+    check(lua.eval("R2FDB.settings.menuScale") == 1 and lua.eval("R2FDB.settings.menuAlpha") == 1, "bad values are reset")
     lua.execute("R2F.MainWindow.ApplyLook()")
     check_skins(lua)
     lua.execute("MTABS[3]:Click()")
@@ -4618,30 +4663,28 @@ def test_step6_ui(templates, fx):
     inlib, onbars = lua.eval("R2F.Home.Counts")()
     check((inlib, onbars) == (total, 2), "Home counts: whole library, our macros on bars only (%s, %s)" % (inlib, onbars))
     lua.execute("R2F.MainWindow.Show('home')")
-    find_frames(lua, "f.__kind == 'Button' and f.tab ~= nil and f.sub ~= nil", "HOME")
-    check(lua.eval("#HOME") == 1 and lua.eval("HOME[1].tab") == "macros", "Home has one entry: the Macro Book card")
-    check(lua.eval("R2F.Home.MacroLine()") == "%d macros in your library, 2 on your bars" % total,
-          "Home macro line: %r" % lua.eval("R2F.Home.MacroLine()"))
-    TL = lua.eval("R2F.Home.TalentLine")
-    check(TL() == "No free talent points", "Talent points line with no free points")
+    short = "R2F.Home.Controls().shortcuts.macros.__text"
+    check(lua.eval(short) == "Macros: 2 on bars", "Home macro shortcut: %r" % lua.eval(short))
     T.talentPoints = 5
-    check(TL() == "5 free talent points", "Talent points line: 5 free talent points")
+    lua.execute("R2F.Home.Refresh()")
+    points = "R2F.Home.Controls().talent.points:GetText()"
+    check(lua.eval(points) == "5 talent points waiting", "talent card: 5 points waiting")
+    check(lua.eval("R2F.Home.Controls().talent.isRelic") is True, "free points: the talent card gets the gold frame")
     T.talentPoints = 1
-    check(TL() == "1 free talent point", "Talent points line: 1 free talent point")
+    lua.execute("R2F.Home.Refresh()")
+    check(lua.eval(points) == "1 talent point waiting", "talent card: 1 point waiting")
     T.talentPoints = 0
+    lua.execute("R2F.Home.Refresh()")
+    check(lua.eval(points) == "" and lua.eval("R2F.Home.Controls().talent.isRelic") is False, "no free points: no line, no gold frame")
     lua.execute("R2F.MainWindow.SelectTab('talents') R2F.TalentPanel.Refresh()")
     find_frames(lua, "f.__kind == 'FontString' and f.__text == '0 of 51 points spent, 51 left.'", "TPTS")
     check(lua.eval("#TPTS") >= 1, "the Talents page shows the sandbox points line")
-    lua.execute('TEST.actions[80] = nil')
+    lua.execute("R2F.MainWindow.SelectTab('home') TEST.actions[80] = nil")
     T.fire("ACTIONBAR_SLOT_CHANGED")
     T.runTimers()
-    check(lua.eval("R2F.Home.MacroLine()").endswith(", 1 on your bars"), "macro count follows ACTIONBAR_SLOT_CHANGED")
-    lua.execute("R2F.Library.db.library = {} R2F.Library.Apply({ { id = 'ANY/Zoom', class = 'ANY', section = 'Universal',"
-                " group = 'Misc / UI', name = 'Zoom', short = 'Zoom', body = '/x' } }, 1)")
-    check(lua.eval("R2F.Home.MacroLine()").startswith("1 macro in your library"), "singular wording for 1 macro")
-    lua.eval("R2F.Library.Apply")(res.records, 1)
-    lua.execute("R2F.MainWindow.SelectTab('home') HOME[1]:Click()")
-    check(MW.CurrentTab() == "macros", "clicking the Macro Book entry switches to the Macros tab")
+    check(lua.eval(short) == "Macros: 1 on bars", "macro count follows ACTIONBAR_SLOT_CHANGED")
+    lua.execute("R2F.Home.Controls().shortcuts.macros:Click()")
+    check(MW.CurrentTab() == "macros", "clicking the macro shortcut switches to the Macros tab")
 
     # ---- Home footer: version/author (12.4.2) ----------------------------------
     # The footer is built once with the page (same as every other Home widget),
@@ -4651,7 +4694,7 @@ def test_step6_ui(templates, fx):
     lua.execute("R2F.MainWindow.SelectTab('home')")
     find_frames(lua, "f.r2fFooterHit", "FOOTERHIT")
     check(lua.eval("#FOOTERHIT") == 1, "%s: footer has exactly one hover hit-frame" % tag)
-    find_frames(lua, "f.__kind == 'FontString' and f.__text and f.__text:find('github.io/wow%-forever')", "FOOTER")
+    lua.execute("FOOTER = { R2F.Home.Controls().footer }")
     check(lua.eval("#FOOTER") == 1 and lua.eval("FOOTER[1].__text") ==
           "Road to Forever v0.10.1 · by nobody174 · nobody174.github.io/wow-forever",
           "%s: footer reads the TOC's real version/author: %r" % (tag, lua.eval("FOOTER[1].__text")))
@@ -7065,8 +7108,8 @@ def test_free_points(templates):
     link = "%swarrior/%s~%s" % (SITE_TALENTS, deep["code"], wh)
 
     def home(lua):
-        lua.execute("R2F.MainWindow.Show('home')")
-        return lua.eval("R2F.Home.TalentLine()")
+        lua.execute("R2F.MainWindow.Show('home') R2F.Home.Refresh()")
+        return lua.eval("R2F.Home.Controls().talent.points:GetText()")
 
     # The screenshot's case: talents reset, 17 unspent; the legacy call says 0.
     c = LearnCtx(templates, {}, 17, link, raw, W, forever_setup("staged", "UnitCharacterPoints = function() return 0 end"))
@@ -7076,7 +7119,7 @@ def test_free_points(templates):
           "%s: Forever: minimap tooltip and the engine read the same 17" % tag)
     check(c.ev("R2F.TalentPanel.Result().plan.summary") == "This build uses 17 points. You have 17 free. All 17 will be learned."
           and c.enabled(c.learn) is True, "%s: Forever: the Talents tab sees the 17 points and Learn is enabled" % tag)
-    check(home(c.lua) == "17 free talent points", "%s: Forever: Home says 17 free talent points" % tag)
+    check(home(c.lua) == "17 talent points waiting", "%s: Forever: Home says 17 talent points waiting" % tag)
     c.lua.execute("GameTooltip:SetOwner() R2F.Minimap.FillTooltip(GameTooltip)")
     check("17 free talent points" in lua_table_to_list(c.ev("GameTooltip.lines")), "%s: Forever: minimap tooltip line" % tag)
     # The applied amount: staged changes in Blizzard's window don't count yet.
@@ -7140,11 +7183,11 @@ def test_free_points(templates):
     n, src = cl.eval("R2F.Talents.FreePointsInfo()")
     check(n == 5 and src == "classic" and cl.eval("R2F.Minimap.FreeTalentPoints()") == 5,
           "%s: Classic: UnitCharacterPoints('player') = 5 -> 5" % tag)
-    check(home(cl) == "5 free talent points", "%s: Classic: Home line" % tag)
+    check(home(cl) == "5 talent points waiting", "%s: Classic: Home line" % tag)
     T.talentPoints = 0
     n, src = cl.eval("R2F.Talents.FreePointsInfo()")
-    check(n == 0 and src == "classic" and home(cl) == "No free talent points",
-          "%s: Classic: a real 0 is still 'No free talent points'" % tag)
+    check(n == 0 and src == "classic" and home(cl) == "",
+          "%s: Classic: a real 0 shows no points line" % tag)
     cl.execute("UnitCharacterPoints = function() return nil end")
     check(cl.eval("R2F.Talents.FreePointsInfo()") is None, "%s: Classic: a non-number answer -> unknown" % tag)
     cl.execute("UnitCharacterPoints = nil")
@@ -7649,17 +7692,16 @@ def test_quick_settings(templates, fx):
     lua.eval("R2F.Library.Apply")(res.records, 1)
     total = len(fx["everything"]["records"])
 
-    # ---- Home opens: the boxes show the LIVE values ----------------------------
-    # Set by "someone else" (a /console, another addon) before Home is opened.
+    # ---- The Game page opens: the boxes show the LIVE values --------------------
+    # Set by "someone else" (a /console, another addon) before the page is opened.
     lua.execute("TEST.cvars.UnitNamePlayerGuild = '0' TEST.cvars.cameraDistanceMaxZoomFactor = '4.000000'")
-    lua.execute('SlashCmdList.R2F("settings")')
-    check(lua.eval("R2F.MainWindow.CurrentTab()") == "home", "%s: /r2f settings opens Home (settings live there)" % tag)
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('game')")
     n = find_frames(lua, "f.qsItem ~= nil", "QSB")
     check(n == 6, "%s: six Quick settings boxes on the Settings tab (%d)" % (tag, n))
     check([lua.eval("QSB[%d].qsItem.key" % i) for i in (1, 2, 3)] == ["zoom", "guild", "pvp"], "boxes in item order")
     check([lua.eval("QSB[%d].r2fLabel.__text" % i) for i in (1, 2, 3)] == [L.QS_ZOOM, L.QS_GUILD, L.QS_PVP],
           "box labels: %s / %s / %s" % (L.QS_ZOOM, L.QS_GUILD, L.QS_PVP))
-    check(lua.eval("QSB[1]:IsVisible() and QSB[3]:IsVisible()") is True, "boxes live on the visible Settings page")
+    check(lua.eval("QSB[1]:IsVisible() and QSB[3]:IsVisible()") is True, "boxes live on the visible Game page")
     checked = lambda: [lua.eval("QSB[%d]:GetChecked()" % i) is True for i in (1, 2, 3)]
     enabled = lambda: [lua.eval("QSB[%d]:IsEnabled()" % i) is True for i in (1, 2, 3)]
     check(checked() == [True, True, False], "Settings open reads GetCVar: zoom 4.000000 + guild 0 set elsewhere -> ticked; "
@@ -7677,7 +7719,7 @@ def test_quick_settings(templates, fx):
     check(checked() == [True, True, True], "CVAR_UPDATE from elsewhere ticks the pvp box")
     # Changed while another tab shows, no event: re-read when Home opens again.
     lua.execute("R2F.MainWindow.SelectTab('macros') TEST.cvars.UnitNamePlayerPVPTitle = '1' "
-                "TEST.cvars.cameraDistanceMaxZoomFactor = '2.2' R2F.MainWindow.SelectTab('settings')")
+                "TEST.cvars.cameraDistanceMaxZoomFactor = '2.2' R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('game')")
     check(checked() == [False, True, False], "switching back to Settings re-reads every CVar (zoom 2.2 = not max)")
 
     # ---- Ticking / unticking writes exactly the right values -------------------
@@ -7820,12 +7862,11 @@ def test_quick_settings(templates, fx):
     check("WARRIOR/Zoom" in book_ids("General", "WARRIOR"), "a class macro with short Zoom still shows (id differs)")
     check(lua.eval("R2F.Library.Get('ANY/Zoom') ~= nil and R2F.Library.Get('ANY/HidePvP') ~= nil"),
           "the three stay in the library (only the grid hides them)")
-    lua.execute("R2F.MainWindow.SelectTab('home')")
-    check(lua.eval("R2F.Home.MacroLine()").startswith("%d macros in your library" % (total + 3)),
+    check(lua.eval("R2F.Home.Counts()")[0] == total + 3,
           "the library count still counts the whole library")
 
     # A box that can't work keeps its macro visible.
-    lua.execute("R2F.MainWindow.SelectTab('settings') TEST.cvars.UnitNamePlayerPVPTitle = nil R2F.Settings.Refresh()")
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('game') TEST.cvars.UnitNamePlayerPVPTitle = nil R2F.Settings.Refresh()")
     check(enabled() == [True, True, False] and checked()[2] is False, "unknown CVar: that box disabled + unticked")
     clear()
     lua.execute("QSB[3]:Fire('OnClick')")
@@ -7838,7 +7879,7 @@ def test_quick_settings(templates, fx):
     lua.execute("TEST.cvars.UnitNamePlayerPVPTitle = '1' SAVED_SET = SetCVar SetCVar = nil")
     shown = book_ids()
     check({"ANY/Zoom", "ANY/HideGuild", "ANY/HidePvP"} <= set(shown), "no SetCVar: all three macros show again")
-    lua.execute("R2F.MainWindow.SelectTab('settings')")
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('game')")
     check(enabled() == [False, False, False], "no SetCVar: every box disabled")
     lua.execute("C_CVar = { SetCVar = SAVED_SET }")
     check(QS.HidesMacro("ANY/Zoom") is True, "C_CVar.SetCVar counts as available")
@@ -8300,6 +8341,7 @@ def main():
     test_removed_looks()
     test_codex_migration()
     test_talented_perk()
+    test_welcome()
     test_repair_layout()
     test_repair_talent_retry()
     test_bags()
@@ -8795,9 +8837,9 @@ def test_setup():
     check(divider_ok(), "menu: dividers stay clean with the damage meter present")
     lua.execute("GetCVar, SetCVar = OLDGET2, OLDSET2 R2F.playerClass = 'HUNTER'")
 
-    # ---- The Setup tab ----------------------------------------------------------------------------------------------------------
+    # ---- The class setup block on the settings page ----------------------------------------------------------------------------------------------------------
     LL = lambda k: lua.eval("R2F.L." + k)
-    lua.execute("R2F.SetupTab.Build(CreateFrame('Frame', nil, UIParent)) UI_ = R2F.SetupTab.Controls()")
+    lua.execute("R2F.SetupTab.BuildInto(CreateFrame('Frame', nil, UIParent), 0, 0, 300) UI_ = R2F.SetupTab.Controls()")
     lua.execute("R2F.SetupTab.Refresh()")
     check(lua.eval("UI_.setupBtn.__text") == "Setup Hunter" and lua.eval("UI_.setupBtn.__enabled") is not False,
           "setup tab: the Setup Hunter button is there and enabled")
@@ -8819,8 +8861,8 @@ def test_setup():
     check(lua.eval("R2F.Setup.IsDone()") is False and lua.eval("UI_.undoBtn.__enabled") is False,
           "setup tab: the Undo button undoes and greys itself out")
     lua.execute("R2F.playerClass = 'MAGE' R2F.SetupTab.Refresh()")
-    check(lua.eval("UI_.setupBtn:IsShown()") is False and lua.eval("UI_.status.__text") == LL("SETUP_TAB_NONE"),
-          "setup tab: no Setup button for a class without a setup")
+    check(lua.eval("UI_.setupBtn:IsShown() or UI_.undoBtn:IsShown() or UI_.head2:IsShown() or UI_.status:IsShown()") is False
+          and lua.eval("UI_.saveBtn:IsShown()") is True, "setup block: hidden for a class without a setup, Alts stay")
     lua.execute("R2F.playerClass = 'HUNTER'")
 
 
@@ -9023,8 +9065,15 @@ def test_training():
     check(chat_all(lua) == "", "train: a level with nothing new says nothing")
     # Home shows the lines
     lua.execute("TEST.level = 20 R2F.MainWindow.Show('home') R2F.Home.Refresh()")
-    check(font_text(lua, "^Train now: 1 spell,") is not None and font_text(lua, "^Next: level 22") is not None,
-          "train: Home shows Train now and Next")
+    train = "R2F.Home.Controls().train"
+    check(lua.eval(train + ".line:GetText()").startswith("1 spell") and lua.eval(train + ".nextLabel:GetText()") == "Next at level 22:"
+          and lua.eval(train + ".now[1]:IsShown() and not " + train + ".now[2]:IsShown()") is True,
+          "train: the Home card shows what to train now and next")
+    lua.execute(train + ".now[1]:Fire('OnEnter')")
+    tip = lua_table_to_list(lua.eval("GameTooltip.lines"))
+    check(len(tip) > 1 and tip[1].startswith("Requires level "), "train: an icon's tooltip names the level: %s" % tip)
+    lua.execute("GameTooltip:SetOwner() R2F.Minimap.FillTooltip(GameTooltip)")
+    check(any(l.startswith("Train now: 1 spell") for l in lua_table_to_list(lua.eval("GameTooltip.lines"))), "train: minimap tooltip line")
     check(lua.eval("(function() for _, p in ipairs(R2F.GameplayTab.PAGES) do if p.key == 'alerts' then for _, k in ipairs(p.features) do if k == 'training' then return true end end end end end)()") is True,
           "train: the reminder switch is on Tweaks > Alerts")
 

@@ -35,6 +35,7 @@ local arrowButtons = {}     -- arrow size: "small" / "medium" / "large" -> butto
 local sizeSlider, sizeText
 local bagBoxes = {}     -- Movable bags / Lock bags (Bags.lua), on the Bags page
 local scroll, content
+local resetButton
 local LEFT, ICON_W = 22, 200
 
 -- page key -> label key and the features on it (in this order)
@@ -50,6 +51,7 @@ Tab.PAGES = {
   { key = "arrow", label = "GP_PAGE_ARROW", features = { "corpsearrow" } },
   { key = "icons", label = "GP_PAGE_ICONS", features = {} },
   { key = "bars", label = "GP_PAGE_BARS", features = { "barrange", "barresource", "barcd", "barcdbig" } },
+  { key = "game", label = "GP_PAGE_GAME", features = {} },   -- the game's own settings (UI/Settings.lua)
 }
 
 local function visible()
@@ -88,6 +90,7 @@ local function refresh()
     bagBoxes[2]:SetChecked(R2F.Bags.IsLocked())
   end
   R2F.RemindersTab.Refresh()
+  R2F.Settings.Refresh()
 end
 
 local function byKey()
@@ -168,6 +171,8 @@ function Tab.ShowPage(key)
   -- The page you are on is the chosen tab; it stays ENABLED: a greyed-out one reads as "not learned / not working".
   for k, b in pairs(pageButtons) do R2F.Deco.SetSelected(b, k == key) end
   setContentHeight(pageHeight[key] or 100)
+  -- The Game page changes the game's settings: no "reset" there.
+  resetButton:SetShown(key ~= "game")
   scroll:SetVerticalScroll(0)
   R2F.Library.db.settings.gameplayPage = key
   refresh()
@@ -243,6 +248,7 @@ function Tab.Build(f)
     GameTooltip:Show()
   end)
   reset:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  resetButton = reset
 
   scroll = UI.TryTemplate("ScrollFrame", "R2FGameplayScroll", f, "UIPanelScrollFrameTemplate",
     function(s) return s.SetScrollChild ~= nil end) or CreateFrame("ScrollFrame", "R2FGameplayScrollPlain", f)
@@ -271,7 +277,9 @@ function Tab.Build(f)
         function() R2F.Bags.SetLock(not R2F.Bags.IsLocked()) end)
     end
     local bottom = y  -- luacheck: ignore 311
-    if pg.key == "alerts" then
+    if pg.key == "game" then
+      bottom = R2F.Settings.BuildQuick(c, LEFT, -10)
+    elseif pg.key == "alerts" then
       -- The alert text options sit beside the switches, so the page fits without scrolling.
       sizeText = c:CreateFontString(nil, "ARTWORK", "R2FBody")
       sizeText:SetPoint("TOPLEFT", SIDE_X, -14)

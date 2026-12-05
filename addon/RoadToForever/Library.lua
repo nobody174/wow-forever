@@ -85,7 +85,11 @@ end
 
 -- ADDON_LOADED (own name): SavedVariables are loaded by now. Create missing
 -- tables and migrate older layouts. Never wipe data we don't understand.
+-- The ranges of the window's size and background opacity (the sliders on the settings page).
+Library.SCALE_MIN, Library.SCALE_MAX, Library.ALPHA_MIN = 0.7, 1.3, 0.7
+
 function Library.Init()
+  local fresh = type(_G.R2FDB) ~= "table"
   local db = _G.R2FDB
   if type(db) ~= "table" then db = {} end
   db.version = db.version or DB_VERSION
@@ -264,8 +268,14 @@ function Library.Init()
   if type(s.combatClose) ~= "boolean" then s.combatClose = true end
   if type(s.combatReopen) ~= "boolean" then s.combatReopen = false end
   -- Main window size and opacity (behind the cog).
-  if type(s.menuScale) ~= "number" or s.menuScale < 0.5 or s.menuScale > 1.5 then s.menuScale = 1 end
-  if type(s.menuAlpha) ~= "number" or s.menuAlpha < 0.3 or s.menuAlpha > 1 then s.menuAlpha = 1 end
+  -- Size 70 to 130 %, background opacity 70 to 100 %. A choice saved under the older, wider ranges moves to the
+  -- nearest end of the new one.
+  if type(s.menuScale) ~= "number" then s.menuScale = 1 end
+  if type(s.menuAlpha) ~= "number" then s.menuAlpha = 1 end
+  s.menuScale = math.max(Library.SCALE_MIN, math.min(Library.SCALE_MAX, s.menuScale))
+  s.menuAlpha = math.max(Library.ALPHA_MIN, math.min(1, s.menuAlpha))
+  -- The first-login welcome: only a brand new install gets it, once (Core.lua sets it true when shown).
+  if type(s.welcomed) ~= "boolean" then s.welcomed = not fresh end
   -- UI look (Theme.lua). Every save before the Codex look carries "classic" whether the player chose it or not, so a
   -- save without themeRev gets Codex once, and an existing one is told how to go back (Core.lua). A removed or unknown
   -- value is the default look.
@@ -286,8 +296,8 @@ function Library.Init()
   -- windowPos (the window's saved spot) is written by UI.Window when moved.
   -- Any tab of the main window (MainWindow.TABS), so a window last left on
   -- Plan / Gameplay / Settings reopens there.
-  local TABS = { home = true, macros = true, talents = true, gameplay = true, training = true,
-                 setup = true, options = true }
+  local TABS = { home = true, macros = true, talents = true, gameplay = true, training = true, options = true }
+  if s.lastTab == "setup" or s.lastTab == "settings" then s.lastTab = "options" end   -- both tabs moved to the settings page
   if not TABS[s.lastTab] then s.lastTab = "home" end   -- includes the retired "settings"
   -- The Setup undo data used to live here, account wide (another character could undo it). It cannot be attributed to a
   -- character now, so it is dropped; the per-character copy is R2FCharDB.setupUndo.

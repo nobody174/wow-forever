@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-05 (addon overhaul phase 3: Codex foundation, unreleased)
+- The Codex skin replaces Azeroth Reforged: palette and font roles in `Theme.lua`, a rewritten skin engine (`UI/Deco.lua`), widget kinds in `UI/Widgets.lua`, four bundled OFL fonts, 22 textures drawn by `addon/art/make_codex.py`. Classic stays complete; both share one layout.
+- Saved data: additive `settings.themeRev`; everyone moves to Codex once with one chat line; tested with a frozen 0.92.0 save.
+- Azeroth art moved to `archive/themes/`. Waiting for the in-game round (5.116 to 5.119).
+
 ## 2026-12-05 (addon release 0.92.0: overhaul phases 1 and 2)
 - Released the entries below that were marked unreleased (phases 1 and 2, the talent read fixes). Phases 1 and 2 confirmed in game; 5.114 closed as covered by the automated test. addons.html fallback updated to 0.92.0.
 

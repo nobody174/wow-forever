@@ -23,4 +23,4 @@ The best-in-slot system (Mr.BiZ) was parked on 2026-12-03 and lives in `archive/
 Data we redistribute that comes from GPL sources keeps that licence note.
 
 Fonts bundled with the addon (`addon/RoadToForever/media/fonts`, SIL Open Font License 1.1, licence files next to them): **Cinzel**
-(The Cinzel Project Authors) and **Alegreya Sans** (The Alegreya Sans Project Authors), used by the Azeroth Reforged look.
+(The Cinzel Project Authors), **Marcellus SC** (Astigmatic) and **Alegreya Sans** (The Alegreya Sans Project Authors), used by the addon's Codex look.

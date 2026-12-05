@@ -6,7 +6,41 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 |---|---|---|
 | 1 | Repair | **done** (5.112 confirmed 2026-12-05) |
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
-| 3 to 10 | | not started |
+| 3 | Codex foundation | **waiting for in-game test** (not released) |
+| 4 to 10 | | not started |
+
+## Phase 3: Codex foundation
+
+### Done
+- `Theme.lua`: two looks (Codex default, Classic), explicit colour roles for both, font objects with size and face (review 8.2, 8.3).
+- Fonts: Cinzel SemiBold (static cut), Marcellus SC, Alegreya Sans Regular and Bold, with OFL files.
+- 22 textures from `addon/art/make_codex.py` (8.5).
+- `UI/Deco.lua` rewritten: buttons (primary, secondary, danger, segment), tabs, close button, switches, inputs, sliders, icon slots, three frame tiers, window shell.
+- All pages and own dialogs use them. Azeroth layout code removed; art moved to `archive/themes/`.
+- Migration (6.3): `settings.themeRev`, everyone to Codex once, one chat line.
+
+### Deviations and corrections to the review
+- 8.3 "delete the other eleven fonts" was already done in phase 2.
+- 6.3: the chat line points to the Home tab (there is no Settings page yet); only players with a saved look see it.
+- 6.2 (skins never change layout) is enforced now, normally phase 4: Codex uses the Classic layout; Azeroth's width, Home layout, own close button and nav icons are gone.
+- 7.12: the quest log box is no longer skinned. Buttons on Blizzard windows (bag sort, professions) stay stock.
+- Azeroth art moved, not deleted. "Export professions" is secondary (one primary per screen).
+- Classic greys secondary buttons; Tweaks page choosers are text tabs there.
+
+### Found while checking
+- The frame pieces were anchored so that a corner would have stretched over half the window. Seen by drawing the real textures over the preview's geometry; fixed, with a test.
+- Talent tree frames started below their headings; moved. The loadout delete confirm got the danger button.
+
+### Open points
+- Nothing was run in the game: static fonts, textures, hover layer, slider art and plain-button tabs are only tested against stubs.
+- Relic frame tier and `codex_glow` are made but not used yet. Dialog backdrops and multi-line boxes: phase 9. Disabled-reason-in-row and reset-page confirm: phase 7. Opacity floor: phase 5.
+
+### Checks (2026-12-05)
+- Tests 31920 passed, 0 failed (31438 before). Release tree ok (101 files). luacheck: 61 files, 0 warnings.
+- Layout findings: Priest 7 to 4, Shaman 10 to 7. No new ones. Left: Home training lines (both classes); two Shaman reminder labels (3 findings across the two looks).
+
+### Screenshots wanted
+In Codex: Home; Builds & talents (own class, build on board); Training; Macros; Setup; Tweaks > Waypoint arrow and Alerts; a confirm dialog and the Import dialog. In Classic: Home and Tweaks > Waypoint arrow.
 
 ## Rule for every later phase
 Run `python addon/tools/layout_preview.py --check` (see [ARCHITECTURE.md](../../addon/ARCHITECTURE.md)) and attach the PNGs

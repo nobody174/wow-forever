@@ -306,3 +306,16 @@ def build_class_macros():
 
 
 build_class_macros()
+
+
+def write_spec_data():
+    """addon/RoadToForever/SpecData.lua: spec hues, scrims and sigil cells from specs.css."""
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "addon" / "art"))
+    import specs_css
+    (Path(__file__).resolve().parent / "addon" / "RoadToForever" / "SpecData.lua").write_bytes(
+        specs_css.spec_data_lua().encode("utf-8"))
+    print("SpecData.lua written")
+
+
+write_spec_data()

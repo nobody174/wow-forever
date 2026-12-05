@@ -54,3 +54,7 @@ rewritten (BACKLOG). The 0.84.2 result is reproduced exactly (0 changes on a dry
 `python addon/tools/check_macro_spells.py` (run by `build.py`, warnings only) compares every `/cast` and `/use` name in `data.py` with
 TrainingData.lua + TalentData.lua per class. `ALLOWED` = real spells outside both lists (stances, forms, pet and quest spells);
 `OPEN` = names known not to be in the current data, listed every run until confirmed in the live game.
+
+## Spec art, sigils and hues (addon)
+
+Source: `specs.css` and `assets/art/specs/`. `build.py` writes `addon/RoadToForever/SpecData.lua` (hues, scrims, atlas cells). After changing a painting or sigil: `python addon/art/make_spec_art.py`, then `python addon/art/slices_to_tga.py codex`.

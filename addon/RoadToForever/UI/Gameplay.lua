@@ -165,6 +165,14 @@ local function addBagBox(parent, label, tip, y, onClick)
 end
 
 -- Mouse-wheel scrolling (only needed when a page is taller than the window, e.g. Alerts for a Hunter).
+-- The scroll bar of our own view shows only on a page that does not fit. The template alone can leave an empty bar up.
+local function setContentHeight(h)
+  content:SetHeight(h)
+  scroll.r2fContentHeight = h
+  local bar = scroll.ScrollBar or _G.R2FGameplayScrollScrollBar
+  if bar then bar:SetShown(h > SCROLL_H) end
+end
+
 local function onWheel(self, delta)
   local maxScroll = math.max((self.r2fContentHeight or 0) - self:GetHeight(), 0)
   local v = (self:GetVerticalScroll() or 0) - delta * 40
@@ -187,8 +195,7 @@ function Tab.ShowPage(key)
       if on then R2F.Theme.PaintText(fs, "heading") else R2F.Theme.PaintText(fs, "body") end
     end
   end
-  content:SetHeight(pageHeight[key] or 100)
-  scroll.r2fContentHeight = pageHeight[key] or 100
+  setContentHeight(pageHeight[key] or 100)
   scroll:SetVerticalScroll(0)
   R2F.Library.db.settings.gameplayPage = key
   refresh()
@@ -407,8 +414,7 @@ function Tab.Build(f)
         local h = 42 + R2F.RemindersTab.MaxHeight() + 20
         pageHeight.icons = h
         if Tab.CurrentPage() == "icons" then
-          content:SetHeight(h)
-          scroll.r2fContentHeight = h
+          setContentHeight(h)
         end
       end
     else

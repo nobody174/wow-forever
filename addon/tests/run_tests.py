@@ -924,6 +924,13 @@ def test_repair_layout():
     check(right <= pw and bottom <= ph - 36, "repair: the Tweaks scroll view and its bar fit the page, above Reset page (%d, %d)" % (right, bottom))
     lua.execute("R2F.GameplayTab.ShowPage('alerts')")
     check(lua.eval(sf + ".r2fContentHeight") <= lua.eval(sf + ".__h"), "repair: the Alerts page fits without scrolling")
+    lua.execute(sf + ".ScrollBar = CreateFrame('Slider') R2F.GameplayTab.ShowPage('arrow')")
+    check(lua.eval(sf + ".ScrollBar:IsShown()") is False, "repair: no scroll bar on a page that fits")
+    lua.execute("local h = R2F.RemindersTab.MaxHeight R2F.RemindersTab.MaxHeight = function() return 900 end "
+                "R2F.GameplayTab.ShowPage('icons') R2F.RemindersTab.OnReflow() R2F.RemindersTab.MaxHeight = h")
+    check(lua.eval(sf + ".ScrollBar:IsShown()") is True, "repair: the scroll bar shows on a page that does not fit")
+    lua.execute("R2F.GameplayTab.ShowPage('alerts')")
+    check(lua.eval(sf + ".ScrollBar:IsShown()") is False, "repair: and goes again")
     # No followed build: the heading stays hidden after a layout pass (it used to come back on every look change).
     lua.execute("R2F.MainWindow.Show('home') R2F.Home.Refresh() R2F.MainWindow.ApplyLook()")
     find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.HOME_NEXT_TALENT", "NH")
@@ -4259,7 +4266,7 @@ def test_step6_ui(templates, fx):
                            'GameFontDisable', 'GameFontDisableSmall' }) do _G[n].GetFont = function() return 'GAME.ttf', 12, '' end end
       for _, n in ipairs({ 'R2FHeading', 'R2FHeadingLarge', 'R2FHeadingSmall', 'R2FBody', 'R2FBodySmall', 'R2FDim', 'R2FDimSmall' }) do
         _G[n].SetFont = function(self, file, size, flags) FONTCALLS[n] = { file, size } return FONTOK end
-        _G[n].SetFontObject = function(self, parent) FONTCALLS[n] = { 'parent' } end
+        _G[n].SetFontObject = function() end     -- as in the game: inheriting again does not undo a SetFont
       end
       R2F.Theme.Set('azeroth')""")
     check("Cinzel" in lua.eval("FONTCALLS.R2FHeading[1]") and lua.eval("FONTCALLS.R2FHeading[2]") == 12,
@@ -4267,9 +4274,10 @@ def test_step6_ui(templates, fx):
     check("AlegreyaSans" in lua.eval("FONTCALLS.R2FBody[1]") and lua.eval("FONTCALLS.R2FBody[2]") == 13,
           "azeroth: body text uses the bundled Alegreya Sans, one point larger")
     lua.execute("FONTOK = false FONTCALLS = {} R2F.Theme.Set('classic') R2F.Theme.Set('azeroth')")
-    check(lua.eval("FONTCALLS.R2FBody[1]") == "parent", "a font file the game refuses falls back to the game's own font")
+    check(lua.eval("FONTCALLS.R2FBody[1]") == "GAME.ttf", "a font file the game refuses falls back to the game's own font")
     lua.execute("FONTCALLS = {} R2F.Theme.Set('classic')")
-    check(lua.eval("FONTCALLS.R2FBody[1]") == "parent" and lua.eval("FONTCALLS.R2FHeading[1]") == "parent",
+    check(lua.eval("FONTCALLS.R2FBody[1]") == "GAME.ttf" and lua.eval("FONTCALLS.R2FBody[2]") == 12
+          and lua.eval("FONTCALLS.R2FHeading[1]") == "GAME.ttf",
           "classic puts the game's fonts back")
     fonts_dir = os.path.join(HERE, "..", "RoadToForever", "media", "fonts")
     check(all(os.path.exists(os.path.join(fonts_dir, f)) for f in ("Cinzel-Variable.ttf", "AlegreyaSans-Regular.ttf",

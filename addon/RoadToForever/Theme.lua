@@ -183,7 +183,14 @@ local function setFace(f, parent, face, bump)
       ok = sok and res ~= false
     end
   end
-  if not ok and f.SetFontObject and parent then f:SetFontObject(parent) end
+  if not ok and parent then
+    -- Inheriting again is not enough in the game: a face set with SetFont stays, so the game font's own is set back too.
+    if f.SetFontObject then f:SetFontObject(parent) end
+    if parent.GetFont and f.SetFont then
+      local fok, file, size, flags = pcall(parent.GetFont, parent)
+      if fok and file and size then pcall(f.SetFont, f, file, size, flags) end
+    end
+  end
   return ok
 end
 

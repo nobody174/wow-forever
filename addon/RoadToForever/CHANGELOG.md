@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fixed:** switching from Azeroth Reforged back to Classic now brings back the game's own fonts.
+- **Fixed:** Tweaks pages that fit no longer show an empty scroll bar.
 - **Two looks:** Classic and Azeroth Reforged, switched with two buttons on Home. Obsidian Night, Ember & Iron, Frost & Void, Scribe's Tome, Gnomish Workshop and the "Choose a look" gallery are gone; if you used one, you now get Azeroth Reforged.
 - **Waypoint arrow:** Gilded (default) and Flat. The other six looks are gone; a saved one becomes Gilded. Your arrow stays where you put it.
 - **Smaller download:** the addon went from about 39 MB to under 8 MB unpacked.

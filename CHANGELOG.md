@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-05 (addon release 0.93.0: overhaul phases 3 and 4)
+- Released the two entries below that are marked unreleased (Codex foundation and the new window shell), both confirmed in game. addons.html fallback updated to 0.93.0.
+
 ## 2026-12-05 (addon overhaul phase 4: Shell, unreleased)
 - The main window is 680 x 560: title bar, tab strip, combat band and one 656 x 480 page rectangle; every page reflowed onto it. New `UI/Options.lua` behind a cog (look, size, opacity, combat, Reload UI), size clamped to 85% of the screen height, close-in-combat on by default.
 - Saved data: additive `settings.combatClose`, `combatReopen`, `shellRev`; the saved window spot is cleared once, HUD positions untouched (tested).

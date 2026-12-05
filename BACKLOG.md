@@ -4,7 +4,7 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Addon visual overhaul (docs/reviews/2026-12-addon-visual.md)
-- Phases 1 (Repair) and 2 (theme and weight cut) are done, confirmed in game and released as 0.92.0. Phases 3 (Codex foundation) and 4 (Shell) are done and confirmed in game, unreleased. Next: phase 5.
+- Phases 1 (Repair) and 2 (theme and weight cut) are done, confirmed in game and released as 0.92.0. Phases 3 (Codex foundation) and 4 (Shell) are done, confirmed in game and released as 0.93.0. Next: phase 5.
 - Talents: the "points: reached at level" line uses the heading font, where 11 reads like II; use the body font. State: docs/reviews/2026-12-addon-visual-progress.md.
 - Found by the layout preview (2026-12-04, list in the progress file): cut-off training lines on Home (phase 5).
 - Make the CI layout check blocking once phase 5 fixes the Home training lines (`continue-on-error` in `.github/workflows/ci.yml`).

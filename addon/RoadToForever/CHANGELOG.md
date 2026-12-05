@@ -2,8 +2,10 @@
 
 ## Unreleased
 
+## 0.93.0 (2026-12-05)
+
 - **New look, Codex:** dark stone, leather and bronze with its own fonts, buttons, tabs, check boxes, sliders and frames. The main button of a page, ordinary buttons and reset or delete buttons now look different from each other. It replaces Azeroth Reforged.
-- Everyone starts on Codex once after the update; Classic is one click away on Home and your choice is remembered.
+- Everyone starts on Codex once after the update; Classic is one click away behind the cog and your choice is remembered.
 - Classic: secondary buttons are greyed, so the main button stands out.
 - Ordinary buttons are stone with a gold label; only removing, resetting, deleting and replacing are red (including Import while "Replace my library" is ticked).
 - Our own close button in Codex.
@@ -11,7 +13,7 @@
 - **A settings page behind the cog:** look, size, opacity, Reload UI and what happens in a fight.
 - **Combat:** the window now closes when a fight starts (can be switched off, or set to open again afterwards). Kept open, it fades and shows that changes are paused.
 - The window never takes more than 85% of your screen's height.
-- Training lines on Home are still cut off; that is a later step.
+- Known: the training lines on Home can still be cut off; that is the next step.
 
 ## 0.92.0 (2026-12-05)
 

@@ -19,11 +19,5 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 
 - **5.119 Nothing moved:** after the update your moved reminder icons, the waypoint arrow and the minimap button are where you left them. Open the window in combat on a dummy: no errors, no "action blocked".
 
-- **5.121 Settings page, the rest:** drag Opacity (it applies when you let go) and press the Reload UI button.
-
-- **5.122 Combat band (on a dummy):** with "Close the window when a fight starts" off, the window kept open in a fight is slightly faded and shows "In combat: changes are paused" under the tabs. No errors, no "action blocked".
-
-- **5.123 Talent rank numbers:** on the Talents page, load a build or click some talents. The small number at the lower right corner of each talent icon should be easy to read (a 1 must look like a 1). Screenshot in Codex.
-
 ## Cannot be tested yet (needs higher level / talents / release)
 4.13 group picks (needs an owner publish) · 13.9 Druid Starsurge / Sunfire / Starfall / Lacerate macros · 13.11 Dire Bear Form at 40 · 14.1 Hunter Strider Kick · 14.2 Paladin Twist of Light seal swap · 14.4 Shaman Elemental Mastery

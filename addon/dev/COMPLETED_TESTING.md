@@ -4,6 +4,11 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (owner, screenshot; overhaul phase 4, third round)
+- 5.121 Settings page: opacity applies on release and is kept after a reload. (The Reload UI button was not named; the automated test covers it.)
+- 5.122 The combat band shows "changes are paused" on a window kept open in a fight.
+- 5.123 Talent rank numbers are readable. Phase 4 closed.
+
 ## 2026-12-05 (owner, screenshots; overhaul phase 4, second round)
 - 5.120 The new window: every page fits in both looks; dragged, then `/reload`, it opened where it was put.
 - 5.121 (part): at 150% size the window stayed on screen.

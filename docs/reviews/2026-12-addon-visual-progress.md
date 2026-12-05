@@ -7,7 +7,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 1 | Repair | **done** (5.112 confirmed 2026-12-05) |
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
 | 3 | Codex foundation | **done** after the button fix (2026-12-05, not released); re-test 5.116 to 5.119 open |
-| 4 | Shell | **waiting for in-game test** (not released; 5.120 to 5.123) |
+| 4 | Shell | **done** (confirmed in game 2026-12-05, not released) |
 | 5 to 10 | | not started |
 
 ## Phase 3: Codex foundation
@@ -101,6 +101,10 @@ In Codex: Home; Talents (own class, build on board); Training; Macros; Setup; Tw
 ### Second in-game round (2026-12-05)
 - Confirmed: window position after `/reload`, 150% size, all three combat behaviours, no divider ornament, Classic bottom buttons.
 - Still open: Opacity slider and Reload UI button (5.121), the combat band (5.122), talent rank numbers (5.123).
+
+### Third in-game round (2026-12-05)
+- Opacity, the combat band and the rank numbers confirmed. Phase 4 done.
+- Seen: on Talents the "points: reached at level" line uses the heading font, where 11 reads like II (for phase 5 or 6).
 
 ## Rule for every later phase
 Run `python addon/tools/layout_preview.py --check` (see [ARCHITECTURE.md](../../addon/ARCHITECTURE.md)) and attach the PNGs

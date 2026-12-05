@@ -9,6 +9,7 @@ user-facing release notes.
 - The main window is 680 x 560: title bar, tab strip, combat band and one 656 x 480 page rectangle; every page reflowed onto it. New `UI/Options.lua` behind a cog (look, size, opacity, combat, Reload UI), size clamped to 85% of the screen height, close-in-combat on by default.
 - Saved data: additive `settings.combatClose`, `combatReopen`, `shellRev`; the saved window spot is cleared once, HUD positions untouched (tested).
 - Layout check at scale 1.0: only the two Home training lines are left (Priest and Shaman); the Shaman labels past the Tweaks scroll area are fixed. Waiting for the in-game round (5.120 to 5.123).
+- Confirmed in game over three rounds; phase 4 closed.
 - First screenshots: ornament removed from the divider, bottom buttons raised, rank numbers in the body font. Closing and reopening around a fight confirmed.
 
 ## 2026-12-05 (addon overhaul phase 3: Codex foundation, unreleased)

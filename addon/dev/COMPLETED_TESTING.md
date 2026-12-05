@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-05 (closed without an in-game test)
+- 5.114 A saved cut look: covered by automated test, not tested in game (nobody on our accounts or team used a removed look; `test_removed_looks`).
+
 ## 2026-12-05 (owner, screenshots; overhaul phase 2 fixes)
 - 5.113 (second round): Classic has the game's fonts again after switching from Azeroth; no scroll bar on Tweaks > Waypoint arrow. (The bar on a tall Class icons page was not screenshotted.)
 

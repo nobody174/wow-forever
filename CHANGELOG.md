@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-05 (addon release 0.92.0: overhaul phases 1 and 2)
+- Released the entries below that were marked unreleased (phases 1 and 2, the talent read fixes). Phases 1 and 2 confirmed in game; 5.114 closed as covered by the automated test. addons.html fallback updated to 0.92.0.
+
 ## 2026-12-05 (addon: two fixes from the phase 2 screenshots, unreleased)
 - Classic kept Azeroth's fonts after switching back: the game font is now set explicitly on our font objects.
 - Empty scroll bar on a Tweaks page that fits: the bar is shown or hidden by page height.

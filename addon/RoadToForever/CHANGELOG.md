@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.92.0 (2026-12-05)
+
 - **Fixed:** switching from Azeroth Reforged back to Classic now brings back the game's own fonts.
 - **Fixed:** Tweaks pages that fit no longer show an empty scroll bar.
 - **Two looks:** Classic and Azeroth Reforged, switched with two buttons on Home. Obsidian Night, Ember & Iron, Frost & Void, Scribe's Tome, Gnomish Workshop and the "Choose a look" gallery are gone; if you used one, you now get Azeroth Reforged.

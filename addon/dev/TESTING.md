@@ -11,8 +11,6 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 
 - **5.108 New macro tabs and level 60 builds (0.90.0):** log in after updating and check the chat line about updated macros. Macros tab: your class shows General plus one tab per spec, with icons; drag a few new macros to a bar and cast them, starting with ones that use a cooldown and then a spell (Inner Focus, Nature's Swiftness, Presence of Mind). Macros you had already made should still work. Talents > Recommended: the list fits on screen, names start with the spec, and picking one fills the board.
 
-- **5.114 A saved cut look (phase 2):** if any of your accounts or a teammate's still had Obsidian, Ember, Frost, Scribe or Gnomish selected, the window opens as Azeroth Reforged, in the same place and size as before. Skip if nobody used one.
-
 
 ## Cannot be tested yet (needs higher level / talents / release)
 4.13 group picks (needs an owner publish) · 13.9 Druid Starsurge / Sunfire / Starfall / Lacerate macros · 13.11 Dire Bear Form at 40 · 14.1 Hunter Strider Kick · 14.2 Paladin Twist of Light seal swap · 14.4 Shaman Elemental Mastery

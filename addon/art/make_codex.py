@@ -158,6 +158,22 @@ def close(hover):
     return im
 
 
+def cog(hover):
+    """The settings button: the close button's square with a gear on it."""
+    import math
+    im = vgrad(64, 64, lift(STONE600, 18) if hover else STONE600, STONE700 if hover else STONE800)
+    frame_rect(im, (0, 0, 64, 64), 2, rgb(ABYSS))
+    frame_rect(im, (2, 2, 62, 62), 4, rgb(GOLD300 if hover else BRONZE500))
+    points = []
+    for tooth in range(8):
+        for angle, radius in ((-14, 15), (-9, 21), (9, 21), (14, 15)):
+            a = math.radians(tooth * 45 + angle)
+            points.append((32 + radius * math.cos(a), 32 + radius * math.sin(a)))
+    over(im, poly(64, 64, points, rgb(GOLD300 if hover else GOLD400)))
+    hole = [(32 + 6 * math.cos(math.radians(k * 30)), 32 + 6 * math.sin(math.radians(k * 30))) for k in range(12)]
+    return over(im, poly(64, 64, hole, rgb(STONE800)))
+
+
 def tab(on):
     """A book-edge tab, 128 x 32 with 16 px caps: clipped top corners; the chosen one is raised stone, open at the bottom."""
     shape = [(0, 32), (0, 7), (7, 0), (121, 0), (128, 7), (128, 32)]
@@ -245,6 +261,7 @@ def textures():
         "codex_input": text_input(), "codex_slot": slot(), "codex_glow": glow(), "codex_divider": divider(),
         "codex_slider_track": slider_track(), "codex_slider_knob": slider_knob(),
         "codex_close": close(False), "codex_close_hover": close(True),
+        "codex_cog": cog(False), "codex_cog_hover": cog(True),
     }
     out.update(buttons())
     return out

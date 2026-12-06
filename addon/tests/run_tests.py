@@ -938,13 +938,13 @@ def test_repair_layout():
     sf = "R2FGameplayScroll"
     right = lua.eval(sf + ".__point[2]") + lua.eval(sf + ".__w") + 28
     bottom = -lua.eval(sf + ".__point[3]") + lua.eval(sf + ".__h")
-    check(right <= pw and bottom <= ph - 36, "repair: the Tweaks scroll view and its bar fit the page, above Reset page (%d, %d)" % (right, bottom))
+    check(right <= pw and bottom <= ph, "repair: the Tweaks scroll view and its bar fit the page (%d, %d)" % (right, bottom))
     lua.execute("R2F.GameplayTab.ShowPage('alerts')")
     check(lua.eval(sf + ".r2fContentHeight") <= lua.eval(sf + ".__h"), "repair: the Alerts page fits without scrolling")
     lua.execute(sf + ".ScrollBar = CreateFrame('Slider') R2F.GameplayTab.ShowPage('arrow')")
     check(lua.eval(sf + ".ScrollBar:IsShown()") is False, "repair: no scroll bar on a page that fits")
-    lua.execute("local h = R2F.RemindersTab.MaxHeight R2F.RemindersTab.MaxHeight = function() return 900 end "
-                "R2F.GameplayTab.ShowPage('icons') R2F.RemindersTab.OnReflow() R2F.RemindersTab.MaxHeight = h")
+    lua.execute("R2F.GameplayTab.ShowPage('icons') local h = R2F.RemindersTab.height R2F.RemindersTab.height = 900 "
+                "R2F.RemindersTab.OnReflow() R2F.RemindersTab.height = h")
     check(lua.eval(sf + ".ScrollBar:IsShown()") is True, "repair: the scroll bar shows on a page that does not fit")
     lua.execute("R2F.GameplayTab.ShowPage('alerts')")
     check(lua.eval(sf + ".ScrollBar:IsShown()") is False, "repair: and goes again")
@@ -1790,11 +1790,13 @@ def test_reminders():
     check(title == "Road to Forever: Tweaks", "15.4 Reminders title: %r" % title)
     check(lua.eval("R2FStanceFrame ~= nil") and lua.eval("R2FAmmoFrame == nil") and lua.eval("R2FAmmoScale == nil"),
           "15.4 Warrior: stance frame only, no ammo frame or ammo controls")
-    # Class icons page, two columns (0.63.2): repair / countdown / tracking on the left, the class ones on the right.
-    check(lua.eval("R2F.RemindersTab.TotalHeight(1)") > 0 and lua.eval("R2F.RemindersTab.TotalHeight(2)") > 0,
-          "class icons page: both columns have sections")
+    # Reminders page (phase 7): one list; a reminder's options show once it is on and unfolded.
+    check(lua.eval("R2F.RemindersTab.TotalHeight()") > 0, "reminders page: the list has rows")
+    check(lua.eval("R2FStanceScale ~= nil and R2FStanceScale:IsVisible()") is False,
+          "15.4 stance options stay folded until the reminder is on and unfolded")
+    lua.execute("R2FDB.stance.shown = true R2F.RemindersTab.OpenGroups().stance = true R2F.GameplayTab.Refresh()")
     check(lua.eval("R2FStanceScale ~= nil and R2FStanceScale:IsVisible()") is True, "15.4 stance size slider is on the Reminders tab")
-    find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.SETTINGS_STANCE_SHOW", "SS")
+    find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.REM_STANCE_TITLE", "SS")
     find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.SETTINGS_STANCE_LOCK", "SL")
     check(lua.eval("#SS") == 1 and lua.eval("#SL") == 1 and lua.eval("SS[1]:IsVisible()") is True, "15.4 stance Show / Lock boxes on the Reminders tab")
     lua.execute("SL[1]:Click()")   # the stance icon starts locked, so the click unlocks it
@@ -1817,7 +1819,7 @@ def test_reminders():
     lua, T = reminder_runtime("HUNTER")
     check(lua.eval("R2FAmmoFrame ~= nil") and lua.eval("R2FStanceFrame == nil") and lua.eval("R2FStanceScale == nil"),
           "15.4 Hunter: ammo frame only")
-    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('icons')")
+    lua.execute("R2FDB.ammo.shown = true R2F.RemindersTab.OpenGroups().ammo = true R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('icons')")
     check(lua.eval("R2FAmmoScale:IsVisible() and R2FAmmoThreshold:IsVisible()") is True, "15.4 Hunter sees the ammo size + threshold sliders")
     # Rested XP (0.64.0): the bank as a percent of the level's bar; gold icon, hidden without rested XP once locked.
     lua.execute("TEST.bank = 450 TEST.need = 900 GetXPExhaustion = function() return TEST.bank end UnitXPMax = function() return TEST.need end")
@@ -2487,20 +2489,23 @@ def test_gameplay():
           "Reset page turns the page's boxes off and restores the alert text style")
     lua.execute("R2FDB.fct.textScale = 9 R2FDB.fct.outline = 'bogus' R2F.Library.Init()")
     check(lua.eval("R2FDB.fct.textScale") == 1 and lua.eval("R2FDB.fct.outline") == "thick", "bad alert style values are reset")
-    find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:find('Priest') and f.__text:find('/')", "PRG")
-    check(lua.eval("#PRG") >= 1, "group buffs are grouped under a Priest fold-out header")
-    lua.execute("R2F.GameplayTab.ShowPage('icons') R2F.RemindersTab.OpenGroups().PRIEST = true R2F.GameplayTab.Refresh()")
-    find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == 'Divine Spirit' and f.__shown", "PRS")
-    check(lua.eval("#PRS") == 1, "opening the Priest group shows Divine Spirit")
-    lua.execute("R2F.RemindersTab.OpenGroups().PRIEST = nil R2F.GameplayTab.Refresh()")
+    # Group buffs (phase 7): a grid, one column per class with a buff, the buffs as icon toggles.
+    lua.execute("R2F.GameplayTab.ShowPage('icons')")
+    find_frames(lua, "f.__kind == 'Button' and f.buffKey == 'spirit'", "PRS")
+    check(lua.eval("#PRS") == 1 and lua.eval("PRS[1]:IsVisible()") is False, "group buffs: the grid is folded while the reminder is off")
+    lua.execute("R2FDB.buffs.shown = true R2F.RemindersTab.OpenGroups().buffs = true R2F.GameplayTab.Refresh()")
+    check(lua.eval("PRS[1]:IsVisible()") is True, "group buffs: unfolding the reminder shows Divine Spirit as an icon toggle")
+    lua.execute("local was = R2FDB.buffs.spirit PRS[1]:Click() TEST.was = was")
+    check(lua.eval("R2FDB.buffs.spirit") == (not lua.eval("TEST.was")), "group buffs: clicking the icon toggles the buff")
+    lua.execute("R2FDB.buffs.shown = false R2F.RemindersTab.OpenGroups().buffs = nil R2F.GameplayTab.Refresh()")
     lua.execute("R2F.GameplayTab.ShowPage('quests')")
     check(all(font_text(lua, "^$") is None or True for _ in [0]) and
-          lua.eval("(function() local n = 0 for _, f in ipairs(TEST.allFrames) do if f.__kind == 'Button' and f.__text and (f.__text == R2F.L.GP_PAGE_QUESTS or f.__text == R2F.L.GP_PAGE_VENDORS or f.__text == R2F.L.GP_PAGE_SCREEN or f.__text == R2F.L.GP_PAGE_ALERTS) then n = n + 1 end end return n end)()") == 4,
-          "17.1 four page buttons along the top")
+          lua.eval("(function() local n = 0 for _, f in ipairs(TEST.allFrames) do if f.__kind == 'Button' and f.pageKey and f.r2fText and (f.r2fText == R2F.L.GP_PAGE_QUESTS or f.r2fText == R2F.L.GP_PAGE_VENDORS or f.r2fText == R2F.L.GP_PAGE_SCREEN or f.r2fText == R2F.L.GP_PAGE_ALERTS) then n = n + 1 end end return n end)()") == 4,
+          "17.1 the rail lists the categories")
     check(lua.eval("R2F.GameplayTab.CurrentPage()") == "quests", "17.1 the first page is Quests")
     boxvis = lambda lbl: lua.eval("(function() for _, f in ipairs(TEST.allFrames) do if f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.%s then return f:IsVisible() end end end)()" % lbl)
     check(boxvis("GP_QACCEPT") is True and boxvis("GP_REPAIR") is False, "17.1 only the page you are on shows its boxes")
-    pagebtn = lambda lbl: "(function() for _, f in ipairs(TEST.allFrames) do if f.__kind == 'Button' and f.__text == R2F.L.%s then return f end end end)()" % lbl
+    pagebtn = lambda lbl: "(function() for _, f in ipairs(TEST.allFrames) do if f.__kind == 'Button' and f.pageKey and f.r2fText == R2F.L.%s then return f end end end)()" % lbl
     check(lua.eval("%s:IsEnabled()" % pagebtn("GP_PAGE_QUESTS")) is True and lua.eval("%s.mark.__shown" % pagebtn("GP_PAGE_QUESTS")) is True
           and lua.eval("%s.mark.__shown" % pagebtn("GP_PAGE_VENDORS")) is False,
           "17.1 the active page button stays enabled (not greyed) and carries the gold bar; the others don't")
@@ -2510,8 +2515,8 @@ def test_gameplay():
     lua.execute("UnitName = function() return 'Thorin' end UnitFullName = function() return 'Thorin', 'Realm' end GetRealmName = function() return 'Realm' end TEST.chat = {} R2F.Gameplay.PrintWho()")
     check(lua.eval("#TEST.chat") >= 1, "17.1 /r2f who prints the ways the client names the character, without error")
     check(boxvis("GP_QACCEPT") is False and boxvis("GP_REPAIR") is True and lua.eval("R2FDB.settings.gameplayPage") == "vendors", "17.1 switching pages swaps the boxes and is remembered")
-    lua.execute("R2F.GameplayTab.ShowPage('icons')")
-    check(lua.eval("R2FStanceScale ~= nil and R2FStanceScale:IsVisible()") is True, "17 the Warrior's stance options are on the Class icons page")
+    lua.execute("R2FDB.stance.shown = true R2F.RemindersTab.OpenGroups().stance = true R2F.GameplayTab.ShowPage('icons')")
+    check(lua.eval("R2FStanceScale ~= nil and R2FStanceScale:IsVisible()") is True, "17 the Warrior's stance options are on the Reminders page")
     lua.execute("R2F.GameplayTab.ShowPage('quests')")
     check(lua.eval("R2FStanceScale:IsVisible()") is False, "17.1 ... and not on the other pages")
     lua.execute("R2F.GameplayTab.ShowPage('nope')")
@@ -3324,8 +3329,8 @@ def test_tracking():
     lua.execute("R2F.Tracking.SetShown(false)")
     check(lua.eval("R2FTrackingFrame:IsShown()") is False, "17.5 switched off: hidden")
     # persistence and the tab
-    lua.execute("R2F.Tracking.SetShown(true) R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('icons')")
-    check(lua.eval("R2FTrackingScale ~= nil and R2FTrackingScale:IsVisible()") is True, "17.5 the section is on the Gameplay tab's Reminders column")
+    lua.execute("R2F.Tracking.SetShown(true) R2F.RemindersTab.OpenGroups().tracking = true R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('icons')")
+    check(lua.eval("R2FTrackingScale ~= nil and R2FTrackingScale:IsVisible()") is True, "17.5 the section is on the Tweaks tab's Reminders page")
     find_frames(lua, "f.__kind == 'CheckButton' and f.r2fLabel and f.r2fLabel.__text == R2F.L.TRACKING_HERBS", "TH")
     check(lua.eval("#TH") == 1 and lua.eval("TH[1]:GetChecked()") is True, "17.5 the 'remind about Find Herbs' box is ticked")
     lua.execute("TH[1]:Click()")
@@ -3875,7 +3880,7 @@ def find_frames(lua, cond, var):
 
 # Danger (the only red button) is for destroying something. Every place that may use it, and nowhere else.
 DANGER_SOURCES = {          # file -> lines of source that name the kind
-    "UI/Gameplay.lua": 1,   # Reset page
+    "UI/Gameplay.lua": 2,   # Reset page (the button and its question)
     "UI/Options.lua": 1,    # Remove all (the Macros page's own action, with its question)
     "UI/TalentPanel.lua": 2,  # Reset; the delete-loadout question
     "UI/MacroBook.lua": 4,  # Remove (menu item and its question), Tidy up and Remove all questions
@@ -4152,25 +4157,24 @@ def check_skins(lua):
           "Classic: a secondary button is greyed, the primary stays red")
     lua.execute("R2F.Theme.Set('codex')")
 
-    # Tabs: the Tweaks pages and the window's strip.
+    # Tabs: the Tweaks pages and the window's strip. (A category the client cannot serve is off the rail: give the bags one.)
+    lua.execute("C_Container = C_Container or {} C_Container.SortBags = C_Container.SortBags or function() end")
     lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('bags')")
-    find_frames(lua, "f.r2fSkin and f.r2fSkin.tab and f.r2fKey == nil", "TABS")
-    check(lua.eval("#TABS") == 9, "the nine Tweaks pages are tabs, not buttons (%d)" % lua.eval("#TABS"))
+    find_frames(lua, "f.pageKey and f.__kind == 'Button'", "TABS")
+    check(lua.eval("#TABS") == 9, "the nine Tweaks categories are a text rail, not buttons (%d)" % lua.eval("#TABS"))
     check(lua.eval("""(function() local on = 0 for _, b in ipairs(TABS) do
-        local sel = b.__text == R2F.L.GP_PAGE_BAGS
+        local sel = b.pageKey == 'bags'
         if b.mark.__shown ~= sel then return false end
-        if sel and not (b.r2fSkin.bar.parts[2].__tex:find('tab_on') and b.r2fSkin.bar.parts[2].__shown) then return false end
-        if not sel and not b.r2fSkin.bar.parts[2].__tex:find('tab_off') then return false end
-        if sel then on = on + 1 end end return on == 1 end)()"""), "Codex: only the chosen tab is raised and marked")
+        if b.r2fSkin then return false end
+        if sel then on = on + 1 end end return on == 1 end)()"""), "Codex: only the chosen category carries the mark, and none is a skinned button")
     check(lua.eval("MTABS[4].mark.__shown and MTABS[4].mark.__tex:find('tab_mark') ~= nil and not MTABS[1].mark.__shown") is True
           and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is True,
           "Codex: the strip's chosen tab is raised and marked")
     lua.execute("R2F.Theme.Set('classic')")
     check(lua.eval("MTABS[4].mark.__shown and not MTABS[1].mark.__shown") is True
           and lua.eval("MTABS[4].r2fSkin.bar.parts[2].__shown") is False, "Classic: the gold bar marks the chosen tab")
-    check(lua.eval("(function() for _, b in ipairs(TABS) do if b.r2fSkin.bar.parts[2].__shown then return false end "
-                   "if b.mark.__shown ~= (b.__text == R2F.L.GP_PAGE_BAGS) then return false end end return true end)()"),
-          "Classic: tabs are plain text with the gold bar under the chosen one")
+    check(lua.eval("(function() for _, b in ipairs(TABS) do if b.mark.__shown ~= (b.pageKey == 'bags') then return false end end return true end)()"),
+          "Classic: the rail carries the mark on the chosen category too")
 
     # The look switch on the cog page: a two-way segment.
     lua.execute("R2F.MainWindow.Show('options')")
@@ -8335,6 +8339,65 @@ def test_remove_from_library(templates, fx):
     T.fire("PLAYER_REGEN_ENABLED")
 
 
+def test_tweaks_rail():
+    """Overhaul phase 7: the Tweaks rail, full-width rows, unfolding options, reminders list, arrow preview."""
+    lua, T = gameplay_runtime()
+    lua.execute("C_Container = C_Container or {} C_Container.SortBags = C_Container.SortBags or function() end")
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.Theme.Set('codex')")
+    order = [lua.eval("R2F.GameplayTab.RAIL_ORDER[%d]" % i) for i in range(1, 10)]
+    check(order == ["quests", "vendors", "screen", "bags", "bars", "alerts", "icons", "arrow", "game"], "phase 7: rail order %s" % order)
+    names = {k: lua.eval("R2F.L.GP_PAGE_" + k.upper()) for k in ("VENDORS", "SCREEN", "ICONS", "ARROW")}
+    check(names == {"VENDORS": "Vendors and mail", "SCREEN": "Chat and screen", "ICONS": "Reminders", "ARROW": "Arrow"},
+          "phase 7: plain category names %s" % names)
+    # The rail shows an "on" count per category.
+    lua.execute("R2F.Gameplay.SetOn('questaccept', true) R2F.Gameplay.SetOn('questturnin', true) R2F.GameplayTab.ShowPage('quests')")
+    find_frames(lua, "f.pageKey == 'quests' and f.__kind == 'Button'", "RQ")
+    check(lua.eval("RQ[1].count.__text") == "2" and lua.eval("RQ[1].label.__text") == "Quests", "phase 7: the rail counts what is on (Quests 2)")
+    # Rows are as wide as the page, the hint sits under the name.
+    check(lua.eval("(function() for _, f in ipairs(TEST.allFrames) do if f.__kind == 'FontString' and f.__text == R2F.L.GP_QACCEPT_HINT then return f.__w end end end)()") >= 380,
+          "phase 7: a hint runs the full width of the row")
+    # Options unfold only while the feature is on and opened.
+    lua.execute("R2F.Gameplay.SetOn('reactalert', false) R2F.RemindersTab.OpenGroups().reactalert = nil R2F.GameplayTab.ShowPage('alerts')")
+    check(lua.eval("R2F.GameplayTab.Frames().chevrons.reactalert:IsShown()") is False, "phase 7: no chevron while the feature is off")
+    check(lua.eval("R2F.GameplayTab.Frames().alertOpts:IsShown()") is False, "phase 7: the alert options are not visible while it is off")
+    lua.execute("R2F.Gameplay.SetOn('reactalert', true)")
+    check(lua.eval("R2F.GameplayTab.Frames().chevrons.reactalert:IsShown()") is True
+          and lua.eval("R2F.GameplayTab.Frames().alertOpts:IsShown()") is False, "phase 7: on, but folded: chevron only")
+    lua.execute("R2F.GameplayTab.Frames().chevrons.reactalert:Click()")
+    check(lua.eval("R2F.GameplayTab.Frames().alertOpts:IsShown()") is True and lua.eval("R2FDB.settings.hudOpen.reactalert") is True,
+          "phase 7: the chevron unfolds the size and outline, and it is remembered")
+    lua.execute("R2F.GameplayTab.Frames().chevrons.reactalert:Click() R2F.Gameplay.SetOn('reactalert', false)")
+    # Reset page asks first.
+    lua.execute("R2F.Gameplay.SetOn('reactalert', true) R2F.GameplayTab.Frames().resetButton:Click()")
+    check(lua.eval("R2F.Gameplay.IsOn('reactalert')") is True, "phase 7: Reset page does nothing until it is confirmed")
+    lua.execute("R2F.GameplayTab.ResetPage()")
+    check(lua.eval("R2F.Gameplay.IsOn('reactalert')") is False, "phase 7: confirmed, the page is reset")
+    lua.execute("R2F.GameplayTab.ShowPage('game')")
+    check(lua.eval("R2F.GameplayTab.Frames().resetButton:IsShown()") is False, "phase 7: no Reset page on the Game page")
+    # A category that nothing can serve is left off the rail and cannot be opened.
+    lua.execute("R2F.GameplayTab.ShowPage('bars')")
+    lua.execute("local d = R2F.Gameplay.FEATURES for _, def in ipairs(d) do if def.group == 'bars' then def.available = function() return false end end end "
+                "R2F.GameplayTab.LayoutRail()")
+    check(lua.eval("R2F.GameplayTab.Frames().rail.bars:IsShown()") is False, "phase 7: a category with nothing available leaves the rail")
+    lua.execute("R2F.GameplayTab.ShowPage('bars')")
+    check(lua.eval("R2F.GameplayTab.CurrentPage()") == "quests", "phase 7: an unavailable category falls back to Quests")
+    # Arrow: size, look and a live preview.
+    lua.execute("R2F.GameplayTab.ShowPage('arrow') R2F.Nav.SetStyle('flat')")
+    pv = lua.eval("R2F.GameplayTab.Frames().preview.tex.__tex")
+    lua.execute("R2F.Nav.SetStyle('gilded') R2F.GameplayTab.Refresh()")
+    check(lua.eval("R2F.GameplayTab.Frames().preview.tex.__tex") != pv, "phase 7: the preview follows the chosen look")
+    # Reminders: one list, status text, options folded until on and unfolded.
+    lua, T = reminder_runtime("WARRIOR")
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('icons')")
+    lua.execute("for _, d in ipairs(R2F.Reminders.ForPlayer()) do d.module.Db().shown = false end R2F.GameplayTab.Refresh()")
+    check(lua.eval("R2F.RemindersTab.OnCount()") == 0, "phase 7: the count is 0 with every reminder off")
+    lua.execute("R2FDB.stance.shown = true R2F.GameplayTab.Refresh()")
+    check(lua.eval("R2F.RemindersTab.OnCount()") >= 1, "phase 7: the count follows what is shown")
+    lua.execute("R2F.GameplayTab.ShowPage('quests')")
+    find_frames(lua, "f.pageKey == 'icons' and f.__kind == 'Button'", "RI")
+    check(lua.eval("tonumber(RI[1].count.__text) >= 1"), "phase 7: the Reminders entry on the rail shows the count")
+
+
 def test_spec_identity():
     """Overhaul phase 6: spec paintings, sigils and hues; the leading tree stands out; ledger and button row."""
     sys.path.insert(0, os.path.join(ROOT, "addon", "art"))
@@ -8468,6 +8531,7 @@ def main():
     test_open_command()
     test_sell_batches_and_chat_secret()
     test_spec_identity()
+    test_tweaks_rail()
     test_talent_sandbox_ui(True)
     test_talent_sandbox_ui(False)
     test_talent_learning(True)

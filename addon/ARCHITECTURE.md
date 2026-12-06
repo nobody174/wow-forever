@@ -34,6 +34,7 @@ It sits outside `RoadToForever/`, so it never ships.
 ## Adding things
 - **A tab**: `UI/<Name>.lua` with `Build(page)` and `Refresh()`, entries in `UI/MainWindow.lua` (TABS, STRIP, TITLES, LABELS), `Locale` keys, toc line. Every page is built into
   `UI.CONTENT` (656 x 480); the strip has five tabs (settings go behind the cog, game settings on Tweaks > Game).
+- **A Tweaks switch**: `Gameplay.Register` puts it on a page of `UI/Gameplay.lua` (`Tab.PAGES`, `RAIL_ORDER`); options that only matter while it is on go in an unfolding block (`openTable()`), not on the page. Reminder rows come from `Reminders.Register` and need no UI edit.
 - **A reminder**: copy `Aspect.lua` (small) - `R2F.Reminders.NewIcon`, db defaults in `Library.lua`, a `Gameplay.Register`, an `Init` call in `Core.lua`.
 - **A widget**: make it with `UI.Button(parent, kind)` (primary, secondary, danger, segment, tab), `UI.Slider`, `UI.CloseButton`; skin switches, edit boxes,
   icon slots and frames through `R2F.Deco`. A look changes textures, fonts and colours, never layout or which widgets exist.

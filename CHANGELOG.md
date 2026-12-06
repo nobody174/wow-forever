@@ -5,7 +5,13 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
-## 2026-12-05 (addon overhaul phase 6: Talents and class identity, unreleased)
+## 2026-12-06 (addon overhaul phase 7: Tweaks, unreleased)
+- Tweaks has a text rail of categories (Quests, Vendors and mail, Chat and screen, Bags, Action bars, Alerts, Reminders, Arrow, Game) with an "on" count each; rows run the full width; options (alert size and outline, each reminder's lock and sliders) unfold behind a chevron and show only while the feature is on.
+- Reminders is one list with a status and a chevron per row; group buffs are a grid of class crests and buff icons.
+- Reset page is a small button in the page header and asks first. The Arrow page has a live preview.
+- Waiting for the in-game round (5.135 to 5.140).
+
+## 2026-12-05 (addon overhaul phase 6: Talents and class identity, confirmed in game 2026-12-06, unreleased)
 - 27 spec paintings (256 x 256, 24-bit TGA) and a sigil atlas from the site's own art (`addon/art/make_spec_art.py`); hues, scrims and cells generated into `SpecData.lua` by `build.py` from `specs.css`. Addon 13.0 MB (budget 15).
 - New `Spec.lua`; Talents: leading tree (relic frame, hue rim), ledger line, button regroup, Codex cells; title bar sigil, Home plate art, class-colour tab mark and plate edge.
 - Waiting for the in-game round (5.130 to 5.134), as is phase 5 (5.124 to 5.129).

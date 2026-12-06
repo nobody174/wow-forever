@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-06", "title": "Tweaks gets tidier", "text": "In the next Road to Forever addon release the Tweaks tab has a list of categories on the left with a count of what is on, and each option unfolds only when you need it.", "link": "addons.html"},
     {"date": "2026-12-05", "title": "Spec art in the addon", "text": "In the next Road to Forever addon release, the talent board shows each spec's painting and lights up the tree you are putting your points in.", "link": "addons.html"},
     {"date": "2026-12-05", "title": "A new addon Home page is coming", "text": "In the next Road to Forever addon release, Home shows what to train and your next talent point at a glance, and every setting sits behind the cog.", "link": "addons.html"},
     {"date": "2026-12-05", "title": "Addon 0.93.0 is out", "text": "The Road to Forever addon has its new Codex look and a smaller window with tabs along the top. Prefer the old style? Classic is one click away: press the cog at the top of the window.", "link": "addons.html"},

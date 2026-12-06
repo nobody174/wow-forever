@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Tweaks has a rail:** plain text categories on the left with a count of what is on, full-width rows, options that unfold behind a chevron only while the feature is on, one Reminders list (group buffs as a grid of class crests and icons), a small Reset page button that asks first, and a live preview on the Arrow page.
 - **Your spec shows:** in Codex each talent tree has its own painting. The tree with the most points leads, with a gold frame, a rim in the spec's colour and full brightness.
 - The title bar wears your spec's sigil, the Home plate its painting, and the tab mark and plate edge your class colour.
 - Talents: one line for tree points, spent, left and level; "Save current..." moved into Loadouts; Reset sits apart from Learn; a line says why Learn is greyed.

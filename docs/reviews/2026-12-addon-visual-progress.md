@@ -8,9 +8,39 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
 | 3 | Codex foundation | **done** after the button fix (re-tests 5.116 to 5.119 confirmed 2026-12-05; released as 0.93.0) |
 | 4 | Shell | **done** (confirmed in game 2026-12-05; released as 0.93.0) |
-| 5 | Traveller's Page | **waiting for in-game test** (5.124 to 5.128) |
-| 6 | Talents and class identity | **waiting for in-game test** (5.130 to 5.134) |
-| 7 to 10 | | not started |
+| 5 | Traveller's Page | **waiting for in-game test** (5.124 to 5.128; 5.129 confirmed 2026-12-06) |
+| 6 | Talents and class identity | **done** (5.130 to 5.134 confirmed in game 2026-12-06; unreleased) |
+| 7 | Tweaks | **waiting for in-game test** (5.135 to 5.140) |
+| 8 to 10 | | not started |
+
+## Phase 7: Tweaks
+
+Started after phase 6 was confirmed (5.130 to 5.134, 2026-12-06); phase 5 still has 5.124 to 5.128 open.
+
+### Done
+- `UI/Gameplay.lua` rewritten: a text rail (Quests, Vendors and mail, Chat and screen, Bags, Action bars, Alerts, Reminders, Arrow, Game) with an "on" count per category; page header with the title and a small danger "Reset page" that asks first; rows as wide as the page.
+- Options unfold behind a chevron and show only while the feature is on: alert size and outline (state saved in `settings.hudOpen`, an additive key).
+- `UI/Reminders.lua` rewritten as one list: name, "on screen / off", chevron; unfolded: Lock, size, second slider; group buffs as a class-crest grid of icon toggles (`Buffs.lua` checks now carry `icon` and `key`).
+- Arrow page: size, look and a live preview.
+- A category with nothing the client can serve is left off the rail and falls back to Quests.
+
+### Deviations and corrections to the review
+- 7.6 "Move reminders": phase 8 (edit mode); the Lock box stays inside each reminder's unfold until then.
+- 7.6 "hide rows that cannot apply to the class": features carry no class; only reminders and buffs are class-specific and were already filtered.
+- 7.6 "icon preview" per reminder row: not done (reminders have no icon field of their own); the buff grid has icons.
+- 7.9: only two arrow looks exist since phase 2, so nothing to cut; the size is already a three-step choice.
+- The rail is plain text with a gold bar (Codex and Classic alike); class-colour scroll thumbs are not done (the Tweaks scroll bar is the game's template).
+- Old tests for page buttons and fold-out headers were replaced, not deleted: the features they covered changed shape.
+
+### Needs in-game verification
+- Class crest texture (`UI-CharacterCreate-Classes`) and `CLASS_ICON_TCOORDS` on client 16001.
+- The stray icons on the scroll bar of a page that fits (seen on phase 5 screenshots) are expected gone; not reproducible in the layout preview.
+
+### Checks (2026-12-06)
+- Tests 33621 passed, 0 failed. luacheck 64 files, 0 warnings. Layout findings: Priest 0 -> 0, Shaman 0 -> 0 (Hunter 0, Druid 0); accepted exceptions unchanged (105 / 85).
+
+### Screenshots wanted
+Tweaks: Quests, Alerts with the options unfolded, Reminders (one unfolded, and the group buff grid), Arrow, Game; each in Codex, plus one in Classic.
 
 ## Phase 6: Talents and class identity
 

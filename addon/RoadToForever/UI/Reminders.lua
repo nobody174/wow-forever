@@ -1,16 +1,14 @@
--- UI/Reminders.lua: the reminder sections of the Gameplay tab.
+-- UI/Reminders.lua: the Reminders page of the Tweaks tab.
 --
--- They form the right-hand column of the Gameplay tab (UI/Gameplay.lua calls
--- Tab.BuildInto).
+-- One list (UI/Gameplay.lua calls Tab.BuildList): a row for every reminder that applies to the player's class
+-- (Reminders.ForPlayer): check box with its plain name, a status ("on screen" / "off") and a chevron. Only a reminder
+-- that is on can be unfolded; the unfolded part holds Lock, the size slider, a second slider where there is one
+-- (Ammo's "warn when under") and, for the group buffs, a grid: one column per class that has a buff, its crest on top
+-- and the buffs as icon toggles. A class with no reminder sees one line saying so. The reminders are read-only
+-- on-screen icons, and these controls only write SavedVariables, so everything stays enabled in combat.
 --
--- One section per reminder that applies to the player's class (Reminders.ForPlayer):
--- a heading, Show and Lock check boxes, a size slider, and for reminders that
--- have one a second slider (Ammo's "warn when under"). A class with no reminder
--- sees one line saying so. The reminders are read-only on-screen icons, and these
--- controls only write SavedVariables, so everything stays enabled in combat.
---
--- Sections are built once from the reminder registry (Reminders.lua): adding a
--- reminder means registering it, not editing this file.
+-- Rows are built once from the reminder registry (Reminders.lua): adding a reminder means registering it, not editing
+-- this file.
 
 local _, R2F = ...
 local L = R2F.L
@@ -20,63 +18,60 @@ local Tab = {}
 R2F.RemindersTab = Tab
 
 local page
-local sections = {}   -- { def =, show =, lock =, size =, sizeText =, extra =, extraText = }
+-- One entry per row: def, box, body, show, lock, size, sizeText, extra, extraText, checks, status, chev.
+local sections = {}
+local listTop = 0
 
-local SECTION_H = 150
+local HEAD_H, GAP = 26, 6
 local CLASS_ORDER = { "PRIEST", "MAGE", "DRUID", "PALADIN", "WARRIOR", "HUNTER", "WARLOCK", "ROGUE", "SHAMAN" }
+local CREST = "Interface\\Glues\\CharacterCreate\\UI-CharacterCreate-Classes"
+local COL_W, CELL = 52, 32
 
-local function className(cls)
-  local names = _G.LOCALIZED_CLASS_NAMES_MALE
-  return (names and names[cls]) or (cls:sub(1, 1) .. cls:sub(2):lower())
-end
-
+-- Which reminders are unfolded (saved with the other settings; additive key).
 function Tab.OpenGroups()
   local st = R2F.Library.db.settings
   if type(st.hudOpen) ~= "table" then st.hudOpen = {} end
   return st.hudOpen
 end
 
--- Places a section's class groups according to which are open, sets its container height and tells
--- the page (Tab.OnReflow) so the scroll height follows.
-function Tab.Relayout(s)
-  local open = Tab.OpenGroups()
-  local y = -s.baseUsed
-  for _, g in ipairs(s.groups) do
-    local on = 0
-    for _, c in ipairs(g.items) do if c.get() then on = on + 1 end end
-    g.head:ClearAllPoints()
-    g.head:SetPoint("TOPLEFT", s.f, "TOPLEFT", s.x + 4, y)
-    g.head.text:SetText(("%s %s  |cff999999%d / %d|r"):format(open[g.class] and "-" or "+", className(g.class), on, #g.items))
-    y = y - 24
-    for _, c in ipairs(g.items) do
-      c.box:ClearAllPoints()
-      c.box:SetPoint("TOPLEFT", s.f, "TOPLEFT", s.x + 22, y)
-      c.box:SetShown(open[g.class] and true or false)
-      if open[g.class] then y = y - 24 end
-    end
-    y = y - 2
+local function isOpen(s)
+  return Tab.OpenGroups()[s.def.key] == true and s.def.module.Db().shown == true
+end
+
+-- Stacks the rows; an unfolded row grows by its body. Tells the page (Tab.OnReflow) so the scroll height follows.
+function Tab.Relayout()
+  local y = -listTop
+  for _, s in ipairs(sections) do
+    local open = isOpen(s)
+    s.body:SetShown(open)
+    s.chev:SetShown(s.def.module.Db().shown == true)
+    s.chev:SetText(open and "-" or "+")
+    s.height = HEAD_H + (open and (s.bodyH + 4) or 0) + GAP
+    s.box:ClearAllPoints()
+    s.box:SetPoint("TOPLEFT", page, "TOPLEFT", s.x, y)
+    s.box:SetHeight(s.height)
+    y = y - s.height
   end
-  s.height = -y + 6
-  s.container:SetHeight(s.height)
+  Tab.height = -y   -- the list's bottom edge, measured from the page's top
   if Tab.OnReflow then Tab.OnReflow() end
 end
 
--- Total height of the sections of one column (all of them when `col` is nil), for the page's scroll height.
-function Tab.TotalHeight(col)
+-- Total height of the list, for the page's scroll height.
+function Tab.TotalHeight()
   local h = 0
-  for _, s in ipairs(sections) do
-    if col == nil or s.col == col then h = h + (s.height or 0) end
-  end
+  for _, s in ipairs(sections) do h = h + (s.height or 0) end
   return h
 end
 
--- The taller of the two columns.
-function Tab.MaxHeight()
-  return math.max(Tab.TotalHeight(1), Tab.TotalHeight(2), Tab.TotalHeight())
-end
+function Tab.MaxHeight() return Tab.TotalHeight() end
 
 local function visible()
   return page ~= nil and page:IsVisible()
+end
+
+local function paintToggle(b, on)
+  b.icon:SetVertexColor(on and 1 or 0.35, on and 1 or 0.35, on and 1 or 0.35)
+  R2F.Theme.PaintTex(b.edge, on and "slotFull" or "slotLocked")
 end
 
 local function refresh()
@@ -84,6 +79,8 @@ local function refresh()
   for _, s in ipairs(sections) do
     local d = s.def.module.Db()
     s.show:SetChecked(d.shown)
+    s.status:SetText(d.shown and L.GP_STATUS_ON or L.GP_STATUS_OFF)
+    R2F.Theme.PaintText(s.status, d.shown and "heading" or "dim")
     s.lock:SetChecked(d.lock)
     s.size:SetValue(d.scale * 100)
     s.sizeText:SetText(L[s.def.size]:format(d.scale * 100 + 0.5))
@@ -92,9 +89,22 @@ local function refresh()
       s.extra:SetValue(e.get())
       s.extraText:SetText(L[e.label]:format(e.get()))
     end
-    for _, c in ipairs(s.checks or {}) do c.box:SetChecked(c.def.get() and true or false) end
-    if s.groups and s.container then Tab.Relayout(s) end
+    for _, c in ipairs(s.checks or {}) do
+      local on = c.def.get() and true or false
+      if c.box.SetChecked then c.box:SetChecked(on) end
+      if c.box.icon then paintToggle(c.box, on) end
+    end
   end
+  Tab.Relayout()
+end
+
+-- How many reminders are shown on screen (the rail's count).
+function Tab.OnCount()
+  local n = 0
+  for _, def in ipairs(R2F.Reminders.ForPlayer()) do
+    if def.module.Db().shown then n = n + 1 end
+  end
+  return n
 end
 
 local function slider(f, name, x, y, width, min, max, step, onChange)
@@ -113,133 +123,146 @@ local function slider(f, name, x, y, width, min, max, step, onChange)
   return sl
 end
 
-local function buildSection(f, def, x, y, width)
+local function tip(b, text)
+  b:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(text, 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+end
+
+-- The group buff grid: one column per class that has a buff, its crest on top, the buffs as icon toggles below.
+-- Returns the grid's height.
+local function buildGrid(body, s, x, y, def)
+  local byClass, order = {}, {}
+  for _, c in ipairs(def.checks) do
+    byClass[c.class] = byClass[c.class] or {}
+    table.insert(byClass[c.class], c)
+  end
+  for _, cls in ipairs(CLASS_ORDER) do if byClass[cls] then order[#order + 1] = cls end end
+  local rows = 0
+  for i, cls in ipairs(order) do
+    local cx = x + (i - 1) * COL_W
+    local crest = body:CreateTexture(nil, "ARTWORK")
+    crest:SetSize(24, 24)
+    crest:SetPoint("TOPLEFT", cx + (COL_W - 24) / 2, y)
+    crest:SetTexture(CREST)
+    local tc = _G.CLASS_ICON_TCOORDS and _G.CLASS_ICON_TCOORDS[cls]
+    if tc then crest:SetTexCoord(tc[1], tc[2], tc[3], tc[4]) end
+    for j, c in ipairs(byClass[cls]) do
+      local b = CreateFrame("Button", nil, body)
+      b:SetSize(CELL, CELL)
+      b:SetPoint("TOPLEFT", cx + (COL_W - CELL) / 2, y - 28 - (j - 1) * (CELL + 4))
+      b.edge = b:CreateTexture(nil, "BACKGROUND")
+      b.edge:SetAllPoints()
+      b.icon = b:CreateTexture(nil, "ARTWORK")
+      b.icon:SetPoint("TOPLEFT", 2, -2)
+      b.icon:SetPoint("BOTTOMRIGHT", -2, 2)
+      b.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+      b.icon:SetTexture(c.icon)
+      b.buffKey = c.key
+      b:SetScript("OnClick", function() c.set(not c.get()) refresh() end)
+      tip(b, L[c.label])
+      s.checks[#s.checks + 1] = { box = b, def = c }
+      rows = math.max(rows, j)
+    end
+  end
+  return 28 + rows * (CELL + 4)
+end
+
+local function buildSection(def, x, width)
   local m = def.module
-  local s = { def = def }
-  local head = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
-  head:SetPoint("TOPLEFT", x, y)
-  head:SetText(L[def.title])
+  local s = { def = def, x = x }
+  local box = CreateFrame("Frame", nil, page)
+  box:SetSize(width, HEAD_H)
+  s.box = box
 
-  s.show = UI.CheckButton(f, L[def.show])
-  s.show:SetPoint("TOPLEFT", x + 8, y - 24)
-  s.show:SetScript("OnClick", function() m.SetShown(not m.Db().shown) end)
-  s.lock = UI.CheckButton(f, L[def.lock])
-  s.lock:SetPoint("TOPLEFT", x + 8, y - 50)
-  s.lock:SetScript("OnClick", function() m.SetLock(not m.Db().lock) end)
+  s.show = UI.CheckButton(box, L[def.title])
+  s.show:SetPoint("TOPLEFT", 2, -4)
+  s.show:SetScript("OnClick", function() m.SetShown(not m.Db().shown) refresh() end)
 
-  s.sizeText = f:CreateFontString(nil, "ARTWORK", "R2FBody")
-  s.sizeText:SetPoint("TOPLEFT", x + 12, y - 82)
+  s.status = box:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
+  s.status:SetPoint("TOPRIGHT", -34, -6)
+  s.status:SetJustifyH("RIGHT")
+
+  s.chev = UI.Button(box, "secondary", "+")
+  s.chev:SetSize(24, 20)
+  s.chev:SetPoint("TOPRIGHT", -2, -3)
+  s.chev:SetScript("OnClick", function()
+    local open = Tab.OpenGroups()
+    open[def.key] = not open[def.key] or nil
+    Tab.Relayout()
+  end)
+  tip(s.chev, L.GP_UNFOLD_TIP)
+
+  local body = CreateFrame("Frame", nil, box)
+  body:SetPoint("TOPLEFT", box, "TOPLEFT", 24, -HEAD_H)
+  body:SetSize(width - 24, 40)
+  s.body = body
+
+  s.lock = UI.CheckButton(body, L[def.lock])
+  s.lock:SetPoint("TOPLEFT", 0, -2)
+  s.lock:SetScript("OnClick", function() m.SetLock(not m.Db().lock) refresh() end)
+
+  s.sizeText = body:CreateFontString(nil, "ARTWORK", "R2FBody")
+  s.sizeText:SetPoint("TOPLEFT", 4, -30)
   -- Slider names are R2F<Key>Scale (R2FStanceScale, R2FAmmoScale).
   local name = "R2F" .. def.key:sub(1, 1):upper() .. def.key:sub(2) .. "Scale"
-  s.size = slider(f, name, x + 14, y - 104, width, m.MIN_SCALE * 100, m.MAX_SCALE * 100, 5, function(_, v)
+  s.size = slider(body, name, 6, -52, width - 60, m.MIN_SCALE * 100, m.MAX_SCALE * 100, 5, function(_, v)
     local scale = math.floor(v / 5 + 0.5) * 5 / 100
     if math.abs(scale - m.Db().scale) > 0.001 then m.SetScale(scale) end
   end)
-
-  local used = SECTION_H - 10
+  local used = 72
   if def.extra then
     local e = def.extra
-    s.extraText = f:CreateFontString(nil, "ARTWORK", "R2FBody")
-    s.extraText:SetPoint("TOPLEFT", x + 12, y - 134)
-    s.extra = slider(f, e.name, x + 14, y - 156, width, e.min, e.max, e.step, function(_, v)
+    s.extraText = body:CreateFontString(nil, "ARTWORK", "R2FBody")
+    s.extraText:SetPoint("TOPLEFT", 4, -used - 4)
+    s.extra = slider(body, e.name, 6, -used - 26, width - 60, e.min, e.max, e.step, function(_, v)
       local value = math.floor(v / e.step + 0.5) * e.step
       if value ~= e.get() then e.set(value) end
     end)
-    used = used + 66
+    used = used + 50
   end
-  -- Extra check boxes (def.checks): e.g. which tracking types to remind about. Checks that carry a
-  -- `class` are grouped under a fold-out header per class (group buffs: Priest -> Fortitude, Spirit...).
+  s.checks = {}
   if def.checks then
-    s.checks = {}
     local grouped = def.checks[1] and def.checks[1].class ~= nil
-    if not grouped then
-      local cy = y - used + 4
+    if grouped then
+      used = used + buildGrid(body, s, 0, -used - 4, def) + 8
+    else
       for i, c in ipairs(def.checks) do
-        local b = UI.CheckButton(f, L[c.label])
-        b:SetPoint("TOPLEFT", x + 8, cy - (i - 1) * 24)
-        b:SetScript("OnClick", function() c.set(not c.get()) end)
+        local b = UI.CheckButton(body, L[c.label])
+        b:SetPoint("TOPLEFT", 0, -used - 2 - (i - 1) * 24)
+        b:SetScript("OnClick", function() c.set(not c.get()) refresh() end)
         s.checks[i] = { box = b, def = c }
       end
       used = used + #def.checks * 24 + 6
-    else
-      s.groups = {}
-      local byClass = {}
-      for _, c in ipairs(def.checks) do
-        local g = byClass[c.class]
-        if not g then
-          g = { class = c.class, items = {} }
-          byClass[c.class] = g
-        end
-        g.items[#g.items + 1] = c
-      end
-      local ordered = {}
-      for _, cls in ipairs(CLASS_ORDER) do if byClass[cls] then ordered[#ordered + 1] = byClass[cls] end end
-      for _, g in ipairs(ordered) do
-        g.head = CreateFrame("Button", nil, f)
-        g.head:SetSize(width, 22)
-        g.head:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-        g.head.text = g.head:CreateFontString(nil, "ARTWORK", "R2FHeading")
-        g.head.text:SetPoint("LEFT", 4, 0)
-        g.head:SetScript("OnClick", function()
-          local open = Tab.OpenGroups()
-          open[g.class] = not open[g.class] or nil
-          Tab.Relayout(s)
-        end)
-        for _, c in ipairs(g.items) do
-          local b = UI.CheckButton(f, (L[c.label]:gsub("%s*%(.-%)%s*$", "")))
-          b:SetScript("OnClick", function() c.set(not c.get()) Tab.Relayout(s) end)
-          s.checks[#s.checks + 1] = { box = b, def = c }
-          c.box = b
-        end
-        s.groups[#s.groups + 1] = g
-      end
-      s.baseUsed, s.x, s.f = used, x, f
-      sections[#sections + 1] = s
-      return nil
     end
   end
-  sections[#sections + 1] = s
-  s.height = used
-  return used
+  s.bodyH = used
+  body:SetHeight(used)
+  return s
 end
 
--- Build the sections for this class into frame `f`, starting at (x, y) with sliders
--- `width` wide. `f` is the page whose visibility decides whether refresh draws.
--- `filter(def)` (optional) picks which reminders go into this column, `col` (1 or 2) names the column for TotalHeight.
-function Tab.BuildInto(f, x, y, width, filter, col)
-  page = f
-  local mine = {}
-  for _, def in ipairs(R2F.Reminders.ForPlayer()) do
-    if not filter or filter(def) then mine[#mine + 1] = def end
-  end
-  if #mine == 0 and filter then return y end
+-- Build the list for this class into frame `f`, starting at (x, y), `width` wide. `f` is the page whose visibility
+-- decides whether refresh draws. Returns the list's height.
+function Tab.BuildList(f, x, y, width)
+  page, listTop = f, -y
+  local mine = R2F.Reminders.ForPlayer()
   if #mine == 0 then
     local none = f:CreateFontString(nil, "ARTWORK", "R2FBody")
     none:SetPoint("TOPLEFT", x, y)
-    none:SetWidth(width + 20)
+    none:SetWidth(width)
     none:SetJustifyH("LEFT")
     none:SetText(L.REM_NONE)
-    return y - 40
+    Tab.height = 40 - y
+    return Tab.height
   end
-  local prev
   for _, def in ipairs(mine) do
-    local box = CreateFrame("Frame", nil, f)
-    box:SetSize(width + 20, 10)
-    if prev then box:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, 0) else box:SetPoint("TOPLEFT", f, "TOPLEFT", x, y) end
-    local before = #sections
-    local used = buildSection(box, def, 0, 0, width)
-    local s = sections[before + 1]
-    s.col = col
-    s.container = box
-    if used then
-      s.height = used
-      box:SetHeight(used)
-    else
-      Tab.Relayout(s)
-    end
-    prev = box
+    sections[#sections + 1] = buildSection(def, x, width)
   end
-  return y - Tab.TotalHeight(col)
+  Tab.Relayout()
+  return Tab.height
 end
 
 Tab.Refresh = refresh

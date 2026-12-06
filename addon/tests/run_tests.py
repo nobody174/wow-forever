@@ -8376,8 +8376,14 @@ def test_tweaks_rail():
     # Reset page asks first.
     lua.execute("R2F.Gameplay.SetOn('reactalert', true) R2F.GameplayTab.Frames().resetButton:Click()")
     check(lua.eval("R2F.Gameplay.IsOn('reactalert')") is True, "phase 7: Reset page does nothing until it is confirmed")
+    lua.execute("R2F.GameplayTab.Frames().chevrons.reactalert:Click()")
+    check(lua.eval("R2FDB.settings.hudOpen.reactalert") is True, "phase 7: the alert options are unfolded before the reset")
     lua.execute("R2F.GameplayTab.ResetPage()")
     check(lua.eval("R2F.Gameplay.IsOn('reactalert')") is False, "phase 7: confirmed, the page is reset")
+    check(lua.eval("R2FDB.settings.hudOpen.reactalert") is None, "phase 7: a reset page has its options folded again")
+    lua.execute("R2F.Gameplay.SetOn('reactalert', true)")
+    check(lua.eval("R2F.GameplayTab.Frames().alertOpts:IsShown()") is False, "phase 7: ticking the feature again shows it folded")
+    lua.execute("R2F.Gameplay.SetOn('reactalert', false)")
     lua.execute("R2F.GameplayTab.ShowPage('game')")
     check(lua.eval("R2F.GameplayTab.Frames().resetButton:IsShown()") is False, "phase 7: no Reset page on the Game page")
     # A category that nothing can serve is left off the rail and cannot be opened.
@@ -8392,6 +8398,7 @@ def test_tweaks_rail():
     pv = lua.eval("R2F.GameplayTab.Frames().preview.tex.__tex")
     lua.execute("R2F.Nav.SetStyle('gilded') R2F.GameplayTab.Refresh()")
     check(lua.eval("R2F.GameplayTab.Frames().preview.tex.__tex") != pv, "phase 7: the preview follows the chosen look")
+    check(lua.eval("R2F.GameplayTab.Frames().preview.label.__text") == "Preview", "phase 7: the preview is labelled")
     # Reminders: one list, status text, options folded until on and unfolded.
     lua, T = reminder_runtime("WARRIOR")
     lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('icons')")
@@ -8402,6 +8409,9 @@ def test_tweaks_rail():
     lua.execute("R2F.GameplayTab.ShowPage('quests')")
     find_frames(lua, "f.pageKey == 'icons' and f.__kind == 'Button'", "RI")
     check(lua.eval("tonumber(RI[1].count.__text) >= 1"), "phase 7: the Reminders entry on the rail shows the count")
+    lua.execute("R2F.RemindersTab.OpenGroups().stance = true R2F.GameplayTab.ShowPage('icons') R2F.GameplayTab.ResetPage()")
+    check(lua.eval("R2F.RemindersTab.OnCount()") == 0 and lua.eval("R2F.RemindersTab.OpenGroups().stance") is None,
+          "phase 7: Reset page on Reminders switches them off and folds them")
 
 
 def test_textures_shipped():

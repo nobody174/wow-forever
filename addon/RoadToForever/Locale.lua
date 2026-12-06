@@ -391,6 +391,7 @@ R2F.L = {
   GP_STATUS_ON = "on screen",
   GP_STATUS_OFF = "off",
   GP_UNFOLD_TIP = "Show or hide the options.",
+  NAV_PREVIEW = "Preview",
   GP_ALERT_SIZE = "Alert text size %d%%",
   GP_ALERT_OUTLINE = "Alert text outline",
   GP_OUTLINE_NONE = "None",

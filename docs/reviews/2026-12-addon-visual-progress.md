@@ -8,9 +8,9 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 2 | Theme and weight cut | **done** (confirmed in game 2026-12-05; released with phase 1 as 0.92.0; 5.114 closed as covered by the automated test) |
 | 3 | Codex foundation | **done** after the button fix (re-tests 5.116 to 5.119 confirmed 2026-12-05; released as 0.93.0) |
 | 4 | Shell | **done** (confirmed in game 2026-12-05; released as 0.93.0) |
-| 5 | Traveller's Page | **waiting for in-game test** (5.124 to 5.128; 5.129 confirmed 2026-12-06) |
+| 5 | Traveller's Page | **done** except 5.127 (welcome, fresh install; confirmed 2026-12-06: 5.124 to 5.126, 5.128, 5.129) |
 | 6 | Talents and class identity | **done** (5.130 to 5.134 confirmed in game 2026-12-06; unreleased) |
-| 7 | Tweaks | **mostly confirmed** (5.135 and 5.140 done 2026-12-06; 5.136 to 5.139 partly seen, open) |
+| 7 | Tweaks | **done** except 5.136 (re-test: options folded after Reset page; fixed, a Preview label added) |
 | 8 to 10 | | not started |
 
 ## Size job (between phase 7 and phase 8)

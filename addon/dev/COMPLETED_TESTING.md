@@ -4,6 +4,11 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-06 (owner; overhaul phases 5 and 7)
+- 5.124 Home, 5.125 Settings behind the cog, 5.126 Tweaks > Game: all confirmed.
+- 5.128 Tooltip and Talents: confirmed. The "reached at level" line is gone by design since phase 6: the ledger line ends with "level 60" instead.
+- 5.137 Reset page, 5.138 Reminders (list, status, unfold, buff grid), 5.139 Arrow (size, look, preview follows the look): confirmed. A "Preview" label under the arrow was added at the owner's suggestion.
+
 ## 2026-12-06 (owner, screenshots; overhaul phase 7)
 - 5.135 Tweaks rail: easy to see as a menu after the strip and band (first look: it read as page text). 5.140 Scroll bar: our own thin bar, no stray icons. Also seen working: Alerts options unfolded, Reminders unfolded, group buff grid, Arrow preview (shown), Game page without Reset, Reset page confirm.
 

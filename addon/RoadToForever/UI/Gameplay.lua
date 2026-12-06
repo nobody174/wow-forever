@@ -382,7 +382,10 @@ local function buildArrowOptions(key)
   pv:SetSize(110, 96)
   pv:SetPoint("TOPRIGHT", -20, -2)
   pv.tex = pv:CreateTexture(nil, "ARTWORK")
-  pv.tex:SetPoint("CENTER", 0, 0)
+  pv.tex:SetPoint("CENTER", 0, 8)
+  pv.label = pv:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
+  pv.label:SetPoint("BOTTOM", 0, 0)
+  pv.label:SetText(L.NAV_PREVIEW)
   preview = pv
   add(key, f, OPT_H)
 end
@@ -526,13 +529,22 @@ function Tab.ShowPage(key)
   refresh()
 end
 
--- Turns every box on the page you are on off again (the defaults) and puts the alert text style back.
+-- Turns every box on the page you are on off again (the defaults), folds its options and puts the alert text style back.
+-- On the Reminders page it switches the reminders off.
 function Tab.ResetPage()
   local key = Tab.CurrentPage()
   local pg = pageDef(key)
   if pg then
+    local open = openTable()
     for _, f in ipairs(pg.features) do
       if Gameplay.IsOn(f) then Gameplay.SetOn(f, false) end
+      open[f] = nil   -- folded again, as a fresh page is
+    end
+    if key == "icons" then
+      for _, def in ipairs(R2F.Reminders.ForPlayer()) do
+        if def.module.Db().shown then def.module.SetShown(false) end
+        open[def.key] = nil
+      end
     end
     if key == "alerts" then
       local d = R2F.Library.db.fct

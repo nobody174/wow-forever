@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-06 (owner, screenshots; overhaul phase 6)
+- 5.130 Spec paintings (all trees, Priest and Shaman, Classic keeps the game's own); 5.131 identity (title sigil, class colour on the tab mark); 5.132 talent cells; 5.133 buttons and ledger; 5.134 size and speed. All done; the leading tree (Enhancement) has the gold relic frame.
+
 ## 2026-12-06 (owner, screenshot; overhaul phase 5)
 - 5.129 (part): with a followed build and a fitting character (Priest, level 20, 11 points in Discipline), Home shows "Next talent point" with the talent, icon and level, and "Open build". (part) The minimap tooltip names it: "Next talent point: Holy Precision (point 1, level 20)". The talent is still there after `/reload`. With talents the build does not use, Home and Talents both say to reset at a trainer, and Learn is greyed. Clicking another class's circle on Talents does not change what Home follows (5.129 closed).
 

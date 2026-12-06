@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-06 (owner, screenshots; size job)
+- 5.141 Smaller textures: after a full restart the paintings, sigils and symbols show, and the waypoint arrow is sharp in Gilded and Flat. Done.
+
 ## 2026-12-06 (owner, screenshots; overhaul phase 6)
 - 5.130 Spec paintings (all trees, Priest and Shaman, Classic keeps the game's own); 5.131 identity (title sigil, class colour on the tab mark); 5.132 talent cells; 5.133 buttons and ledger; 5.134 size and speed. All done; the leading tree (Enhancement) has the gold relic frame.
 

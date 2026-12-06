@@ -12,6 +12,7 @@ user-facing release notes.
 - Tweaks has a text rail of categories (Quests, Vendors and mail, Chat and screen, Bags, Action bars, Alerts, Reminders, Arrow, Game) with an "on" count each; rows run the full width; options (alert size and outline, each reminder's lock and sliders) unfold behind a chevron and show only while the feature is on.
 - Reminders is one list with a status and a chevron per row; group buffs are a grid of class crests and buff icons.
 - Reset page is a small button in the page header and asks first. The Arrow page has a live preview.
+- The rail got its own strip and a band on the chosen row, and the page its own thin scroll bar, after the first in-game look (the rail read as page text; the game's scroll bar drew stray icons).
 - Waiting for the in-game round (5.135 to 5.140).
 
 ## 2026-12-05 (addon overhaul phase 6: Talents and class identity, confirmed in game 2026-12-06, unreleased)

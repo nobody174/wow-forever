@@ -25,7 +25,7 @@ local Tab = {}
 R2F.GameplayTab = Tab
 
 -- The page stays inside the content rectangle (UI.CONTENT, 656 x 480): the rail, then a header and the scroll view.
-local RAIL_X, RAIL_W, RAIL_ROW = 6, 148, 28
+local RAIL_X, RAIL_W, RAIL_ROW = 4, 148, 30
 local PAGE_X = 164
 local SCROLL_W, SCROLL_H = 470, 424
 local ROW_W = 452
@@ -43,7 +43,7 @@ local arrowButtons = {}   -- arrow size: "small" / "medium" / "large" -> button
 local chevrons = {}       -- feature key -> chevron button
 local sizeSlider, sizeText, alertOpts, preview
 local bagBoxes = {}       -- Movable bags / Lock bags (Bags.lua), on the Bags page
-local scroll, content, header, resetButton
+local scroll, content, header, resetButton, bar
 
 -- page key -> label key and the features on it (in this order)
 Tab.PAGES = {
@@ -119,9 +119,21 @@ end
 local function paintRail(e, sel)
   R2F.Theme.PaintText(e.label, sel and "tabOn" or "body")
   e.mark:SetShown(sel)
+  e.band:SetShown(sel)
 end
 
 local function buildRail(f)
+  -- The rail sits in its own recess with a rule on its right edge, so it reads as a menu and not as page text.
+  local bg = f:CreateTexture(nil, "BACKGROUND")
+  bg:SetPoint("TOPLEFT", 0, 0)
+  bg:SetPoint("BOTTOMLEFT", 0, 0)
+  bg:SetWidth(RAIL_X + RAIL_W + 4)
+  R2F.Theme.PaintTex(bg, "inset")
+  local rule = f:CreateTexture(nil, "BORDER")
+  rule:SetPoint("TOPLEFT", bg, "TOPRIGHT", 0, 0)
+  rule:SetPoint("BOTTOMLEFT", bg, "BOTTOMRIGHT", 0, 0)
+  rule:SetWidth(1)
+  R2F.Theme.PaintTex(rule, "hairline")
   for _, key in ipairs(Tab.RAIL_ORDER) do
     local pg = pageDef(key)
     local b = CreateFrame("Button", nil, f)
@@ -129,11 +141,15 @@ local function buildRail(f)
     b.hl = b:CreateTexture(nil, "HIGHLIGHT")
     b.hl:SetAllPoints()
     R2F.Theme.PaintTex(b.hl, "inset")
+    b.band = b:CreateTexture(nil, "BACKGROUND")
+    b.band:SetAllPoints()
+    R2F.Theme.PaintTex(b.band, "glow")
+    b.band:SetAlpha(0.45)
     b.mark = b:CreateTexture(nil, "OVERLAY")
-    b.mark:SetSize(3, 16)
+    b.mark:SetSize(3, RAIL_ROW - 2)
     b.mark:SetPoint("LEFT", 0, 0)
     R2F.Theme.PaintTex(b.mark, "accentTex")
-    b.label = b:CreateFontString(nil, "ARTWORK", "R2FBody")
+    b.label = b:CreateFontString(nil, "ARTWORK", "R2FHeading")
     b.label:SetPoint("LEFT", 12, 0)
     b.label:SetText(L[pg.label])
     b.count = b:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
@@ -390,17 +406,63 @@ end
 -- Refresh, pages, reset
 -- ---------------------------------------------------------------------------
 
+-- Our own thin scroll bar (a track and a thumb) in place of the game template's, whose arrow buttons draw as stray icons.
+local function maxScroll()
+  return math.max((scroll.r2fContentHeight or 0) - SCROLL_H, 0)
+end
+
+local function placeThumb()
+  local m = maxScroll()
+  bar.track:SetShown(m > 0)
+  if m <= 0 then return end
+  local ch = scroll.r2fContentHeight
+  local th = math.max(28, SCROLL_H * SCROLL_H / ch)
+  bar.thumb:SetHeight(th)
+  bar.thumb:ClearAllPoints()
+  bar.thumb:SetPoint("TOP", bar.track, "TOP", 0, -((scroll:GetVerticalScroll() or 0) / m) * (SCROLL_H - th))
+end
+
+local function setScroll(v)
+  scroll:SetVerticalScroll(math.max(0, math.min(v, maxScroll())))
+  placeThumb()
+end
+
 function Tab.SetContentHeight(h)
   content:SetHeight(h)
   scroll.r2fContentHeight = h
-  local bar = scroll.ScrollBar or _G.R2FGameplayScrollScrollBar
-  if bar then bar:SetShown(h > SCROLL_H) end
+  if (scroll:GetVerticalScroll() or 0) > maxScroll() then scroll:SetVerticalScroll(maxScroll()) end
+  placeThumb()
 end
 
-local function onWheel(self, delta)
-  local maxScroll = math.max((self.r2fContentHeight or 0) - self:GetHeight(), 0)
-  local v = (self:GetVerticalScroll() or 0) - delta * 40
-  self:SetVerticalScroll(math.max(0, math.min(v, maxScroll)))
+local function onWheel(_, delta)
+  setScroll((scroll:GetVerticalScroll() or 0) - delta * 40)
+end
+
+local function buildBar(f)
+  local track = CreateFrame("Frame", nil, f)
+  track:SetSize(8, SCROLL_H)
+  track:SetPoint("TOPLEFT", f, "TOPLEFT", PAGE_X - 6 + SCROLL_W + 4, -40)
+  track.tex = track:CreateTexture(nil, "BACKGROUND")
+  track.tex:SetAllPoints()
+  R2F.Theme.PaintTex(track.tex, "inset")
+  local thumb = CreateFrame("Button", nil, track)
+  thumb:SetWidth(8)
+  thumb.tex = thumb:CreateTexture(nil, "ARTWORK")
+  thumb.tex:SetAllPoints()
+  R2F.Theme.PaintTex(thumb.tex, "accentTex")
+  thumb.tex:SetAlpha(0.7)
+  thumb:RegisterForClicks("LeftButtonDown", "LeftButtonUp")
+  thumb:SetScript("OnMouseDown", function(self)
+    local _, y = GetCursorPosition()
+    self.dragY, self.dragFrom = y / self:GetEffectiveScale(), scroll:GetVerticalScroll() or 0
+    self:SetScript("OnUpdate", function(me)
+      local _, cy = GetCursorPosition()
+      local travel = SCROLL_H - me:GetHeight()
+      if travel > 0 then setScroll(me.dragFrom + (me.dragY - cy / me:GetEffectiveScale()) / travel * maxScroll()) end
+    end)
+  end)
+  thumb:SetScript("OnMouseUp", function(self) self:SetScript("OnUpdate", nil) end)
+  bar = { track = track, thumb = thumb }
 end
 
 function Tab.CurrentPage()
@@ -459,7 +521,7 @@ function Tab.ShowPage(key)
   -- The Game page changes the game's settings: no "reset" there.
   resetButton:SetShown(key ~= "game")
   Tab.SetContentHeight(pageHeight[key] or 100)
-  scroll:SetVerticalScroll(0)
+  setScroll(0)
   Tab.LayoutRail()
   refresh()
 end
@@ -508,9 +570,8 @@ function Tab.Build(f)
   end)
   resetButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
-  scroll = UI.TryTemplate("ScrollFrame", "R2FGameplayScroll", f, "UIPanelScrollFrameTemplate",
-    function(s) return s.SetScrollChild ~= nil end) or CreateFrame("ScrollFrame", "R2FGameplayScrollPlain", f)
-  scroll.scrollBarHideable = true   -- our own frame: no dead bar on a page that fits
+  scroll = CreateFrame("ScrollFrame", "R2FGameplayScroll", f)
+  buildBar(f)
   scroll:SetPoint("TOPLEFT", PAGE_X - 6, -40)
   scroll:SetSize(SCROLL_W, SCROLL_H)
   content = CreateFrame("Frame", nil, scroll)
@@ -577,7 +638,8 @@ Tab.Refresh = refresh
 
 -- The pieces the tests look at.
 function Tab.Frames()
-  return { rail = rail, chevrons = chevrons, alertOpts = alertOpts, preview = preview, resetButton = resetButton }
+  return { track = bar.track, thumb = bar.thumb, rail = rail, chevrons = chevrons, alertOpts = alertOpts,
+           preview = preview, resetButton = resetButton }
 end
 
 function Tab.Show()

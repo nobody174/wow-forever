@@ -939,18 +939,20 @@ def test_repair_layout():
         x, y = lua.eval("PG[1].__point[4]"), -lua.eval("PG[1].__point[5]")
         check(x + pw <= ww - 4 and y + ph <= wh - 4, "repair: the %s page (%d,%d %dx%d) ends inside the %dx%d window" % (tab, x, y, pw, ph, ww, wh))
     sf = "R2FGameplayScroll"
-    right = lua.eval(sf + ".__point[2]") + lua.eval(sf + ".__w") + 28
+    right = lua.eval(sf + ".__point[2]") + lua.eval(sf + ".__w") + 16
     bottom = -lua.eval(sf + ".__point[3]") + lua.eval(sf + ".__h")
     check(right <= pw and bottom <= ph, "repair: the Tweaks scroll view and its bar fit the page (%d, %d)" % (right, bottom))
     lua.execute("R2F.GameplayTab.ShowPage('alerts')")
     check(lua.eval(sf + ".r2fContentHeight") <= lua.eval(sf + ".__h"), "repair: the Alerts page fits without scrolling")
-    lua.execute(sf + ".ScrollBar = CreateFrame('Slider') R2F.GameplayTab.ShowPage('arrow')")
-    check(lua.eval(sf + ".ScrollBar:IsShown()") is False, "repair: no scroll bar on a page that fits")
+    lua.execute("R2F.GameplayTab.ShowPage('arrow')")
+    check(lua.eval("R2F.GameplayTab.Frames().track:IsShown()") is False, "repair: no scroll bar on a page that fits")
     lua.execute("R2F.GameplayTab.ShowPage('icons') local h = R2F.RemindersTab.height R2F.RemindersTab.height = 900 "
                 "R2F.RemindersTab.OnReflow() R2F.RemindersTab.height = h")
-    check(lua.eval(sf + ".ScrollBar:IsShown()") is True, "repair: the scroll bar shows on a page that does not fit")
+    check(lua.eval("R2F.GameplayTab.Frames().track:IsShown()") is True, "repair: the scroll bar shows on a page that does not fit")
+    check(lua.eval("R2F.GameplayTab.Frames().thumb:GetHeight()") < lua.eval("R2F.GameplayTab.Frames().track:GetHeight()"),
+          "repair: the thumb is shorter than the track (it shows how much of the page is in view)")
     lua.execute("R2F.GameplayTab.ShowPage('alerts')")
-    check(lua.eval(sf + ".ScrollBar:IsShown()") is False, "repair: and goes again")
+    check(lua.eval("R2F.GameplayTab.Frames().track:IsShown()") is False, "repair: and goes again")
     # No followed build: the talent card says so after a layout pass too.
     lua.execute("R2F.MainWindow.Show('home') R2F.Home.Refresh() R2F.MainWindow.ApplyLook()")
     check(lua.eval("R2F.Home.Controls().talent.name:IsShown()") is False, "repair: no empty talent lines")

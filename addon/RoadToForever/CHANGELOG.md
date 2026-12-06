@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **A lighter addon:** the textures are stored compressed, 13.0 MB down to 7.9 MB on disk, with the same pixels. The 3D arrow sheet went from 4.2 MB to 0.6 MB.
+- Tweaks: the rail sits in its own strip with a gold band on the chosen row, and the page has its own thin scroll bar (no more stray icons).
 - **Tweaks has a rail:** plain text categories on the left with a count of what is on, full-width rows, options that unfold behind a chevron only while the feature is on, one Reminders list (group buffs as a grid of class crests and icons), a small Reset page button that asks first, and a live preview on the Arrow page.
 - **Your spec shows:** in Codex each talent tree has its own painting. The tree with the most points leads, with a gold frame, a rim in the spec's colour and full brightness.
 - The title bar wears your spec's sigil, the Home plate its painting, and the tab mark and plate edge your class colour.

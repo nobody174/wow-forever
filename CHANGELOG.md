@@ -13,7 +13,7 @@ user-facing release notes.
 - Reminders is one list with a status and a chevron per row; group buffs are a grid of class crests and buff icons.
 - Reset page is a small button in the page header and asks first. The Arrow page has a live preview.
 - The rail got its own strip and a band on the chosen row, and the page its own thin scroll bar, after the first in-game look (the rail read as page text; the game's scroll bar drew stray icons).
-- Waiting for the in-game round (5.135 to 5.140).
+- Waiting for the in-game round (5.136 to 5.139).
 
 ## 2026-12-05 (addon overhaul phase 6: Talents and class identity, confirmed in game 2026-12-06, unreleased)
 - 27 spec paintings (256 x 256, 24-bit TGA) and a sigil atlas from the site's own art (`addon/art/make_spec_art.py`); hues, scrims and cells generated into `SpecData.lua` by `build.py` from `specs.css`. Addon 13.0 MB (budget 15).

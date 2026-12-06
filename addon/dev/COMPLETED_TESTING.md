@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-06 (owner, screenshots; overhaul phase 7)
+- 5.135 Tweaks rail: easy to see as a menu after the strip and band (first look: it read as page text). 5.140 Scroll bar: our own thin bar, no stray icons. Also seen working: Alerts options unfolded, Reminders unfolded, group buff grid, Arrow preview (shown), Game page without Reset, Reset page confirm.
+
 ## 2026-12-06 (owner, screenshots; size job)
 - 5.141 Smaller textures: after a full restart the paintings, sigils and symbols show, and the waypoint arrow is sharp in Gilded and Flat. Done.
 

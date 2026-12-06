@@ -10,7 +10,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 4 | Shell | **done** (confirmed in game 2026-12-05; released as 0.93.0) |
 | 5 | Traveller's Page | **waiting for in-game test** (5.124 to 5.128; 5.129 confirmed 2026-12-06) |
 | 6 | Talents and class identity | **done** (5.130 to 5.134 confirmed in game 2026-12-06; unreleased) |
-| 7 | Tweaks | **waiting for in-game test** (5.135 to 5.140) |
+| 7 | Tweaks | **mostly confirmed** (5.135 and 5.140 done 2026-12-06; 5.136 to 5.139 partly seen, open) |
 | 8 to 10 | | not started |
 
 ## Size job (between phase 7 and phase 8)

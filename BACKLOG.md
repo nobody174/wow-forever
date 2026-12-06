@@ -4,7 +4,7 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Addon visual overhaul (docs/reviews/2026-12-addon-visual.md)
-- Phases 1 (Repair) and 2 (theme and weight cut) are done, confirmed in game and released as 0.92.0. Phases 3 (Codex foundation) and 4 (Shell) are done, confirmed in game and released as 0.93.0. Phase 5 (Traveller's Page) is built and waits for the in-game test (5.124 to 5.128). Phase 6 (Talents and class identity) is done and confirmed in game (unreleased). Phase 7 (Tweaks) is built and waits for 5.135 to 5.140.
+- Phases 1 (Repair) and 2 (theme and weight cut) are done, confirmed in game and released as 0.92.0. Phases 3 (Codex foundation) and 4 (Shell) are done, confirmed in game and released as 0.93.0. Phase 5 (Traveller's Page) is built and waits for the in-game test (5.124 to 5.128). Phase 6 (Talents and class identity) is done and confirmed in game (unreleased). Phase 7 (Tweaks) is built and waits for 5.135 to 5.140 (the first screenshots still showed the old Tweaks: the game had not been reloaded). The size job (addon 13.0 to 7.9 MB) waits for 5.141.
 
 - Talents: the line "Next point in this build" still shows next to the red "reset your talents first" warning; Home refuses in that case. Hide it while the conflict shows (seen 2026-12-06, phase 7 or sooner).
 

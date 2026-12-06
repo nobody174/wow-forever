@@ -26,6 +26,9 @@ except ImportError:
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 ADDON = os.path.join(ROOT, "addon", "RoadToForever")
+# The one place to raise the size budget of the shipped textures (addon/RoadToForever/media, fonts included), in bytes.
+# Measured 6.54 MB after the RLE pass (docs/pipeline.md, "Texture sizes"), plus 10 percent.
+MEDIA_BUDGET_BYTES = 7_200_000
 
 FAILS = []
 PASSES = 0
@@ -4270,9 +4273,9 @@ def check_skins(lua):
             continue
         head = open(tga, "rb").read(18)
         w, h = head[12] + 256 * head[13], head[14] + 256 * head[15]
-        if w & (w - 1) or h & (h - 1) or head[2] != 2 or head[16] != 32:
+        if w & (w - 1) or h & (h - 1) or head[2] not in (2, 10) or head[16] not in (24, 32):
             bad.append("%s %dx%d type %d" % (n, w, h, head[2]))
-    check(not bad, "Codex textures: uncompressed 32-bit TGA, power-of-two sides, with PNG sources: %s" % bad)
+    check(not bad, "Codex textures: true-color TGA (plain or RLE), power-of-two sides, with PNG sources: %s" % bad)
     try:
         from PIL import Image, ImageChops
     except ImportError:
@@ -4845,12 +4848,13 @@ def test_media():
         id_len, cmap, kind = data[0], data[1], data[2]
         w, h = struct.unpack("<HH", data[12:16])
         bpp, desc = data[16], data[17]
-        check(kind == 2 and cmap == 0, "logo%d: uncompressed true-color TGA" % size)
+        check(kind in (2, 10) and cmap == 0, "logo%d: true-color TGA (plain or RLE)" % size)
         check((w, h) == (size, size) and size & (size - 1) == 0, "logo%d: %dx%d, power of two" % (size, w, h))
         check(bpp == 32 and desc & 0x0F == 8, "logo%d: 32 bpp with 8 alpha bits" % size)
-        px = data[18 + id_len:18 + id_len + w * h * 4]
-        check(len(px) == w * h * 4, "logo%d: full pixel data" % size)
-        alpha = lambda x, y: px[(y * w + x) * 4 + 3]   # BGRA; row order doesn't matter for these points
+        from PIL import Image
+        img = Image.open(path).convert("RGBA")
+        check(img.size == (w, h), "logo%d: full pixel data" % size)
+        alpha = lambda x, y: img.getpixel((x, y))[3]
         check(all(alpha(x, y) == 0 for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))),
               "logo%d: transparent corners" % size)
         check(alpha(w // 2, h // 2) == 255, "logo%d: opaque centre" % size)
@@ -8398,6 +8402,30 @@ def test_tweaks_rail():
     check(lua.eval("tonumber(RI[1].count.__text) >= 1"), "phase 7: the Reminders entry on the rail shows the count")
 
 
+def test_textures_shipped():
+    """Every shipped TGA is a power-of-two true-color file (plain type 2 or RLE type 10) and the media folder stays in budget."""
+    media = os.path.join(ADDON, "media")
+    bad, total, rle = [], 0, 0
+    for d, _, files in os.walk(media):
+        for name in files:
+            path = os.path.join(d, name)
+            total += os.path.getsize(path)
+            if not name.lower().endswith(".tga"):
+                continue
+            head = open(path, "rb").read(18)
+            w, h = head[12] | head[13] << 8, head[14] | head[15] << 8
+            rle += head[2] == 10
+            if (w & (w - 1) or h & (h - 1) or not w or not h or head[2] not in (2, 10) or head[1] != 0
+                    or head[16] not in (24, 32)):
+                bad.append("%s %dx%d type %d %dbit" % (os.path.relpath(path, media), w, h, head[2], head[16]))
+    check(not bad, "shipped TGAs: power-of-two, true-color, plain or RLE: %s" % bad)
+    check(rle > 0, "shipped TGAs: the big ones are RLE-compressed (run python addon/art/tga_rle.py)")
+    check(total <= MEDIA_BUDGET_BYTES, "media folder %.2f MB is within its %.2f MB budget (MEDIA_BUDGET_BYTES in run_tests.py)"
+          % (total / 1e6, MEDIA_BUDGET_BYTES / 1e6))
+    big = [n for n in ("arrow3d_gilded.tga",) if os.path.getsize(os.path.join(media, n)) > 1_000_000]
+    check(not big, "the 1024 x 1024 arrow sheet is RLE-compressed: %s" % big)
+
+
 def test_spec_identity():
     """Overhaul phase 6: spec paintings, sigils and hues; the leading tree stands out; ledger and button row."""
     sys.path.insert(0, os.path.join(ROOT, "addon", "art"))
@@ -8407,10 +8435,11 @@ def test_spec_identity():
     for sp in specs_css.read():
         path = os.path.join(ADDON, "media", "codex", "art", sp["key"] + ".tga")
         head = open(path, "rb").read(18) if os.path.isfile(path) else b""
-        check(len(head) == 18 and head[2] == 2 and head[12:17] == bytes((0, 1, 0, 1, 24)),
-              "spec art %s: uncompressed 256 x 256, 24-bit" % sp["key"])
+        check(len(head) == 18 and head[2] in (2, 10) and head[12:17] == bytes((0, 1, 0, 1, 24)),
+              "spec art %s: true-color 256 x 256, 24-bit" % sp["key"])
     with open(os.path.join(ADDON, "media", "codex", "codex_sigils.tga"), "rb") as f:
         check(f.read(18)[12:17] == bytes((0, 2, 0, 1, 32)), "the sigil atlas is 512 x 256, 32-bit")
+    test_textures_shipped()
     lua = new_runtime()
     T = lua.eval("TEST")
     T.fire("ADDON_LOADED", "RoadToForever")

@@ -13,6 +13,10 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 7 | Tweaks | **waiting for in-game test** (5.135 to 5.140) |
 | 8 to 10 | | not started |
 
+## Size job (between phase 7 and phase 8)
+
+Owner request, 2026-12-06: shrink the addon without starting phase 8. Result: addon 13.02 MB to 7.93 MB (`media/` 6.54 MB), release zip about 4.9 to 5.0 MB. Done with RLE and by dropping alpha on opaque files only (`addon/art/tga_rle.py`); pixels identical to before, nothing resized. Not done: the 512 px arrow sheet (its 102 px cells are already below the 115 px the Large size shows, so it would blur) and a lower painting resolution (they are shown 204 px wide, so 128 x 128 is not allowed by the brief). Open: 5.141 (full restart). If the owner wants the addon under 6 MB, the only step left is a smaller painting (for example 128 x 256, about 2.4 MB less).
+
 ## Phase 7: Tweaks
 
 Started after phase 6 was confirmed (5.130 to 5.134, 2026-12-06); phase 5 still has 5.124 to 5.128 open.

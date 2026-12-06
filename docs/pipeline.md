@@ -58,3 +58,25 @@ TrainingData.lua + TalentData.lua per class. `ALLOWED` = real spells outside bot
 ## Spec art, sigils and hues (addon)
 
 Source: `specs.css` and `assets/art/specs/`. `build.py` writes `addon/RoadToForever/SpecData.lua` (hues, scrims, atlas cells). After changing a painting or sigil: `python addon/art/make_spec_art.py`, then `python addon/art/slices_to_tga.py codex`.
+
+## Texture sizes (addon)
+Every shipped TGA is written through `addon/art/tga_rle.py`: the alpha channel is dropped when it is fully opaque (32 to 24
+bit), and the file is run-length encoded (TGA type 10) when that is smaller than the plain type 2 file. The game reads both.
+It never resizes: sides stay powers of two. `slices_to_tga.py`, `make_spec_art.py`, `export_arrow3d.py`, `export_arrow.py`
+and `export_logo.py` all save through it, so regenerating from `addon/art/sources/` gives the same bytes. To re-encode what
+is already in the addon (idempotent): `python addon/art/tga_rle.py`.
+
+| | Before (2026-12-06) | After |
+|---|---|---|
+| Addon folder | 13.02 MB | 7.93 MB |
+| `media/` | 11.6 MB | 6.54 MB |
+| Release zip (deflate) | about 4.9 MB | about 5.0 MB |
+| `arrow3d_gilded.tga` (1024 x 1024) | 4.19 MB | 0.59 MB |
+| 27 spec paintings (256 x 256) | 5.31 MB | 4.72 MB |
+| Sigil atlas, stone, other Codex slices | 1.3 MB | 0.56 MB |
+
+The pixels are identical to before (checked against the committed files), so nothing was resized: the 3D arrow's 102 px cells
+are shown at 64 x 1.0 to 1.8 px, so a 512 px sheet (51 px cells) would be blurry. The zip does not shrink because the zip
+compresses the plain files well already; the gain is on disk. `MEDIA_BUDGET_BYTES` in `addon/tests/run_tests.py` is the one
+place to raise the media budget; `test_textures_shipped` checks every TGA (power of two, true-color, type 2 or 10).
+Paintings are the bulk (4.7 MB); going lower means a smaller picture (for example 128 x 256), which is a visible trade.

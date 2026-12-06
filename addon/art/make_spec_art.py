@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
 
 import specs_css
+import tga_rle
 
 ADDON_ART = specs_css.ROOT / "addon" / "art"
 SOURCE = specs_css.ROOT / "assets" / "art" / "specs"
@@ -174,7 +175,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     atlas = Image.new("RGBA", (512, 256), (255, 255, 255, 0))
     for s in specs_css.read():
-        painting(s["key"]).save(OUT / (s["key"] + ".tga"), "TGA", orientation=1)
+        tga_rle.save(painting(s["key"]), OUT / (s["key"] + ".tga"))
         atlas.paste(sigil(s["sigil"]), (s["cell"] % 8 * CELL, s["cell"] // 8 * CELL))
     atlas.save(ADDON_ART / "sources" / "codex" / "codex_sigils.png")
     print("27 paintings and the sigil atlas written")

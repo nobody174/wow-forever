@@ -7,7 +7,7 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 **Setup:** newest release zip in AddOns, `/console scriptErrors 1`. Taint check: `/console taintLog 1`, play, `/reload`, search `Logs\taint.log` for `RoadToForever`.
 
 ## To test
-No new or removed files in 5.124 to 5.128 and 5.135 to 5.140: `/reload` is enough after copying.
+No new or removed files in 5.124 to 5.128 and 5.135 to 5.140: `/reload` is enough after copying. **5.141 needs a full client restart** (textures changed on disk).
 
 - **5.124 Home (unreleased):** open Home in Codex and Classic. The plate shows class, spec points, level and experience. "Train now" shows spells with icons and a cost (hover an icon); "Next talent point" shows your followed build's next talent, or a button to pick one. The gold frame sits on training when you can pay for something, else on talents when points are free. Cards and the three bottom buttons open the right page.
 
@@ -30,6 +30,8 @@ No new or removed files in 5.124 to 5.128 and 5.135 to 5.140: `/reload` is enoug
 - **5.139 Arrow:** size and look buttons with a preview that changes when you click; the preview matches the arrow you get from `/way`.
 
 - **5.140 Scroll bar:** a page that fits shows no scroll bar or stray icons (the odd small icons seen on the phase 5 screenshots); one that does not fit (Reminders with several unfolded) scrolls with the wheel.
+
+- **5.141 Smaller textures (unreleased):** after a full client restart: Talents in Codex show all three paintings for your class and for another class (no green or black squares, no wrong colours); the waypoint arrow looks sharp in both looks (`/way` somewhere, Tweaks > Arrow, Gilded and Flat, all three sizes); the Home plate and the title bar show their symbols; the buttons and frames of the window look as before.
 
 - **5.107 Clearcasting warning (unreleased, 2026-12-02, needs the Elemental Focus talent):** when Clearcasting procs, a "CLEARCASTING!" icon with one raid warning sound should appear, in and out of combat, and vanish once the proc is used up. In combat the buff is hidden, so it is guessed from a shock's mana cost (Earth Shock; not Lightning Bolt, Maelstrom Weapon cuts that by 20% per stack): if it fails, `/r2f debug clearcasting` in a fight with the proc up and send all lines (include the shock cost line). Tweaks/Reminders tab or `/r2f clearcasting lock` unlocks it for moving.
 

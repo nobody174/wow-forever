@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-06 (addon size job, unreleased)
+- Every addon TGA is written run-length encoded (`addon/art/tga_rle.py`) and without alpha when opaque: addon 13.02 MB to 7.93 MB, pixels unchanged; test for power-of-two, type and a media budget (`MEDIA_BUDGET_BYTES`). Waiting for 5.141 (full restart).
+
 ## 2026-12-06 (addon overhaul phase 7: Tweaks, unreleased)
 - Tweaks has a text rail of categories (Quests, Vendors and mail, Chat and screen, Bags, Action bars, Alerts, Reminders, Arrow, Game) with an "on" count each; rows run the full width; options (alert size and outline, each reminder's lock and sliders) unfold behind a chevron and show only while the feature is on.
 - Reminders is one list with a status and a chevron per row; group buffs are a grid of class crests and buff icons.

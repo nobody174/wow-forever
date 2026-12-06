@@ -12,6 +12,8 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter
 
+import tga_rle
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEDIA = os.path.join(HERE, "..", "RoadToForever", "media")
 SIZE = 128
@@ -27,7 +29,7 @@ def check_tga(path, size):
     width, height = struct.unpack("<HH", header[12:16])
     bpp, descriptor = header[16], header[17]
     problems = []
-    if img_type != 2 or cmap_type != 0:
+    if img_type not in (2, 10) or cmap_type != 0:
         problems.append("not an uncompressed true-color TGA")
     if (width, height) != (size, size) or size & (size - 1):
         problems.append("size %dx%d" % (width, height))
@@ -71,7 +73,7 @@ def render(size=SIZE, light=LIGHT, dark=DARK, edge=EDGE):
 def main():
     os.makedirs(MEDIA, exist_ok=True)
     path = os.path.join(MEDIA, "arrow.tga")
-    render().save(path, format="TGA")
+    tga_rle.save(render(), path, orientation=-1)
     _, problems = check_tga(path, SIZE)
     print("%s  %d bytes  %s" % (os.path.relpath(path, os.path.join(HERE, "..", "..")), os.path.getsize(path),
                                 "OK" if not problems else "FAIL: " + "; ".join(problems)))

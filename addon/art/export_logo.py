@@ -25,6 +25,8 @@ import sys
 import resvg_py
 from PIL import Image
 
+import tga_rle
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SVG = os.path.join(HERE, "logo.svg")
 MEDIA = os.path.normpath(os.path.join(HERE, "..", "RoadToForever", "media"))
@@ -46,7 +48,7 @@ def check_tga(path, size):
     width, height = struct.unpack("<HH", header[12:16])
     bpp, descriptor = header[16], header[17]
     problems = []
-    if img_type != 2 or cmap_type != 0:
+    if img_type not in (2, 10) or cmap_type != 0:
         problems.append("not an uncompressed true-color TGA (type %d, colormap %d)" % (img_type, cmap_type))
     if (width, height) != (size, size):
         problems.append("size %dx%d, expected %dx%d" % (width, height, size, size))
@@ -71,7 +73,7 @@ def main():
     failed = False
     for size in SIZES:
         path = os.path.join(MEDIA, "logo%d.tga" % size)
-        render(size).save(path, format="TGA")  # Pillow: uncompressed unless compression= is given
+        tga_rle.save(render(size), path, orientation=-1)  # RLE when smaller (art/tga_rle.py)
         _, problems = check_tga(path, size)
         status = "OK" if not problems else "FAIL: " + "; ".join(problems)
         print("%s  %d bytes  %s" % (os.path.relpath(path, os.path.join(HERE, "..", "..")), os.path.getsize(path), status))

@@ -12,6 +12,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import tga_rle
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "art" / "sources"
 MEDIA = ROOT / "RoadToForever" / "media"
@@ -66,7 +68,7 @@ def convert(theme):
         ok = lambda n: n in POW2 or n in SMALL_OK
         if not (ok(w) and ok(h)):
             raise SystemExit("%s is %dx%d: each side must be a power of two" % (png.name, w, h))
-        pre_darken(bleed(im), GAMMA.get(theme, 1.0)).save(out / (png.stem + ".tga"), "TGA", orientation=1)
+        tga_rle.save(pre_darken(bleed(im), GAMMA.get(theme, 1.0)), out / (png.stem + ".tga"))
         names.append(png.stem)
     return names
 

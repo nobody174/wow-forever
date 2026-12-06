@@ -38,7 +38,7 @@ It sits outside `RoadToForever/`, so it never ships.
 - **A reminder**: copy `Aspect.lua` (small) - `R2F.Reminders.NewIcon`, db defaults in `Library.lua`, a `Gameplay.Register`, an `Init` call in `Core.lua`.
 - **A widget**: make it with `UI.Button(parent, kind)` (primary, secondary, danger, segment, tab), `UI.Slider`, `UI.CloseButton`; skin switches, edit boxes,
   icon slots and frames through `R2F.Deco`. A look changes textures, fonts and colours, never layout or which widgets exist.
-- **Codex art**: edit `art/make_codex.py`, run it, then `python addon/art/slices_to_tga.py codex` (writes `media/codex/` and `Images.lua`). TGA, power-of-two. Spec paintings and sigils: `art/make_spec_art.py`, then the same converter.
+- **Codex art**: edit `art/make_codex.py`, run it, then `python addon/art/slices_to_tga.py codex` (writes `media/codex/` and `Images.lua`). TGA, power-of-two. Spec paintings and sigils: `art/make_spec_art.py`, then the same converter. Every art script saves through `art/tga_rle.py` (RLE, alpha dropped when opaque); the media budget is `MEDIA_BUDGET_BYTES` in the tests.
 - **Generated data**: change the source, run `python build.py`; the tests fail if the output is stale.
 - Tests: `addon/tests/run_tests.py` runs the real `.toc` under Lua stubs (`wow_stubs.lua`); CI also runs luacheck and `check_release_tree.py`.
 

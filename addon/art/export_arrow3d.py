@@ -2,7 +2,7 @@
 perspective. (The arrow looks that were cut live in archive/themes/.)
 
 Blender (headless) renders the picture from 100 turn angles (blender_arrow3d_picture.py), then this script downsamples each frame to 102 px
-and packs them 10 x 10 into one 1024 x 1024 uncompressed 32-bit TGA with alpha (a power of two, which the game needs). Frame k = the arrow
+and packs them 10 x 10 into one 1024 x 1024 run-length encoded 32-bit TGA with alpha (art/tga_rle.py) (a power of two, which the game needs). Frame k = the arrow
 turned counter-clockwise by k * 3.6 degrees; the addon (Nav.lua) picks the frame from the turn angle: column = k % 10, row = k // 10,
 texture coordinates (col * 102 / 1024, (col + 1) * 102 / 1024, row * 102 / 1024, (row + 1) * 102 / 1024).
 
@@ -19,6 +19,8 @@ import sys
 import tempfile
 
 from PIL import Image
+
+import tga_rle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEDIA = os.path.join(HERE, "..", "RoadToForever", "media")
@@ -48,8 +50,8 @@ def check_tga(path):
         header = f.read(18)
     width, height = struct.unpack("<HH", header[12:16])
     problems = []
-    if header[2] != 2 or header[1] != 0:
-        problems.append("not an uncompressed true-color TGA")
+    if header[2] not in (2, 10) or header[1] != 0:
+        problems.append("not a true-color TGA (type 2 or RLE type 10)")
     if (width, height) != (SHEET, SHEET):
         problems.append("size %dx%d" % (width, height))
     if header[16] != 32 or (header[17] & 0x0F) != 8:
@@ -89,7 +91,7 @@ def build_style(style):
             sheet.paste(frame, ((k % COLS) * CELL, (k // COLS) * CELL))
         os.makedirs(MEDIA, exist_ok=True)
         out = os.path.join(MEDIA, STYLES[style][1])
-        sheet.save(out, format="TGA")
+        tga_rle.save(sheet, out, orientation=-1)
         problems = check_tga(out)
         print("%s  %d bytes  %s" % (os.path.relpath(out, os.path.join(HERE, "..", "..")), os.path.getsize(out),
                                     "OK" if not problems else "FAIL: " + "; ".join(problems)))

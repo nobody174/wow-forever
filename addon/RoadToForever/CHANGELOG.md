@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **A lighter addon:** the textures are stored compressed, 13.0 MB down to 7.9 MB on disk, with the same pixels. The 3D arrow sheet went from 4.2 MB to 0.6 MB.
+- `/r2f welcome` shows the first-login welcome again; on a new install the window opens again 3 seconds after login if the game closed it.
 - Tweaks: Reset page folds the page's options again (on Reminders it switches them off), and the arrow preview is labelled.
 - Tweaks: the rail sits in its own strip with a gold band on the chosen row, and the page has its own thin scroll bar (no more stray icons).
 - **Tweaks has a rail:** plain text categories on the left with a count of what is on, full-width rows, options that unfold behind a chevron only while the feature is on, one Reminders list (group buffs as a grid of class crests and icons), a small Reset page button that asks first, and a live preview on the Arrow page.

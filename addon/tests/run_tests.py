@@ -3980,6 +3980,20 @@ def test_welcome():
               "welcome: nothing on an %s" % why)
     lua, T = login("R2FDB = nil TEST.combat = true")
     check(lua.eval("R2F.MainWindow.IsShown()") is False and lua.eval("R2FDB.settings.welcomed") is False, "welcome: waits when the first login is in a fight")
+    # A new character's first seconds can close windows again: the welcome comes back once, without a second chat line.
+    lua, T = login("R2FDB = nil")
+    lua.execute("R2F.MainWindow.Hide() for _, fn in ipairs(TEST.timers) do fn() end")
+    check(lua.eval("R2F.MainWindow.IsShown()") is True and lua.eval("R2F.MainWindow.CurrentTab()") == "home",
+          "welcome: a window closed right after login is opened again")
+    check(sum(lua.eval("R2F.L.WELCOME_CHAT") in c for c in chat_lines(lua)) == 1, "welcome: still only one chat line")
+    lua, T = login("R2FDB = nil")
+    lua.execute("for _, fn in ipairs(TEST.timers) do fn() R2F.MainWindow.SelectTab('macros') end")
+    check(lua.eval("R2F.MainWindow.CurrentTab()") == "macros", "welcome: an open window is left alone by the second look")
+    # /r2f welcome shows it again on request, any time.
+    lua, T = login("R2FDB = { settings = { welcomed = true } }")
+    lua.execute('SlashCmdList.R2F("welcome")')
+    check(lua.eval("R2F.MainWindow.IsShown()") is True and lua.eval("R2F.Home.Controls().plate.welcome:IsShown()") is True,
+          "welcome: /r2f welcome shows it on request")
 
 
 def check_button_kinds(lua):

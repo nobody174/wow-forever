@@ -55,10 +55,22 @@ handlers.PLAYER_LOGIN = function()
   local st = R2F.Library.db.settings
   if st.welcomed == false and not R2F.InCombat() then
     st.welcomed = true
-    R2F.MainWindow.Show("home")
-    R2F.Home.Welcome()
-    R2F.Print(R2F.L.WELCOME_CHAT)
+    R2F.ShowWelcome()
+    -- A brand new character's first seconds in the world can close windows again (seen on a fresh character: the
+    -- window did not stay open). Look once more shortly after and put the welcome back if it is gone.
+    if C_Timer and C_Timer.After then
+      C_Timer.After(3, function()
+        if not R2F.MainWindow.IsShown() and not R2F.InCombat() then R2F.ShowWelcome(true) end
+      end)
+    end
   end
+end
+
+-- Opens Home with the welcome words. `quiet` skips the chat line (the second look).
+function R2F.ShowWelcome(quiet)
+  R2F.MainWindow.Show("home")
+  R2F.Home.Welcome()
+  if not quiet then R2F.Print(R2F.L.WELCOME_CHAT) end
 end
 
 -- Combat: grey out the Import / Tidy up buttons, show "In combat" (drags are
@@ -200,6 +212,7 @@ local COMMANDS = {
   settings = function() R2F.MainWindow.Show("settings") end,
   gameplay = function() R2F.MainWindow.Show("gameplay") end,
   reminders = function() R2F.MainWindow.Show("gameplay") end,   -- the tab's former name
+  welcome = function() R2F.ShowWelcome() end,                    -- the first-login welcome again, on request
   -- Waypoint arrow
   way = function() R2F.Print(L.NAV_WAY_USAGE) end,
   clear = function() if not R2F.Nav.Clear() then R2F.Print(L.NAV_NONE) end end,

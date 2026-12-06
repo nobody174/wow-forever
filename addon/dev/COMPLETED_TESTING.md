@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-07 (owner)
+- 5.136 Alerts options unfold (stays as left after `/reload`, ticked or unticked; folded after Reset page). 5.108 New macro tabs and level 60 builds: macros fill in, build names are there. Both done.
+
 ## 2026-12-06 (owner; overhaul phases 5 and 7)
 - 5.124 Home, 5.125 Settings behind the cog, 5.126 Tweaks > Game: all confirmed.
 - 5.128 Tooltip and Talents: confirmed. The "reached at level" line is gone by design since phase 6: the ledger line ends with "level 60" instead.

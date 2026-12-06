@@ -5,7 +5,7 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 `section.item` numbers of TESTING.md at the time.
 
 ## 2026-12-06 (owner, screenshot; overhaul phase 5)
-- 5.129 (part): with a followed build and a fitting character (Priest, level 20, 11 points in Discipline), Home shows "Next talent point" with the talent, icon and level, and "Open build".
+- 5.129 (part): with a followed build and a fitting character (Priest, level 20, 11 points in Discipline), Home shows "Next talent point" with the talent, icon and level, and "Open build". (part) The minimap tooltip names it: "Next talent point: Holy Precision (point 1, level 20)".
 
 ## 2026-12-05 (owner; overhaul phase 3 re-tests)
 - 5.116 Codex after the update; 5.117 Codex widgets and dialogs; 5.118 Classic still complete; 5.119 nothing moved. All done.

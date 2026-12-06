@@ -19,7 +19,7 @@ No new or removed files in 5.124 to 5.129: `/reload` is enough after copying.
 
 - **5.128 Tooltip and Talents:** the minimap button's tooltip shows a "Train now" line and your next talent point when there are any. On Talents, the "reached at level" line is easy to read (11 does not look like II).
 
-- **5.129 Followed build (still open: the minimap tooltip, `/reload`, the "talents the build does not use" message and the other class's circle; the main case is confirmed):** on Talents put a build on your own class (Recommended builds), then open Home: if your talents fit the build (a new or low character, or after a reset), "Next talent point" shows the talent, its icon and level, and the minimap tooltip names it; it is still there after `/reload`. With talents the build does not use, Home says so instead. Clicking another class's circle does not change what you follow.
+- **5.129 Followed build (still open: `/reload`, the "talents the build does not use" message and the other class's circle; the main case is confirmed):** on Talents put a build on your own class (Recommended builds), then open Home: if your talents fit the build (a new or low character, or after a reset), "Next talent point" shows the talent, its icon and level, and the minimap tooltip names it; it is still there after `/reload`. With talents the build does not use, Home says so instead. Clicking another class's circle does not change what you follow.
 
 **5.130 to 5.134 need a full client restart** (new files and textures).
 

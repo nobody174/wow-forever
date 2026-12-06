@@ -7,7 +7,7 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 **Setup:** newest release zip in AddOns, `/console scriptErrors 1`. Taint check: `/console taintLog 1`, play, `/reload`, search `Logs\taint.log` for `RoadToForever`.
 
 ## To test
-No new or removed files in 5.124 to 5.129: `/reload` is enough after copying.
+No new or removed files in 5.124 to 5.128: `/reload` is enough after copying.
 
 - **5.124 Home (unreleased):** open Home in Codex and Classic. The plate shows class, spec points, level and experience. "Train now" shows spells with icons and a cost (hover an icon); "Next talent point" shows your followed build's next talent, or a button to pick one. The gold frame sits on training when you can pay for something, else on talents when points are free. Cards and the three bottom buttons open the right page.
 
@@ -19,7 +19,6 @@ No new or removed files in 5.124 to 5.129: `/reload` is enough after copying.
 
 - **5.128 Tooltip and Talents:** the minimap button's tooltip shows a "Train now" line and your next talent point when there are any. On Talents, the "reached at level" line is easy to read (11 does not look like II).
 
-- **5.129 Followed build (still open: only that clicking another class's circle on Talents does not change what Home follows):** on Talents put a build on your own class (Recommended builds), then open Home: if your talents fit the build (a new or low character, or after a reset), "Next talent point" shows the talent, its icon and level, and the minimap tooltip names it; it is still there after `/reload`. With talents the build does not use, Home says so instead. Clicking another class's circle does not change what you follow.
 
 **5.130 to 5.134 need a full client restart** (new files and textures).
 

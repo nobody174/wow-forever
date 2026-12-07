@@ -14,7 +14,6 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 ## Site, second browser review (2026-12-07, after 0.94.1; report in reviews/, not committed)
 - Hunter Hub: spec emblems cropped at the top; link buttons use a flat generic style instead of the bronze buttons.
 - Home: phone class picker unlabeled and narrow.
-- Professions (phone): price cut-off on the Enchanting and Leatherworking cost tabs (the owner thought only the g/s/c letters were missing; the reviewer sees the silver and copper part clipped, so it is a real clip: let the price wrap under the item name).
 - Addons: the bottom selection bar is always up (about 135px on a phone); show it only once something is ticked.
 - Decided: no Hunter Hub or Library Books in the desktop top bar (Library Books is a Home card, Hunter Hub is a link under Hunter on Builds).
 

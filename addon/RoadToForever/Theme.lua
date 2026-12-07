@@ -186,7 +186,7 @@ Theme.FONTS = {
   R2FHudCount = { "NumberFontNormal", "body", "bold", 14, "OUTLINE" },
   R2FHudBanner = { "GameFontNormalHuge", "title", "title", 30, "OUTLINE" },
   R2FHudTimer = { "GameFontNormalLarge", "heading", "title", 18, "OUTLINE" },
-  R2FHudDist = { "GameFontHighlight", "heading", "bold", 14, "OUTLINE" },
+  R2FHudDist = { "GameFontHighlight", "heading", "bold", 12, "OUTLINE" },
   R2FHudPlace = { "GameFontNormalSmall", "body", "body", 12, "OUTLINE" },
 }
 local fontObjects = {}

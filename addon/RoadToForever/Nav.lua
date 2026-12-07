@@ -313,8 +313,8 @@ local function build()
   f.hint = f:CreateFontString(nil, "OVERLAY", "R2FHudPlace")   -- said for the first three waypoints, then only the tooltip
   f.hint:SetPoint("TOP", f.label, "BOTTOM", 0, -2)
   f.hint:SetWidth(200)
-  f.shade:SetPoint("TOPLEFT", f.dist, "TOPLEFT", -30, 4)
-  f.shade:SetPoint("BOTTOMRIGHT", f.hint, "BOTTOMRIGHT", 30, -4)
+  f.shade:SetPoint("TOPLEFT", f.label, "TOPLEFT", -8, 24)   -- as wide as the text lines (the place name sets the width)
+  f.shade:SetPoint("BOTTOMRIGHT", f.hint, "BOTTOMRIGHT", 8, -4)
   R2F.Theme.PaintTex(f.shade, "hudPlate")
 
   f:SetScript("OnUpdate", update)

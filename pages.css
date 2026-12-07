@@ -216,3 +216,10 @@ body.fab-away .ts-fab,body.fab-away .list-fab{transform:translateY(160%);opacity
   body.fab-early .ts-fab,body.fab-early .list-fab{display:none}
   body.pg-addons .tray button{min-height:44px}
 }
+@media (max-width:700px){
+  body.pg-library #resetBtn,#xtoggle{min-height:44px}
+  body.pg-library #trips .book input[type="checkbox"]{width:44px;height:44px;background-size:32px;background-position:center;background-repeat:no-repeat}
+  #onlyAh{width:24px;height:24px}
+  label.toggle{min-height:44px}
+  .tc-reset-tree{width:44px;height:44px}
+}

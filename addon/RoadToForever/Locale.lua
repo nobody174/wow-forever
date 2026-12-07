@@ -75,9 +75,6 @@ R2F.L = {
   BTN_SETTINGS = "Settings",
   EMPTY_LIBRARY = "Your macro library is empty.\n\nClick Options, then Import, and paste the import string from the Macros page of the site.",
   EMPTY_CLASS = "No macros for your class or Universal yet.\n\nThey install at login; if this stays empty, type /reload.",
-  OTHER_CLASSES = "You also have macros for %s. Click a class icon at the top to look at them; "
-    .. "log in on that character to use them.",
-  OTHER_CLASS_ENTRY = "%s (%d)",
   -- Class picker: browse any class in the library
   PICKER_YOURS = "%s (your class)",
   PICKER_PREVIEW = "%s (preview)",

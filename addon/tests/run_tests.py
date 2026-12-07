@@ -3519,7 +3519,7 @@ def test_ui_smoke(templates, fx):
       end""")
     secs = [lua.eval("TABS[%d].sec.section" % i) for i in range(1, lua.eval("#TABS") + 1)]
     check(secs == ["Universal", "General", "Arms", "Fury", "Protection"], "%s: tabs %s" % (tag, secs))
-    check(lua.eval("#SLOTS") == 12, "12 macro slots per page")
+    check(lua.eval("#SLOTS") == 18, "18 macro slots per page (3 columns of 6)")
     check(lua.eval("TABS[1]:GetChecked()") is True, "import jumped to the first tab with new macros (Universal)")
     lua.execute("TABS[2]:Click()")
     check(lua.eval("TABS[2]:GetChecked()") is True, "clicking a tab selects it")
@@ -3529,7 +3529,7 @@ def test_ui_smoke(templates, fx):
       for _, f in ipairs(TEST.allFrames) do
         if f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:match('^Page ') then PAGETEXT = f end
       end""")
-    pages = -(-len(general) // 12)
+    pages = -(-len(general) // 18)
     check(lua.eval("PAGETEXT.__text") == "Page 1 of %d" % pages, "page text (%s)" % lua.eval("PAGETEXT.__text"))
 
     # Tooltip lines (5.4).
@@ -3598,12 +3598,8 @@ def test_ui_smoke(templates, fx):
     res, _ = parse(fx["everything"]["string"])
     lua.eval("R2F.Library.Apply")(res.records, 5)
     lua.execute("TABS[1]:Click()")
-    lua.execute("""
-      for _, f in ipairs(TEST.allFrames) do
-        if f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:find('^You also have macros for') then OTHER = f end
-      end""")
-    other = lua.eval("OTHER and OTHER.__text")
-    check(other is not None and "Paladin (" in other, "Universal tab lists other classes: %s" % other)
+    find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:find('^You also have macros for') ~= nil", "OTHER")
+    check(lua.eval("#OTHER") == 0, "the you-also-have-macros paragraph is gone (class button tooltips carry the counts)")
 
     # Esc support + the one-global audit.
     special = lua_table_to_list(lua.eval("UISpecialFrames"))
@@ -4750,8 +4746,8 @@ def test_step6_ui(templates, fx):
     # ---- Macro Book reparented: refresh, tabs, drag, tooltip, paging, menu ------
     lua.execute("R2F.MainWindow.SelectTab('home') R2F.MacroBook.Refresh()")
     find_frames(lua, "f.__kind == 'Button' and f.__scripts.OnDragStart and f ~= R2FMinimapButton", "SLOTS")
-    check(lua.eval("#SLOTS") == 12 and lua.eval("SLOTS[1].__parent.__parent:GetName()") == win,
-          "the book's 12 slots live in a page of the main window")
+    check(lua.eval("#SLOTS") == 18 and lua.eval("SLOTS[1].__parent.__parent:GetName()") == win,
+          "the book's 18 slots live in a page of the main window")
     check(lua.eval("R2F.MacroBook.IsShown()") is False, "book not 'shown' while Home is the tab")
     lua.execute("R2F.MacroBook.ShowSection('WARRIOR', 'General')")
     check(MW.CurrentTab() == "macros" and lua.eval("R2F.MacroBook.IsShown()") is True, "ShowSection opens the Macros tab")
@@ -4762,14 +4758,16 @@ def test_step6_ui(templates, fx):
     check(lines[0] == general[0]["name"] and lines[-1] == "Drag to an action bar.", "slot tooltip still works")
     T.cursor = None
     lua.execute("SLOTS[2]:Fire('OnDragStart')")
-    check(T.cursor == general[1]["short"], "dragging from the reparented book still creates + picks up")
-    pages = -(-len(general) // 12)
+    check(T.cursor == lua.eval("SLOTS[2].entry.short") and T.cursor in [g["short"] for g in general],
+          "dragging from the reparented book still creates + picks up")
+    pages = -(-len(general) // 18)
     find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:match('^Page ')", "PAGETEXT")
     find_frames(lua, "f.__normal and f.__normal.__tex == 'Interface\\\\Buttons\\\\UI-SpellbookIcon-NextPage-Up'", "NEXT")
     check(lua.eval("PAGETEXT[1].__text") == "Page 1 of %d" % pages, "paging text in the reparented book")
     if pages > 1:
         lua.execute("NEXT[1]:Click()")
-        check(lua.eval("PAGETEXT[1].__text") == "Page 2 of %d" % pages and lua.eval("SLOTS[1].entry.id") == general[12]["id"],
+        # Entries for spells not learned yet sort last, so page 2 is not simply the site's 19th macro.
+        check(lua.eval("PAGETEXT[1].__text") == "Page 2 of %d" % pages and lua.eval("SLOTS[1].entry.id") != general[0]["id"],
               "next page works in the reparented book")
     lua.execute("SLOTS[1]:Click('RightButton')")
     find_frames(lua, "f.__kind == 'Button' and f.__text == R2F.L.MENU_REMOVE", "RM")
@@ -8160,9 +8158,7 @@ def test_class_picker(templates, fx):
     check(T.cursor == lua.eval("BSLOTS[1].entry.short") and calls() == ["create:" + T.cursor] and errors() == [],
           "%s: dragging your own class's macro creates + picks it up as before" % tag)
     lua.execute("BTABS[1]:Click()")
-    other = font_text(lua, "^You also have macros for")
-    check(other is not None and other.split("\n")[0] == lua.eval("R2F.L.OTHER_CLASSES:format('Warrior (%d)')" % WARRIOR_N),
-          "5.7's line in your own view: %r" % other)
+    check(font_text(lua, "^You also have macros for") is None, "no paragraph about other classes in your own view")
 
     # Picker tooltips.
     lua.execute("PICKS[1]:Fire('OnEnter')")

@@ -32,29 +32,9 @@ local Library, Macros = R2F.Library, R2F.Macros
 local MacroBook = {}
 R2F.MacroBook = MacroBook
 
-local PER_PAGE, COLS = 12, 2
-local ICONS = "Interface\\Icons\\"
+local PER_PAGE, COLS = 18, 3
+local COL_W, ROW_STEP, GRID_Y = 204, 48, -80
 local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
-
--- Tab icons. Spec sections use the classic talent-tree icons.
-local SECTION_ICONS = {
-  Universal = "INV_Misc_Book_09",
-  Shadow = "Spell_Shadow_ShadowWordPain", Holy = "Spell_Holy_HolyBolt",
-  Discipline = "Spell_Holy_WordFortitude",
-  Affliction = "Spell_Shadow_DeathCoil", Demonology = "Spell_Shadow_Metamorphosis",
-  Destruction = "Spell_Shadow_RainOfFire",
-  Arcane = "Spell_Holy_MagicalSentry", Fire = "Spell_Fire_FireBolt02",
-  Frost = "Spell_Frost_FrostBolt02",
-  Assassination = "Ability_Rogue_Eviscerate", Combat = "Ability_BackStab",
-  Subtlety = "Ability_Stealth",
-  Elemental = "Spell_Nature_Lightning", Enhancement = "Spell_Nature_LightningShield",
-  Restoration = "Spell_Nature_MagicImmunity",
-  ["Beast Mastery"] = "Ability_Hunter_BeastTaming", Marksmanship = "Ability_Marksmanship",
-  Survival = "Ability_Hunter_SwiftStrike",
-  Balance = "Spell_Nature_StarFall", Feral = "Ability_Racial_BearForm",   -- Druid (Restoration is above)
-  Protection = "INV_Shield_06", Retribution = "Spell_Holy_AuraOfLight",
-  Arms = "Ability_Warrior_SavageBlow", Fury = "Ability_Warrior_InnerRage",
-}
 
 -- Class picker order after your own class: the site's roster order (armor
 -- type, cloth -> plate), Druid with the leather classes. Any
@@ -233,7 +213,7 @@ local function buildSlot(parent, i)
   local b = CreateFrame("Button", nil, parent)
   b:SetSize(36, 36)
   local col, row = (i - 1) % COLS, math.floor((i - 1) / COLS)
-  b:SetPoint("TOPLEFT", parent, "TOPLEFT", 32 + col * 270, -42 - row * 52)
+  b:SetPoint("TOPLEFT", parent, "TOPLEFT", 28 + col * COL_W, GRID_Y - row * ROW_STEP)
 
   b.icon = b:CreateTexture(nil, "BORDER")
   b.icon:SetAllPoints()
@@ -267,11 +247,11 @@ local function buildSlot(parent, i)
 
   b.name = b:CreateFontString(nil, "ARTWORK", "R2FHeading")
   b.name:SetPoint("LEFT", b, "RIGHT", 8, 7)
-  b.name:SetWidth(180)
+  b.name:SetWidth(COL_W - 58)
   b.name:SetJustifyH("LEFT")
   b.sub = b:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
   b.sub:SetPoint("TOPLEFT", b.name, "BOTTOMLEFT", 0, -3)
-  b.sub:SetWidth(180)
+  b.sub:SetWidth(COL_W - 58)
   b.sub:SetJustifyH("LEFT")
   R2F.Theme.PaintText(b.sub, "sub")
 
@@ -285,33 +265,15 @@ local function buildSlot(parent, i)
   return b
 end
 
-local function setTabIcon(tab, sec)
-  local icon = SECTION_ICONS[sec.section]
-  local coords = classCoords(sec.class)
-  if not icon and (sec.section == "General" or sec.section == "Shared") and coords then
-    tab:SetNormalTexture(CLASS_CIRCLES)
-    tab:GetNormalTexture():SetTexCoord(unpack(coords))
-    return
-  end
-  -- Unknown section from a newer site: the book icon. Reset the tex coords
-  -- in case this tab showed a class circle before.
-  UI.SetNormalIcon(tab, ICONS .. (icon or "INV_Misc_Book_09"))
-end
-
--- Side tab, built from the spellbook's own skill-line textures rather than
--- SpellBookSkillLineTabTemplate: that template's scripts call Blizzard's
--- spellbook functions, which we must not trigger or replace.
-local function buildTab(parent, i)
+-- Section tab across the top of the list: its name as a tab (CheckButton, so the book can ask which one is chosen).
+-- Not SpellBookSkillLineTabTemplate: that template's scripts call Blizzard's spellbook functions, which we must not
+-- trigger or replace.
+local function buildTab(parent)
   local t = CreateFrame("CheckButton", nil, parent)
-  t:SetSize(32, 32)
-  t:SetPoint("TOPLEFT", parent, "TOPRIGHT", -62, -42 - (i - 1) * 49)
-  local bg = t:CreateTexture(nil, "BACKGROUND")
-  bg:SetTexture("Interface\\SpellBook\\SpellBook-SkillLineTab")
-  bg:SetSize(64, 64)
-  bg:SetPoint("TOPLEFT", -3, 11)
-  t:SetNormalTexture(ICONS .. "INV_Misc_Book_09")
-  t:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-  UI.CheckedGlow(t)
+  t:SetHeight(24)
+  R2F.Deco.Tab(t)
+  local set = t.SetChecked
+  t.SetChecked = function(self, value) set(self, value) R2F.Deco.SetSelected(self, value and true or false) end
   t:SetScript("OnClick", function(self)
     if self.sec then
       state.key, state.page = tabKey(self.sec), 1
@@ -321,7 +283,7 @@ local function buildTab(parent, i)
   end)
   t:SetScript("OnEnter", function(self)
     if not self.sec then return end
-    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
     GameTooltip:AddLine(self.sec.section, 1, 1, 1)
     local n = #self.sec.entries
     GameTooltip:AddLine(n == 1 and L.TAB_TOOLTIP_COUNT_ONE or L.TAB_TOOLTIP_COUNT:format(n), 1, 0.82, 0)
@@ -329,6 +291,27 @@ local function buildTab(parent, i)
   end)
   t:SetScript("OnLeave", function() GameTooltip:Hide() end)
   return t
+end
+
+-- Put the tabs in one row under the class picker, wide enough for their names; squeezed together when the row is too long.
+local TAB_ROW_W = 604
+local function layoutTabs(count)
+  local widths, total = {}, 0
+  for i = 1, count do
+    local len = #(tabs[i].sec.section or "")
+    widths[i] = math.max(58, math.floor(18 + len * 7.5))
+    total = total + widths[i] + 2
+  end
+  local k = total > TAB_ROW_W and TAB_ROW_W / total or 1
+  local x = 24
+  for i = 1, count do
+    local w = math.floor(widths[i] * k)
+    tabs[i]:ClearAllPoints()
+    tabs[i]:SetPoint("TOPLEFT", book, "TOPLEFT", x, -38)
+    tabs[i]:SetWidth(w)
+    tabs[i]:SetText(tabs[i].sec.section)
+    x = x + w + 2
+  end
 end
 
 local function pageButton(parent, kind)
@@ -495,6 +478,27 @@ MacroBook.OptionsMenu = optionsMenu
 -- book was its own window). The window frame, title, portrait, Esc and
 -- open/close sounds belong to MainWindow now; the portrait is the logo,
 -- not the class icon, since the window is shared by every tab.
+-- A thin meter: how full a slot pool is. Gold, blood red when full.
+local METER_W = 120
+local function meter(parent, x)
+  local m = {}
+  m.bg = parent:CreateTexture(nil, "BACKGROUND", nil, 2)
+  m.bg:SetSize(METER_W, 6)
+  m.bg:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", x, 12)
+  R2F.Theme.PaintTex(m.bg, "inset")
+  m.fill = parent:CreateTexture(nil, "BACKGROUND", nil, 3)
+  m.fill:SetHeight(6)
+  m.fill:SetPoint("BOTTOMLEFT", m.bg, "BOTTOMLEFT", 0, 0)
+  return m
+end
+
+local function setMeter(m, used, max)
+  local frac = (max and max > 0) and math.min(1, used / max) or 0
+  m.fill:SetWidth(math.max(1, METER_W * frac))
+  m.fill:SetShown(used > 0)
+  R2F.Theme.PaintTex(m.fill, (max and used >= max) and "bad" or "slotFull")
+end
+
 local function build(f)
   for i = 1, PER_PAGE do slots[i] = buildSlot(f, i) end
 
@@ -513,18 +517,21 @@ local function build(f)
   -- Other classes' macros, shown on the Universal tab, and the "previewing
   -- another class" note, on every tab of that class.
   local other = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  other:SetPoint("BOTTOMLEFT", 24, 66)
+  other:SetPoint("BOTTOMLEFT", 24, 48)
   other:SetWidth(560)
   other:SetJustifyH("LEFT")
   ui.other = other
 
-  ui.char = f:CreateFontString(nil, "ARTWORK", "R2FBody")
-  ui.char:SetPoint("BOTTOMLEFT", 24, 42)
-  ui.acc = f:CreateFontString(nil, "ARTWORK", "R2FBody")
-  ui.acc:SetPoint("LEFT", ui.char, "RIGHT", 20, 0)
+  -- One footer line: Tidy up, Options, the two slot meters, then the page arrows.
+  ui.char = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
+  ui.char:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 232, 21)
+  ui.charMeter = meter(f, 232)
+  ui.acc = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
+  ui.acc:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 366, 21)
+  ui.accMeter = meter(f, 366)
 
   ui.next = pageButton(f, "Next")
-  ui.next:SetPoint("BOTTOMRIGHT", -16, 30)
+  ui.next:SetPoint("BOTTOMRIGHT", -12, 2)
   ui.prev = pageButton(f, "Prev")
   ui.prev:SetPoint("RIGHT", ui.next, "LEFT", -2, 0)
   ui.page = f:CreateFontString(nil, "ARTWORK", "R2FHeading")
@@ -545,6 +552,13 @@ local function build(f)
     b:SetSize(w, 22)
     return b
   end
+  f:EnableMouseWheel(true)
+  f:SetScript("OnMouseWheel", function(_, delta)
+    local before = state.page
+    state.page = before - (delta > 0 and 1 or -1)
+    MacroBook.Refresh()
+    if state.page ~= before then UI.PlaySound("IG_ABILITY_PAGE_TURN") end
+  end)
   ui.tidy = button(L.BTN_TIDY, 100)
   ui.tidy:SetPoint("BOTTOMLEFT", 20, 8)
   ui.tidy:SetScript("OnClick", onTidy)
@@ -615,15 +629,6 @@ local function quickSettingsNote()
   return ""
 end
 
-local function otherClassesText()
-  local counts = Library.OtherClassCounts(R2F.playerClass)
-  local parts = {}
-  for token, n in pairs(counts) do parts[#parts + 1] = L.OTHER_CLASS_ENTRY:format(className(token), n) end
-  if #parts == 0 then return "" end
-  table.sort(parts)
-  return L.OTHER_CLASSES:format(table.concat(parts, ", "))
-end
-
 -- The class the grid shows. A browsed class whose macros are all gone
 -- (removed from the library) falls back to your own, so the book can't be
 -- stuck on a class that isn't in the picker any more.
@@ -688,8 +693,10 @@ local function refreshBottom()
   ui.char:SetText(L.SLOTS_CHARACTER:format(char, maxChar))
   ui.acc:SetText(L.SLOTS_ACCOUNT:format(acc, maxAcc))
   -- Red when full.
-  if char >= maxChar then ui.char:SetTextColor(1, 0.1, 0.1) else R2F.Theme.PaintText(ui.char, "body") end
-  if acc >= maxAcc then ui.acc:SetTextColor(1, 0.1, 0.1) else R2F.Theme.PaintText(ui.acc, "body") end
+  R2F.Theme.PaintText(ui.char, char >= maxChar and "bad" or "body")
+  R2F.Theme.PaintText(ui.acc, acc >= maxAcc and "bad" or "body")
+  setMeter(ui.charMeter, char, maxChar)
+  setMeter(ui.accMeter, acc, maxAcc)
   local combat = R2F.InCombat()
   ui.tidy:SetEnabled(not combat)
 end
@@ -720,16 +727,25 @@ function MacroBook.Refresh()
   end
 
   for i, sec in ipairs(state.tabs) do
-    tabs[i] = tabs[i] or buildTab(book, i)
+    tabs[i] = tabs[i] or buildTab(book)
     tabs[i].sec = sec
-    setTabIcon(tabs[i], sec)
     tabs[i]:SetChecked(i == current)
     tabs[i]:Show()
   end
+  layoutTabs(#state.tabs)
   for i = #state.tabs + 1, #tabs do tabs[i]:Hide(); tabs[i].sec = nil end
 
   local sec = current and state.tabs[current]
-  local entries = sec and sec.entries or {}
+  -- Entries for a spell you have not learned yet sort last (and show greyed), the rest keep the site's order.
+  local entries = {}
+  do
+    local late = {}
+    for _, e in ipairs(sec and sec.entries or {}) do
+      local _, learnLater = Macros.DisplayIcon(e)
+      if learnLater and Macros.UsableHere(e) then late[#late + 1] = e else entries[#entries + 1] = e end
+    end
+    for _, e in ipairs(late) do entries[#entries + 1] = e end
+  end
   local pages = math.max(1, math.ceil(#entries / PER_PAGE))
   state.page = math.min(math.max(state.page, 1), pages)
 
@@ -780,9 +796,6 @@ function MacroBook.Refresh()
   -- that the counters / gold checks still describe the character you play.
   if preview then lines[#lines + 1] = L.BROWSE_NOTE:format(className(browsed)) end
   if onUniversal then
-    -- The other-classes line only in your own view: while previewing, the picker row
-    -- already shows the other classes, and the line would crowd the note.
-    if not preview then lines[#lines + 1] = otherClassesText() end
     lines[#lines + 1] = quickSettingsNote()
   end
   local shown = {}

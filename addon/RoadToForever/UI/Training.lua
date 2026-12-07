@@ -109,7 +109,7 @@ local function slot(i)
   b.hide = UI.Button(b, "secondary", "x")
   b.hide:SetSize(24, 20)
   b.hide:SetPoint("RIGHT", b, "RIGHT", -6, 0)
-  b.hide:SetScript("OnClick", function(self)
+  b.hide:SetScript("OnClick", function()
     local e = b.entry
     if not e then return end
     R2F.Training.SetHidden(e, not e.hidden)

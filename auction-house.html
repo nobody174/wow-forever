@@ -356,7 +356,7 @@ label.toggle{min-height:24px}
   function loadMarkets() {
     var sel = $("market");
     function fill(list) {
-      sel.innerHTML = list.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === market ? " selected" : "") + ">" + esc(new RegExp("\b" + m.region + "\b", "i").test(m.label) ? m.label : m.label + " (" + m.region.toUpperCase() + ")") + "</option>"; }).join("");
+      sel.innerHTML = list.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === market ? " selected" : "") + ">" + esc(new RegExp("(^|[^A-Za-z])" + m.region + "([^A-Za-z]|$)", "i").test(m.label) ? m.label : m.label + " (" + m.region.toUpperCase() + ")") + "</option>"; }).join("");
     }
     fill([{ id: DEFAULT_MARKET, label: "Normal Alliance", region: "eu" }]);
     fetch(AHL + "/markets").then(function (r) { return r.json(); }).then(function (j) {

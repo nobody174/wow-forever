@@ -293,7 +293,7 @@ a{color:var(--gold)}
 .add-btn.in{border-style:solid}
 .opt .add-btn{margin-top:6px;padding:4px 8px;font-size:12px;min-height:24px}
 /* Phones: tappable chips and add buttons; the shopping list button sits at the bottom edge (the page keeps room under it) instead of over the filters. */
-@media (max-width:700px){.chip{min-height:44px;padding:0 14px}.chips{gap:8px}.add-btn,.opt .add-btn{min-height:44px;padding:0 12px;font-size:13px}.list-fab{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px}}
+@media (max-width:700px){.pf-mode button{min-height:44px}.chip{min-height:44px;padding:0 14px}.chips{gap:8px}.add-btn,.opt .add-btn{min-height:44px;padding:0 12px;font-size:13px}.list-fab{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px}}
 .list-fab{position:fixed;right:18px;top:calc(var(--topbar-h,64px) + 14px);z-index:30;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);color:var(--gold-300);background:var(--btn-primary);border:1px solid var(--gold-300);border-radius:var(--radius);padding:12px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .list-fab:hover{filter:brightness(1.06)}
 .list-fab .count{background:var(--stone-900);color:var(--gold);border-radius:var(--radius);padding:3px 7px;font-size:12px}
@@ -364,7 +364,8 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   .piece .open{padding-left:14px}
   .row > summary .slot{grid-column:1 / -1;font-size:12px}
   .g-bis > summary .dots{display:none}
-  .g-bis > summary .cover,.g-our > summary .cover{grid-column:1 / 2;grid-row:3}
+  .g-bis > summary .cover,.g-our > summary .cover,.g-cost > summary .cover{grid-column:1 / 2;grid-row:3}
+  .g-cost > summary .cover:empty{display:none}   /* an empty cover used to take the middle column and push the price into the 14px one */
   .open{padding:2px 14px 14px}
   .opt{grid-template-columns:22px minmax(0,1fr) auto}
   .opt .who{grid-column:2;grid-row:2}
@@ -950,7 +951,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var h = Math.round(m / 60); if (h < 48) return h + (h === 1 ? " hour ago" : " hours ago");
     return Math.round(h / 24) + " days ago";
   }
-  function nameOf(m) { var r = String(m.region || "").toUpperCase(); return !r || new RegExp("\b" + r + "\b", "i").test(m.label) ? m.label : m.label + " (" + r + ")"; }   // one format: no doubled region
+  function nameOf(m) { var r = String(m.region || "").toUpperCase(); return !r || new RegExp("(^|[^A-Za-z])" + r + "([^A-Za-z]|$)", "i").test(m.label) ? m.label : m.label + " (" + r + ")"; }   // one format: no doubled region
   function marketLabel(id) { var m = MARKETS.filter(function (x) { return x.id === id; })[0]; return m ? nameOf(m) : String(id).replace(/^forever\./, "").split(".").map(function (w) { return /^(us|eu)$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); }
   function liveUsed() { return liveOn() && live.market === market && Object.keys(live.prices).length > 0; }
   function srcLine() {

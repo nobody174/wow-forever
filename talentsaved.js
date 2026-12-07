@@ -247,7 +247,7 @@
         (builds.length ? '<button type="button" class="ts-btn ts-ghost" data-act="copy-all">Copy all as links</button>' : "") + "</div>";
       html += builds.length ? grouped(builds, "mine")
         : '<p class="ts-empty">Nothing saved yet. Build something in the calculator and press <b>Save build</b>, or paste a link a friend sent you above.</p>';
-      html += '<p class="ts-foot">Saved in this browser only. To share, use <b>Copy link</b>"+(builds.length?" (or <b>Copy all as links</b>)":"")+" and paste it in the group chat — whoever opens it can add it to their own list.' +
+      html += '<p class="ts-foot">Saved in this browser only. To share, use <b>Copy link</b>' + (builds.length ? ' (or <b>Copy all as links</b>)' : '') + ' and paste it in the group chat — whoever opens it can add it to their own list.' +
         (owner ? " <b>Publish to group</b> puts a build in Group picks for everyone." : "") + "</p>";
     } else {
       if (picks) html += picks.length ? grouped(picks, "group") : '<p class="ts-empty">No group picks yet.</p>';

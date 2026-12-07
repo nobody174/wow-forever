@@ -17,8 +17,6 @@ local Repair = {}
 R2F.Repair = Repair
 
 local ICON = "Interface\\Icons\\Trade_BlackSmithing"
-local LOW = { r = 0.9, g = 0.1, b = 0.1 }
-local FINE = { r = 0.4, g = 0.4, b = 0.4 }
 local SLOTS = 19    -- the equipment slots (head ... tabard); shirt and tabard have no durability and are skipped
 
 Repair.MIN_SCALE, Repair.MAX_SCALE = R2F.Reminders.MIN_SCALE, R2F.Reminders.MAX_SCALE
@@ -58,8 +56,7 @@ function Repair.Update()
   local show = d.shown and (low or not d.lock)
   frame:SetShown(show)
   if not show then return end
-  local c = low and LOW or FINE
-  frame.border:SetColorTexture(c.r, c.g, c.b, 1)
+  R2F.Reminders.SetState(frame, low and "missing" or "idle")
   frame.icon:SetTexture(ICON)
   frame.count:SetText(pct == nil and "-" or (math.floor(pct + 0.5) .. "%"))
   if low then frame.count:SetTextColor(1, 0.3, 0.3) else frame.count:SetTextColor(1, 1, 1) end

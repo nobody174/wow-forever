@@ -52,7 +52,7 @@ function Imbue.Update()
   local show = d.shown and (missing or not d.lock)
   frame:SetShown(show)
   if not show then return end
-  frame.border:SetColorTexture(missing and 0.9 or 0.4, missing and 0.1 or 0.4, missing and 0.1 or 0.4, 1)
+  R2F.Reminders.SetState(frame, missing and "missing" or "idle")
   frame.icon:SetTexture(ICON)
   frame.count:SetText(missing and L.IMBUE_MISSING or "-")
   if missing then frame.count:SetTextColor(1, 0.3, 0.3) else frame.count:SetTextColor(1, 1, 1) end

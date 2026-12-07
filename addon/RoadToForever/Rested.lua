@@ -14,8 +14,6 @@ local Rested = {}
 R2F.Rested = Rested
 
 local ICON = "Interface\\Icons\\Spell_Nature_Sleep"
-local HAVE = { r = 0.95, g = 0.75, b = 0.1 }
-local NONE = { r = 0.4, g = 0.4, b = 0.4 }
 
 Rested.MIN_SCALE, Rested.MAX_SCALE = R2F.Reminders.MIN_SCALE, R2F.Reminders.MAX_SCALE
 
@@ -43,8 +41,7 @@ function Rested.Update()
   local show = d.shown and pct ~= nil and (has or not d.lock)
   frame:SetShown(show)
   if not show then return end
-  local c = has and HAVE or NONE
-  frame.border:SetColorTexture(c.r, c.g, c.b, 1)
+  R2F.Reminders.SetState(frame, has and "ready" or "idle")
   frame.icon:SetTexture(ICON)
   frame.count:SetText(has and (math.floor(pct + 0.5) .. "%") or "-")
   frame.count:SetTextColor(1, 1, 1)

@@ -99,6 +99,9 @@ local CLASSIC_ROLES = {
   art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
   stockGrey = { 0.72, 0.72, 0.76, 1 },
   warn = { 1, 0.6, 0.2 },
+  -- The HUD slot: missing now, running out, ready (a proc), nothing to say, and the plate behind HUD text.
+  hudMissing = { 0.9, 0.1, 0.1 }, hudWarn = { 0.95, 0.75, 0.1 }, hudReady = { 1, 0.82, 0 }, hudIdle = { 0.4, 0.4, 0.4 },
+  hudPlate = { 0, 0, 0, 0.45 },
   -- Talent cells: the slot's tint per state and the rank number on its plaque.
   slotFull = { 1, 0.82, 0 }, slotPart = { 0.1, 1, 0.1 }, slotOpen = { 0.85, 0.85, 0.85 }, slotLocked = { 0.4, 0.4, 0.4 },
   rankFull = { 1, 0.82, 0 }, rankPart = { 0.1, 1, 0.1 }, scrim = { 0, 0, 0 },
@@ -114,6 +117,7 @@ local CODEX_ROLES = {
   accentTex = a(P.gold400), thumb = { 1, 1, 1, 1 }, highlight = a(P.gold300), tick = a(P.bronze700, 0.8),
   menu = a(P.stone900, 0.95), edit = a(P.stone900, 0.9),
   band = a(P.blood, 0.9), warn = P.warn,
+  hudMissing = P.blood, hudWarn = P.warn, hudReady = P.gold300, hudIdle = P.slotEdge, hudPlate = a(P.abyss, 0.6),
   slotFull = P.gold300, slotPart = P.gold400, slotOpen = a(P.gold400, 0.55), slotLocked = P.slotEdge,
   rankFull = P.fel, rankPart = P.gold300, scrim = P.abyss,
   art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
@@ -178,6 +182,12 @@ Theme.FONTS = {
   R2FTab = { "GameFontHighlight", "tab", "bold", 12 },
   R2FTabOn = { "GameFontNormal", "tabOn", "bold", 12 },
   R2FNumber = { "NumberFontNormalHuge", "heading" },
+  -- On-screen HUD text (reminders, banner, flight timer, arrow): always outlined, so it reads over the world.
+  R2FHudCount = { "NumberFontNormal", "body", "bold", 14, "OUTLINE" },
+  R2FHudBanner = { "GameFontNormalHuge", "title", "title", 30, "OUTLINE" },
+  R2FHudTimer = { "GameFontNormalLarge", "heading", "title", 18, "OUTLINE" },
+  R2FHudDist = { "GameFontHighlight", "heading", "bold", 14, "OUTLINE" },
+  R2FHudPlace = { "GameFontNormalSmall", "body", "body", 12, "OUTLINE" },
 }
 local fontObjects = {}
 local function buildFonts()
@@ -196,12 +206,12 @@ function Theme.FontObject(name) return fontObjects[name] end
 
 -- A look with fonts swaps the face and size of our own font objects (never the game's). A refused file, or a look without
 -- fonts, puts the game's font back.
-local function setFace(f, parent, face, size)
+local function setFace(f, parent, face, size, flagsOverride)
   local ok = false
   if face and parent and parent.GetFont and f.SetFont then
     local fok, file, gameSize, flags = pcall(parent.GetFont, parent)
     if fok and file and gameSize then
-      local sok, res = pcall(f.SetFont, f, face, size or gameSize, flags)
+      local sok, res = pcall(f.SetFont, f, face, size or gameSize, flagsOverride or flags)
       ok = sok and res ~= false
     end
   end
@@ -221,7 +231,7 @@ local function paintFonts()
   for name, spec in pairs(Theme.FONTS) do
     local f = fontObjects[name]
     if f then
-      setFace(f, _G[spec[1]], t.font and spec[3] and t.font[spec[3]], spec[4])
+      setFace(f, _G[spec[1]], t.font and spec[3] and t.font[spec[3]], spec[4], spec[5])
       if f.SetTextColor then
         local c = roleColor(spec[2])
         f:SetTextColor(c[1], c[2], c[3])

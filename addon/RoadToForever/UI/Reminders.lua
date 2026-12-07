@@ -249,6 +249,15 @@ end
 function Tab.BuildList(f, x, y, width)
   page, listTop = f, -y
   local mine = R2F.Reminders.ForPlayer()
+  if #mine > 0 then
+    local mv = UI.Button(f, "secondary", L.HUD_MOVE)
+    mv:SetSize(150, 22)
+    mv:SetPoint("TOPLEFT", x + 2, y)
+    mv:SetScript("OnClick", function() R2F.Reminders.EditStart() end)
+    page.moveButton = mv
+    y = y - 32
+    listTop = -y
+  end
   if #mine == 0 then
     local none = f:CreateFontString(nil, "ARTWORK", "R2FBody")
     none:SetPoint("TOPLEFT", x, y)

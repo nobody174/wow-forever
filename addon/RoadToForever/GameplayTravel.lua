@@ -56,7 +56,10 @@ local function ensureTimer()
   timerFrame:SetSize(260, 24)
   timerFrame:SetPoint("TOP", UIParent, "TOP", 0, -150)
   timerFrame:Hide()
-  timerText = timerFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  timerFrame.plate = timerFrame:CreateTexture(nil, "BACKGROUND")   -- a thin dark plate so the time reads over any sky
+  timerFrame.plate:SetAllPoints()
+  R2F.Theme.PaintTex(timerFrame.plate, "hudPlate")
+  timerText = timerFrame:CreateFontString(nil, "OVERLAY", "R2FHudTimer")
   timerText:SetPoint("CENTER")
 end
 

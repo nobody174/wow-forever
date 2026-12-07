@@ -212,6 +212,7 @@ local COMMANDS = {
   settings = function() R2F.MainWindow.Show("settings") end,
   gameplay = function() R2F.MainWindow.Show("gameplay") end,
   reminders = function() R2F.MainWindow.Show("gameplay") end,   -- the tab's former name
+  move = function() R2F.Reminders.EditToggle() end,                -- arrange the on-screen reminders
   welcome = function() R2F.ShowWelcome() end,                    -- the first-login welcome again, on request
   -- Waypoint arrow
   way = function() R2F.Print(L.NAV_WAY_USAGE) end,

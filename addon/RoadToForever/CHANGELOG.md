@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Move reminders:** `/r2f move` and a button on Tweaks > Reminders show every reminder that is on with its name; dragging snaps to an 8 px grid; Done keeps and locks, Revert goes back, Reset positions restores the defaults (after asking). Combat ends the mode by itself.
+- **One icon style:** every reminder is the same 40 px slot with a thin frame whose colour says the state (red missing, amber running out, gold ready), outlined numbers; the colours and fonts come from the look.
+- **New installs start quiet and tidy:** all reminders and sounds off; when switched on they sit in a centred row below the character and the Shaman procs are stacked above the centre. Saved positions and settings of existing profiles are never touched.
+- Combat banner and flight timer wear the outlined serif face (the flight timer on a thin dark plate); the waypoint arrow's distance and place are outlined on a soft plate, and a "right-click to clear" line shows for the first three waypoints.
 - **A lighter addon:** the textures are stored compressed, 13.0 MB down to 7.9 MB on disk, with the same pixels. The 3D arrow sheet went from 4.2 MB to 0.6 MB.
 - `/r2f welcome` shows the first-login welcome again; on a new install the window opens again 3 seconds after login if the game closed it.
 - Tweaks: Reset page folds the page's options again (on Reminders it switches them off), and the arrow preview is labelled.

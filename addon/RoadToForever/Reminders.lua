@@ -28,11 +28,26 @@ local L = R2F.L
 local Reminders = {}
 R2F.Reminders = Reminders
 
-local SIZE = 44
-local BORDER = 3
+local SIZE = 40      -- the one HUD slot: 40 px, a 2 px frame in the state's colour
+local BORDER = 2
+local GRID = 8
 Reminders.MIN_SCALE, Reminders.MAX_SCALE = 0.5, 3
 
 Reminders.LIST = {}
+Reminders.ICONS = {}      -- every icon made by NewIcon: { frame =, dbfn = }
+
+-- The colour of a slot state (Theme roles hudMissing / hudWarn / hudReady / hudIdle).
+function Reminders.StateColor(state)
+  local T = R2F.Theme
+  local c = T and T.Role and T.Role(T.Get(), "hud" .. state:sub(1, 1):upper() .. state:sub(2))
+  return c or { 0.4, 0.4, 0.4 }
+end
+
+-- Paint a slot's frame in a state: "missing" (blood), "warn" (amber, running out), "ready" (gold, a proc), "idle".
+function Reminders.SetState(f, state)
+  local c = Reminders.StateColor(state)
+  f.border:SetColorTexture(c[1], c[2], c[3], 1)
+end
 
 function Reminders.Register(def)
   Reminders.LIST[#Reminders.LIST + 1] = def
@@ -72,7 +87,12 @@ function Reminders.NewIcon(name, dbfn, tipKey)
   f.icon:SetPoint("TOPLEFT", BORDER, -BORDER)
   f.icon:SetPoint("BOTTOMRIGHT", -BORDER, BORDER)
   f.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-  f.count = f:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+  f.count = f:CreateFontString(nil, "OVERLAY", "R2FHudCount")
+  -- Its name, shown only while the HUD is being arranged.
+  f.nameText = f:CreateFontString(nil, "OVERLAY", "R2FHudPlace")
+  f.nameText:SetPoint("TOP", f, "BOTTOM", 0, -2)
+  f.nameText:Hide()
+  Reminders.ICONS[#Reminders.ICONS + 1] = { frame = f, dbfn = dbfn }
   f.count:SetPoint("BOTTOMRIGHT", -BORDER, BORDER)
 
   function f:Place()
@@ -92,6 +112,7 @@ function Reminders.NewIcon(name, dbfn, tipKey)
     local d = dbfn()
     d.x = (cx * es - ux * ues) / ues
     d.y = (cy * es - uy * ues) / ues
+    if Reminders.IsEditing() then d.x, d.y = Reminders.Snap(d.x), Reminders.Snap(d.y) end
     self:Place()
     if self.onMoved then self.onMoved(self) end
   end
@@ -112,6 +133,119 @@ function Reminders.NewIcon(name, dbfn, tipKey)
   f:SetScript("OnLeave", function() GameTooltip:Hide() end)
   return f
 end
+
+-- ---------------------------------------------------------------------------
+-- HUD edit mode (/r2f move, "Move reminders" on the Reminders page): every reminder that is switched on shows with its
+-- name and can be dragged; positions snap to an 8 px grid. Done keeps the places and locks every piece, Revert goes back to
+-- where they were when the mode started, Reset positions puts the defaults back (after asking). Combat ends it by itself
+-- (positions kept). Only our own settings and frames change, never the game's.
+-- ---------------------------------------------------------------------------
+local edit, bar   -- edit = { pos = { [def] = {x, y} } }
+
+function Reminders.Snap(v) return math.floor(v / GRID + 0.5) * GRID end
+function Reminders.IsEditing() return edit ~= nil end
+
+local function enabled()
+  local out = {}
+  for _, def in ipairs(Reminders.ForPlayer()) do
+    if def.module.Db().shown then out[#out + 1] = def end
+  end
+  return out
+end
+
+local function labelIcons(on)
+  for _, icon in ipairs(Reminders.ICONS) do
+    icon.frame.nameText:Hide()
+    if on then
+      for _, def in ipairs(enabled()) do
+        if def.module.Db() == icon.dbfn() then
+          icon.frame.nameText:SetText(L[def.title])
+          icon.frame.nameText:Show()
+        end
+      end
+    end
+  end
+end
+
+local function buildBar()
+  local UI = R2F.UI
+  local f = UI.DialogFrame("R2FHudEditBar", UIParent)
+  f:SetSize(420, 84)
+  f:SetPoint("TOP", UIParent, "TOP", 0, -90)
+  f:SetFrameStrata("DIALOG")
+  f:EnableMouse(true)
+  f:Hide()
+  f.text = f:CreateFontString(nil, "ARTWORK", "R2FBody")
+  f.text:SetPoint("TOP", 0, -10)
+  f.text:SetWidth(396)
+  f.done = UI.Button(f, "primary", L.HUD_DONE)
+  f.done:SetSize(110, 24)
+  f.done:SetPoint("BOTTOMLEFT", 12, 10)
+  f.done:SetScript("OnClick", function() Reminders.EditEnd(true) end)
+  f.revert = UI.Button(f, "secondary", L.HUD_REVERT)
+  f.revert:SetSize(110, 24)
+  f.revert:SetPoint("BOTTOM", 0, 10)
+  f.revert:SetScript("OnClick", function() Reminders.EditEnd(false) end)
+  f.reset = UI.Button(f, "secondary", L.HUD_RESET)
+  f.reset:SetSize(130, 24)
+  f.reset:SetPoint("BOTTOMRIGHT", -12, 10)
+  f.reset:SetScript("OnClick", function()
+    UI.Confirm(L.HUD_RESET_CONFIRM, L.HUD_RESET, L.BTN_CANCEL, function() Reminders.ResetPositions() end, "danger")
+  end)
+  return f
+end
+
+function Reminders.EditStart()
+  if R2F.InCombat() then R2F.Print(L.HUD_EDIT_COMBAT) return false end
+  if edit then return true end
+  edit = { pos = {} }
+  local list = enabled()
+  for _, def in ipairs(list) do
+    local d = def.module.Db()
+    edit.pos[def] = { d.x, d.y }
+    def.module.SetLock(false)
+  end
+  labelIcons(true)
+  bar = bar or buildBar()
+  bar.text:SetText(#list > 0 and L.HUD_EDIT_TITLE or L.HUD_EDIT_NONE)
+  bar:Show()
+  return true
+end
+
+-- keep = true: Done (places stay); false: Revert (back to where they were). Both lock every piece and close the bar.
+function Reminders.EditEnd(keep)
+  if not edit then return end
+  local cur = edit
+  edit = nil
+  for def, p in pairs(cur.pos) do
+    local d = def.module.Db()
+    if not keep then d.x, d.y = p[1], p[2] end
+    def.module.SetLock(true)
+  end
+  labelIcons(false)
+  if bar then bar:Hide() end
+end
+
+function Reminders.EditToggle()
+  if edit then Reminders.EditEnd(true) else Reminders.EditStart() end
+end
+
+-- The default place of every switched-on piece (Library.HudPos); a piece with no default keeps its place.
+function Reminders.ResetPositions()
+  if not edit then return end
+  for def in pairs(edit.pos) do
+    local x, y = R2F.Library.HudPos(def.key)
+    if x then
+      local d = def.module.Db()
+      d.x, d.y = x, y
+      def.module.SetLock(false)
+    end
+  end
+end
+
+local guard = CreateFrame("Frame")
+guard:SetScript("OnEvent", function() if edit then Reminders.EditEnd(true) end end)
+pcall(guard.RegisterEvent, guard, "PLAYER_REGEN_DISABLED")
 
 -- Refresh whatever shows the reminders' settings (the Reminders tab).
 function Reminders.RefreshUI()

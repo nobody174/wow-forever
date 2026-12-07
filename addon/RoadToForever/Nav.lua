@@ -304,11 +304,18 @@ local function build()
   f.arrow:SetPoint("TOP", f, "TOP", 0, 0)
   applyStyle(f)
 
-  f.dist = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  f.shade = f:CreateTexture(nil, "BACKGROUND")   -- a soft dark plate behind the two lines of text
+  f.dist = f:CreateFontString(nil, "OVERLAY", "R2FHudDist")
   f.dist:SetPoint("TOP", f.arrow, "BOTTOM", 0, -2)
-  f.label = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+  f.label = f:CreateFontString(nil, "OVERLAY", "R2FHudPlace")
   f.label:SetPoint("TOP", f.dist, "BOTTOM", 0, -2)
   f.label:SetWidth(200)
+  f.hint = f:CreateFontString(nil, "OVERLAY", "R2FHudPlace")   -- said for the first three waypoints, then only the tooltip
+  f.hint:SetPoint("TOP", f.label, "BOTTOM", 0, -2)
+  f.hint:SetWidth(200)
+  f.shade:SetPoint("TOPLEFT", f.dist, "TOPLEFT", -30, 4)
+  f.shade:SetPoint("BOTTOMRIGHT", f.hint, "BOTTOMRIGHT", 30, -4)
+  R2F.Theme.PaintTex(f.shade, "hudPlate")
 
   f:SetScript("OnUpdate", update)
   local st = settings()
@@ -333,6 +340,12 @@ function Nav.SetTarget(mapID, x, y, label, zone)
   target = t
   local f = build()
   f.label:SetText(label or "")
+  local st = settings()
+  if st then
+    local n = type(st.hintCount) == "number" and st.hintCount or 0
+    f.hint:SetText(n < 3 and L.NAV_CLEAR_HINT or "")
+    st.hintCount = n + 1
+  end
   elapsed = THROTTLE
   f:Show()
   update(f, 0)

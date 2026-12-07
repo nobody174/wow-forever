@@ -229,11 +229,7 @@ local function update(def)
   else
     f.count:SetPoint("BOTTOMRIGHT", -3, 3)   -- the icon frame's own corner (Reminders.NewIcon)
   end
-  if nag then
-    f.border:SetColorTexture(0.9, 0.1, 0.1, 1)
-  else
-    f.border:SetColorTexture((sec and 0.95 or 0.4), (sec and 0.75 or 0.4), (sec and 0.1 or 0.4), 1)
-  end
+  R2F.Reminders.SetState(f, nag and "missing" or (sec and "warn" or "idle"))
   f.icon:SetTexture(icon or def.icon)
   f.count:SetText(sec and ((estimated and "~" or "") .. text(sec, def.clock)) or (nag and L.TIMER_NOFOOD) or "-")
   f.count:SetTextColor(1, nag and 0.3 or 1, nag and 0.3 or 1)

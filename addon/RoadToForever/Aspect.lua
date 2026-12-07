@@ -16,9 +16,6 @@ local Aspect = {}
 R2F.Aspect = Aspect
 
 local ICONS = { none = "Interface\\Icons\\Spell_Nature_RavenForm", cheetah = "Interface\\Icons\\Ability_Mount_JungleTiger" }
-local BAD = { r = 0.9, g = 0.1, b = 0.1 }
-local WARN = { r = 0.95, g = 0.75, b = 0.1 }
-local FINE = { r = 0.4, g = 0.4, b = 0.4 }
 
 -- The aspects that must not stay up in a fight (they daze you when you are hit).
 local RUNNING = { ["Aspect of the Cheetah"] = true, ["Aspect of the Pack"] = true }
@@ -87,8 +84,7 @@ function Aspect.Update()
   local show = d.shown and (problem ~= nil or not d.lock)
   frame:SetShown(show)
   if not show then return end
-  local c = (problem == "none" and BAD) or (problem == "cheetah" and WARN) or FINE
-  frame.border:SetColorTexture(c.r, c.g, c.b, 1)
+  R2F.Reminders.SetState(frame, (problem == "none" and "missing") or (problem == "cheetah" and "warn") or "idle")
   frame.icon:SetTexture(ICONS[problem or "none"])
   frame.count:SetText(problem and L["ASPECT_" .. problem:upper()] or "-")
   if problem then frame.count:SetTextColor(1, 0.3, 0.3) else frame.count:SetTextColor(1, 1, 1) end

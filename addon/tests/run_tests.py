@@ -1782,9 +1782,10 @@ def border_of(lua, frame):
 
 def test_reminders():
     """ADDON_PLAN 15.4: Reminders tab, stance moved out of Settings, Hunter ammo low."""
-    RED = "0.9,0.1,0.1"
     # --- Tabs and class filter ------------------------------------------------------
     lua, T = reminder_runtime("WARRIOR")
+    # The HUD slot colours come from the look's roles (Theme hudMissing).
+    RED = lua.eval("(function() local c = R2F.Reminders.StateColor(\"missing\") return table.concat({ c[1], c[2], c[3] }, \",\") end)()")
     MW = lua.eval("R2F.MainWindow")
     keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 7)]
     check(keys == ["home", "talents", "training", "macros", "gameplay", "options"], "15.4/15.5/19 tab order: %s" % keys)
@@ -3891,6 +3892,7 @@ DANGER_SOURCES = {          # file -> lines of source that name the kind
     "UI/MacroBook.lua": 4,  # Remove (menu item and its question), Tidy up and Remove all questions
     "UI/ImportFrame.lua": 1,  # Import while "replace my library" is ticked
     "Macros.lua": 1,        # replacing the player's edited macro
+    "Reminders.lua": 1,     # Reset positions (its question; the bar button is secondary)
 }
 
 
@@ -8359,6 +8361,73 @@ def test_remove_from_library(templates, fx):
     T.fire("PLAYER_REGEN_ENABLED")
 
 
+def test_hud():
+    """Overhaul phase 8: the HUD. Safe new-install defaults, never-moved saved positions, edit mode, one slot style."""
+    # --- A new install: everything off, sounds off, nothing stacked or off screen ---------------------------------
+    lua, T = reminder_runtime("SHAMAN", "nil")   # no saved data at all: a new install
+    pieces = ["stance", "aspect", "imbue", "pet", "ammo", "repair", "rested", "tracking", "buffs", "maelstrom", "clearcasting"]
+    check(all(lua.eval("R2FDB.%s.shown" % k) is False for k in pieces), "phase 8: a new install has every reminder off")
+    check(lua.eval("R2FDB.maelstrom.sound") is False and lua.eval("R2FDB.clearcasting.sound") is False, "phase 8: new install: sounds off")
+    check(all(lua.eval("R2FDB.timers.%s.shown" % k) is False for k in ("walkonair", "wellfed", "seal", "sliceanddice")),
+          "phase 8: new install: the countdown reminders are off too")
+    pos = {}
+    for k in pieces + ["timers.walkonair", "timers.wellfed", "timers.seal", "timers.sliceanddice"]:
+        pos[k] = (lua.eval("R2FDB.%s.x" % k), lua.eval("R2FDB.%s.y" % k))
+    check(all(abs(x) <= 300 and -400 < y < 400 for x, y in pos.values()), "phase 8: every default is on screen %s" % pos)
+    row = [pos[k] for k in ("pet", "ammo", "repair", "rested", "tracking", "buffs", "timers.walkonair", "timers.wellfed")]
+    check(len(set(row)) == len(row) and all(y == -140 for _, y in row), "phase 8: the row sits below the character, nothing stacked")
+    check(pos["maelstrom"][1] > 0 and pos["clearcasting"][1] > 0 and pos["maelstrom"] != pos["clearcasting"],
+          "phase 8: the procs are stacked above the centre")
+    # --- An existing profile keeps its places and its choices -------------------------------------------------------
+    preset = ("{ version = 1, stance = { shown = true, lock = false, scale = 1.25, x = 111, y = 222 }, "
+              "maelstrom = { shown = true, lock = true, sound = true, scale = 1.5, x = 7, y = 8 } }")
+    lua, T = reminder_runtime("SHAMAN", preset)
+    check(lua.eval("R2FDB.stance.x") == 111 and lua.eval("R2FDB.stance.y") == 222 and lua.eval("R2FDB.stance.shown") is True,
+          "phase 8: a saved stance position and switch stay")
+    check(lua.eval("R2FDB.maelstrom.x") == 7 and lua.eval("R2FDB.maelstrom.sound") is True, "phase 8: a saved proc keeps its place and sound")
+    # --- Edit mode ----------------------------------------------------------------------------------------------------
+    lua, T = reminder_runtime("WARRIOR")
+    lua.execute("R2F.Stance.SetShown(true) R2F.Stance.SetLock(true) R2FDB.stance.x = 100 R2FDB.stance.y = -140")
+    lua.execute("TEST.combat = false")
+    check(lua.eval("R2F.Reminders.EditStart()") is True and lua.eval("R2F.Reminders.IsEditing()") is True, "phase 8: edit mode starts")
+    check(lua.eval("R2FDB.stance.lock") is False and lua.eval("R2FStanceFrame.nameText:IsShown()") is True
+          and lua.eval("R2FHudEditBar:IsShown()") is True, "phase 8: the piece unlocks and shows its name; the bar is up")
+    lua.execute("R2FStanceFrame.__cx = 203 R2FStanceFrame.__cy = -131 R2FStanceFrame:GetScript('OnDragStop')(R2FStanceFrame)")
+    check(lua.eval("R2FDB.stance.x") % 8 == 0 and lua.eval("R2FDB.stance.y") % 8 == 0, "phase 8: a dropped piece snaps to the 8 px grid")
+    lua.execute("R2F.Reminders.EditEnd(false)")
+    check(lua.eval("R2FDB.stance.x") == 100 and lua.eval("R2FDB.stance.y") == -140 and lua.eval("R2FDB.stance.lock") is True
+          and lua.eval("R2FHudEditBar:IsShown()") is False, "phase 8: Revert puts the place back and locks")
+    lua.execute("R2F.Reminders.EditStart() R2FStanceFrame.__cx = 203 R2FStanceFrame.__cy = -131 "
+                "R2FStanceFrame:GetScript('OnDragStop')(R2FStanceFrame) R2F.Reminders.EditEnd(true)")
+    check(lua.eval("R2FDB.stance.x") != 100 and lua.eval("R2FDB.stance.lock") is True, "phase 8: Done keeps the place and locks")
+    lua.execute("R2F.Reminders.EditStart() R2F.Reminders.ResetPositions()")
+    check(lua.eval("R2FDB.stance.x") == lua.eval("(R2F.Library.HudPos('stance'))") and lua.eval("R2FDB.stance.y") == -140,
+          "phase 8: Reset positions restores the default")
+    lua.execute("TEST.combat = true")
+    T.fire("PLAYER_REGEN_DISABLED")
+    check(lua.eval("R2F.Reminders.IsEditing()") is False, "phase 8: combat ends edit mode by itself")
+    lua.execute("TEST.combat = true")
+    check(lua.eval("R2F.Reminders.EditStart()") is False, "phase 8: edit mode does not start in combat")
+    lua.execute("TEST.combat = false")
+    # --- One slot style, from the look's roles -----------------------------------------------------------------------
+    check(lua.eval("R2FStanceFrame:GetWidth()") == 40, "phase 8: the slot is 40 px")
+    lua.execute("R2F.Theme.Set('codex')")
+    codex = lua.eval("table.concat(R2F.Reminders.StateColor('missing'), ',')")
+    lua.execute("R2F.Theme.Set('classic')")
+    check(codex != lua.eval("table.concat(R2F.Reminders.StateColor('missing'), ',')"), "phase 8: a skin changes the slot colours")
+    lua.execute("R2F.Theme.Set('codex')")
+    # --- The Move button on the Reminders page; the arrow's hint says itself three times ------------------------------
+    lua, T = gameplay_runtime()
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('icons')")
+    find_frames(lua, "f.__kind == 'Button' and f.__text == R2F.L.HUD_MOVE", "MV")
+    check(lua.eval("#MV") >= 1, "phase 8: the Reminders page has a Move reminders button")
+    lua, T = waypoint_runtime(nav=True)
+    lua.execute("TEST.hereMap = 1426 TEST.herePos = { 0.5, 0.5 } R2F.Library.db.nav.hintCount = nil")
+    for _ in range(4):
+        lua.execute("R2F.Nav.SetTarget(1426, 50, 50, 'Spot', 'Dun Morogh')")
+    check(lua.eval("R2F.Library.db.nav.hintCount") == 4 and lua.eval("R2FNavFrame.hint.__text") == "", "phase 8: the arrow counts its waypoints for the hint")
+
+
 def test_tweaks_rail():
     """Overhaul phase 7: the Tweaks rail, full-width rows, unfolding options, reminders list, arrow preview."""
     lua, T = gameplay_runtime()
@@ -8587,6 +8656,7 @@ def main():
     test_sell_batches_and_chat_secret()
     test_spec_identity()
     test_tweaks_rail()
+    test_hud()
     test_talent_sandbox_ui(True)
     test_talent_sandbox_ui(False)
     test_talent_learning(True)

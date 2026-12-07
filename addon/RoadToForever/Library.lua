@@ -88,10 +88,41 @@ end
 -- The ranges of the window's size and background opacity (the sliders on the settings page).
 Library.SCALE_MIN, Library.SCALE_MAX, Library.ALPHA_MIN = 0.7, 1.3, 0.7
 
+-- Where each reminder starts on a NEW install (UIParent units from the screen centre): a centred row below the character
+-- (y -140, 52 apart, classes that never meet share a slot) and the Shaman procs stacked above the centre. Only a fresh
+-- install gets these; a saved position is never moved. "Reset positions" in the HUD edit mode uses the same table.
+local HUD_Y, HUD_STEP = -140, 52
+local HUD_SLOT = { stance = 0, aspect = 0, imbue = 0, seal = 0, sliceanddice = 0, pet = 1, ammo = 2, repair = 3,
+  rested = 4, tracking = 5, buffs = 6, walkonair = 7, wellfed = 8 }
+local HUD_FIXED = { maelstrom = { 0, 190 }, clearcasting = { 0, 120 } }
+function Library.HudPos(key)
+  if HUD_FIXED[key] then return HUD_FIXED[key][1], HUD_FIXED[key][2] end
+  if HUD_SLOT[key] then return (HUD_SLOT[key] - 4) * HUD_STEP, HUD_Y end
+end
+
+-- A new install: every reminder off and locked, every sound off, the pieces in their places. The ordinary defaults below
+-- keep whatever is already there, so this has to run first and only when there is no saved data at all.
+local function seedHud(db)
+  local function piece(key)
+    local x, y = Library.HudPos(key)
+    return { shown = false, lock = true, x = x, y = y }
+  end
+  for _, key in ipairs({ "stance", "aspect", "imbue", "pet", "ammo", "repair", "rested", "tracking", "buffs", "maelstrom",
+    "clearcasting" }) do
+    db[key] = piece(key)
+  end
+  db.maelstrom.sound = false
+  db.clearcasting.sound = false
+  db.timers = {}
+  for _, key in ipairs({ "walkonair", "wellfed", "seal", "sliceanddice" }) do db.timers[key] = piece(key) end
+  db.banner = { shown = false, lock = true }
+end
+
 function Library.Init()
   local fresh = type(_G.R2FDB) ~= "table"
   local db = _G.R2FDB
   if type(db) ~= "table" then db = {} end
+  if fresh then seedHud(db) end
   db.version = db.version or DB_VERSION
   -- Future migrations go here: if db.version < 2 then ... db.version = 2 end
   if type(db.library) ~= "table" then db.library = {} end

@@ -140,7 +140,7 @@ function Clearcasting.Update()
   local show = d.shown and (up == true or not d.lock)
   frame:SetShown(show)
   if not show then return end
-  frame.border:SetColorTexture(up and 0.1 or 0.4, up and 0.6 or 0.4, up and 1 or 0.4, 1)
+  R2F.Reminders.SetState(frame, up and "ready" or "idle")
   frame.icon:SetTexture(ICON)
   frame.count:SetText(up and L.CLEARCASTING_READY or "-")
   if up then frame.count:SetTextColor(0.3, 0.8, 1) else frame.count:SetTextColor(1, 1, 1) end

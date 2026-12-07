@@ -29,8 +29,6 @@ local ITEM_CLASS_WEAPON, ITEM_CLASS_AMMO = 2, 6
 -- ranged weapon subclass -> ammunition subclass
 local AMMO_FOR = { [2] = 2, [18] = 2, [3] = 3 }
 local FALLBACK_ICON = "Interface\\Icons\\INV_Ammo_Arrow_02"
-local LOW = { r = 0.9, g = 0.1, b = 0.1 }
-local FINE = { r = 0.4, g = 0.4, b = 0.4 }
 
 Ammo.MIN_SCALE, Ammo.MAX_SCALE = R2F.Reminders.MIN_SCALE, R2F.Reminders.MAX_SCALE
 Ammo.MIN_THRESHOLD, Ammo.MAX_THRESHOLD, Ammo.THRESHOLD_STEP = 50, 1000, 50
@@ -98,8 +96,7 @@ function Ammo.Update()
   local show = d.shown and (low or not d.lock)
   frame:SetShown(show)
   if not show then return end
-  local c = low and LOW or FINE
-  frame.border:SetColorTexture(c.r, c.g, c.b, 1)
+  R2F.Reminders.SetState(frame, low and "missing" or "idle")
   frame.icon:SetTexture(tex or FALLBACK_ICON)
   frame.count:SetText(count == nil and "-" or tostring(count))
   if low then frame.count:SetTextColor(1, 0.3, 0.3) else frame.count:SetTextColor(1, 1, 1) end

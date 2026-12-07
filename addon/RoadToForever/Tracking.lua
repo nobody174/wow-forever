@@ -19,8 +19,6 @@ local Tracking = {}
 R2F.Tracking = Tracking
 
 local FALLBACK_ICON = "Interface\\Icons\\INV_Misc_Spyglass_02"
-local ATTENTION = { r = 0.95, g = 0.75, b = 0.1 }
-local FINE = { r = 0.4, g = 0.4, b = 0.4 }
 
 -- kind -> the tracking spell's name
 local KINDS = { minerals = "Find Minerals", herbs = "Find Herbs", treasure = "Find Treasure" }
@@ -85,8 +83,7 @@ function Tracking.Update()
   local show = Tracking.Applies() and d.shown and needs
   frame:SetShown(show)
   if not show then return end
-  local c = needs and ATTENTION or FINE
-  frame.border:SetColorTexture(c.r, c.g, c.b, 1)
+  R2F.Reminders.SetState(frame, needs and "warn" or "idle")
   frame.icon:SetTexture(texture or FALLBACK_ICON)
   frame.icon:SetDesaturated(false)
   frame.count:SetText("")

@@ -20,9 +20,10 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 ### Done
 - `Deco.Dialog` / `Deco.Box` / `UI.Dialog`: one skin for Confirm, name prompt, Copy, Import, chat copy box, HUD edit bar and the context menu (stone, panel frame, no stock backdrop in Codex; Classic unchanged). A test forbids a bare `DialogFrame` outside `Widgets.lua`. No new texture, so `/reload` is enough.
 - Training: one list with right-aligned coin-icon costs, header plate (count, cost, money in `good` / `bad`, follows `PLAYER_MONEY`), pinned block heading, "Later" folded by default, scroll position kept, "~" tooltip, per-spell hide (`cdb.training.hidden`, additive) that also leaves Home and the minimap counts, "Show hidden (n)".
-- Macros: named section tabs under the class picker, 3 x 6 grid (18 a page), unlearned-spell entries last, two thin slot meters, one footer line, wheel paging. Theme roles `good`, `bad`.
+- Macros: named section tabs under the class picker, 2 x 6 grid (12 a page), unlearned-spell entries last, two thin slot meters, one footer line, wheel paging. Theme roles `good`, `bad`.
 
 ### Deviations and corrections to the review
+- 7.5 "3 columns x 6 rows": tried in game, 16-letter macro names were cut; back to 2 columns x 6 rows (12 a page, rows 52 apart).
 - 7.5 "class crests same component and position as Talents": Talents has no crest component; the picker was restyled in place (Codex slot art is unchanged).
 - 7.5 "real spell icon desaturated for learn-later": the client cannot name an unlearned spell by name; the macro's own icon or the question mark stays (BACKLOG).
 - 7.5 "paragraph into the class crest tooltips": the tooltips already carried the counts, so the paragraph was removed and `OTHER_CLASSES` deleted.

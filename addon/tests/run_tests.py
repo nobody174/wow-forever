@@ -3519,7 +3519,7 @@ def test_ui_smoke(templates, fx):
       end""")
     secs = [lua.eval("TABS[%d].sec.section" % i) for i in range(1, lua.eval("#TABS") + 1)]
     check(secs == ["Universal", "General", "Arms", "Fury", "Protection"], "%s: tabs %s" % (tag, secs))
-    check(lua.eval("#SLOTS") == 18, "18 macro slots per page (3 columns of 6)")
+    check(lua.eval("#SLOTS") == 12, "12 macro slots per page (2 columns of 6)")
     check(lua.eval("TABS[1]:GetChecked()") is True, "import jumped to the first tab with new macros (Universal)")
     lua.execute("TABS[2]:Click()")
     check(lua.eval("TABS[2]:GetChecked()") is True, "clicking a tab selects it")
@@ -3529,7 +3529,7 @@ def test_ui_smoke(templates, fx):
       for _, f in ipairs(TEST.allFrames) do
         if f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:match('^Page ') then PAGETEXT = f end
       end""")
-    pages = -(-len(general) // 18)
+    pages = -(-len(general) // 12)
     check(lua.eval("PAGETEXT.__text") == "Page 1 of %d" % pages, "page text (%s)" % lua.eval("PAGETEXT.__text"))
 
     # Tooltip lines (5.4).
@@ -4746,8 +4746,8 @@ def test_step6_ui(templates, fx):
     # ---- Macro Book reparented: refresh, tabs, drag, tooltip, paging, menu ------
     lua.execute("R2F.MainWindow.SelectTab('home') R2F.MacroBook.Refresh()")
     find_frames(lua, "f.__kind == 'Button' and f.__scripts.OnDragStart and f ~= R2FMinimapButton", "SLOTS")
-    check(lua.eval("#SLOTS") == 18 and lua.eval("SLOTS[1].__parent.__parent:GetName()") == win,
-          "the book's 18 slots live in a page of the main window")
+    check(lua.eval("#SLOTS") == 12 and lua.eval("SLOTS[1].__parent.__parent:GetName()") == win,
+          "the book's 12 slots live in a page of the main window")
     check(lua.eval("R2F.MacroBook.IsShown()") is False, "book not 'shown' while Home is the tab")
     lua.execute("R2F.MacroBook.ShowSection('WARRIOR', 'General')")
     check(MW.CurrentTab() == "macros" and lua.eval("R2F.MacroBook.IsShown()") is True, "ShowSection opens the Macros tab")
@@ -4760,7 +4760,7 @@ def test_step6_ui(templates, fx):
     lua.execute("SLOTS[2]:Fire('OnDragStart')")
     check(T.cursor == lua.eval("SLOTS[2].entry.short") and T.cursor in [g["short"] for g in general],
           "dragging from the reparented book still creates + picks up")
-    pages = -(-len(general) // 18)
+    pages = -(-len(general) // 12)
     find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:match('^Page ')", "PAGETEXT")
     find_frames(lua, "f.__normal and f.__normal.__tex == 'Interface\\\\Buttons\\\\UI-SpellbookIcon-NextPage-Up'", "NEXT")
     check(lua.eval("PAGETEXT[1].__text") == "Page 1 of %d" % pages, "paging text in the reparented book")

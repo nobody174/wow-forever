@@ -181,7 +181,7 @@ body.pg-addons .tray .status{font-size:12px}
 .topbar .me-chip:hover{border-color:var(--own);box-shadow:0 0 14px color-mix(in srgb,var(--own) 45%,transparent)}
 @media (max-width:700px){.topbar .me-chip{margin-left:0;padding:0 6px}.topbar .me-chip span{display:none}}
 /* below 1180px the top bar stacks into rows: the chip floats at the right edge instead of adding a row (nothing jumps) */
-@media (min-width:701px) and (max-width:1180px){.topbar .me-chip{position:absolute;right:16px;top:8px;margin:0;padding:0 6px}.topbar .me-chip span{display:none}}
+@media (min-width:701px) and (max-width:1250px){.topbar .me-chip{position:absolute;right:16px;top:8px;margin:0;padding:0 6px}.topbar .me-chip span{display:none}}
 /* Section divider: a thin bronze line with a gold diamond under each content page's intro. */
 body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > header > h1 + .lede::after{content:"\25C6";display:block;width:min(360px,80%);margin:18px auto 0;font-size:10px;line-height:1;text-align:center;color:var(--gold-400);
   background:linear-gradient(90deg,transparent,var(--bronze-500)) left center/calc(50% - 16px) 1px no-repeat,linear-gradient(270deg,transparent,var(--bronze-500)) right center/calc(50% - 16px) 1px no-repeat}
@@ -199,7 +199,7 @@ body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > 
 body.fab-away .ts-fab,body.fab-away .list-fab{transform:translateY(160%);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ts-fab,.list-fab{transition:none}}
 /* Home at mid widths: the chip stays with the horn and pink square instead of floating alone at the corner. Hunter Hub phone cards are tall enough that the emblem clears the title. */
-@media (min-width:701px) and (max-width:1180px){body.home .topbar .me-chip{position:static;padding:0 6px}}
+@media (min-width:701px) and (max-width:1250px){body.home .topbar .me-chip{position:static;padding:0 6px}}
 @media (max-width:760px){body.pg-hunter .portal{min-height:190px}}
 /* Phone leftovers from the reviews: touch targets, Auction House selects side by side, a slimmer Addons tray, banner emblems from the top. */
 @media (max-width:700px){

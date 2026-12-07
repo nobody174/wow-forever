@@ -271,3 +271,13 @@ body.lc-on::after{--world:rgba(176,124,58,.18)}
 body.lc-on #legacy-view{filter:sepia(.5) saturate(.9) contrast(1.02);transition:filter .4s ease}
 body.lc-on #title{color:#e3c58a;text-shadow:0 2px 0 #000,0 0 22px rgba(176,124,58,.45)}
 @media (prefers-reduced-motion:reduce){body.lc-on #legacy-view{transition:none}}
+/* Bound Builds: the saved-builds drawer is a leather-bound grimoire; every save is a book with a spine in its class colour. */
+.ts-drawer{background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 55%,var(--leather-800));border-left:3px solid var(--bronze-500);box-shadow:-10px 0 30px rgba(0,0,0,.65),inset 6px 0 14px rgba(0,0,0,.45)}
+.ts-head{background:linear-gradient(180deg,rgba(0,0,0,.28),transparent);border-bottom:1px solid var(--bronze-500);box-shadow:0 1px 0 rgba(var(--gold-rgb),.25)}
+.ts-head h3{font-family:var(--display,var(--serif));letter-spacing:.06em;color:var(--gold-300);text-shadow:0 2px 0 #000,0 0 18px rgba(255,180,0,.25)}
+.ts-card{position:relative;padding:12px 14px 12px 28px;border:1px solid var(--bronze-500);border-left:0;border-radius:0 3px 3px 0;
+  background:var(--noise),linear-gradient(180deg,var(--stone-600),var(--stone-800));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 7px rgba(0,0,0,.5)}
+.ts-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:15px;border-right:1px solid rgba(0,0,0,.65);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000),var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset -3px 0 4px rgba(0,0,0,.45)}
+.ts-card::after{content:"";position:absolute;left:0;width:15px;top:9px;height:2px;background:var(--gold-400);box-shadow:0 5px 0 var(--gold-400),0 calc(100% + 9999px) 0 transparent}
+.ts-card.ts-editing{background:linear-gradient(180deg,var(--stone-700),var(--stone-800))}

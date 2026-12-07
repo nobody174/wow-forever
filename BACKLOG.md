@@ -27,7 +27,6 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 
 ## Visual identity — later
 - Extra animations (7.15): spec-switch flash, point-spent tick, title "ink in".
-- Talent calculator extras (Part 10): "Bound Builds" grimoire (a design call: ask the owner first).
 - Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 
 ## Library books count (2026-12-04)

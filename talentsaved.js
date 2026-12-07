@@ -143,7 +143,7 @@
   drawer.setAttribute("aria-labelledby", "ts-title");
   drawer.setAttribute("aria-hidden", "true");
   drawer.innerHTML =
-    '<div class="ts-head"><div class="ts-row"><h3 id="ts-title">Saved builds</h3>' +
+    '<div class="ts-head"><div class="ts-row"><h3 id="ts-title">Bound Builds</h3>' +
     '<button class="ts-close" type="button" aria-label="Close">&times;</button></div>' +
     '<p>Keep your own talent builds here, and look up the builds we suggest for the group.</p>' +
     '<div class="ts-tabs" role="group" aria-label="List"><button type="button" data-tab="mine">My builds <span data-n="mine"></span></button>' +

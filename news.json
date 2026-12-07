@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-07", "title": "Training, Macros and windows in the new look", "text": "In the next Road to Forever addon release, the Training tab is one tidy list with what it costs against what you carry, the Macros tab has named spec tabs, and every pop-up window matches the new look.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Move your reminders", "text": "In the next Road to Forever addon release, one button lets you drag all your on-screen reminders into place, and new installs start with everything off and tidy.", "link": "addons.html"},
     {"date": "2026-12-06", "title": "Tweaks gets tidier", "text": "In the next Road to Forever addon release the Tweaks tab has a list of categories on the left with a count of what is on, and each option unfolds only when you need it.", "link": "addons.html"},
     {"date": "2026-12-05", "title": "Spec art in the addon", "text": "In the next Road to Forever addon release, the talent board shows each spec's painting and lights up the tree you are putting your points in.", "link": "addons.html"},

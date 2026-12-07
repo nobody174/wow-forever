@@ -1,21 +1,16 @@
-# Handoff 2026-12-07: addon visual overhaul, after phase 8
+# Handoff 2026-12-07: addon visual overhaul, after phase 9
 
 Read first: `CLAUDE.md`, `addon/ARCHITECTURE.md`, `addon/HARDENING.md`, `docs/reviews/2026-12-addon-visual.md` (design bible, phase table 12.2)
 and `docs/reviews/2026-12-addon-visual-progress.md` (what each phase did, deviations, open points).
 
 ## State
-- Phases 1 to 7 and the size job are done and confirmed in game. Phase 8 (HUD) is built, pushed to `main`, and mostly confirmed:
-  5.142 (edit mode), 5.143 (icon style), banner and arrow text confirmed. Open: 5.145 flight timer plate (fixed to follow the text
-  width in the last commit, needs a flight to confirm), 5.144 new-install defaults (only apply when there is NO saved account file;
-  needs the account `RoadToForever.lua` and `.bak` moved away with the game closed), 5.107 Clearcasting (needs Elemental Focus).
-- Addon is unreleased after 0.93.0: no tag, no TOC change unless the owner asks. Tests 34167 passed, luacheck 0 warnings,
-  layout Priest 0 / Shaman 0 (accepted exceptions 105 / 85).
-- Screenshots: `addon/art/screenshots/` was cleaned on 2026-12-07 (the 23-shot audit set is gone, in git history).
+- Phases 1 to 8 and the size job are done and confirmed in game (5.144, new-install defaults, is open: needs a fresh account file). Phase 9 (dialog skin, Training list with hide, Macros tabs and 3 x 6 grid) is built, pushed to `main` and copied to the game folder; open tests 5.147 to 5.150 (`/reload` is enough). 5.107 (Clearcasting) is also open.
+- Addon is unreleased after 0.93.0: no tag, no TOC change unless the owner asks. Tests 34247 passed, luacheck 0 warnings (run it with `addon/tests/run_luacheck.py <luacheck-1.2.0/src> <dir with argparse.lua>`), layout Priest 0 / Shaman 0, no accepted exceptions left.
+- Screenshots: `addon/art/screenshots/` is empty; the owner sends new ones there.
 
 ## Next
-- Phase 9 and 10 per review 12.2 (not started). Read the review rows first, then post the plan (files to touch, 5 to 10 bullets,
-  anything in the review found wrong) BEFORE coding. Also still listed under later work: default HUD clamping at UI scale 1.0 (2.1).
-- BACKLOG: automatic first-login welcome on a fresh profile is unproven (retry + `/r2f welcome` exist).
+- Phase 10 per review 12.2 (readability pass at 0.64 / 1.0 / 150 %, README and addon page text, final screenshots, art crossfade, logo and minimap, default HUD clamping at UI scale 1.0 (2.1)). Read the review rows, then post the plan BEFORE coding.
+- BACKLOG: automatic first-login welcome on a fresh profile is unproven; learn-later spell icons (needs spell ids).
 
 ## How we work (reminders)
 - Every phase: tests (`python build.py`, `python addon/tests/run_tests.py`, `check_release_tree.py`, `run_luacheck.py <luacheck/src> <argparse/src>`,

@@ -11,8 +11,34 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 5 | Traveller's Page | **done** except 5.127 (welcome, fresh install, first try inconclusive; confirmed 2026-12-06: 5.124 to 5.126, 5.128, 5.129) |
 | 6 | Talents and class identity | **done** (5.130 to 5.134 confirmed in game 2026-12-06; unreleased) |
 | 7 | Tweaks | **done** (confirmed in game 2026-12-06 and 2026-12-07; unreleased) |
-| 8 | HUD | **built, waiting for in-game test** (5.142 to 5.146; unreleased) |
-| 9 to 10 | | not started |
+| 8 | HUD | **done** except 5.144 (needs a fresh account file; unreleased) |
+| 9 | Training, Macros, dialogs | **built, waiting for in-game test** (5.147 to 5.150; unreleased) |
+| 10 | | not started |
+
+## Phase 9: Training, Macros, dialogs
+
+### Done
+- `Deco.Dialog` / `Deco.Box` / `UI.Dialog`: one skin for Confirm, name prompt, Copy, Import, chat copy box, HUD edit bar and the context menu (stone, panel frame, no stock backdrop in Codex; Classic unchanged). A test forbids a bare `DialogFrame` outside `Widgets.lua`. No new texture, so `/reload` is enough.
+- Training: one list with right-aligned coin-icon costs, header plate (count, cost, money in `good` / `bad`, follows `PLAYER_MONEY`), pinned block heading, "Later" folded by default, scroll position kept, "~" tooltip, per-spell hide (`cdb.training.hidden`, additive) that also leaves Home and the minimap counts, "Show hidden (n)".
+- Macros: named section tabs under the class picker, 3 x 6 grid (18 a page), unlearned-spell entries last, two thin slot meters, one footer line, wheel paging. Theme roles `good`, `bad`.
+
+### Deviations and corrections to the review
+- 7.5 "class crests same component and position as Talents": Talents has no crest component; the picker was restyled in place (Codex slot art is unchanged).
+- 7.5 "real spell icon desaturated for learn-later": the client cannot name an unlearned spell by name; the macro's own icon or the question mark stays (BACKLOG).
+- 7.5 "paragraph into the class crest tooltips": the tooltips already carried the counts, so the paragraph was removed and `OTHER_CLASSES` deleted.
+- 7.4 "sticky headers": a pinned label that follows the scroll offset (scroll frames cannot pin a child); it does not get pushed off by the next heading.
+- 7.4 "per-row hide": counted everywhere (Home, minimap, level-up line) by filtering in `Training.All`; a toggle shows hidden ones again.
+- Money text uses coin icons only on the Training tab; `Gameplay.Money` (letters) stays elsewhere.
+- The layout exception for the slot-art margin on Training is gone (the icon moved 6 px in).
+
+### Needs in-game verification
+5.147 to 5.150 in `addon/dev/TESTING.md`. Coin icon textures and the money event on client 16001; `InputScrollFrameTemplate` border pieces hidden through `GetRegions`.
+
+### Checks (2026-12-07)
+- Tests 34247 passed, 0 failed. luacheck 64 files, 0 warnings. Release tree ok (136 files). Layout findings: Priest 0, Shaman 0 (the Training exception was removed).
+
+### Screenshots wanted
+Codex: Import, a question, a menu, the name box; Training (top, scrolled with a pinned heading, Later open, hidden shown); Macros (own class, a preview). Classic: a question and Training.
 
 ## Phase 8: HUD
 

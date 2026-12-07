@@ -107,9 +107,10 @@ body nav.roster button[aria-pressed="true"]{color:var(--c);background:var(--btn-
   body nav.roster button{flex:1 1 0;max-width:96px;flex-direction:column;gap:4px;padding:6px 2px;font-size:12px;letter-spacing:0}
 }
 @media (max-width:760px){
-  body nav.roster{gap:3px;width:calc(100vw - 16px)}
-  body nav.roster button{font-size:0;gap:0;padding:3px}
-  body nav.roster button .class-icon{width:100%;height:auto;max-width:34px;aspect-ratio:1}
+  /* two rows of named buttons, each at least 44px tall, instead of nine tiny icons */
+  body nav.roster{flex-wrap:wrap;gap:6px;width:calc(100vw - 16px)}
+  body nav.roster button{flex:0 0 calc(20% - 5px);max-width:none;min-height:56px;font-size:11px;gap:2px;padding:4px 2px}
+  body nav.roster button .class-icon{width:28px;height:28px;max-width:none}
 }
 
 @media (prefers-reduced-motion:reduce){body *,body *::before,body *::after{transition:none!important;animation:none!important}}

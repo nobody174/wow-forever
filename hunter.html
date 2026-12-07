@@ -53,6 +53,7 @@ a{color:var(--gold)}
   .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
 }
 .topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+.topbar .nav-more{display:none}
 /* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
 @media (max-width:700px){
   .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
@@ -75,6 +76,7 @@ a{color:var(--gold)}
   .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
     flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
     color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a.nav-more{display:flex}
   .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
   .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
   .topbar nav a[aria-current="page"]::after{display:none}
@@ -120,6 +122,10 @@ h2{font:400 24px/1.2 var(--serif);color:var(--gold);margin:30px 0 12px;padding-b
     <span class="nav-group">Interface</span>
     <a href="macros.html">Macros</a>
     <a href="addons.html">Addons</a>
+    <span class="nav-group nav-more">More</span>
+    <a class="nav-more" href="library-books.html">Library Books</a>
+    <a class="nav-more" href="hunter.html" aria-current="page">Hunter Hub</a>
+    <a class="nav-more" href="news.html">News</a>
   </nav>
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <div class="menu-shade"></div>

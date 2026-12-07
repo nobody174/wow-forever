@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-07", "title": "Road to Forever addon 0.94.1", "text": "Training has a Hide all button, and the window's top-left icon is always the Road to Forever logo. The website got a round of fixes too: the talent calculator no longer throws errors when you switch class, and Library Books, Hunter Hub and News are in the phone menu.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Road to Forever addon 0.94.0", "text": "A calmer, tidier addon: Training is one clear list, Macros has named tabs, every window matches the new look, and sounds and motion each have their own switch.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "A new logo and gentler motion", "text": "In the next Road to Forever addon release the logo and minimap button match the new look, windows fade in softly, and sounds and motion each have their own switch.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Training, Macros and windows in the new look", "text": "In the next Road to Forever addon release, the Training tab is one tidy list with what it costs against what you carry, the Macros tab has named spec tabs, and every pop-up window matches the new look.", "link": "addons.html"},
@@ -464,12 +465,12 @@
   ],
   "next": [
     {
-      "title": "Launch-day refresh",
-      "text": "Level 60 BiS enchants, EU auction house prices and a fresh look at builds once the live game is up."
+      "title": "Level 60 refresh",
+      "text": "Level 60 BiS enchants and a fresh look at builds now that the game is live."
     },
     {
       "title": "Road to Forever addon, tested in game",
-      "text": "A full test pass in the beta before we call it version 1.0."
+      "text": "A full test pass in game before we call it version 1.0."
     },
     {
       "title": "Price trends",

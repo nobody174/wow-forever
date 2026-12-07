@@ -1,6 +1,6 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.94.1 (2026-12-07)
 - Training: a Hide all button hides every listed spell at once; Show hidden brings them back. The title bar always shows the Road to Forever logo.
 
 ## 0.94.0 (2026-12-07)

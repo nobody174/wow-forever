@@ -5,6 +5,12 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-07 (addon release 0.94.1, site fixes from the browser review)
+- Addon 0.94.1: Training "Hide all" button; the title bar always wears the Road to Forever logo (not the spec sigil).
+- Talent calculator: switching class left the old calculator's click and hover handlers attached, which threw `reading 'id'` errors; each new instance now removes its predecessor's listeners (`talentcalc.js`, `?v=20261207b`).
+- Site: Library Books third reward title fixed; Macros, Addons and Library Books headers centred like the other pages; drop cap removed; Professions intro says the BiS lists are level 30 and the level 60 ones follow; "Coming next" in news.json reworded (game is live); Library Books, Hunter Hub and News added to the phone menu (More group); Builds shows only "Choose your calling" before a class is picked; class pickers on phones are two rows of named 44px+ buttons; macro code boxes wrap on phones and have a thin scrollbar on desktop; Addons install path breaks at the backslashes; bottom room under the floating Saved builds / Shopping list buttons on phones; talent rank counters 12px.
+- CI installs pillow for the image tests. Browser reviewer set up: `DESIGN-BRIEF.md` (reports in `reviews/`, not committed).
+
 ## 2026-12-07 (addon release 0.94.0 prepared, not tagged: phases 8 to 10 of the visual overhaul)
 - TOC version 0.94.0, addon changelog section 0.94.0, news entry. The minimap dot now works for a LibDBIcon button too (the data object's icon changes to `logo64dot.tga`, new file); it showed nothing for the owner because another addon supplies the minimap button. The title bar keeps the spec sigil once points are spent, so the new logo only shows before that.
 

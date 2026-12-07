@@ -371,7 +371,7 @@
         '<span class="tc-stat">Spent <b data-tc="spent">0</b> / 51</span><span class="tc-stat tc-left">Left <b data-tc="left">51</b></span>' +
         '<span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented</span></span>' +
         '<span class="tc-acts"><button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
-        (window.TalentSaved ? '<button type="button" class="tc-btn tc-saved" data-tc-act="saved">Saved builds</button>' : "") +
+        (window.TalentSaved ? '<button type="button" class="tc-btn tc-saved" data-tc-act="saved">Bound Builds</button>' : "") +
         '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset</button></span></div>';
       var html = trees.map(function (t, ti) {
         var cells = t.talents.map(function (x) {

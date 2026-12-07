@@ -132,7 +132,7 @@
   fab.className = "ts-fab";
   fab.setAttribute("aria-haspopup", "dialog");
   fab.setAttribute("aria-controls", "ts-drawer");
-  fab.innerHTML = 'Saved builds <span class="ts-count"></span>';
+  fab.innerHTML = 'Bound Builds <span class="ts-count"></span>';
   var overlay = document.createElement("div");
   overlay.className = "ts-overlay";
   var drawer = document.createElement("aside");

@@ -281,3 +281,12 @@ body.lc-on #title{color:#e3c58a;text-shadow:0 2px 0 #000,0 0 22px rgba(176,124,5
   background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000),var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset -3px 0 4px rgba(0,0,0,.45)}
 .ts-card::after{content:"";position:absolute;left:0;width:15px;top:9px;height:2px;background:var(--gold-400);box-shadow:0 5px 0 var(--gold-400),0 calc(100% + 9999px) 0 transparent}
 .ts-card.ts-editing{background:linear-gradient(180deg,var(--stone-700),var(--stone-800))}
+/* Phones: everything in the grimoire is a real touch target, and the small print is a step brighter. */
+@media (max-width:700px){
+  .ts-drawer .ts-btn,.ts-drawer .ts-tabs button,.ts-drawer .ts-primary,.ts-drawer .ts-ghost{min-height:44px}
+  .ts-drawer input,.ts-drawer textarea{min-height:44px}
+  .ts-close{width:44px;height:44px}
+  .ts-owner a,.ts-owner button,.ts-link{display:inline-flex;align-items:center;min-height:44px}
+  .ts-fab{min-height:44px}
+  .ts-head p,.ts-meta,.ts-foot{color:var(--vellum);font-size:14px}
+}

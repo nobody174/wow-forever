@@ -13,7 +13,7 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 7 | Tweaks | **done** (confirmed in game 2026-12-06 and 2026-12-07; unreleased) |
 | 8 | HUD | **done** except 5.144 (needs a fresh account file; unreleased) |
 | 9 | Training, Macros, dialogs | **done** (5.147 to 5.150 confirmed in game; unreleased) |
-| 10 | Polish and release prep | **built, waiting for in-game test** (5.155 and 5.156 open; 5.151 to 5.154 confirmed; release 0.94.0 prepared, not tagged) |
+| 10 | Polish and release prep | **done** (5.151 to 5.156 confirmed in game; released as 0.94.0; Hide all unreleased) |
 
 ## Phase 10: Polish and release prep
 

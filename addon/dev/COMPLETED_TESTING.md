@@ -5,6 +5,7 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 `section.item` numbers of TESTING.md at the time.
 
 ## 2026-12-07 (owner)
+- 5.156 Macros and Home polish, Training Hide all, pinned heading: confirmed, no errors.
 - 5.155 New logo and minimap dot: confirmed (logo fine in game).
 - 5.151 Sounds and motion switches, 5.152 fades, 5.153 talent tick, 5.154 reminder pulse (phase 10): confirmed working well. 5.155 (logo and minimap dot): not seen, fixed and retried (see TESTING.md).
 - 5.147 Windows in the new look, 5.148 Training list (smooth scrolling, Later folded from the start), 5.149 hidden spells: confirmed, no errors. 5.150 Macros page: confirmed with three columns of six (two columns were tried and the owner preferred three; some long names are cut, accepted); tabs along the top liked.

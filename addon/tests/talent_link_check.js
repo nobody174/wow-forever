@@ -38,6 +38,7 @@ const sandbox = {
   document: { createElement: fakeEl, body: fakeEl(), head: fakeEl(), addEventListener() {} },
   getComputedStyle: () => ({ getPropertyValue: () => "" }),
   setTimeout,
+  AbortController,
 };
 vm.runInNewContext(src, sandbox, { filename: "talentcalc.js" });
 const TC = window.TalentCalc;

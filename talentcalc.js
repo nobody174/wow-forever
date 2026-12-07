@@ -429,7 +429,11 @@
     }
 
     // Events (delegated on the root)
-    el.addEventListener("click", function (e) {
+    // A new instance on the same root (class switch) must drop the old instance's listeners: they still point at its own talent table.
+    if (el._tcAbort) el._tcAbort.abort();
+    var abortCtl = el._tcAbort = new AbortController();
+    function on(type, fn) { el.addEventListener(type, fn, { signal: abortCtl.signal }); }
+    on("click", function (e) {
       var act = e.target.closest("[data-tc-act]");
       if (act) {
         if (act.dataset.tcAct === "save") { if (window.TalentSaved) window.TalentSaved.openSave(self, opts.saveName); }
@@ -460,32 +464,32 @@
       if (lastPointer === "touch" || lastPointer === "pen") { showTip(x, c, true); return; }
       add(x, e.shiftKey);
     });
-    el.addEventListener("contextmenu", function (e) {
+    on("contextmenu", function (e) {
       var c = e.target.closest(".tc-cell");
       if (!c) return;
       e.preventDefault();
       remove(byId[c.dataset.id], e.shiftKey);
     });
-    el.addEventListener("keydown", function (e) {
+    on("keydown", function (e) {
       var c = e.target.closest(".tc-cell");
       if (!c) return;
       var x = byId[c.dataset.id];
       if (e.key === "-" || e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); remove(x, e.shiftKey); }
       else if (e.key === "+" || e.key === "=") { e.preventDefault(); add(x, e.shiftKey); }
     });
-    el.addEventListener("mouseover", function (e) {
+    on("mouseover", function (e) {
       var c = e.target.closest(".tc-cell");
       if (c && lastPointer === "mouse") showTip(byId[c.dataset.id], c, false);
     });
-    el.addEventListener("mouseout", function (e) {
+    on("mouseout", function (e) {
       var rel = e.relatedTarget;
       if (tipState && !tipState.touch && e.target.closest(".tc-cell") && !(rel && rel.closest && rel.closest(".tc-cell"))) hideTip();
     });
-    el.addEventListener("focusin", function (e) {
+    on("focusin", function (e) {
       var c = e.target.closest(".tc-cell");
       if (c && lastPointer !== "touch") showTip(byId[c.dataset.id], c, false);
     });
-    el.addEventListener("focusout", function () { if (tipState && !tipState.touch) hideTip(); });
+    on("focusout", function () { if (tipState && !tipState.touch) hideTip(); });
 
     // Public API
     this.cls = cls;

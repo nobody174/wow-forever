@@ -91,15 +91,13 @@ function MainWindow.Scale()
   return want
 end
 
--- The title bar wears the sigil of your leading spec; the addon's logo while nothing is spent.
+-- The title bar always wears the addon's logo (the spec sigil lives on the talent page and Home plate).
 function MainWindow.UpdateIdentity()
   if not frame then return end
   local logo = frame.r2fLogo
-  if not R2F.Spec.Sigil(logo, R2F.Spec.Own()) then
-    logo:SetTexture(LOGO)
-    logo:SetTexCoord(0, 1, 0, 1)
-    logo:SetVertexColor(1, 1, 1)
-  end
+  logo:SetTexture(LOGO)
+  logo:SetTexCoord(0, 1, 0, 1)
+  logo:SetVertexColor(1, 1, 1)
 end
 
 -- Apply the saved size and opacity. The backdrop frame carries the opacity

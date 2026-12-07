@@ -8577,7 +8577,7 @@ def test_spec_identity():
     lua.execute("R2F.Talents.ReadTrees = function() return { { { rank = 0 } }, { { rank = 9 } }, { { rank = 2 } } } end "
                 "R2F.MainWindow.UpdateIdentity() R2F.MainWindow.Show('home') R2F.Home.Refresh()")
     cls = lua.eval("R2F.Talents.ClassId()")
-    check(lua.eval("R2FMain.r2fLogo.__tex").endswith("codex_sigils"), "spent points: the sigil of the leading spec")
+    check(lua.eval("R2FMain.r2fLogo.__tex").endswith("logo128"), "spent points: the title bar still wears the logo")
     check(lua.eval("R2F.Home.Controls().plate.art.__shown") is True
           and lua.eval("R2F.Home.Controls().plate.art.__tex").endswith(lua.eval("R2F.Spec.Info('%s', 2).key" % cls)),
           "the Home plate wears that spec's painting")

@@ -173,7 +173,7 @@
         '<span class="tc-stat tc-left">Left <b data-lc="left">' + cap + '</b></span>' +
         '<button type="button" class="tc-btn" data-lc-act="copy">Copy link</button>' +
         '<button type="button" class="tc-btn tc-danger" data-lc-act="reset">Reset</button></div>' +
-        '<p class="tc-hint">Legacy points are shared by your whole account. Click to add a point, right-click to remove, Shift-click to max. On a phone, tap a perk for + and − buttons.</p>';
+        '<p class="tc-hint">Legacy points are shared by your whole account. <span class="tc-mouse">Click to add a point, right-click to remove, Shift-click to max.</span> <span class="tc-touch">On a phone, tap a perk for + and − buttons.</span></p>';
       var html = trees.map(function (t, ti) {
         var cells = t.nodes.map(function (n) {
           return '<button type="button" class="lc-cell' + (n.locked ? " lc-locked" : "") + '" data-id="' + n.id + '" style="grid-row:' + (n.row + 1) + ";grid-column:" + (n.col + 1) +

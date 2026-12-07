@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## Unreleased
+- Training: a Hide all button hides every listed spell at once; Show hidden brings them back. The title bar always shows the Road to Forever logo.
+
 ## 0.94.0 (2026-12-07)
 
 - **Training is one tidy list:** what you can train now and what it costs against the money you carry, prices with coin icons, the heading of the block you are in stays at the top, "Later" is folded until you open it, and a small x hides a spell you do not want (it then leaves Home and the minimap line too; "Show hidden" brings it back).

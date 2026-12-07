@@ -26,7 +26,7 @@ local COIN = {
   c = "|TInterface\\MoneyFrame\\UI-CopperIcon:12:12:2:0|t",
 }
 
-local page, scroll, content, note, empty, plate, headLeft, headRight, sticky, laterBtn, hiddenBtn
+local page, scroll, content, note, empty, plate, headLeft, headRight, sticky, laterBtn, hiddenBtn, hideAllBtn
 local slots, heads = {}, {}
 local blockTops = {}            -- { top = offset of a heading from the top of the content, title = its text }
 local state = { laterOpen = false, showHidden = false }
@@ -256,6 +256,7 @@ function Tab.Refresh()
   end
   local hiddenN = R2F.Training.HiddenCount()
   hiddenBtn:SetShown(hiddenN > 0 or state.showHidden)
+  hideAllBtn:SetShown(not state.showHidden and #R2F.Training.All(false) > 0)
   hiddenBtn:SetText(state.showHidden and L.TRAIN_HIDDEN_OFF or L.TRAIN_HIDDEN_ON:format(hiddenN))
   -- The scroll position stays where it was (a list that got shorter pulls it back).
   scroll:SetVerticalScroll(math.max(0, math.min(keep, content:GetHeight() - VIEW_H)))
@@ -284,16 +285,31 @@ function Tab.Build(f)
 
   note = f:CreateFontString(nil, "ARTWORK", "R2FDim")
   note:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 10, 10)
-  note:SetWidth(430)
+  note:SetWidth(380)
   note:SetJustifyH("LEFT")
   hiddenBtn = UI.Button(f, "secondary")
-  hiddenBtn:SetSize(170, 22)
+  hiddenBtn:SetSize(150, 22)
   hiddenBtn:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -12, 6)
   hiddenBtn:SetScript("OnClick", function()
     state.showHidden = not state.showHidden
     Tab.Refresh()
   end)
   hiddenBtn:Hide()
+  hideAllBtn = UI.Button(f, "secondary")
+  hideAllBtn:SetSize(90, 22)
+  hideAllBtn:SetPoint("RIGHT", hiddenBtn, "LEFT", -6, 0)
+  hideAllBtn:SetText(L.TRAIN_HIDE_ALL)
+  hideAllBtn:SetScript("OnClick", function()
+    for _, e in ipairs(R2F.Training.All(false)) do R2F.Training.SetHidden(e, true) end
+    Tab.Refresh()
+  end)
+  hideAllBtn:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:AddLine(L.TRAIN_HIDE_ALL_TIP, 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  hideAllBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  hideAllBtn:Hide()
 
   scroll = UI.TryTemplate("ScrollFrame", "R2FTrainingScroll", f, "UIPanelScrollFrameTemplate",
     function(s) return s.SetScrollChild ~= nil end) or CreateFrame("ScrollFrame", "R2FTrainingScrollPlain", f)

@@ -9498,6 +9498,14 @@ def test_training_tab():
     check(lua.eval("R2F.Training.HiddenCount()") > 0 and lua.eval("#({R2F.Training.Upcoming(20)})[1]") == 0,
           "train tab: every spell hidden gives empty lists, not an error")
     lua.execute("for _, e in ipairs(R2F.Training.AllRaw()) do R2F.Training.SetHidden(e, false) end R2F.TrainingTab.Refresh()")
+    # The Hide all button hides every spell in one click.
+    find_frames(lua, "f.GetText and f:GetText() == 'Hide all' and f:IsShown()", "HA")
+    check(lua.eval("#HA") == 1, "train tab: a Hide all button shows while spells are listed")
+    lua.execute("HA[1]:GetScript('OnClick')(HA[1])")
+    check(lua.eval("#({R2F.Training.Upcoming(20)})[1]") == 0 and lua.eval("R2F.Training.HiddenCount()") > 0, "train tab: Hide all hides every listed spell")
+    find_frames(lua, "f.GetText and f:GetText() == 'Hide all' and f:IsShown()", "HA")
+    check(lua.eval("#HA") == 0, "train tab: no Hide all button once the list is empty")
+    lua.execute("for _, e in ipairs(R2F.Training.AllRaw()) do R2F.Training.SetHidden(e, false) end R2F.TrainingTab.Refresh()")
     # The pinned heading names the block at the top of the view, and is gone at the top of the list.
     lua.execute("""R2F.TrainingTab.Refresh()
       local sc = R2FTrainingScroll or R2FTrainingScrollPlain

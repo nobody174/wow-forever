@@ -1,7 +1,8 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
-    {"date": "2026-12-07", "title": "Road to Forever addon 0.94.1", "text": "Training has a Hide all button, and the window's top-left icon is always the Road to Forever logo. The website got a round of fixes too: the talent calculator no longer throws errors when you switch class, and Library Books, Hunter Hub and News are in the phone menu.", "link": "addons.html"},
+    {"date": "2026-12-07", "title": "The newest addon, right on the home page", "text": "The home page now shows the latest Road to Forever addon version, and a glowing New tag on Install the addon until you have looked at that version. The Hunter Hub got its full spec emblems and bronze buttons, and phone class pickers show names.", "link": "addons.html"},
+    {"date": "2026-12-07", "title": "Road to Forever addon 0.94.1", "text": "Training has a Hide all button, and the window's top-left icon is always the Road to Forever logo. The website got a round of fixes too: the talent calculator no longer throws errors when you switch class, and Library Books and News are in the phone menu.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Road to Forever addon 0.94.0", "text": "A calmer, tidier addon: Training is one clear list, Macros has named tabs, every window matches the new look, and sounds and motion each have their own switch.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "A new logo and gentler motion", "text": "Now in the Road to Forever addon: the logo and minimap button match the new look, windows fade in softly, and sounds and motion each have their own switch.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Training, Macros and windows in the new look", "text": "Now in the Road to Forever addon: the Training tab is one tidy list with what it costs against what you carry, the Macros tab has named spec tabs, and every pop-up window matches the new look.", "link": "addons.html"},
@@ -459,7 +460,7 @@
     {
       "date": "2026-10-02",
       "title": "Road to Forever addon (pre-release)",
-      "text": "Our own in-game addon: import macros from the Macros page and talent builds from the Talent Calc. Still a test version until it has been through the beta.",
+      "text": "Our own in-game addon: import macros from the Macros page and talent builds from the Talent Calc. Still pre-1.0: it is being tested in the live game and may have rough edges.",
       "link": "addons.html"
     }
   ],

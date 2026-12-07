@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-07 (site: newest addon on Home, leftovers)
+- Home: a "Latest addon: vX.Y.Z" line under the hero buttons (written-in fallback, then the newest `r2f-v` GitHub release) and a glowing "New" pill on Install the addon until the visitor has opened the addons page for that version (`wf-seen-addon-v1`; no glow with reduced motion). Maintainers: refresh the fallback on each release (docs/maintainers.md).
+- Hunter Hub: spec cards aligned to the top so the emblems show whole; link buttons are the bronze ones. Home phone class picker: two rows of named crests. Professions desktop: price column 112px so the arrow no longer hides under 3-coin prices. Addons: slimmer bottom bar until something is ticked. News: two stale lines reworded.
+
 ## 2026-12-07 (site polish after the second browser review)
 - Home: a Library Books card under Cozy Sleeping Bag. Builds: a "Hunter Hub" link in the banner when Hunter is chosen; Hunter Hub left out of the phone menu.
 - Professions phones: 44px chips and add buttons, the Shopping list button moved to the bottom edge. Realm names: one format everywhere (no "(EU) (EU)", no raw ids). Auction House: "Searching the ledger..." replaces the start page while a search runs.

@@ -139,8 +139,8 @@ a{color:var(--gold)}
 .sec h2 + .piece h3{margin-top:4px}
 /* Inside a piece the slot is the heading, so rows drop their slot column. */
 .piece .g-bis .slot,.piece .g-cost .slot{display:none}
-.piece .g-bis > summary{grid-template-columns:minmax(0,1fr) 190px 112px 76px 14px}
-.piece .g-cost > summary{grid-template-columns:minmax(0,1fr) 170px 76px 14px}
+.piece .g-bis > summary{grid-template-columns:minmax(0,1fr) 190px 112px 112px 14px}
+.piece .g-cost > summary{grid-template-columns:minmax(0,1fr) 170px 112px 14px}
 .piece .open{padding-left:28px}
 .jumps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 .jump{font:600 13px/1 var(--sans);color:var(--gold);text-decoration:none;border:1px solid var(--edge);border-radius:var(--radius);padding:6px 10px;background:var(--stone-900)}
@@ -153,9 +153,9 @@ a{color:var(--gold)}
 .row > summary::-webkit-details-marker{display:none}
 .row > summary:hover{background:rgba(255,255,255,.025)}
 .row[open] > summary{background:rgba(var(--gold-rgb),.04)}
-.g-bis > summary{grid-template-columns:92px minmax(0,1fr) 190px 112px 76px 14px}
-.g-cost > summary{grid-template-columns:92px minmax(0,1fr) 170px 76px 14px}
-.g-our > summary{grid-template-columns:96px minmax(0,1fr) 220px 76px 14px}
+.g-bis > summary{grid-template-columns:92px minmax(0,1fr) 190px 112px 112px 14px}
+.g-cost > summary{grid-template-columns:92px minmax(0,1fr) 170px 112px 14px}
+.g-our > summary{grid-template-columns:96px minmax(0,1fr) 220px 112px 14px}
 .slot{color:var(--muted);font-size:13px}
 .what{min-width:0}
 .what b{font-weight:600}

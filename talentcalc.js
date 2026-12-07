@@ -447,11 +447,31 @@
       }
     }
 
+    // One visible tree on phones: a tab press or a sideways swipe picks it.
+    function setActive(n) {
+      if (n < 0 || n >= trees.length) return;
+      active = n;
+      el.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(+b.dataset.tab === active)); });
+      el.querySelectorAll(".tc-tree").forEach(function (t) { var on = +t.dataset.tree === active; t.classList.toggle("tc-shown", on); });
+      hideTip();
+    }
+    var swipe = null;
     // Events (delegated on the root)
     // A new instance on the same root (class switch) must drop the old instance's listeners: they still point at its own talent table.
     if (el._tcAbort) el._tcAbort.abort();
     var abortCtl = el._tcAbort = new AbortController();
     function on(type, fn) { el.addEventListener(type, fn, { signal: abortCtl.signal }); }
+    on("touchstart", function (e) {
+      var tabs = el.querySelector(".tc-spectabs");
+      if (!tabs || !tabs.offsetParent || e.touches.length !== 1 || e.target.closest(".tc-ledger, .tc-tip")) { swipe = null; return; }
+      swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+    });
+    on("touchend", function (e) {
+      if (!swipe || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y, fast = Date.now() - swipe.t < 700;
+      swipe = null;
+      if (fast && Math.abs(dx) > 70 && Math.abs(dy) < 45) setActive(active + (dx < 0 ? 1 : -1));
+    });
     on("click", function (e) {
       var act = e.target.closest("[data-tc-act]");
       if (act) {
@@ -468,13 +488,7 @@
         return;
       }
       var tab = e.target.closest("[data-tab]");
-      if (tab) {
-        active = +tab.dataset.tab;
-        el.querySelectorAll("[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(+b.dataset.tab === active)); });
-        el.querySelectorAll(".tc-tree").forEach(function (t) { var on = +t.dataset.tree === active; t.classList.toggle("tc-shown", on); });
-        hideTip();
-        return;
-      }
+      if (tab) { setActive(+tab.dataset.tab); return; }
       var reset = e.target.closest("[data-reset]");
       if (reset) { trees[+reset.dataset.reset].talents.forEach(function (x) { delete ranks[x.id]; }); update(true); return; }
       var c = e.target.closest(".tc-cell");

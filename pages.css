@@ -180,7 +180,8 @@ body.pg-addons .tray .status{font-size:12px}
 .topbar .me-chip img{width:28px;height:28px;border:1px solid var(--own);border-radius:var(--radius)}
 .topbar .me-chip:hover{border-color:var(--own);box-shadow:0 0 14px color-mix(in srgb,var(--own) 45%,transparent)}
 @media (max-width:700px){.topbar .me-chip{margin-left:0;padding:0 6px}.topbar .me-chip span{display:none}}
-@media (min-width:701px) and (max-width:1000px){.topbar .me-chip span{display:none}}
+/* below 1180px the top bar stacks into rows: the chip floats at the right edge instead of adding a row (nothing jumps) */
+@media (min-width:701px) and (max-width:1180px){.topbar .me-chip{position:absolute;right:16px;top:8px;margin:0;padding:0 6px}.topbar .me-chip span{display:none}}
 /* Section divider: a thin bronze line with a gold diamond under each content page's intro. */
 body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > header > h1 + .lede::after{content:"\25C6";display:block;width:min(360px,80%);margin:18px auto 0;font-size:10px;line-height:1;text-align:center;color:var(--gold-400);
   background:linear-gradient(90deg,transparent,var(--bronze-500)) left center/calc(50% - 16px) 1px no-repeat,linear-gradient(270deg,transparent,var(--bronze-500)) right center/calc(50% - 16px) 1px no-repeat}
@@ -190,4 +191,4 @@ body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > 
 .sg > .sg-sub{flex:0 1 auto;margin:0}
 .sg > .sg-search{flex:1 1 220px;min-width:180px;max-width:340px;margin:0}
 
-@media (max-width:700px){.sg > .sg-sub{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}}
+@media (max-width:700px){.sg > .sg-sub{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg > .sg-sub:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr))}.sg > .sg-sub button{min-width:0;justify-content:center}}

@@ -5,7 +5,7 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 `section.item` numbers of TESTING.md at the time.
 
 ## 2026-12-07 (owner)
-- 5.147 Windows in the new look, 5.148 Training list (smooth scrolling, Later folded from the start), 5.149 hidden spells: confirmed, no errors. 5.150 Macros page: good, but long names were cut in three columns, so it went back to two columns of six (re-test open).
+- 5.147 Windows in the new look, 5.148 Training list (smooth scrolling, Later folded from the start), 5.149 hidden spells: confirmed, no errors. 5.150 Macros page: confirmed with three columns of six (two columns were tried and the owner preferred three; some long names are cut, accepted); tabs along the top liked.
 - 5.142 Move reminders, 5.143 one icon style, the banner and 5.146 arrow text (phase 8): confirmed. 5.145 flight timer plate: confirmed after the plate was made to follow the text width. 5.144 (new-install defaults) is left open for a later fresh account file.
 - 5.127 Welcome: `/r2f welcome` shows Home with the welcome words (screenshot). The automatic first-login welcome on a fresh character was not seen (a fresh data file was written with `welcomed = true` but no window showed); the retry after 3 seconds was added and is unproven (BACKLOG).
 - 5.136 Alerts options unfold (stays as left after `/reload`, ticked or unticked; folded after Reset page). 5.108 New macro tabs and level 60 builds: macros fill in, build names are there. Both done.

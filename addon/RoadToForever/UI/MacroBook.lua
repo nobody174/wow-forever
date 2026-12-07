@@ -32,8 +32,8 @@ local Library, Macros = R2F.Library, R2F.Macros
 local MacroBook = {}
 R2F.MacroBook = MacroBook
 
-local PER_PAGE, COLS = 12, 2
-local COL_W, ROW_STEP, GRID_Y = 300, 52, -80
+local PER_PAGE, COLS = 18, 3
+local COL_W, ROW_STEP, GRID_Y = 204, 48, -80
 local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
 
 -- Class picker order after your own class: the site's roster order (armor

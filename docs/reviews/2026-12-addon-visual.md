@@ -1,6 +1,6 @@
 # Road to Forever (addon): UX and visual review, "Codex" design bible and plan
 
-Reviewed 2026-12-04. Sources: the 23 screenshots in `addon/art/screenshots/`, the addon source at TOC 0.91.0,
+Reviewed 2026-12-04. Sources: the 23 screenshots in `addon/art/screenshots/` (removed from the folder on 2026-12-07, still in git history before that date), the addon source at TOC 0.91.0,
 `addon/ARCHITECTURE.md`, `addon/HARDENING.md`, and the site identity (`docs/reviews/2026-12-visual-identity.md`,
 `theme.css`, `specs.css`). Addon tests at review time: 31068 passed, 0 failed.
 

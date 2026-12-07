@@ -325,6 +325,7 @@ end
 -- CHARACTER_POINTS_CHANGED / PLAYER_LEVEL_UP: redraw the visible page (all
 -- all are throttled and no-ops while hidden).
 function MainWindow.RequestRefresh()
+  if R2F.Minimap and R2F.Minimap.UpdateDot then R2F.Minimap.UpdateDot() end
   if MainWindow.IsShown() then MainWindow.UpdateIdentity() end
   R2F.MacroBook.RequestRefresh()
   R2F.Home.RequestRefresh()

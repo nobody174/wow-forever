@@ -3264,3 +3264,7 @@ Design history stops being kept section by section here; the per-version detail 
 - **Shared helpers:** `Util.lua` (`R2F.Util.isSecret`) replaced eight private copies.
 - **Macros:** the unused universal Smart target, Assist mouseover, Clear dead target and Focus group were removed (2026-11-21).
 - Numbering note: this file has two sections numbered 17 and 18 (older 17.x / 18 and the BiZNav ones); they were never renumbered so links stay valid.
+
+## 23. Visual overhaul (2026-12, 0.92 on): short map
+
+The design and the phase-by-phase record live in `docs/reviews/2026-12-addon-visual.md` and `docs/reviews/2026-12-addon-visual-progress.md`; the one-page picture is `addon/ARCHITECTURE.md`. Shape after phase 10: two looks (Codex, Classic), a 680 x 560 window with a tab strip and the settings behind the cog, spec art and sigils from `build.py`, one dialog skin (`Deco.Dialog`), Training and Macros pages rebuilt, HUD edit mode and new-install defaults, short fades (`UI.Motion`) and optional interface sounds, and the new bronze logo.

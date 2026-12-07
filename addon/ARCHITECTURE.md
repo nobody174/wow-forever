@@ -24,6 +24,12 @@ It sits outside `RoadToForever/`, so it never ships.
    Codex and Classic (`Theme` colour and font roles, generated `Images`, `UI/Deco` the skin engine), then `Options` (the page
    behind the cog) and `MainWindow` (680 x 560: title bar, tab strip, combat band, one page rectangle `UI.CONTENT`). Cut looks: `archive/themes/`.
 
+## Motion and sound
+`UI.Motion` (`UI/Widgets.lua`) runs our own short fades and pulses from one hidden frame that only updates while something moves: window
+open 150 ms, page change 120 ms, spec painting crossfade 350 ms, talent ring pulse 250 ms, reminder pulse 400 ms (the only motion in a
+fight). `settings.reduceMotion` makes every effect jump to its end state. `UI.PlaySound` plays only when `settings.sounds` is on (off on
+a new install, kept on for a profile that existed) and never more than one sound a second. Both switches are on the settings page.
+
 ## Rules that hold everywhere
 - **Hooks only**: `hooksecurefunc` / `HookScript`; never replace a game function, never write into a game-owned table or frame field.
 - **No writes in combat**: anything that changes game state checks `R2F.InCombat()` first and refuses (does not queue); multi-step flows re-check between steps.

@@ -359,6 +359,7 @@ ev:SetScript("OnEvent", function(_, event, a1)
   if event == "TRAINER_SHOW" or event == "TRAINER_UPDATE" then
     Training.Read()
     if R2F.Home and R2F.Home.Refresh then R2F.Home.Refresh() end
+    if R2F.Minimap and R2F.Minimap.UpdateDot then R2F.Minimap.UpdateDot() end
     if R2F.TrainingTab and R2F.TrainingTab.Refresh then R2F.TrainingTab.Refresh() end
   elseif (event == "LEARNED_SPELL_IN_SKILL_LINE" or event == "LEARNED_SPELL_IN_TAB") and a1 then
     local name = GetSpellInfo and GetSpellInfo(a1)

@@ -365,6 +365,13 @@ local function buildButton()
   b.icon:SetSize(19, 19)
   b.icon:SetTexture(Minimap_.ICON)
   b.icon:SetPoint("TOPLEFT", 6, -6)
+  -- A small gold dot: something is waiting (a spell to train, a talent point). Our own button only.
+  b.dot = b:CreateTexture(nil, "OVERLAY", nil, 2)
+  b.dot:SetSize(9, 9)
+  b.dot:SetTexture("Interface\\AddOns\\RoadToForever\\media\\dot")
+  b.dot:SetPoint("TOPRIGHT", -2, -3)
+  R2F.Theme.PaintVertex(b.dot, "accentTex")
+  b.dot:Hide()
 
   b:SetScript("OnClick", Minimap_.OnClick)
   b:SetScript("OnEnter", function(self)
@@ -432,7 +439,15 @@ function Minimap_.Init()
   button = buildButton()
   Minimap_.backend = "own"
   Minimap_.Apply()
+  Minimap_.UpdateDot()
   return Minimap_.backend
 end
 
 function Minimap_.Button() return button end
+
+-- The waiting dot: shown while you have a talent point to spend or a spell to train (and the data is known).
+function Minimap_.UpdateDot()
+  if not (button and button.dot) then return end
+  local waiting = Minimap_.FreeTalentPoints() > 0 or R2F.Training.Summary() ~= nil
+  button.dot:SetShown(waiting and true or false)
+end

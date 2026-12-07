@@ -1,16 +1,17 @@
-# Handoff 2026-12-07: addon visual overhaul, after phase 9
+# Handoff 2026-12-07: addon visual overhaul, after phase 10
 
 Read first: `CLAUDE.md`, `addon/ARCHITECTURE.md`, `addon/HARDENING.md`, `docs/reviews/2026-12-addon-visual.md` (design bible, phase table 12.2)
 and `docs/reviews/2026-12-addon-visual-progress.md` (what each phase did, deviations, open points).
 
 ## State
-- Phases 1 to 8 and the size job are done and confirmed in game (5.144, new-install defaults, is open: needs a fresh account file). Phase 9 (dialog skin, Training list with hide, Macros tabs and 3 x 6 grid) is built, pushed to `main` and copied to the game folder; open tests 5.147 to 5.150 (`/reload` is enough). 5.107 (Clearcasting) is also open.
-- Addon is unreleased after 0.93.0: no tag, no TOC change unless the owner asks. Tests 34247 passed, luacheck 0 warnings (run it with `addon/tests/run_luacheck.py <luacheck-1.2.0/src> <dir with argparse.lua>`), layout Priest 0 / Shaman 0, no accepted exceptions left.
-- Screenshots: `addon/art/screenshots/` is empty; the owner sends new ones there.
+- Phases 1 to 9 and the size job are done and confirmed in game. Phase 10 (motion, interface sounds, new logo and minimap dot, new-install arrow default, README and addons page) is built, pushed and copied to the game folder; open tests 5.151 to 5.155 (5.155 needs a FULL client restart: logo files changed). Still open from before: 5.144 (fresh account file) and 5.107 (Elemental Focus).
+- Addon is unreleased after 0.93.0: no version change, no tag. The release prompt from Claude Desktop asks to prepare version, changelog and news; the owner said earlier "no release or version change unless I ask", so ask first.
+- Tests 34458 passed, luacheck 0 warnings (`addon/tests/run_luacheck.py <luacheck-1.2.0/src> <dir with argparse.lua>`), layout 0 findings at 0.64 / 1.0 / 1.5 for Priest, Shaman, Hunter.
 
 ## Next
-- Phase 10 per review 12.2 (readability pass at 0.64 / 1.0 / 150 %, README and addon page text, final screenshots, art crossfade, logo and minimap, default HUD clamping at UI scale 1.0 (2.1)). Read the review rows, then post the plan BEFORE coding.
-- BACKLOG: automatic first-login welcome on a fresh profile is unproven; learn-later spell icons (needs spell ids).
+- Owner: in-game results of 5.151 to 5.155 and the final screenshots (every window, Codex and Classic) into `addon/art/screenshots/`.
+- Then the release: version in the TOC and `Home` version line, addon CHANGELOG, tag `r2f-vX.Y.Z` after CI is green on that exact commit (see `docs/maintainers.md`).
+- BACKLOG: first-login welcome unproven; learn-later spell icons (needs spell ids).
 
 ## How we work (reminders)
 - Every phase: tests (`python build.py`, `python addon/tests/run_tests.py`, `check_release_tree.py`, `run_luacheck.py <luacheck/src> <argparse/src>`,

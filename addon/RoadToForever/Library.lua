@@ -113,6 +113,7 @@ local function seedHud(db)
   end
   db.maelstrom.sound = false
   db.clearcasting.sound = false
+  db.nav = { y = 260 }   -- the arrow sits well inside the screen (the old 369 touched the top edge at UI scale 1.0)
   db.timers = {}
   for _, key in ipairs({ "walkonair", "wellfed", "seal", "sliceanddice" }) do db.timers[key] = piece(key) end
   db.banner = { shown = false, lock = true }

@@ -12,8 +12,32 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 6 | Talents and class identity | **done** (5.130 to 5.134 confirmed in game 2026-12-06; unreleased) |
 | 7 | Tweaks | **done** (confirmed in game 2026-12-06 and 2026-12-07; unreleased) |
 | 8 | HUD | **done** except 5.144 (needs a fresh account file; unreleased) |
-| 9 | Training, Macros, dialogs | **built, waiting for in-game test** (5.147 to 5.150; unreleased) |
-| 10 | | not started |
+| 9 | Training, Macros, dialogs | **done** (5.147 to 5.150 confirmed in game; unreleased) |
+| 10 | Polish and release prep | **built, waiting for in-game test** (5.151 to 5.155; unreleased) |
+
+## Phase 10: Polish and release prep
+
+### Done
+- Motion: `UI.Motion` / `UI.Fade`; window 150 ms, pages 120 ms, spec painting 350 ms, talent ring 250 ms, reminder pulse 400 ms; none in a fight except the reminder pulse; **Reduce motion** switch. Sounds: **Interface sounds** switch (off on a new install, existing profiles keep theirs), one sound a second, a tick or chime per talent point.
+- Logo: `logo.svg` recoloured (stone disc, bronze rim, gold road and infinity sign), `logo64.tga` / `logo128.tga` re-exported (title bar and minimap). A gold dot on our own minimap button while a spell or talent point waits (not on a LibDBIcon button).
+- New installs: arrow at y 260. README, addons page and ARCHITECTURE rewritten for the finished UI; ADDON_PLAN section 23.
+- Readability: a test fails for any Codex font under 12 and for an opacity floor under 70 %; layout check at scales 0.64, 1.0 and 1.5 for Priest, Shaman and Hunter: 0 findings.
+
+### Deviations and corrections to the review
+- 2.1 HUD clamping: the new-install HUD pieces already sit at y -140 to +190 (phase 8); only the arrow default (369) was near the edge, changed for new installs only.
+- 8.11 "AnimationGroup only": the effects run from one hidden frame's `OnUpdate` that is hidden when idle (easier to test and to switch off); same result, no game frames touched.
+- 8.12 sounds: the existing page-turn and tab sounds were always on; they now follow the switch (existing profiles keep them on).
+- 7.12 dot: shown on our own button only; a LibDBIcon button (another addon's copy) is left alone, the tooltip carries the same information.
+- Not done here: final screenshots of every window (the owner takes them in game), the release (version, tag), art crossfade on the Home painting (only Talents has one).
+
+### Needs in-game verification
+5.151 to 5.155 in `addon/dev/TESTING.md`; the logo needs a full client restart.
+
+### Checks (2026-12-07)
+- Tests 34458+ passed, 0 failed. luacheck 64 files, 0 warnings. Layout findings 0 at 0.64, 1.0 and 1.5 (Priest, Shaman, Hunter).
+
+### Screenshots wanted
+Minimap button and title bar with the new logo; Settings with the two new boxes; then the final set: every window in Codex and Classic.
 
 ## Phase 9: Training, Macros, dialogs
 

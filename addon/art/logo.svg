@@ -10,16 +10,16 @@
   thick shapes only. The infinity band is 16 units wide on this 128 grid
   (8 px on the 64 px export) and the road is never narrower than that.
 
-  Colors (the site's own): gold #FFD100, darker gold edge #C79C00, pale
-  highlight #FFE566 along the top of the band, navy disc radial
-  #2A335A (center) to #0E1428 (edge). Everything outside the disc is
+  Colors (the Codex palette): gold #E8C77A, edge #5C4527, pale highlight
+  #F6E2AE along the top of the band, road #C9A45C, stone disc radial
+  #302B25 (center) to #0F0E0D (edge) inside a bronze #8C6A3C rim. Everything outside the disc is
   transparent.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
     <radialGradient id="disc" cx="64" cy="58" r="66" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2A335A"/>
-      <stop offset="1" stop-color="#0E1428"/>
+      <stop offset="0" stop-color="#302B25"/>
+      <stop offset="1" stop-color="#0F0E0D"/>
     </radialGradient>
     <clipPath id="inside">
       <circle cx="64" cy="64" r="62"/>
@@ -34,8 +34,10 @@
     </clipPath>
   </defs>
 
-  <!-- Navy disc -->
+  <!-- Stone disc with a bronze rim (the Codex look) -->
   <circle cx="64" cy="64" r="62" fill="url(#disc)"/>
+  <circle cx="64" cy="64" r="59.5" fill="none" stroke="#8C6A3C" stroke-width="5"/>
+  <circle cx="64" cy="64" r="56.5" fill="none" stroke="#C9A45C" stroke-width="1"/>
 
   <g clip-path="url(#inside)">
     <!-- The road: wide at the bottom edge, narrowing upward with a slight
@@ -44,16 +46,16 @@
              C40,104 54,84 56,54
              L72,54
              C74,84 90,104 100,132 Z"
-          fill="#FFD100" stroke="#C79C00" stroke-width="3" stroke-linejoin="round"/>
-    <!-- Centre line of the road (navy dashes), fading into the distance. -->
+          fill="#C9A45C" stroke="#8C6A3C" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Centre line of the road (dark dashes), fading into the distance. -->
     <path d="M65,124 L64.6,108 M64.4,97 L64.2,86 M64.1,78 L64,72"
-          stroke="#0E1428" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          stroke="#0F0E0D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
 
     <!-- Infinity: dark edge, gold band, pale highlight along the top. -->
-    <use href="#inf" fill="none" stroke="#C79C00" stroke-width="21" stroke-linejoin="round"/>
-    <use href="#inf" fill="none" stroke="#FFD100" stroke-width="16" stroke-linejoin="round"/>
+    <use href="#inf" fill="none" stroke="#5C4527" stroke-width="21" stroke-linejoin="round"/>
+    <use href="#inf" fill="none" stroke="#E8C77A" stroke-width="16" stroke-linejoin="round"/>
     <g clip-path="url(#top)">
-      <use href="#inf" transform="translate(0,-4.5)" fill="none" stroke="#FFE566"
+      <use href="#inf" transform="translate(0,-4.5)" fill="none" stroke="#F6E2AE"
            stroke-width="3" stroke-linejoin="round"/>
     </g>
   </g>

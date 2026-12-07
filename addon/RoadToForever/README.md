@@ -11,28 +11,34 @@ Made by nobody174. All Rights Reserved (see `LICENSE`).
 
 Open it with `/r2f` (or the minimap button). It has these pages:
 
-- **Home**: a shortcut to the Macro Book, what to train next,
-  a share card for your professions, and the quick settings (a few game options, the minimap
-  button). The **Codex** / **Classic** buttons change the look (see Looks below).
+- **Home**: your character (class, spec, level, experience), what to train now, your next talent point and
+  shortcuts to the other pages. Everything you can change sits behind the cog at the top of the window (Settings, see
+  Looks below).
+- **Settings** (the cog): the look, window size and opacity, interface sounds (off on a new install) and Reduce motion, what happens in a fight, the minimap button, which macro slots to use, and the class setup
+  and general settings for your alts.
 - **Builds & talents**: a talent calculator for every class. Click freely without spending
   anything, pick any class by its icon (try your friend's Warrior while you play a Priest),
   save the build, share it with teammates who also have the addon, start from our
   recommended Tank / DPS / Healer builds, and, only on your own class after a trainer reset,
   learn it one point at a time. A confirmation comes first, and it never learns in combat.
-- **Training**: every spell your class trainer teaches, up to level 60, as spellbook slots with icon, rank and
-  cost: what to train now, at the next level, and later. It is filled from a list that ships with the addon, so it
-  works before your first trainer visit (prices marked ~ are estimates until you visit the trainer). Hover for the
-  game's own spell tooltip.
-- **Macros**: a spellbook-style book of every macro on the site, built into the addon. Drag
+- **Training**: every spell your class trainer teaches, up to level 60, in one list: icon, name and rank, the level
+  it needs and its cost, with a plate at the top for what you can train now against the money you have. "Later" is
+  folded until you open it. It is filled from a list that ships with the addon, so it works before your first trainer
+  visit (prices marked ~ are estimates until you visit the trainer). Hover for the game's own spell tooltip. A spell you do not
+  want can be hidden (the small x); it then leaves Home and the minimap line too, and "Show hidden" brings it back.
+- **Macros**: every macro on the site, built into the addon: the class buttons on top, a tab per section (Universal,
+  General, your specs), 18 macros a page, and a footer with the slot meters and the page arrows (the mouse wheel turns
+  pages too). Drag
   one to your bars to create the real game macro. New addon versions update the macros the
   addon made, but never one you edited yourself. The Options button holds which slots new
   macros use, Import (for a custom pick from the site) and Remove all.
-- **Tweaks**: small optional helpers, grouped on eight pages (Quests, Vendors & loot,
-  Chat & screen, Bags, Alerts, Waypoint arrow, Class icons, Action bars), all **off until you tick them**:
+- **Tweaks**: small optional helpers, grouped by a list of categories (Quests, Vendors and mail,
+  Chat and screen, Bags, Action bars, Alerts, Reminders, Arrow, Game), all **off until you tick them**:
   auto-repair, sell grey items, quest auto-accept and turn-in, fast looting, free bag slots,
   movable bags, a copy-chat box, a flight timer (counts down known flights; ships with times for many routes and learns the rest), an "ability ready" alert, and on-screen icons and reminders
   (Warrior stance, Hunter ammo, pet, Hunter aspect, gear repair, rested XP, missing tracking, missing group
-  buffs, Walk on Air, Seal and Slice and Dice timers, food, a combat banner), and on the
+  buffs, Walk on Air, Seal and Slice and Dice timers, food, a combat banner; the Reminders page has one **Move
+  reminders** button, also `/r2f move`), and on the
   action bars a red veil when a spell is out of range or you lack the mana, rage or energy,
   and big cooldown numbers.
 
@@ -74,13 +80,14 @@ screen). It sends nothing else about you.
 | --- | --- |
 | `/r2f` | open or close the window (`/r2f open` only opens it) |
 | `/bizway <x> <y> [label]`, `/r2f way`, `/r2f clear` | point the arrow at a spot; clear it (`/bizway size large` resizes) |
-| `/r2f macros`, `/r2f talents` (`/r2ft`), `/r2f gameplay`, `/r2f settings` | open that tab (`gameplay` = Tweaks, `settings` = Home) |
+| `/r2f macros`, `/r2f talents` (`/r2ft`), `/r2f gameplay`, `/r2f settings` | open that tab (`gameplay` = Tweaks, `settings` = the settings page behind the cog) |
 | `/r2f import` | paste a macro import string from the site |
 | `/r2f copybuild` | your talents as a link for the site |
 | `/r2f profs` | your professions for the site |
 | `/r2f copychat [window]` | a box with chat text you can select and copy |
 | `/r2f stance`, `/r2f ammo`, `/r2f repair`, `/r2f pet`, `/r2f aspect`, `/r2f rested` | show or hide that icon (add `lock` to lock it, except rested) |
 | `/r2f reminders` | the reminders settings |
+| `/r2f move` | drag every on-screen reminder into place (Done, Revert, Reset positions) |
 | `/r2f update` | is there a newer version (as heard from guild and group) |
 | `/r2f minimap` | show or hide the minimap button |
 | `/r2f debug` | troubleshooting tools; paste what they print into a report |

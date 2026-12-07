@@ -9563,6 +9563,20 @@ def test_polish():
     check(lua.eval("R2F.MainWindow.Frame():GetAlpha()") == 1, "polish: the window ends fully visible")
     lua.execute("R2F.MainWindow.Hide() R2F.MainWindow.Show('home') R2F.MainWindow.Hide()")
     check(lua.eval("R2F.MainWindow.Frame():GetAlpha()") == 1, "polish: closing mid-fade resets the alpha")
+    # The arrow starts inside the screen on a new install; a saved position is never moved.
+    check(lua.eval("R2FDB.nav.y") == 260, "polish: a new install puts the arrow at y 260")
+    lua3, _ = login("R2FDB = { settings = { welcomed = true }, nav = { x = 5, y = 369 } }")
+    check(lua3.eval("R2FDB.nav.y") == 369 and lua3.eval("R2FDB.nav.x") == 5, "polish: a saved arrow position stays")
+    # The minimap button shows a dot while a talent point or a spell waits.
+    lua.execute("R2F.Minimap.FreeTalentPoints = function() return 2 end R2F.Minimap.UpdateDot()")
+    if lua.eval("R2F.Minimap.Button() ~= nil"):
+        check(lua.eval("R2F.Minimap.Button().dot:IsShown()") is True, "polish: the minimap dot shows with a free talent point")
+        lua.execute("R2F.Minimap.FreeTalentPoints = function() return 0 end R2F.Training.Summary = function() return nil end R2F.Minimap.UpdateDot()")
+        check(lua.eval("R2F.Minimap.Button().dot:IsShown()") is False, "polish: and hides when nothing waits")
+    # Readability: no Codex text below 12, and the background never below 70 % opaque.
+    small = lua.eval("(function() local n = {} for name, def in pairs(R2F.Theme.FONTS) do if def[4] and def[4] < 12 then n[#n + 1] = name end end return table.concat(n, ',') end)()")
+    check(small == "", "polish: no Codex font under 12 (%s)" % small)
+    check(lua.eval("R2F.Library.ALPHA_MIN") >= 0.7, "polish: the opacity floor is 70 %")
     # Reminders pulse once on appearing.
     lua.execute("ICON = R2F.Reminders.ICONS[1].frame ICON:Hide() ICON:Show()")
     check(lua.eval("ICON:GetAlpha()") < 1, "polish: a reminder starts its pulse when it appears")

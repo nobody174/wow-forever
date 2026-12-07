@@ -30,7 +30,7 @@
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
 body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 .topbar .sound-btns{justify-self:end;display:flex;align-items:center;gap:6px}
-@media (min-width:701px) and (max-width:1250px){.topbar .sound-btns{position:absolute;right:16px;top:6px;justify-self:auto}body.home .topbar .me-chip span{display:inline}}
+@media (min-width:701px) and (max-width:1250px){.topbar .sound-btns{position:absolute;right:16px;top:6px;justify-self:auto}body.home .topbar .me-chip span{display:inline}body.home .topbar .site-title{min-height:50px}}
 @media (max-width:700px){.topbar .sound-btns{justify-self:center}}
 @media (max-width:700px){.topbar .sound-btns{flex:none;gap:8px}}
 /* topbar:begin */
@@ -58,6 +58,7 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 .topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
 .topbar .nav-more{display:none}
 @media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
 /* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
 @media (max-width:700px){
   .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
@@ -216,7 +217,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="theme.css?v=3">
-<link rel="stylesheet" href="pages.css?v=20">
+<link rel="stylesheet" href="pages.css?v=21">
 </head>
 <body class="home">
 <div class="topbar">

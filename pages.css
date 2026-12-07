@@ -229,3 +229,5 @@ body.pg-library #trips .book input[type="checkbox"]:checked{border-color:var(--g
 body.pg-library #trips .book input[type="checkbox"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14.500l5 5 9-11' stroke='%238C6A3C' stroke-opacity='.55' stroke-width='2.400'/%3E%3C/svg%3E")}
 body.pg-library #trips .book input[type="checkbox"]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 14.500l6 6 10-12.500' stroke='%23E8C77A' stroke-width='3.200'/%3E%3C/svg%3E")}
 @media (max-width:700px){body.pg-library .book{grid-template-columns:44px 1fr}}
+/* floating buttons that sit at the bottom (phones, tablets, short windows) stay off the first screen */
+@media (max-width:1280px),(max-height:640px){body.fab-early .ts-fab,body.fab-early .list-fab{display:none}}

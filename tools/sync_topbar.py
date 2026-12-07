@@ -45,6 +45,7 @@ CSS = BEGIN + r"""
 .topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
 .topbar .nav-more{display:none}
 @media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
 /* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
 @media (max-width:700px){
   .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}

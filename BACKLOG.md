@@ -11,16 +11,10 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 
 - Talents: the line "Next point in this build" still shows next to the red "reset your talents first" warning; Home refuses in that case. Hide it while the conflict shows (seen 2026-12-06, phase 7 or sooner).
 
-## Site, second browser review (2026-12-07, after 0.94.1; report in reviews/, not committed)
-- Hunter Hub: spec emblems cropped at the top; link buttons use a flat generic style instead of the bronze buttons.
-- Home: phone class picker unlabeled and narrow.
-- Addons: the bottom selection bar is always up (about 135px on a phone); show it only once something is ticked.
-- Decided: no Hunter Hub or Library Books in the desktop top bar (Library Books is a Home card, Hunter Hub is a link under Hunter on Builds).
-
-## Site phone polish still open (reviewer 2026-12-07, round j)
-- Controls under 44px on phones: per-tree reset x (Talent Calc), Library Reset all and book ticks, Macros Export macros, Builds search box and Saved builds, Auction House "only items listed" checkbox, Addons selection checkbox.
-- Home and Builds phone buttons: labels not vertically centred beside two-line neighbours; Talent Calc unselected tab labels and small hints a step brighter; Library tick should look tickable; Talent Calc opens on the last class when switching Legacy back to Talents (chip says another).
-- Phone menu has no Hunter Hub entry (decided: it lives under Hunter on Builds and on Home).
+## Site polish (browser reviews, 2026-12-07)
+- Done and moved to CHANGELOG: Hunter Hub emblems and buttons, Home phone picker, Addons bar, 44px phone controls, Library ticks, floating button clearance, top bar widths, Bound Builds drawer.
+- Decided: no "More" menu and no Hunter Hub in the top bar; Library Books and News show in the top bar only from 1600px, and are in the phone menu and on Home.
+- Still open, low: Home and Builds phone buttons' labels are not vertically centred beside two-line neighbours; Home has no current-page marker; Professions intro still says level 60 BiS lists are to come (check with ForeverChanges); macro panels without a description may show an empty band above the code (needs a screenshot); the Builds `#priest` link format does not open Priest (`?class=Priest` does).
 
 ## Welcome on a fresh install (2026-12-07)
 - The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).

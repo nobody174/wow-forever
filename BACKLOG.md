@@ -4,12 +4,25 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Addon visual overhaul (docs/reviews/2026-12-addon-visual.md)
-- Phases 1 (Repair) and 2 (theme and weight cut) are done, confirmed in game and released as 0.92.0. Phases 3 (Codex foundation) and 4 (Shell) are done, confirmed in game and released as 0.93.0. Phase 5 (Traveller's Page) is confirmed in game except 5.127 (welcome). Phase 6 (Talents and class identity) is done and confirmed in game (unreleased). Phase 7 (Tweaks) is confirmed in game. Phase 8 (HUD) is confirmed in game except 5.144 (new-install defaults, needs a fresh account file; unreleased). Phase 9 (Training, Macros, dialogs) is done and confirmed in game. Phase 10 (polish) is confirmed in game except 5.155 and 5.156 (full restart needed); release 0.94.0 is prepared (TOC, changelogs, news), not tagged. The size job (addon 13.0 to 7.9 MB) is confirmed in game (5.141).
+- Phases 1 (Repair) and 2 (theme and weight cut) are done, confirmed in game and released as 0.92.0. Phases 3 (Codex foundation) and 4 (Shell) are done, confirmed in game and released as 0.93.0. Phase 5 (Traveller's Page) is confirmed in game except 5.127 (welcome). Phase 6 (Talents and class identity) is done and confirmed in game (unreleased). Phase 7 (Tweaks) is confirmed in game. Phase 8 (HUD) is confirmed in game except 5.144 (new-install defaults, needs a fresh account file; unreleased). Phase 9 (Training, Macros, dialogs) is done and confirmed in game. Phase 10 (polish) is confirmed in game except 5.155 and 5.156 (full restart needed); release 0.94.0 is tagged and published. The size job (addon 13.0 to 7.9 MB) is confirmed in game (5.141).
 
 - Phase 10 leftovers: final screenshots of every window in Codex and Classic (owner), the in-game result of 5.151 to 5.155, then the release (version, tag) when the owner says so.
 - Macros: an entry for a spell you have not learned shows the macro's own icon or the question mark; the client cannot name an unlearned spell by name, so the real spell icon (review 7.5) needs the spell id from `TrainingData`. Parked, small.
 
 - Talents: the line "Next point in this build" still shows next to the red "reset your talents first" warning; Home refuses in that case. Hide it while the conflict shows (seen 2026-12-06, phase 7 or sooner).
+
+## Site fixes from the browser review (2026-12-07, report in reviews/, not committed)
+Owner decisions: prices shown as coin icons are fine; phone is low priority for macros and class pickers (macros are copied on desktop).
+- **Talent calculator console errors (do first):** `TypeError: Cannot read properties of undefined (reading 'id')` in `talentcalc.js` (`rank`, from `showTip` and `add`) after switching class (Priest to Mage) and clicking talents; about 10 errors. Probably stale handlers from the previous class.
+- Library Books: third reward card title reads "25 books — 25 books · lvl 30".
+- Professions / News wording: "level 30 BiS lists" and "Coming next" still say "once the live game is up" and "in the beta".
+- Drop cap breaks the first word on Macros and Library Books ("A  ll 40 ...").
+- Page headers: Builds, Talents, Professions, Auction House, News centred; Macros, Addons, Library Books left-aligned.
+- Nav: Library Books, Hunter Hub, News not in the top bar or phone menu.
+- Builds: two class pickers on one screen before a class is chosen.
+- Addons (phone): install path breaks mid-word ("AddOn / s"); break at backslashes.
+- Small dim text: talent rank counters, phone spec tabs, calculator help line, footnotes.
+- Low priority (phone): macro code boxes clip commands; class pickers 35-39px and unlabeled; floating Saved builds / Shopping list buttons cover content; prices cut off on Enchanting and Leatherworking cost tabs only if the coin icons are not enough (owner: fine).
 
 ## Welcome on a fresh install (2026-12-07)
 - The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).

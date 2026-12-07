@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-07 (site: last reviewer round)
+- Phones: the floating Saved builds / Shopping list buttons stay hidden on the first screen (until scrolled 260px); Addons tray buttons 44px. Auction House search hint shorter; the WCLBox credit leads with "WCLBox" (Chinese name in brackets). Still open (BACKLOG): small controls (tree reset ×, Library Reset all and book ticks, Macros Export, Builds search), tab labels a step brighter, Library tick look.
+
 ## 2026-12-07 (site: Legacy sepia, phone leftovers)
 - Legacy calculator: a sepia wash over the perk trees, a warm vignette and a parchment-gold title (`body.lc-on` in `talentcalc.css`, `?v=20261207g`).
 - Phones: Reset/Copy link/Save build buttons, the Talents/Legacy switch, Library Books `/way` chips and Addons Details toggles are 44px; Auction House market and sort selects share a row; the Addons tray is two slim rows; banner emblems align to the top.

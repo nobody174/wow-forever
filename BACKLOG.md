@@ -17,6 +17,11 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 - Addons: the bottom selection bar is always up (about 135px on a phone); show it only once something is ticked.
 - Decided: no Hunter Hub or Library Books in the desktop top bar (Library Books is a Home card, Hunter Hub is a link under Hunter on Builds).
 
+## Site phone polish still open (reviewer 2026-12-07, round j)
+- Controls under 44px on phones: per-tree reset x (Talent Calc), Library Reset all and book ticks, Macros Export macros, Builds search box and Saved builds, Auction House "only items listed" checkbox, Addons selection checkbox.
+- Home and Builds phone buttons: labels not vertically centred beside two-line neighbours; Talent Calc unselected tab labels and small hints a step brighter; Library tick should look tickable; Talent Calc opens on the last class when switching Legacy back to Talents (chip says another).
+- Phone menu has no Hunter Hub entry (decided: it lives under Hunter on Builds and on Home).
+
 ## Welcome on a fresh install (2026-12-07)
 - The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).
 

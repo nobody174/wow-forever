@@ -31,8 +31,10 @@
   window.addEventListener("wf-my-class", chip);
   // Floating buttons (Saved builds, Shopping list) slide out of the way while the page scrolls and come back when it stops.
   var lastY = window.scrollY, awayTimer = 0;
+  function early() { document.body.classList.toggle("fab-early", window.scrollY < 260); }   // phones: no floating button on top of the first screen
+  early();
   window.addEventListener("scroll", function () {
-    var y = window.scrollY, moved = Math.abs(y - lastY); lastY = y;
+    var y = window.scrollY, moved = Math.abs(y - lastY); lastY = y; early();
     if (moved < 6) return;
     document.body.classList.add("fab-away");
     clearTimeout(awayTimer);

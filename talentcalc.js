@@ -363,7 +363,7 @@
           '<button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
           '<button type="button" class="tc-btn tc-perk-btn" data-tc-act="perk" data-tc="perkbtn" aria-pressed="false" title="Talented legacy perk: +5 talent points (the same switch as under Rites in the talent calculator)">+5 points</button>' +
           '<a class="tc-btn" data-tc="open" href="talents.html">Open in Talent Calc</a></div>' + tabs()
-        : '<p class="tc-hint">Click to add a point, right-click to remove, Shift-click to max. On a phone, tap a talent for + and − buttons.</p>' + tabs();
+        : '<p class="tc-hint">Click to add a point, right-click to remove, Shift-click to max. <span class="tc-touch">On a phone, tap a talent for + and − buttons.</span></p>' + tabs();
       // The full calculator's points ledger sits under the trees and stays on screen.
       var ledger = compact ? "" :
         '<div class="tc-bar tc-ledger"><span class="tc-stat tc-split">' + esc(cls.name) + ' <b data-tc="split">0 / 0 / 0</b></span>' +

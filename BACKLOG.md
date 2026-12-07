@@ -13,10 +13,10 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 
 ## Site, second browser review (2026-12-07, after 0.94.1; report in reviews/, not committed)
 - Hunter Hub: spec emblems cropped at the top; link buttons use a flat generic style instead of the bronze buttons.
-- Home: card grid uneven (Library Books alone on the second row); phone class picker unlabeled and narrow; "In the next addon release" news lines read stale now that 0.94.x is out.
-- Professions (phone): chips 24-29px tall; price cut-off on cost tabs (owner: coin icons fine, phone low priority); floating Shopping list button covers slot filters; Addons selection bar takes 135px as soon as the page opens.
-- Desktop top bar has no entry for Library Books, Hunter Hub, News (phone menu has them).
-- Shaman blue text is hard to read on dark; Auction House has no loading state; Professions realm name shows two formats on first load.
+- Home: phone class picker unlabeled and narrow.
+- Professions (phone): price cut-off on the Enchanting and Leatherworking cost tabs (the owner thought only the g/s/c letters were missing; the reviewer sees the silver and copper part clipped, so it is a real clip: let the price wrap under the item name).
+- Addons: the bottom selection bar is always up (about 135px on a phone); show it only once something is ticked.
+- Decided: no Hunter Hub or Library Books in the desktop top bar (Library Books is a Home card, Hunter Hub is a link under Hunter on Builds).
 
 ## Welcome on a fresh install (2026-12-07)
 - The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).

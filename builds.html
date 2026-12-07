@@ -136,6 +136,8 @@ p.lede{color:var(--muted);max-width:56ch;margin:0 auto}
 .calling-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .calling-grid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;font:400 15px/1.2 var(--serif);letter-spacing:.04em;color:color-mix(in srgb,var(--c) 70%,var(--vellum));background:var(--btn-face);border:1px solid var(--bronze-700);border-radius:var(--radius);cursor:pointer}
 .calling-grid button:hover{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.hub-link{display:inline-block;margin-top:8px;padding:7px 14px;border:1px solid var(--bronze-500);background:var(--btn-face);color:var(--gold-300);font:400 15px/1.2 var(--serif);letter-spacing:.04em;text-decoration:none}
+.hub-link:hover{border-color:var(--gold-400);color:var(--gold-200,var(--gold-300))}
 .calling-grid img{width:56px;height:56px;border:1px solid var(--bronze-500)}
 
 .builds-grid{
@@ -267,7 +269,6 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
     <a href="addons.html">Addons</a>
     <span class="nav-group nav-more">More</span>
     <a class="nav-more" href="library-books.html">Library Books</a>
-    <a class="nav-more" href="hunter.html">Hunter Hub</a>
     <a class="nav-more" href="news.html">News</a>
   </nav>
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
@@ -308,7 +309,7 @@ const CLASS_ICONS = {
 const ROSTER = ["Priest","Warlock","Mage","Rogue","Druid","Shaman","Hunter","Paladin","Warrior"];
 const CLASS_COLOR = {
   Priest:"#E6E2D6", Warlock:"#9482C9", Mage:"#69CCF0", Rogue:"#FFF569", Druid:"#FF7D0A",
-  Shaman:"#2459FF", Hunter:"#ABD473", Paladin:"#F58CBA", Warrior:"#C79C6E",
+  Shaman:"#4C8BFF", Hunter:"#ABD473", Paladin:"#F58CBA", Warrior:"#C79C6E",
 };
 
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -1016,7 +1017,7 @@ function renderBanner(){
   b.dataset.cls = cls;
   b.style.setProperty("--c", CLASS_COLOR[cls]);
   const art = window.TalentCalc ? ["1","-1","--1"].map(code=>`<i data-spec="${TalentCalc.specOf(cls.toLowerCase(), code)}"></i>`).join("") : "";
-  b.innerHTML = `<div class="banner-art" aria-hidden="true">${art}</div><div class="banner-text"><img src="${CLASS_ICONS[cls]}" alt="" width="64" height="64"><div><h2>${cls}</h2><p>${CLASS_QUOTE[cls]}</p></div></div>`;
+  b.innerHTML = `<div class="banner-art" aria-hidden="true">${art}</div><div class="banner-text"><img src="${CLASS_ICONS[cls]}" alt="" width="64" height="64"><div><h2>${cls}</h2><p>${CLASS_QUOTE[cls]}</p>${cls==="Hunter" ? '<a class="hub-link" href="hunter.html">Open the Hunter Hub: talents, gear, macros and pets &rarr;</a>' : ""}</div></div>`;
 }
 function render(){
   renderRoster();

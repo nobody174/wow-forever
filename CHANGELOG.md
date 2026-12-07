@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-07 (site polish after the second browser review)
+- Home: a Library Books card under Cozy Sleeping Bag. Builds: a "Hunter Hub" link in the banner when Hunter is chosen; Hunter Hub left out of the phone menu.
+- Professions phones: 44px chips and add buttons, the Shopping list button moved to the bottom edge. Realm names: one format everywhere (no "(EU) (EU)", no raw ids). Auction House: "Searching the ledger..." replaces the start page while a search runs.
+- Shaman text colour lightened to #4C8BFF on Builds, Professions and Macros. Addons: the Road to Forever card is smaller (still the only relic-framed one). news.json: "In the next addon release" lines now read "Now in the Road to Forever addon".
+
 ## 2026-12-07 (addon release 0.94.1, site fixes from the browser review)
 - Addon 0.94.1: Training "Hide all" button; the title bar always wears the Road to Forever logo (not the spec sigil).
 - Talent calculator: switching class left the old calculator's click and hover handlers attached, which threw `reading 'id'` errors; each new instance now removes its predecessor's listeners (`talentcalc.js`, `?v=20261207b`).

@@ -163,7 +163,6 @@ label.toggle{min-height:24px}
     <a href="addons.html">Addons</a>
     <span class="nav-group nav-more">More</span>
     <a class="nav-more" href="library-books.html">Library Books</a>
-    <a class="nav-more" href="hunter.html">Hunter Hub</a>
     <a class="nav-more" href="news.html">News</a>
   </nav>
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
@@ -343,6 +342,7 @@ label.toggle{min-height:24px}
     try { history.replaceState(null, "", query.trim() ? "#" + encodeURIComponent(query.trim()) : location.pathname + location.search); } catch (e) { /* ignore */ }
     if (query.trim().length < 2) { $("status").textContent = ""; $("res").innerHTML = LEDGER; return; }
     $("status").textContent = "Searching…";
+    if ($("res").querySelector(".ledger")) $("res").innerHTML = '<div class="empty">Searching the ledger…</div>';   // never leave the start page up while it works
     searchNames(query).then(function (m) {
       if (token !== seq) return;
       if (!m.list || !m.list.length) { render(query, { total: 0, list: [] }, cache[market] || {}, token); return; }
@@ -356,7 +356,7 @@ label.toggle{min-height:24px}
   function loadMarkets() {
     var sel = $("market");
     function fill(list) {
-      sel.innerHTML = list.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === market ? " selected" : "") + ">" + esc(m.label + " (" + m.region.toUpperCase() + ")") + "</option>"; }).join("");
+      sel.innerHTML = list.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === market ? " selected" : "") + ">" + esc(new RegExp("\b" + m.region + "\b", "i").test(m.label) ? m.label : m.label + " (" + m.region.toUpperCase() + ")") + "</option>"; }).join("");
     }
     fill([{ id: DEFAULT_MARKET, label: "Normal Alliance", region: "eu" }]);
     fetch(AHL + "/markets").then(function (r) { return r.json(); }).then(function (j) {

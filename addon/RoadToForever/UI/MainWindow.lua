@@ -235,10 +235,14 @@ local function build()
 
   f:SetScript("OnShow", function()
     UI.PlaySound("IG_SPELLBOOK_OPEN")
+    -- A short fade in, except in a fight (the window is already dimmed then).
+    if R2F.InCombat() then UI.Motion.Cancel(f) f:SetAlpha(1) else UI.Fade(f, 0.15, 0, 1) end
     MainWindow.ApplyLook()       -- the screen or the fight may have changed since last time
     if current then refreshPage(current) end
   end)
   f:SetScript("OnHide", function()
+    UI.Motion.Cancel(f)
+    f:SetAlpha(1)
     UI.PlaySound("IG_SPELLBOOK_CLOSE")
     if current then pageHidden(current) end
   end)
@@ -269,6 +273,8 @@ function MainWindow.SelectTab(key)
       if frame:IsShown() then UI.PlaySound("IG_CHARACTER_INFO_TAB") end
     end
     current = key
+    -- The new page fades in (120 ms), except in a fight.
+    if frame:IsShown() and not R2F.InCombat() then UI.Fade(pages[key], 0.12, 0, 1) else pages[key]:SetAlpha(1) end
   end
   pages[key]:Show()
   frame.r2fTitle:SetText(L[TITLES[key]])

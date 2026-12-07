@@ -85,8 +85,61 @@ function UI.SetNormalIcon(button, path)
   return tex
 end
 
+-- Interface sounds: off on a new install (Settings > Interface sounds), never more than one a second.
+local lastSound = -10
 function UI.PlaySound(key)
-  if SOUNDKIT and SOUNDKIT[key] and PlaySound then PlaySound(SOUNDKIT[key]) end
+  local s = R2F.Library and R2F.Library.db and R2F.Library.db.settings
+  if not (s and s.sounds) then return end
+  local now = GetTime and GetTime() or 0
+  if now - lastSound < 1 then return end
+  if SOUNDKIT and SOUNDKIT[key] and PlaySound then
+    lastSound = now
+    PlaySound(SOUNDKIT[key])
+  end
+end
+
+-- Motion: our own short fades and pulses, run by one hidden frame that only updates while something is moving. "Reduce
+-- motion" (Settings) makes every effect jump to its end state. Nothing here touches a game frame.
+local Motion = {}
+UI.Motion = Motion
+local tasks, driver = {}, nil
+
+function Motion.Enabled()
+  local s = R2F.Library and R2F.Library.db and R2F.Library.db.settings
+  return not (s and s.reduceMotion)
+end
+
+function Motion.Step(dt)
+  for key, task in pairs(tasks) do
+    task.t = task.t + dt
+    local p = math.min(1, task.t / task.dur)
+    task.fn(p)
+    if p >= 1 then tasks[key] = nil end
+  end
+  if next(tasks) == nil and driver then driver:Hide() end
+end
+
+-- Run fn(p) for p from 0 to 1 over `dur` seconds; a new run with the same key replaces the old one.
+function Motion.Run(key, dur, fn)
+  if not (Motion.Enabled() and dur and dur > 0) then
+    tasks[key] = nil
+    fn(1)
+    return
+  end
+  if not driver then
+    driver = CreateFrame("Frame")
+    driver:SetScript("OnUpdate", function(_, dt) Motion.Step(dt) end)
+  end
+  tasks[key] = { t = 0, dur = dur, fn = fn }
+  fn(0)
+  driver:Show()
+end
+
+function Motion.Cancel(key) tasks[key] = nil end
+
+-- Fade a frame's alpha from `from` to `to`.
+function UI.Fade(frame, dur, from, to)
+  Motion.Run(frame, dur, function(p) frame:SetAlpha(from + (to - from) * p) end)
 end
 
 local DIALOG_BACKDROP = {

@@ -761,6 +761,16 @@ local function drawIdentity()
     frames[t].relic.show(mine)
     local painted = codex and R2F.Spec.Art(art[t].spec, state.class, t, mine)
     art[t].spec:SetShown(painted and true or false)
+    -- A painting that just changed (another spec leads, another class) fades in over 350 ms.
+    local look = painted and (state.class .. ":" .. t .. ":" .. tostring(mine)) or false
+    if look and look ~= art[t].look and frames[t].panel then
+      local spec = art[t].spec
+      UI.Motion.Run(spec, 0.35, function(p) spec:SetAlpha(p) end)
+    elseif not look then
+      UI.Motion.Cancel(art[t].spec)
+      art[t].spec:SetAlpha(1)
+    end
+    art[t].look = look
     if painted then
       for _, tex in ipairs(art[t]) do tex:Hide() end
       local c, info = roleColor("scrim"), R2F.Spec.Info(state.class, t)
@@ -1102,6 +1112,16 @@ function TalentPanel.CurrentBody()
 end
 
 -- Left click +1 (Shift: to the maximum), right click -1 (Shift: all the way down), unless a learn run is active.
+-- A point was added: the cell's ring flashes once (250 ms).
+function TalentPanel.Pulse(cell)
+  local ring = cell.codex
+  if not (ring and ring:IsShown()) then return end
+  UI.Motion.Run(cell, 0.25, function(p)
+    local grow = 1 + 0.25 * (1 - math.abs(2 * p - 1))
+    ring:SetSize((CELL + 4) * grow, (CELL + 4) * grow)
+  end)
+end
+
 function TalentPanel.CellClick(cell, mouse)
   if Talents.LearnBusy() then return end
   local e = cell.entry
@@ -1116,7 +1136,12 @@ function TalentPanel.CellClick(cell, mouse)
     elseif why == "tier" then R2F.Print(L.TALENT_EDIT_TIER)
     elseif why == "prereq" then R2F.Print(L.TALENT_EDIT_PREREQ)
     elseif why == "max" then R2F.Print(L.TALENT_EDIT_MAX) end
-    if not why then Calc.Add(state.calc, e.tab, e.pos, shift) end
+    if not why then
+      Calc.Add(state.calc, e.tab, e.pos, shift)
+      local after = entryFor(e.tab, e.pos)
+      UI.PlaySound(after.state == "full" and "IG_QUEST_LIST_COMPLETE" or "IG_MAINMENU_OPTION_CHECKBOX_ON")
+      TalentPanel.Pulse(cell)
+    end
   end
   remember()
   TalentPanel.Refresh()

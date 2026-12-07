@@ -8683,6 +8683,7 @@ def main():
     test_training_tab()
     test_training_shipped()
     test_dialog_skin()
+    test_polish()
     test_talent_game_art()
     test_hunter_aspect()
     test_shaman_maelstrom()
@@ -9524,6 +9525,49 @@ def test_dialog_skin():
         if re.search(r"DialogFrame\(", f.read_text(encoding="utf-8")):
             bare.append(f.name)
     check(not bare, "dialog skin: no bare DialogFrame outside Widgets.lua: %s" % bare)
+
+
+def test_polish():
+    """Phase 10: interface sounds (off on a new install, one a second), reduce motion, fades and the HUD pulse."""
+    def login(before):
+        lua = new_runtime(before_load=before)
+        T = lua.eval("TEST")
+        T.fire("ADDON_LOADED", "RoadToForever")
+        T.fire("PLAYER_LOGIN")
+        lua.execute("TEST.sounds = 0 SOUNDKIT = { IG_SPELLBOOK_OPEN = 1, IG_CHARACTER_INFO_TAB = 2 } "
+                    "PlaySound = function() TEST.sounds = TEST.sounds + 1 end")
+        return lua, T
+    lua, T = login("R2FDB = nil")
+    check(lua.eval("R2FDB.settings.sounds") is False and lua.eval("R2FDB.settings.reduceMotion") is False,
+          "polish: a new install has sounds off and motion on")
+    lua.execute("R2F.UI.PlaySound('IG_SPELLBOOK_OPEN')")
+    check(lua.eval("TEST.sounds") == 0, "polish: no interface sound while sounds are off")
+    lua.execute("R2FDB.settings.sounds = true R2F.UI.PlaySound('IG_SPELLBOOK_OPEN') R2F.UI.PlaySound('IG_CHARACTER_INFO_TAB')")
+    check(lua.eval("TEST.sounds") == 1, "polish: never more than one sound a second")
+    lua2, _ = login("R2FDB = { settings = { welcomed = true } }")
+    check(lua2.eval("R2FDB.settings.sounds") is True, "polish: a profile that already exists keeps its sounds")
+    # Motion: a fade runs in steps and ends at its target; with Reduce motion it jumps.
+    lua.execute("FR = CreateFrame('Frame') R2F.UI.Fade(FR, 0.2, 0, 1)")
+    check(lua.eval("FR:GetAlpha()") == 0, "polish: a fade starts from its first value")
+    lua.execute("R2F.UI.Motion.Step(0.1)")
+    check(abs(lua.eval("FR:GetAlpha()") - 0.5) < 1e-6, "polish: halfway after half the time")
+    lua.execute("R2F.UI.Motion.Step(0.2)")
+    check(lua.eval("FR:GetAlpha()") == 1, "polish: the fade ends at its target")
+    lua.execute("R2FDB.settings.reduceMotion = true FR:SetAlpha(0) R2F.UI.Fade(FR, 0.2, 0, 1)")
+    check(lua.eval("FR:GetAlpha()") == 1, "polish: Reduce motion jumps to the end")
+    lua.execute("R2FDB.settings.reduceMotion = false")
+    # The window fades in, and a fade never leaves it dim.
+    lua.execute("R2F.MainWindow.Hide() R2F.MainWindow.Show('home')")
+    check(lua.eval("R2F.MainWindow.Frame():GetAlpha()") == 0, "polish: the window starts transparent and fades in")
+    lua.execute("R2F.UI.Motion.Step(1)")
+    check(lua.eval("R2F.MainWindow.Frame():GetAlpha()") == 1, "polish: the window ends fully visible")
+    lua.execute("R2F.MainWindow.Hide() R2F.MainWindow.Show('home') R2F.MainWindow.Hide()")
+    check(lua.eval("R2F.MainWindow.Frame():GetAlpha()") == 1, "polish: closing mid-fade resets the alpha")
+    # Reminders pulse once on appearing.
+    lua.execute("ICON = R2F.Reminders.ICONS[1].frame ICON:Hide() ICON:Show()")
+    check(lua.eval("ICON:GetAlpha()") < 1, "polish: a reminder starts its pulse when it appears")
+    lua.execute("R2F.UI.Motion.Step(1)")
+    check(lua.eval("ICON:GetAlpha()") == 1, "polish: and ends fully visible")
 
 
 def test_talent_game_art():

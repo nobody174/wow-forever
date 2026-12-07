@@ -67,7 +67,7 @@ def start(skin, scale, cls):
         end
       end
     """ % cls.lower())
-    lua.execute("TEST.fire('ADDON_LOADED', 'RoadToForever') TEST.fire('PLAYER_LOGIN') TEST.runTimers()")
+    lua.execute("TEST.fire('ADDON_LOADED', 'RoadToForever') TEST.fire('PLAYER_LOGIN') TEST.runTimers() R2FDB.settings.reduceMotion = true")
     if not lua.eval("R2F.Theme.IsValid(%r)" % skin):
         raise SystemExit("unknown skin %r" % skin)
     lua.execute("R2F.Theme.Set(%r)" % skin)

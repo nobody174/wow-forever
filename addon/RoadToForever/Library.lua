@@ -305,6 +305,10 @@ function Library.Init()
   if type(s.menuAlpha) ~= "number" then s.menuAlpha = 1 end
   s.menuScale = math.max(Library.SCALE_MIN, math.min(Library.SCALE_MAX, s.menuScale))
   s.menuAlpha = math.max(Library.ALPHA_MIN, math.min(1, s.menuAlpha))
+  -- Interface sounds (page turns, tab clicks, talent ticks) are off on a new install; a profile that already exists keeps the
+  -- sounds it always had. Reduce motion switches the short fades and pulses off.
+  if type(s.sounds) ~= "boolean" then s.sounds = not fresh end
+  if type(s.reduceMotion) ~= "boolean" then s.reduceMotion = false end
   -- The first-login welcome: only a brand new install gets it, once (Core.lua sets it true when shown).
   if type(s.welcomed) ~= "boolean" then s.welcomed = not fresh end
   -- UI look (Theme.lua). Every save before the Codex look carries "classic" whether the player chose it or not, so a

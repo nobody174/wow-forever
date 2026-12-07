@@ -131,6 +131,11 @@ function Reminders.NewIcon(name, dbfn, tipKey)
     GameTooltip:Show()
   end)
   f:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  -- One short pulse when a reminder appears, then still (the one motion allowed in a fight).
+  f:HookScript("OnShow", function(self)
+    R2F.UI.Motion.Run(self, 0.4, function(p) self:SetAlpha(0.35 + 0.65 * p) end)
+  end)
+  f:HookScript("OnHide", function(self) R2F.UI.Motion.Cancel(self) self:SetAlpha(1) end)
   return f
 end
 

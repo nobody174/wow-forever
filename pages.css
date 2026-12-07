@@ -168,3 +168,10 @@ body.pg-hunter .card li small{font:400 13px/1.3 var(--sans);letter-spacing:0;col
 /* Addons: the bottom bar stays one slim line until something is ticked (the note about downloading only shows then). */
 body.pg-addons .tray{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 body.pg-addons:not(:has(.pick-box:checked)) .tray .status{display:none}
+/* Review fixes: hidden pill must stay hidden; readable "Latest addon" line over the art; Hunter banner emblems from the top; phone class rows keep the page margin. */
+.new-pill[hidden]{display:none}
+.addon-latest a{text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.8)}
+.addon-latest a{color:var(--vellum)}
+body.pg-hunter .banner-art i{background-position:center top}
+@media (max-width:700px){body nav.roster{width:auto;margin-left:0;transform:none;padding:0 8px}}
+body.pg-addons .tray .status{font-size:12px}

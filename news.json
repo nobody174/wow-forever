@@ -322,13 +322,13 @@
     {
       "date": "2026-10-14",
       "title": "More level 30 builds",
-      "text": "The Builds page now has level 30 builds for Hunter Marksmanship and Survival, Warlock Destruction and Demonology, Rogue Assassination and Subtlety, Druid Balance, Warrior Fury (two-hander and dual-wield) and Priest Discipline (a leveler and a Healer / PvP one). Some come from several guides that disagree, so they are marked medium confidence until we test them in the beta.",
+      "text": "The Builds page now has level 30 builds for Hunter Marksmanship and Survival, Warlock Destruction and Demonology, Rogue Assassination and Subtlety, Druid Balance, Warrior Fury (two-hander and dual-wield) and Priest Discipline (a leveler and a Healer / PvP one). Some come from several guides that disagree, so they were marked medium confidence until tested in the beta.",
       "link": "builds.html"
     },
     {
       "date": "2026-10-14",
       "title": "Druid macros",
-      "text": "The macro page now has Druid: 61 macros for Shared, Balance, Feral (Bear and Cat) and Restoration. Form-swap macros shift you into the right form first, heals and cleanses go on your mouseover, and rune abilities are marked as needing their rune. They're built from the Forever ability list and other Forever guides and not tested in the beta yet, so each form macro says what to check.",
+      "text": "The macro page now has Druid: 61 macros for Shared, Balance, Feral (Bear and Cat) and Restoration. Form-swap macros shift you into the right form first, heals and cleanses go on your mouseover, and rune abilities are marked as needing their rune. They're built from the Forever ability list and other Forever guides and had not been tested in the beta yet, so each form macro says what to check.",
       "link": "macros.html"
     },
     {
@@ -376,7 +376,7 @@
     {
       "date": "2026-10-12",
       "title": "Mr.BiZ gets biz ranks and colours",
-      "text": "Items now rank as Bizzest, Bizzer and Biz, and a gold The Bizz tag marks the best picks that are 20% or more ahead of the next one: those are worth chasing. Class and faction colours and icons in the pickers, icons on the source filters, and a level 60 option that shows what's coming at launch. The top bar is also in a new order: plan, character, then UI.",
+      "text": "Items now rank as Bizzest, Bizzer and Biz, and a gold The Bizz tag marks the best picks that are 20% or more ahead of the next one: those are worth chasing. Class and faction colours and icons in the pickers, icons on the source filters, and a level 60 option that showed what was coming at launch. The top bar is also in a new order: plan, character, then UI.",
       "link": "bis.html"
     },
     {

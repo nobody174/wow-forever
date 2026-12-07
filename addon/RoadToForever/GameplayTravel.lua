@@ -71,6 +71,8 @@ local function onTick()
   else
     timerText:SetText(L.GP_FLIGHT_LEARN:format(flight.to, clock(elapsed)))
   end
+  -- The plate follows the text, not a fixed width.
+  timerFrame:SetWidth(math.max(120, (timerText:GetStringWidth() or 0) + 28))
 end
 
 local function landed()

@@ -223,3 +223,5 @@ body.fab-away .ts-fab,body.fab-away .list-fab{transform:translateY(160%);opacity
   label.toggle{min-height:44px}
   .tc-reset-tree{width:44px;height:44px}
 }
+body.pg-library #trips .book input[type="checkbox"]{box-sizing:border-box;border:1px solid var(--bronze-500);border-radius:2px;background-color:rgba(var(--abyss-rgb),.55);background-size:26px}
+body.pg-library #trips .book input[type="checkbox"]:checked{border-color:var(--gold);background-color:rgba(var(--gold-rgb),.12)}

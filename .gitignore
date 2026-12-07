@@ -15,3 +15,4 @@ archive/mr-biz/bis/own/cache/
 # left over from moving the gear pipeline download cache into archive/mr-biz
 /bis/
 addon/tools/out/
+reviews/

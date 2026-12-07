@@ -29,6 +29,15 @@
   }
   chip();
   window.addEventListener("wf-my-class", chip);
+  // Floating buttons (Saved builds, Shopping list) slide out of the way while the page scrolls and come back when it stops.
+  var lastY = window.scrollY, awayTimer = 0;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, moved = Math.abs(y - lastY); lastY = y;
+    if (moved < 6) return;
+    document.body.classList.add("fab-away");
+    clearTimeout(awayTimer);
+    awayTimer = setTimeout(function () { document.body.classList.remove("fab-away"); }, 350);
+  }, { passive: true });
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   window.addEventListener("scroll", solid, { passive: true });

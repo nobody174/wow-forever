@@ -115,18 +115,18 @@ body.pg-ah .res{margin-bottom:0}
 body.pg-hunter .banner{margin:0 0 14px}
 body.pg-hunter .banner h1{margin:0;text-align:left;font:700 clamp(28px,5vw,52px)/1.05 var(--display)}
 body.pg-hunter .banner p{margin:4px 0 0}
-.portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
-.portal{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:230px;padding:14px;text-decoration:none;overflow:hidden;border:1px solid var(--bronze-500);
+body.pg-hunter .portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+body.pg-hunter .portal{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:230px;padding:14px;text-decoration:none;overflow:hidden;border:1px solid var(--bronze-500);
   background:linear-gradient(180deg,transparent 40%,rgba(var(--abyss-rgb),.92)),var(--spec-art) center top/cover,var(--stone-800);box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.15),0 8px 20px rgba(0,0,0,.45)}
-.portal:hover{border-color:var(--spec-hue);box-shadow:inset 0 0 0 1px var(--spec-hue),0 0 24px var(--spec-glow)}
-.portal span{display:flex;align-items:center;font:400 20px/1.2 var(--serif);letter-spacing:.04em;color:var(--vellum);text-shadow:0 2px 4px #000}
-.portal small{font:italic 400 15px/1.3 var(--lore);color:var(--vellum-dim);text-shadow:0 1px 3px #000}
+body.pg-hunter .portal:hover{border-color:var(--spec-hue);box-shadow:inset 0 0 0 1px var(--spec-hue),0 0 24px var(--spec-glow)}
+body.pg-hunter .portal span{display:flex;align-items:center;font:400 20px/1.2 var(--serif);letter-spacing:.04em;color:var(--vellum);text-shadow:0 2px 4px #000}
+body.pg-hunter .portal small{font:italic 400 15px/1.3 var(--lore);color:var(--vellum-dim);text-shadow:0 1px 3px #000}
 body.pg-hunter .hub{grid-template-columns:repeat(6,minmax(0,1fr))}
 body.pg-hunter .hub > .card{grid-column:span 2}
 body.pg-hunter .hub > .card:nth-child(n+4){grid-column:span 3}
 @media (max-width:760px){
-  .portals{grid-template-columns:minmax(0,1fr)}
-  .portal{min-height:120px}
+  body.pg-hunter .portals{grid-template-columns:minmax(0,1fr)}
+  body.pg-hunter .portal{min-height:120px}
   body.pg-hunter .hub{grid-template-columns:minmax(0,1fr)}
   body.pg-hunter .hub > .card,body.pg-hunter .hub > .card:nth-child(n+4){grid-column:auto}
 }
@@ -193,3 +193,8 @@ body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > 
 
 @media (max-width:700px){.sg > .sg-sub{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg > .sg-sub:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr))}.sg > .sg-sub button{min-width:0;justify-content:center}}
 @media (max-width:700px){.sg > .sg-sub button,.sg > nav.specs button{min-height:44px}}
+/* Phones: filter chips are real touch targets, and the floating buttons slide away while the page is scrolling (nav.js). */
+@media (max-width:700px){.specs button,.jump{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+.ts-fab,.list-fab{transition:transform .2s ease,opacity .2s ease}
+body.fab-away .ts-fab,body.fab-away .list-fab{transform:translateY(160%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ts-fab,.list-fab{transition:none}}

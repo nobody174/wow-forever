@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-07 (site: small leftovers)
+- Home: the Hunter Hub card styles in `pages.css` were leaking onto Home's cards (offset Talents card, three-column grid, small caps); they are scoped to the Hunter Hub now. Home has three even crossroads cards; Library Books lives under Cozy Sleeping Bag only.
+- Phones: Macros spec filters and Professions slot links are 44px; the floating Saved builds / Shopping list buttons slide away while scrolling and return when it stops (`nav.js`).
+
 ## 2026-12-07 (site: polish batch 1 from the visual identity list)
 - Top bar: a "your character" chip (class crest and name, opens your builds or the Hunter Hub) from the class last picked on Builds or Talent Calc (`wf-my-class`, set only when a visitor clicks a class picker on Builds or Talent Calc, never by opening a shared link; drawn by `nav.js`, which updates at once; Talent Calc opens on it when the link names no class).
 - Talent Calc: the browser tab icon wears the sigil of the tree you are putting points in, in its colour (the normal icon when none); phone spec tabs show the sigil.

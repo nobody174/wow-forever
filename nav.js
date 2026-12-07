@@ -9,6 +9,21 @@
   function measure() { document.documentElement.style.setProperty("--topbar-h", bar.offsetHeight + "px"); }
   function solid() { bar.classList.toggle("scrolled", window.scrollY > 20); }
   measure(); solid();
+  // "Your character": the class you last picked on Builds or Talent Calc, as a crest in the top bar.
+  (function () {
+    var COL = { priest: "#E6E2D6", warlock: "#9482C9", mage: "#69CCF0", rogue: "#FFF569", druid: "#FF7D0A", shaman: "#4C8BFF", hunter: "#ABD473", paladin: "#F58CBA", warrior: "#C79C6E" };
+    var id = null;
+    try { id = localStorage.getItem("wf-my-class"); } catch (e) { /* private mode */ }
+    if (!id || !COL[id] || bar.querySelector(".me-chip")) return;
+    var name = id.charAt(0).toUpperCase() + id.slice(1);
+    var a = document.createElement("a");
+    a.className = "me-chip"; a.style.setProperty("--own", COL[id]);
+    a.href = id === "hunter" ? "hunter.html" : "builds.html?class=" + name;
+    a.title = "Your character: " + name + ". Opens your builds.";
+    a.innerHTML = '<img src="https://wow.zamimg.com/images/wow/icons/large/classicon_' + id + '.jpg" alt="" width="28" height="28"><span>' + name + "</span>";
+    var menuBtn = bar.querySelector(".menu-btn");
+    bar.insertBefore(a, menuBtn || null);
+  })();
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   window.addEventListener("scroll", solid, { passive: true });

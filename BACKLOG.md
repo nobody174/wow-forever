@@ -21,13 +21,8 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 - The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).
 
 ## Visual identity — later
-- Nav "Your character" chip (class crest and spec; bible 7.7).
-- Builds: filter rows and search in one row.
 - Extra animations (7.15): spec-switch flash, point-spent tick, title "ink in".
 - Talent calculator extras (Part 10): "Bound Builds" grimoire, sepia Legacy mode, swipe between trees.
-- Section divider ornaments.
-- Per-spec favicons.
-- Spec sigils on the phone spec tabs.
 - Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 
 ## Library books count (2026-12-04)

@@ -207,6 +207,26 @@
   }
   function hideTip() { if (tip) tip.hidden = true; tipState = null; }
 
+  // --- Tab icon and "my class" ---------------------------------------------------------
+  // The browser tab wears the sigil of the tree you are putting points in (the page's own icon when none);
+  // the chosen class is kept so the top bar can show a "your character" chip (nav.js).
+  var iconLink = null, iconOriginal = "";
+  function favicon() {
+    try {
+      iconLink = iconLink || document.querySelector('link[rel="icon"]');
+      if (!iconLink) return;
+      if (!iconOriginal) iconOriginal = iconLink.getAttribute("href");
+      var cs = getComputedStyle(document.body), sig = cs.getPropertyValue("--sigil"), hue = cs.getPropertyValue("--spec-hue").trim();
+      var m = document.body.hasAttribute("data-spec") && /data:image\/svg\+xml,([^"]+)/.exec(sig);
+      if (!m || !hue) { iconLink.setAttribute("href", iconOriginal); iconLink.removeAttribute("type"); return; }
+      var svg = decodeURIComponent(m[1]).replace("stroke='black'", "stroke='" + hue + "'").replace("stroke-width='1.6'", "stroke-width='2.2'")
+        .replace(/(<svg[^>]*>)/, "$1<rect width='24' height='24' rx='5' fill='#161210'/>");
+      iconLink.setAttribute("type", "image/svg+xml");
+      iconLink.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(svg));
+    } catch (e) { /* the tab icon is a nicety */ }
+  }
+  function remember(id) { try { localStorage.setItem("wf-my-class", id); } catch (e) { /* private mode */ } }
+
   // --- One calculator instance ------------------------------------------------------
   function Calc(el, raw, opts) {
     var self = this;
@@ -313,7 +333,7 @@
     }
     function tabs() {
       return '<div class="tc-tabs tc-spectabs" role="tablist">' + trees.map(function (t, ti) {
-        return '<button type="button" role="tab" data-tab="' + ti + '" data-spec="' + specId(cls.id, t.name) + '" aria-selected="' + (ti === active) + '">' + esc(t.name) + '<span class="tc-n" data-pts="' + ti + '">0</span></button>';
+        return '<button type="button" role="tab" data-tab="' + ti + '" data-spec="' + specId(cls.id, t.name) + '" aria-selected="' + (ti === active) + '">' + sigil(specId(cls.id, t.name)) + esc(t.name) + '<span class="tc-n" data-pts="' + ti + '">0</span></button>';
       }).join("") + "</div>";
     }
     // The dominant tree gets the relic frame and sets the page's light; a tie keeps the current one.
@@ -332,6 +352,8 @@
       document.body.style.setProperty("--class", cls.color);
       if (dom >= 0) document.body.setAttribute("data-spec", specId(cls.id, trees[dom].name));
       else document.body.removeAttribute("data-spec");
+      remember(cls.id);
+      favicon();
     }
     function render() {
       el.classList.add("tc");

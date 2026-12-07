@@ -100,6 +100,7 @@ body[data-spec]:not(.lc-on)::after{--world:var(--spec-glow)}
 .tc-ledger .tc-saved{display:none}
 @media (max-width:700px){
   .tc-tabs.tc-spectabs{display:flex;flex-wrap:nowrap;gap:4px}
+  .tc-tabs.tc-spectabs button .sig{margin:0}
   .tc-tabs.tc-spectabs button{flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:5px;padding:8px 3px;font-size:12px;letter-spacing:0}
   .tc:not(.lc) .tc-tree:not(.tc-shown){display:none}
   .tc:not(.lc) .tc-trees{margin-top:12px}

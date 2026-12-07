@@ -198,3 +198,6 @@ body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > 
 .ts-fab,.list-fab{transition:transform .2s ease,opacity .2s ease}
 body.fab-away .ts-fab,body.fab-away .list-fab{transform:translateY(160%);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ts-fab,.list-fab{transition:none}}
+/* Home at mid widths: the chip stays with the horn and pink square instead of floating alone at the corner. Hunter Hub phone cards are tall enough that the emblem clears the title. */
+@media (min-width:701px) and (max-width:1180px){body.home .topbar .me-chip{position:static;padding:0 6px}}
+@media (max-width:760px){body.pg-hunter .portal{min-height:190px}}

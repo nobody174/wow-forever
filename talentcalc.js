@@ -209,7 +209,6 @@
 
   // --- Tab icon and "my class" ---------------------------------------------------------
   // The browser tab wears the sigil of the tree you are putting points in (the page's own icon when none);
-  // the chosen class is kept so the top bar can show a "your character" chip (nav.js).
   var iconLink = null, iconOriginal = "";
   function favicon() {
     try {
@@ -225,7 +224,6 @@
       iconLink.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(svg));
     } catch (e) { /* the tab icon is a nicety */ }
   }
-  function remember(id) { try { localStorage.setItem("wf-my-class", id); } catch (e) { /* private mode */ } }
 
   // --- One calculator instance ------------------------------------------------------
   function Calc(el, raw, opts) {
@@ -352,7 +350,6 @@
       document.body.style.setProperty("--class", cls.color);
       if (dom >= 0) document.body.setAttribute("data-spec", specId(cls.id, trees[dom].name));
       else document.body.removeAttribute("data-spec");
-      remember(cls.id);
       favicon();
     }
     function render() {

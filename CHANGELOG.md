@@ -6,9 +6,9 @@ history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
 ## 2026-12-07 (site: polish batch 1 from the visual identity list)
-- Top bar: a "your character" chip (class crest and name, opens your builds or the Hunter Hub) from the class last picked on Builds or Talent Calc (`wf-my-class`, set in `talentcalc.js` and `builds.html`, drawn by `nav.js`).
+- Top bar: a "your character" chip (class crest and name, opens your builds or the Hunter Hub) from the class last picked on Builds or Talent Calc (`wf-my-class`, set only when a visitor clicks a class picker on Builds or Talent Calc, never by opening a shared link; drawn by `nav.js`, which updates at once; Talent Calc opens on it when the link names no class).
 - Talent Calc: the browser tab icon wears the sigil of the tree you are putting points in, in its colour (the normal icon when none); phone spec tabs show the sigil.
-- Content pages: a thin bronze divider with a gold diamond under each intro. Builds: Builds/Macros/Sources, Raid/Dungeon/PvP/Leveling and the search sit in one row. `?v=` bumped (talentcalc 20261207c, pages.css 6, nav.js 3).
+- Content pages: a thin bronze divider with a gold diamond under each intro. Builds: Builds/Macros/Sources, Raid/Dungeon/PvP/Leveling and the search sit in one row. `?v=` bumped (talentcalc 20261207d, pages.css 6, nav.js 3).
 
 ## 2026-12-07 (site: newest addon on Home, leftovers)
 - Home: a "Latest addon: vX.Y.Z" line under the hero buttons (written-in fallback, then the newest `r2f-v` GitHub release) and a glowing "New" pill on Install the addon until the visitor has opened the addons page for that version (`wf-seen-addon-v1`; no glow with reduced motion). Maintainers: refresh the fallback on each release (docs/maintainers.md).
@@ -21,7 +21,7 @@ user-facing release notes.
 
 ## 2026-12-07 (addon release 0.94.1, site fixes from the browser review)
 - Addon 0.94.1: Training "Hide all" button; the title bar always wears the Road to Forever logo (not the spec sigil).
-- Talent calculator: switching class left the old calculator's click and hover handlers attached, which threw `reading 'id'` errors; each new instance now removes its predecessor's listeners (`talentcalc.js`, `?v=20261207c`).
+- Talent calculator: switching class left the old calculator's click and hover handlers attached, which threw `reading 'id'` errors; each new instance now removes its predecessor's listeners (`talentcalc.js`, `?v=20261207d`).
 - Site: Library Books third reward title fixed; Macros, Addons and Library Books headers centred like the other pages; drop cap removed; Professions intro says the BiS lists are level 30 and the level 60 ones follow; "Coming next" in news.json reworded (game is live); Library Books, Hunter Hub and News added to the phone menu (More group); Builds shows only "Choose your calling" before a class is picked; class pickers on phones are two rows of named 44px+ buttons; macro code boxes wrap on phones and have a thin scrollbar on desktop; Addons install path breaks at the backslashes; bottom room under the floating Saved builds / Shopping list buttons on phones; talent rank counters 12px.
 - CI installs pillow for the image tests. Browser reviewer set up: `DESIGN-BRIEF.md` (reports in `reviews/`, not committed).
 

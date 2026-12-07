@@ -182,10 +182,12 @@ body.pg-addons .tray .status{font-size:12px}
 @media (max-width:700px){.topbar .me-chip{margin-left:0;padding:0 6px}.topbar .me-chip span{display:none}}
 @media (min-width:701px) and (max-width:1000px){.topbar .me-chip span{display:none}}
 /* Section divider: a thin bronze line with a gold diamond under each content page's intro. */
-body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > header > .lede::after{content:"\25C6";display:block;width:min(360px,80%);margin:18px auto 0;font-size:10px;line-height:1;text-align:center;color:var(--gold-400);
+body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > header > h1 + .lede::after{content:"\25C6";display:block;width:min(360px,80%);margin:18px auto 0;font-size:10px;line-height:1;text-align:center;color:var(--gold-400);
   background:linear-gradient(90deg,transparent,var(--bronze-500)) left center/calc(50% - 16px) 1px no-repeat,linear-gradient(270deg,transparent,var(--bronze-500)) right center/calc(50% - 16px) 1px no-repeat}
 /* Builds: the view tabs (Builds, Macros, Sources), the purpose filters (Raid, Dungeon ...) and the search sit in one row. */
 .sg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px}
 .sg > nav.specs:first-child,.sg > :not(nav):not(.sg-search){flex:1 1 100%;min-width:0}
 .sg > .sg-sub{flex:0 1 auto;margin:0}
 .sg > .sg-search{flex:1 1 220px;min-width:180px;max-width:340px;margin:0}
+
+@media (max-width:700px){.sg > .sg-sub{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}}

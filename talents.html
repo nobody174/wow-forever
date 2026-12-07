@@ -132,10 +132,10 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
 .credit a{color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
-<link rel="stylesheet" href="talentcalc.css?v=20261207c">
+<link rel="stylesheet" href="talentcalc.css?v=20261207d">
 <link rel="stylesheet" href="specs.css?v=2">
 <link rel="stylesheet" href="theme.css?v=3">
-<link rel="stylesheet" href="pages.css?v=6">
+<link rel="stylesheet" href="pages.css?v=7">
 </head>
 <body class="pg-talents">
 <div class="topbar">
@@ -157,7 +157,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <div class="menu-shade"></div>
 </div>
-<script src="nav.js?v=3" defer></script>
+<script src="nav.js?v=4" defer></script>
 <div class="wrap" role="main">
   <h1 id="title">Talent Calculator</h1>
   <p class="lede" id="lede-talents">WoW Forever talent trees for every class. Spend 51 points, then copy the link or save the build to your sidebar list.</p>
@@ -187,9 +187,9 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
   </div>
 </div>
 
-<script src="talentcalc.js?v=20261207c"></script>
-<script src="talentsaved.js?v=20261207c"></script>
-<script src="legacycalc.js?v=20261207c"></script>
+<script src="talentcalc.js?v=20261207d"></script>
+<script src="talentsaved.js?v=20261207d"></script>
+<script src="legacycalc.js?v=20261207d"></script>
 <script>
 (function () {
   "use strict";
@@ -257,7 +257,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
     setMode("talents");
     if (!raw) return;
     var id = slash === -1 ? h : h.slice(0, slash), code = slash === -1 ? "" : TC.cleanCode(h.slice(slash + 1));
-    if (!TC.classById(id)) { id = calc ? calc.cls.id : "hunter"; code = ""; }
+    if (!TC.classById(id)) { var mine = null; try { mine = localStorage.getItem("wf-my-class"); } catch (err) { /* private mode */ } id = calc ? calc.cls.id : (mine && TC.classById(mine) ? mine : "hunter"); code = ""; }
     show(id, code);
   }
 
@@ -274,6 +274,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
     var b = e.target.closest("button[data-c]");
     if (!b || !raw) return;
     show(b.dataset.c, "");
+    try { localStorage.setItem("wf-my-class", b.dataset.c); window.dispatchEvent(new Event("wf-my-class")); } catch (err) { /* private mode */ }
     try { history.replaceState(null, "", "#" + b.dataset.c); } catch (err) { location.hash = b.dataset.c; }
   });
   window.addEventListener("hashchange", fromHash);

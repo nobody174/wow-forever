@@ -201,3 +201,14 @@ body.fab-away .ts-fab,body.fab-away .list-fab{transform:translateY(160%);opacity
 /* Home at mid widths: the chip stays with the horn and pink square instead of floating alone at the corner. Hunter Hub phone cards are tall enough that the emblem clears the title. */
 @media (min-width:701px) and (max-width:1180px){body.home .topbar .me-chip{position:static;padding:0 6px}}
 @media (max-width:760px){body.pg-hunter .portal{min-height:190px}}
+/* Phone leftovers from the reviews: touch targets, Auction House selects side by side, a slimmer Addons tray, banner emblems from the top. */
+@media (max-width:700px){
+  body .tc-btn,body .lc-mode button,body.pg-addons .more summary{min-height:44px}
+  body.pg-library .way{min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
+  body.pg-ah .bar select{flex:1 1 calc(50% - 5px);min-width:0}
+  body.pg-addons .tray{padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+  body.pg-addons .tray-inner{gap:6px 8px}
+  body.pg-addons .tray button{padding:8px 10px;font-size:12px;flex:1 1 auto}
+  body.pg-addons .tray .count{font-size:15px;flex:1 1 100%}
+  .banner-art i{background-position:center top}
+}

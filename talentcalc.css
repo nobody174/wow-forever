@@ -266,3 +266,8 @@ body.lc-on .ts-fab{display:none}
 @media (prefers-reduced-motion:reduce){.tc-sw,.tc-sw-knob{transition:none}}
 /* Mid widths: the Saved builds button sits at the bottom edge like on phones, so it never covers the class strip or search. */
 @media (min-width:821px) and (max-width:1280px){.ts-fab{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:14px}}
+/* Legacy mode: the page turns to an old photograph: a sepia wash over the calculator and a warm vignette instead of the spec glow. */
+body.lc-on::after{--world:rgba(176,124,58,.18)}
+body.lc-on #legacy-view{filter:sepia(.5) saturate(.9) contrast(1.02);transition:filter .4s ease}
+body.lc-on #title{color:#e3c58a;text-shadow:0 2px 0 #000,0 0 22px rgba(176,124,58,.45)}
+@media (prefers-reduced-motion:reduce){body.lc-on #legacy-view{transition:none}}

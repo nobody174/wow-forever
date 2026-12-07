@@ -160,7 +160,7 @@ body.pg-professions .chip[aria-pressed="true"]{color:color-mix(in srgb,var(--c,v
 /* Same header on every page: centred title and intro (Macros, Addons and Library Books were left-aligned). */
 body.pg-macros .wrap > h1,body.pg-macros .wrap > .lede,body.pg-addons .wrap > h1,body.pg-addons .wrap > .lede,body.pg-library .wrap > header > h1,body.pg-library .wrap > header > .lede{text-align:center;margin-left:auto;margin-right:auto}
 /* Phones: the floating Saved builds / Shopping list buttons get room below the content instead of covering it. */
-@media (max-width:700px){body.pg-builds,body.pg-professions{padding-bottom:84px}}
+@media (max-width:1280px){body.pg-builds,body.pg-professions{padding-bottom:84px}}
 /* Hunter Hub: the link buttons are the bronze buttons used everywhere else. */
 body.pg-hunter .card li a{background:var(--btn-face);border:1px solid var(--edge);border-top-color:var(--bronze-500);color:var(--gold-300);font:600 15px/1.25 var(--serif);letter-spacing:.04em;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.35)}
 body.pg-hunter .card li a:hover{border-color:var(--gold-400);color:var(--gold-200,var(--gold-300))}
@@ -192,3 +192,4 @@ body[class^="pg-"]:not(.pg-hunter) .wrap > .lede::after,body.pg-library .wrap > 
 .sg > .sg-search{flex:1 1 220px;min-width:180px;max-width:340px;margin:0}
 
 @media (max-width:700px){.sg > .sg-sub{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg > .sg-sub:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr))}.sg > .sg-sub button{min-width:0;justify-content:center}}
+@media (max-width:700px){.sg > .sg-sub button,.sg > nav.specs button{min-height:44px}}

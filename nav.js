@@ -24,7 +24,8 @@
     a.title = "Your character: " + name + ". Opens your builds.";
     a.innerHTML = '<img src="https://wow.zamimg.com/images/wow/icons/large/classicon_' + id + '.jpg" alt="" width="28" height="28"><span>' + name + "</span>";
     var menuBtn = bar.querySelector(".menu-btn");
-    bar.insertBefore(a, menuBtn || null);
+    var sounds = bar.querySelector(".sound-btns");   // the Home page keeps its horn and pink square in the third column: the chip joins them
+    if (sounds) sounds.insertBefore(a, sounds.firstChild); else bar.insertBefore(a, menuBtn || null);
   }
   chip();
   window.addEventListener("wf-my-class", chip);

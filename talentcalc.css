@@ -264,3 +264,5 @@ body.lc-on .ts-fab{display:none}
 .tc-perkbadge{margin-left:6px;font:700 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--gold-300);background:var(--btn-primary);border-radius:var(--radius);padding:3px 5px;vertical-align:middle}
 .tc-perkbadge[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.tc-sw,.tc-sw-knob{transition:none}}
+/* Mid widths: the Saved builds button sits at the bottom edge like on phones, so it never covers the class strip or search. */
+@media (min-width:821px) and (max-width:1280px){.ts-fab{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:14px}}

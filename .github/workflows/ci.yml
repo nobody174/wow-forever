@@ -37,7 +37,7 @@ jobs:
       - name: Install lupa (real Lua 5.1 for the tests) and luacheck
         run: |
           set -euo pipefail
-          python -m pip install lupa
+          python -m pip install lupa pillow
           sudo apt-get update
           sudo apt-get install -y lua-check
           luacheck --version

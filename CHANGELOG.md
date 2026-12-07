@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-07 (addon visual overhaul, phase 8: HUD, unreleased)
+- HUD edit mode (`/r2f move`, button on Tweaks > Reminders; 8 px grid; Done / Revert / Reset positions; ends in combat), one 40 px icon slot with state colours from Theme roles (`hudMissing`, `hudWarn`, `hudReady`, `hudIdle`, `hudPlate`) and outlined HUD fonts (`R2FHud*`), safe defaults for NEW installs only (`Library.HudPos`, seeded when there is no saved data: everything and every sound off, centred row at y -140, procs stacked above the centre). Saved positions are never moved (tested). Banner, flight timer and arrow text restyled; the arrow's first three waypoints show a clear hint. Tests 34167 passed, 0 failed.
+
 ## 2026-12-06 (addon size job, unreleased)
 - Every addon TGA is written run-length encoded (`addon/art/tga_rle.py`) and without alpha when opaque: addon 13.02 MB to 7.93 MB, pixels unchanged; test for power-of-two, type and a media budget (`MEDIA_BUDGET_BYTES`). Confirmed in game (5.141).
 

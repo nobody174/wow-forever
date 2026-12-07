@@ -11,7 +11,33 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 | 5 | Traveller's Page | **done** except 5.127 (welcome, fresh install, first try inconclusive; confirmed 2026-12-06: 5.124 to 5.126, 5.128, 5.129) |
 | 6 | Talents and class identity | **done** (5.130 to 5.134 confirmed in game 2026-12-06; unreleased) |
 | 7 | Tweaks | **done** (confirmed in game 2026-12-06 and 2026-12-07; unreleased) |
-| 8 to 10 | | not started |
+| 8 | HUD | **built, waiting for in-game test** (5.142 to 5.146; unreleased) |
+| 9 to 10 | | not started |
+
+## Phase 8: HUD
+
+### Done
+- `Reminders.lua`: one slot (40 px, 2 px frame, state colour from Theme roles, outlined count), edit mode (`EditStart` / `EditEnd` / `ResetPositions`, bar with Done, Revert, Reset positions), 8 px snap, ends on combat. Reachable by `/r2f move` and the "Move reminders" button at the top of the Reminders list.
+- `Library.lua`: `Library.HudPos` (one table of default places) and `seedHud`, run only when there is no saved data (`fresh`): everything off, locked, sounds off, centred row at y -140, procs above centre. Existing profiles go through the old defaults and keep every value.
+- `Theme.lua`: roles `hudMissing`, `hudWarn`, `hudReady`, `hudIdle`, `hudPlate`; fonts `R2FHudCount`, `R2FHudBanner`, `R2FHudTimer`, `R2FHudDist`, `R2FHudPlace` (outlined; Classic keeps the game's faces and gets the outline).
+- All reminder modules, the banner marker and the timers paint their frame with `Reminders.SetState`; flight timer plate; arrow text and the "right-click to clear" hint (first three waypoints, counted in `nav.hintCount`, an additive key).
+
+### Deviations and corrections to the review
+- 7.8 "all reminders off": only for NEW installs; an existing profile keeps what it has (the review's own rule).
+- 7.9 "soft ellipse": a plain dark plate (no new texture, no new file, so `/reload` is enough).
+- 7.8 "one 400 ms pulse on appearing": not done (optional, no acceptance test); no animation exists.
+- 2.1 default HUD clamping at UI scale 1.0 stays with phase 9/10; defaults are all within +-300 / +-400 of the centre (tested).
+- Lock boxes still live inside each reminder's unfold; edit mode is the one button that moves everything.
+- Old colour tests were switched to the Theme role (the border colour now follows the look).
+
+### Needs in-game verification
+5.142 to 5.146 in `addon/dev/TESTING.md`. `/reload` is enough (no new files).
+
+### Checks (2026-12-07)
+- Tests 34167 passed, 0 failed. luacheck 64 files, 0 warnings. Release tree ok (136 files). Layout findings: Priest 0 -> 0, Shaman 0 -> 0; accepted exceptions 105 / 85, unchanged.
+
+### Screenshots wanted
+Edit mode with a few icons and the bar; icons in Codex and Classic; banner; flight timer; arrow with its hint.
 
 ## Size job (between phase 7 and phase 8)
 

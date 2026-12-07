@@ -225,3 +225,4 @@ body.fab-away .ts-fab,body.fab-away .list-fab{transform:translateY(160%);opacity
 }
 body.pg-library #trips .book input[type="checkbox"]{box-sizing:border-box;border:1px solid var(--bronze-500);border-radius:2px;background-color:rgba(var(--abyss-rgb),.55);background-size:26px}
 body.pg-library #trips .book input[type="checkbox"]:checked{border-color:var(--gold);background-color:rgba(var(--gold-rgb),.12)}
+@media (max-width:820px){body.pg-builds,body.pg-professions,body.pg-talents{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}

@@ -34,6 +34,7 @@ local Minimap_ = {}
 R2F.Minimap = Minimap_
 
 Minimap_.ICON = "Interface\\AddOns\\RoadToForever\\media\\logo64"
+Minimap_.ICON_DOT = "Interface\\AddOns\\RoadToForever\\media\\logo64dot"   -- the same logo with a gold dot (something waits)
 Minimap_.LDB_NAME = "RoadToForever"
 local RADIUS_OFFSET = 5   -- button centre sits just outside the minimap rim
 
@@ -365,14 +366,6 @@ local function buildButton()
   b.icon:SetSize(19, 19)
   b.icon:SetTexture(Minimap_.ICON)
   b.icon:SetPoint("TOPLEFT", 6, -6)
-  -- A small gold dot: something is waiting (a spell to train, a talent point). Our own button only.
-  b.dot = b:CreateTexture(nil, "OVERLAY", nil, 2)
-  b.dot:SetSize(9, 9)
-  b.dot:SetTexture("Interface\\AddOns\\RoadToForever\\media\\dot")
-  b.dot:SetPoint("TOPRIGHT", -2, -3)
-  R2F.Theme.PaintVertex(b.dot, "accentTex")
-  b.dot:Hide()
-
   b:SetScript("OnClick", Minimap_.OnClick)
   b:SetScript("OnEnter", function(self)
     if self.r2fDragging then return end
@@ -424,11 +417,13 @@ function Minimap_.Init()
       })
       -- R2FDB.minimap as-is: LibDBIcon keeps minimapPos in it.
       icon:Register(Minimap_.LDB_NAME, obj, db())
+      Minimap_.obj = obj
     end)
     if ok then
       dbicon = icon
       Minimap_.backend = "libdbicon"
       Minimap_.Apply()
+      Minimap_.UpdateDot()
       return Minimap_.backend
     end
   end
@@ -445,9 +440,14 @@ end
 
 function Minimap_.Button() return button end
 
--- The waiting dot: shown while you have a talent point to spend or a spell to train (and the data is known).
+-- The waiting dot: while you have a talent point to spend or a spell to train (and the data is known) the logo is the
+-- variant with a gold dot. Works for our own button and for a LibDBIcon one (the data object's icon changes; nothing is
+-- added to another addon's frame).
 function Minimap_.UpdateDot()
-  if not (button and button.dot) then return end
+  if not Minimap_.backend then return end
   local waiting = Minimap_.FreeTalentPoints() > 0 or R2F.Training.Summary() ~= nil
-  button.dot:SetShown(waiting and true or false)
+  local path = waiting and Minimap_.ICON_DOT or Minimap_.ICON
+  Minimap_.waiting = waiting and true or false
+  if button and button.icon then button.icon:SetTexture(path) end
+  if Minimap_.obj then Minimap_.obj.icon = path end
 end

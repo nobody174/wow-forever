@@ -75,6 +75,22 @@ def main():
         path = os.path.join(MEDIA, "logo%d.tga" % size)
         tga_rle.save(render(size), path, orientation=-1)  # RLE when smaller (art/tga_rle.py)
         _, problems = check_tga(path, size)
+        if size == 64:
+            dot = render(size)
+            from PIL import ImageDraw
+            # The "something waits" variant: a gold dot with a dark ring, top right (drawn at 4x for smooth edges).
+            big = dot.resize((size * 4, size * 4), Image.LANCZOS)
+            d = ImageDraw.Draw(big)
+            cx, cy = 50 * 4, 14 * 4
+            d.ellipse((cx - 11 * 4, cy - 11 * 4, cx + 11 * 4, cy + 11 * 4), fill=(15, 14, 13, 255))
+            d.ellipse((cx - 8 * 4, cy - 8 * 4, cx + 8 * 4, cy + 8 * 4), fill=(255, 209, 0, 255))
+            dot = big.resize((size, size), Image.LANCZOS)
+            dpath = os.path.join(MEDIA, "logo64dot.tga")
+            tga_rle.save(dot, dpath, orientation=-1)
+            _, dproblems = check_tga(dpath, size)
+            print("%s  %d bytes  %s" % (os.path.relpath(dpath, os.path.join(HERE, "..", "..")), os.path.getsize(dpath),
+                                       "OK" if not dproblems else "FAIL: " + "; ".join(dproblems)))
+            failed = failed or bool(dproblems)
         status = "OK" if not problems else "FAIL: " + "; ".join(problems)
         print("%s  %d bytes  %s" % (os.path.relpath(path, os.path.join(HERE, "..", "..")), os.path.getsize(path), status))
         failed = failed or bool(problems)

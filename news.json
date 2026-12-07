@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-07", "title": "Road to Forever addon 0.94.0", "text": "A calmer, tidier addon: Training is one clear list, Macros has named tabs, every window matches the new look, and sounds and motion each have their own switch.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "A new logo and gentler motion", "text": "In the next Road to Forever addon release the logo and minimap button match the new look, windows fade in softly, and sounds and motion each have their own switch.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Training, Macros and windows in the new look", "text": "In the next Road to Forever addon release, the Training tab is one tidy list with what it costs against what you carry, the Macros tab has named spec tabs, and every pop-up window matches the new look.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Move your reminders", "text": "In the next Road to Forever addon release, one button lets you drag all your on-screen reminders into place, and new installs start with everything off and tidy.", "link": "addons.html"},

@@ -4403,8 +4403,8 @@ def test_step6_ui(templates, fx):
     # ---- Minimap button: own backend, R2F.Minimap.Apply -------------------
     check(lua.eval("R2F.Minimap.backend") == "own", "%s: no LibDBIcon loaded -> own minimap button" % tag)
     check(lua.eval("R2FMinimapButton ~= nil and R2FMinimapButton.__parent == Minimap"), "minimap button is a child of Minimap")
-    check(lua.eval("R2FMinimapButton.icon.__tex") == "Interface\\AddOns\\RoadToForever\\media\\logo64",
-          "minimap icon = media/logo64")
+    check(lua.eval("R2FMinimapButton.icon.__tex") in ("Interface\\AddOns\\RoadToForever\\media\\logo64", "Interface\\AddOns\\RoadToForever\\media\\logo64dot"),
+          "minimap icon = media/logo64 (or its dot variant)")
     pt = lua_table_to_list(lua.eval("R2FMinimapButton.__point"))
     import math
     want = (75 * math.cos(math.radians(270)), 75 * math.sin(math.radians(270)))
@@ -4812,7 +4812,7 @@ def test_minimap_libdbicon(fx):
           "Register gets R2FDB.minimap as-is (6.3/6.9)")
     check(lua.eval("R2FMinimapButton") is None, "no second, own button")
     obj = lua.eval("LDB.objects.RoadToForever")
-    check(obj.type == "launcher" and obj.icon == "Interface\\AddOns\\RoadToForever\\media\\logo64", "LDB launcher object")
+    check(obj.type == "launcher" and obj.icon in ("Interface\\AddOns\\RoadToForever\\media\\logo64", "Interface\\AddOns\\RoadToForever\\media\\logo64dot"), "LDB launcher object")
     lua.execute("DBI.calls = {} R2FDB.minimap.hide = true R2FDB.minimap.lock = true R2F.Minimap.Apply()")
     check(lua_table_to_list(lua.eval("DBI.calls")) == ["Hide:RoadToForever", "Lock:RoadToForever"], "Apply -> Hide + Lock")
     lua.execute("DBI.calls = {} R2FDB.minimap.hide = false R2FDB.minimap.lock = false R2F.Minimap.Apply()")
@@ -9582,12 +9582,16 @@ def test_polish():
     check(lua.eval("R2FDB.nav.y") == 260, "polish: a new install puts the arrow at y 260")
     lua3, _ = login("R2FDB = { settings = { welcomed = true }, nav = { x = 5, y = 369 } }")
     check(lua3.eval("R2FDB.nav.y") == 369 and lua3.eval("R2FDB.nav.x") == 5, "polish: a saved arrow position stays")
-    # The minimap button shows a dot while a talent point or a spell waits.
+    # The minimap logo carries a gold dot while a talent point or a spell waits (own button and LibDBIcon object alike).
     lua.execute("R2F.Minimap.FreeTalentPoints = function() return 2 end R2F.Minimap.UpdateDot()")
+    check(lua.eval("R2F.Minimap.waiting") is True, "polish: the minimap remembers that something waits")
     if lua.eval("R2F.Minimap.Button() ~= nil"):
-        check(lua.eval("R2F.Minimap.Button().dot:IsShown()") is True, "polish: the minimap dot shows with a free talent point")
+        check(lua.eval("R2F.Minimap.Button().icon.__tex") == lua.eval("R2F.Minimap.ICON_DOT"), "polish: the minimap logo gets the dot variant")
         lua.execute("R2F.Minimap.FreeTalentPoints = function() return 0 end R2F.Training.Summary = function() return nil end R2F.Minimap.UpdateDot()")
-        check(lua.eval("R2F.Minimap.Button().dot:IsShown()") is False, "polish: and hides when nothing waits")
+        check(lua.eval("R2F.Minimap.Button().icon.__tex") == lua.eval("R2F.Minimap.ICON"), "polish: and the plain logo when nothing waits")
+    lua.execute("R2F.Minimap.obj = { icon = 'x' } R2F.Minimap.FreeTalentPoints = function() return 1 end R2F.Minimap.UpdateDot()")
+    check(lua.eval("R2F.Minimap.obj.icon") == lua.eval("R2F.Minimap.ICON_DOT"), "polish: a LibDBIcon data object gets the dot variant too")
+    lua.execute("R2F.Minimap.obj = nil")
     # Readability: no Codex text below 12, and the background never below 70 % opaque.
     small = lua.eval("(function() local n = {} for name, def in pairs(R2F.Theme.FONTS) do if def[4] and def[4] < 12 then n[#n + 1] = name end end return table.concat(n, ',') end)()")
     check(small == "", "polish: no Codex font under 12 (%s)" % small)

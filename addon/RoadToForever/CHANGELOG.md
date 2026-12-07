@@ -1,6 +1,13 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.94.0 (2026-12-07)
+
+- **Training is one tidy list:** what you can train now and what it costs against the money you carry, prices with coin icons, the heading of the block you are in stays at the top, "Later" is folded until you open it, and a small x hides a spell you do not want (it then leaves Home and the minimap line too; "Show hidden" brings it back).
+- **Macros are easier to find:** the sections are named tabs along the top instead of icons on the side, 18 macros a page, two slot meters at the bottom, and the mouse wheel turns the page. A macro for a spell you have not learned shows a small padlock. A Restoration Shaman heal that was filed under Damage is now under healing.
+- **Every window matches the look:** the question boxes, the name box, the copy and import boxes, the right-click menus and the bar for moving reminders all wear the Codex stone and bronze (Classic keeps the game's own look).
+- **Softer motion, quiet by default:** windows, pages and the talent painting fade in, a talent you add flashes once and reminders pulse once when they appear. New settings: Interface sounds (off on a new install; a tick for each talent point) and Reduce motion. 
+- **A new logo:** a stone disc with a bronze rim for the title bar and the minimap. The minimap logo gets a gold dot while you have a talent point to spend or a spell to train.
+- A new install puts the waypoint arrow lower on the screen; saved places are never moved. Home has no empty band at the bottom and a full-width experience bar.
 
 - **Move reminders:** `/r2f move` and a button on Tweaks > Reminders show every reminder that is on with its name; dragging snaps to an 8 px grid; Done keeps and locks, Revert goes back, Reset positions restores the defaults (after asking). Combat ends the mode by itself.
 - **One icon style:** every reminder is the same 40 px slot with a thin frame whose colour says the state (red missing, amber running out, gold ready), outlined numbers; the colours and fonts come from the look.

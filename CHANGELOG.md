@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-07 (addon release 0.94.0 prepared, not tagged: phases 8 to 10 of the visual overhaul)
+- TOC version 0.94.0, addon changelog section 0.94.0, news entry. The minimap dot now works for a LibDBIcon button too (the data object's icon changes to `logo64dot.tga`, new file); it showed nothing for the owner because another addon supplies the minimap button. The title bar keeps the spec sigil once points are spent, so the new logo only shows before that.
+
 ## 2026-12-07 (addon visual overhaul, phase 10: polish, unreleased)
 - `UI.Motion` / `UI.Fade` (own hidden driver frame, nothing on game frames): window open 150 ms, page change 120 ms, spec painting crossfade 350 ms, talent ring pulse 250 ms, reminder pulse 400 ms; none of them in a fight except the reminder pulse. Settings: **Interface sounds** (`settings.sounds`; off on a new install, kept on for an existing profile; `UI.PlaySound` gated, at most one sound a second) and **Reduce motion** (`settings.reduceMotion`); a tick or chime per talent point. The size note moved into the sliders' tooltips.
 - New logo (`addon/art/logo.svg` recoloured: stone disc, bronze rim, gold road and infinity sign; `export_logo.py` rewrote `logo64.tga` and `logo128.tga`), and a gold waiting dot on our own minimap button (talent point to spend or spell to train). New installs put the waypoint arrow at y 260 (saved positions untouched; the HUD defaults were already inside the screen). README and the addons page text rewritten for the new pages; layout preview runs with motion off. Tests: sounds, motion, dot, defaults, no font under 12.

@@ -228,4 +228,4 @@ body.pg-library #trips .book input[type="checkbox"]:checked{border-color:var(--g
 @media (max-width:820px){body.pg-builds,body.pg-professions{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 body.pg-library #trips .book input[type="checkbox"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14.500l5 5 9-11' stroke='%238C6A3C' stroke-opacity='.55' stroke-width='2.400'/%3E%3C/svg%3E")}
 body.pg-library #trips .book input[type="checkbox"]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 14.500l6 6 10-12.500' stroke='%23E8C77A' stroke-width='3.200'/%3E%3C/svg%3E")}
-@media (max-width:700px){body.pg-library #trips .book input[type="checkbox"]{margin-right:10px;flex:none}}
+@media (max-width:700px){body.pg-library .book{grid-template-columns:44px 1fr}}

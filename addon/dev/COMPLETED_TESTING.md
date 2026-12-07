@@ -5,6 +5,7 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 `section.item` numbers of TESTING.md at the time.
 
 ## 2026-12-07 (owner)
+- 5.127 Welcome: `/r2f welcome` shows Home with the welcome words (screenshot). The automatic first-login welcome on a fresh character was not seen (a fresh data file was written with `welcomed = true` but no window showed); the retry after 3 seconds was added and is unproven (BACKLOG).
 - 5.136 Alerts options unfold (stays as left after `/reload`, ticked or unticked; folded after Reset page). 5.108 New macro tabs and level 60 builds: macros fill in, build names are there. Both done.
 
 ## 2026-12-06 (owner; overhaul phases 5 and 7)

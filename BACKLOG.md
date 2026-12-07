@@ -8,6 +8,9 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 
 - Talents: the line "Next point in this build" still shows next to the red "reset your talents first" warning; Home refuses in that case. Hide it while the conflict shows (seen 2026-12-06, phase 7 or sooner).
 
+## Welcome on a fresh install (2026-12-07)
+- The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).
+
 ## Visual identity — later
 - Nav "Your character" chip (class crest and spec; bible 7.7).
 - Builds: filter rows and search in one row.

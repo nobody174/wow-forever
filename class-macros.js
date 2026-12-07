@@ -4395,25 +4395,6 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "res",
-   "Damage / offensive",
-   "Nature's Swiftness heal",
-   "Instant big heal; Shift for Chain Heal.",
-   "One press when someone is about to die.",
-   "If Nature's Swiftness is on cooldown, the heal casts at normal speed.",
-   "#showtooltip Healing Wave\n/cast Nature's Swiftness\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Chain Heal; [@mouseover,help,nodead][help,nodead][@player] Healing Wave",
-   [
-    "s60",
-    "fw"
-   ],
-   [
-    "Nature's Swiftness",
-    ">",
-    "Healing Wave",
-    "Chain Heal|Shift"
-   ]
-  ],
-  [
    "all",
    "Mouseover healing / utility",
    "Healing Wave",
@@ -4497,6 +4478,25 @@ window.CLASS_MACROS = {
    ]
   ],
   [
+   "res",
+   "Mouseover healing / utility",
+   "Nature's Swiftness heal",
+   "Instant big heal; Shift for Chain Heal.",
+   "One press when someone is about to die.",
+   "If Nature's Swiftness is on cooldown, the heal casts at normal speed.",
+   "#showtooltip Healing Wave\n/cast Nature's Swiftness\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Chain Heal; [@mouseover,help,nodead][help,nodead][@player] Healing Wave",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Nature's Swiftness",
+    ">",
+    "Healing Wave",
+    "Chain Heal|Shift"
+   ]
+  ],
+  [
    "all",
    "Cleanse / dispel",
    "Cure Poison",
@@ -4520,6 +4520,24 @@ window.CLASS_MACROS = {
    [],
    [
     "Cure Disease"
+   ]
+  ],
+  [
+   "res",
+   "Cleanse / dispel",
+   "Cure Poison / Disease",
+   "Shift swaps the cure.",
+   "Two cleanses on one key, straight from the raid frames.",
+   "",
+   "#showtooltip [mod:shift] Cure Disease; Cure Poison\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Cure Poison",
+   [
+    "s60",
+    "fdb",
+    "fw"
+   ],
+   [
+    "Cure Poison",
+    "Cure Disease|Shift"
    ]
   ],
   [
@@ -4758,24 +4776,6 @@ window.CLASS_MACROS = {
     "Mana Spring Totem",
     "Searing Totem",
     "Stoneskin Totem"
-   ]
-  ],
-  [
-   "res",
-   "Class QoL",
-   "Cure Poison / Disease",
-   "Shift swaps the cure.",
-   "Two cleanses on one key, straight from the raid frames.",
-   "",
-   "#showtooltip [mod:shift] Cure Disease; Cure Poison\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Cure Poison",
-   [
-    "s60",
-    "fdb",
-    "fw"
-   ],
-   [
-    "Cure Poison",
-    "Cure Disease|Shift"
    ]
   ],
   [

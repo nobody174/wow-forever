@@ -30,8 +30,10 @@ Plan: [2026-12-addon-visual.md](2026-12-addon-visual.md), section 12.2. One phas
 - 7.12 dot: shown on our own button only; a LibDBIcon button (another addon's copy) is left alone, the tooltip carries the same information.
 - Not done here: final screenshots of every window (the owner takes them in game), the release (version, tag), art crossfade on the Home painting (only Talents has one).
 
+- After the Claude Desktop review of the screenshots: wrong group labels in `data.py` fixed, padlock tile for unnamed icons, taller meters, Home spacing. Left: Tweaks pages with few rows keep empty space, and "Reset page" stays beside the title (it already asks first).
+
 ### Needs in-game verification
-5.151 to 5.155 in `addon/dev/TESTING.md`; the logo needs a full client restart.
+5.151 to 5.156 in `addon/dev/TESTING.md`; the logo and the padlock tile need a full client restart.
 
 ### Checks (2026-12-07)
 - Tests 34458+ passed, 0 failed. luacheck 64 files, 0 warnings. Layout findings 0 at 0.64, 1.0 and 1.5 (Priest, Shaman, Hunter).

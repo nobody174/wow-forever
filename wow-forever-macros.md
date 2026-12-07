@@ -2379,15 +2379,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 ### Shaman — Restoration
 
-#### Damage / offensive
-
-**Nature's Swiftness heal** (`NaturSwiftHeal`) — Instant big heal; Shift for Chain Heal. If Nature's Swiftness is on cooldown, the heal casts at normal speed.
-```
-#showtooltip Healing Wave
-/cast Nature's Swiftness
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Chain Heal; [@mouseover,help,nodead][help,nodead][@player] Healing Wave
-```
-
 #### Mouseover healing / utility
 
 **Riptide** (`Riptide`) — New in Forever. Instant heal + HoT that boosts your next Chain Heal.
@@ -2402,6 +2393,21 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence [@mouseover,help,nodead][help,nodead] reset=10 Riptide, Chain Heal
 ```
 
+**Nature's Swiftness heal** (`NaturSwiftHeal`) — Instant big heal; Shift for Chain Heal. If Nature's Swiftness is on cooldown, the heal casts at normal speed.
+```
+#showtooltip Healing Wave
+/cast Nature's Swiftness
+/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Chain Heal; [@mouseover,help,nodead][help,nodead][@player] Healing Wave
+```
+
+#### Cleanse / dispel
+
+**Cure Poison / Disease** (`CurePoisoDisea`) — Shift swaps the cure.
+```
+#showtooltip [mod:shift] Cure Disease; Cure Poison
+/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Cure Poison
+```
+
 #### Buffs
 
 **Water totem selector** (`WateToteSele`) — Healing Stream; Shift Mana Spring; Ctrl Mana Tide. Mana Tide Totem is a talent.
@@ -2414,14 +2420,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 ```
 #showtooltip [mod:shift] Water Shield; Lightning Shield
 /cast [mod:shift] Water Shield; Lightning Shield
-```
-
-#### Class QoL
-
-**Cure Poison / Disease** (`CurePoisoDisea`) — Shift swaps the cure.
-```
-#showtooltip [mod:shift] Cure Disease; Cure Poison
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Cure Poison
 ```
 
 ## Hunter

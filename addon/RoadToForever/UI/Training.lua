@@ -137,8 +137,7 @@ local function head(i)
 end
 
 -- The pinned heading: the last heading above the top edge of the view; nothing while the list is at its top.
-local function updateSticky()
-  if not sticky then return end
+local function pinnedTitle()
   local at = scroll:GetVerticalScroll() or 0
   local title
   if at > 1 then
@@ -146,6 +145,13 @@ local function updateSticky()
       if h.top < at then title = h.title end
     end
   end
+  return title
+end
+function Tab.PinnedTitle() return pinnedTitle() end
+
+local function updateSticky()
+  if not sticky then return end
+  local title = pinnedTitle()
   sticky:SetShown(title ~= nil)
   if title then sticky.text:SetText(title) end
 end

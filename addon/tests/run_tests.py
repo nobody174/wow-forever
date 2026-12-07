@@ -9490,6 +9490,21 @@ def test_training_tab():
           "train tab: showing hidden brings it back, marked")
     lua.execute("R2F.Training.SetHidden({ n = 'Arcane Shot', r = 'Rank 3' }, false)")
     check(lua.eval("R2F.Training.HiddenCount()") == 0, "train tab: unhiding clears it")
+    # Hiding every spell: no error, the plate says there is nothing to train, Home says something sensible.
+    lua.execute("""for _, e in ipairs(R2F.Training.AllRaw()) do R2F.Training.SetHidden(e, true) end
+      R2F.TrainingTab.Refresh() R2F.MainWindow.SelectTab('home') R2F.Home.Refresh() R2F.MainWindow.SelectTab('training')""")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text and f.__text:find('Nothing new to train') ~= nil", "NONE")
+    check(lua.eval("#NONE") >= 1, "train tab: with every spell hidden the plate and Home say nothing is left to train")
+    check(lua.eval("R2F.Training.HiddenCount()") > 0 and lua.eval("#({R2F.Training.Upcoming(20)})[1]") == 0,
+          "train tab: every spell hidden gives empty lists, not an error")
+    lua.execute("for _, e in ipairs(R2F.Training.AllRaw()) do R2F.Training.SetHidden(e, false) end R2F.TrainingTab.Refresh()")
+    # The pinned heading names the block at the top of the view, and is gone at the top of the list.
+    lua.execute("""R2F.TrainingTab.Refresh()
+      local sc = R2FTrainingScroll or R2FTrainingScrollPlain
+      sc:SetVerticalScroll(0) R2F.TrainingTab.Refresh()
+      STICKY0 = R2F.TrainingTab.PinnedTitle()
+      sc:SetVerticalScroll(80) STICKY80 = R2F.TrainingTab.PinnedTitle()""")
+    check(lua.eval("STICKY0") is None, "train tab: no pinned heading at the top of the list")
     lua.execute("R2FCharDB.training.spells = {} R2F.TrainingTab.Refresh()")
     check(lua.eval("#R2F.Training.Upcoming(20) == 0") is True, "train tab: nothing saved -> empty list")
 

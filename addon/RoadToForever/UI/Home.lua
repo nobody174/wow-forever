@@ -22,9 +22,9 @@ R2F.Home = Home
 local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 local PLATE_H = 96
-local CARD_Y, CARD_W, CARD_H = -108, 324, 260
+local CARD_Y, CARD_W, CARD_H = -108, 324, 284
 local ICONS, ICON, ICON_STEP = 7, 30, 38
-local SHORT_Y = -384
+local SHORT_Y = -402
 
 local page
 local ui = {}
@@ -190,7 +190,7 @@ local function buildPlate(f)
   p.line = text(p, "R2FHeadingLarge", 84, -18, 550)
   p.barBack = p:CreateTexture(nil, "ARTWORK")
   p.barBack:SetPoint("TOPLEFT", p, "TOPLEFT", 84, -46)
-  p.barBack:SetSize(420, 8)
+  p.barBack:SetSize(556, 8)
   R2F.Theme.PaintTex(p.barBack, "edit")
   p.bar = p:CreateTexture(nil, "ARTWORK", nil, 1)
   p.bar:SetPoint("TOPLEFT", p.barBack, "TOPLEFT", 0, 0)
@@ -350,7 +350,7 @@ local function refreshPlate()
   p.welcome:SetShown(welcome)
   p.barBack:SetShown(bar)
   p.bar:SetShown(bar and share > 0)
-  if bar then p.bar:SetWidth(math.max(1, 420 * share)) end
+  if bar then p.bar:SetWidth(math.max(1, 556 * share)) end
   p.xp:SetShown(not welcome)
   p.xp:SetText(words or "")
 end

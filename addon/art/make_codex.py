@@ -214,6 +214,26 @@ def slot():
     return im
 
 
+def locked():
+    """The icon of a macro whose spell is not learned yet: a dark stone tile with a small bronze padlock. Our own drawing."""
+    n = 64
+    big = Image.new("RGBA", (n * SS, n * SS), rgb(STONE800))
+    d = ImageDraw.Draw(big)
+    s = SS
+    d.rectangle((0, 0, n * s - 1, n * s - 1), fill=rgb(STONE800))
+    d.rectangle((0, 0, n * s - 1, n * s // 2), fill=rgb(STONE700, 140))
+    # shackle: a thick arch above the body
+    d.arc((20 * s, 10 * s, 44 * s, 36 * s), 180, 360, fill=rgb(BRONZE500), width=5 * s)
+    d.rectangle((20 * s, 24 * s, 25 * s, 31 * s), fill=rgb(BRONZE500))
+    d.rectangle((39 * s, 24 * s, 44 * s, 31 * s), fill=rgb(BRONZE500))
+    # body with a keyhole
+    d.rounded_rectangle((15 * s, 30 * s, 49 * s, 54 * s), radius=3 * s, fill=rgb(BRONZE500))
+    d.rounded_rectangle((17 * s, 32 * s, 47 * s, 52 * s), radius=2 * s, outline=rgb(GOLD400), width=1 * s)
+    d.ellipse((29 * s, 36 * s, 35 * s, 42 * s), fill=rgb(STONE900))
+    d.polygon([(30 * s, 40 * s), (34 * s, 40 * s), (35 * s, 48 * s), (29 * s, 48 * s)], fill=rgb(STONE900))
+    return big.resize((n, n), Image.LANCZOS)
+
+
 def glow():
     """A soft white ring for additive highlights (tinted in game)."""
     mask = Image.new("L", (64, 64), 0)
@@ -257,7 +277,7 @@ def textures():
         "codex_stone": stone(), "codex_leather": leather(), "codex_frame_panel": frame_panel(),
         "codex_frame_relic": frame_relic(), "codex_gem": gem(), "codex_tab_on": tab(True), "codex_tab_off": tab(False),
         "codex_tab_mark": tab_mark(), "codex_check_off": check(False), "codex_check_on": check(True),
-        "codex_input": text_input(), "codex_slot": slot(), "codex_glow": glow(), "codex_divider": divider(),
+        "codex_input": text_input(), "codex_slot": slot(), "codex_locked": locked(), "codex_glow": glow(), "codex_divider": divider(),
         "codex_slider_track": slider_track(), "codex_slider_knob": slider_knob(),
         "codex_close": close(False), "codex_close_hover": close(True),
         "codex_cog": cog(False), "codex_cog_hover": cog(True),

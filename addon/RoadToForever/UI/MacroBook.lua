@@ -32,6 +32,7 @@ local Library, Macros = R2F.Library, R2F.Macros
 local MacroBook = {}
 R2F.MacroBook = MacroBook
 
+local LOCKED = "Interface\\AddOns\\RoadToForever\\media\\codex\\codex_locked"
 local PER_PAGE, COLS = 18, 3
 local COL_W, ROW_STEP, GRID_Y = 204, 48, -80
 local CLASS_CIRCLES = "Interface\\TargetingFrame\\UI-Classes-Circles"
@@ -482,12 +483,17 @@ MacroBook.OptionsMenu = optionsMenu
 local METER_W = 120
 local function meter(parent, x)
   local m = {}
+  -- A hairline track with the bar inside it, 10 high so it reads at a glance.
+  m.edge = parent:CreateTexture(nil, "BACKGROUND", nil, 1)
+  m.edge:SetSize(METER_W + 2, 12)
+  m.edge:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", x - 1, 11)
+  R2F.Theme.PaintTex(m.edge, "hairline")
   m.bg = parent:CreateTexture(nil, "BACKGROUND", nil, 2)
-  m.bg:SetSize(METER_W, 6)
+  m.bg:SetSize(METER_W, 10)
   m.bg:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", x, 12)
   R2F.Theme.PaintTex(m.bg, "inset")
   m.fill = parent:CreateTexture(nil, "BACKGROUND", nil, 3)
-  m.fill:SetHeight(6)
+  m.fill:SetHeight(10)
   m.fill:SetPoint("BOTTOMLEFT", m.bg, "BOTTOMLEFT", 0, 0)
   return m
 end
@@ -524,10 +530,10 @@ local function build(f)
 
   -- One footer line: Tidy up, Options, the two slot meters, then the page arrows.
   ui.char = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.char:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 232, 21)
+  ui.char:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 232, 26)
   ui.charMeter = meter(f, 232)
   ui.acc = f:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
-  ui.acc:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 366, 21)
+  ui.acc:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 366, 26)
   ui.accMeter = meter(f, 366)
 
   ui.next = pageButton(f, "Next")
@@ -761,8 +767,15 @@ function MacroBook.Refresh()
       b.readOnly = not Macros.UsableHere(e)
       local tex, learnLater = Macros.DisplayIcon(e)
       if b.readOnly then learnLater = false end
-      b.icon:SetTexture(tex)
-      b.icon:SetDesaturated(learnLater or b.readOnly)
+      -- No icon the client can name (an unlearned spell, another class's macro): our own padlock tile in Codex, not the
+      -- game's question mark.
+      if R2F.Deco.On() and type(tex) == "string" and tex:lower():find("questionmark", 1, true) then
+        b.icon:SetTexture(LOCKED)
+        b.icon:SetDesaturated(learnLater or b.readOnly)
+      else
+        b.icon:SetTexture(tex)
+        b.icon:SetDesaturated(learnLater or b.readOnly)
+      end
       b.name:SetText(e.short)
       b.sub:SetText(learnLater and L.LEARN_LATER or groupLabel(e.group))
       -- The gold check is THIS character's action bars even while browsing:

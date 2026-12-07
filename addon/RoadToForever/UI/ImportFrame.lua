@@ -68,7 +68,7 @@ local function doImport()
 end
 
 local function build()
-  local f = UI.DialogFrame("R2FImport", UIParent)
+  local f = UI.Dialog("R2FImport", UIParent)
   -- Tall enough for a preview of two lines that each wrap (the "will be
   -- updated / left as they are" line).
   f:SetSize(460, 380)

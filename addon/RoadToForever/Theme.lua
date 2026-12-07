@@ -99,6 +99,8 @@ local CLASSIC_ROLES = {
   art = { 1, 1, 1, 1 }, pressed = { 0.78, 0.78, 0.78, 1 }, off = { 0.6, 0.6, 0.6, 0.7 },
   stockGrey = { 0.72, 0.72, 0.76, 1 },
   warn = { 1, 0.6, 0.2 },
+  -- Good and bad news in text (affordable or not, room left or full).
+  good = { 0.1, 1, 0.1 }, bad = { 1, 0.1, 0.1 },
   -- The HUD slot: missing now, running out, ready (a proc), nothing to say, and the plate behind HUD text.
   hudMissing = { 0.9, 0.1, 0.1 }, hudWarn = { 0.95, 0.75, 0.1 }, hudReady = { 1, 0.82, 0 }, hudIdle = { 0.4, 0.4, 0.4 },
   hudPlate = { 0, 0, 0, 0.45 },
@@ -116,7 +118,7 @@ local CODEX_ROLES = {
   buttonDanger = P.vellum, glow = a(P.gold300, 0.35),
   accentTex = a(P.gold400), thumb = { 1, 1, 1, 1 }, highlight = a(P.gold300), tick = a(P.bronze700, 0.8),
   menu = a(P.stone900, 0.95), edit = a(P.stone900, 0.9),
-  band = a(P.blood, 0.9), warn = P.warn,
+  band = a(P.blood, 0.9), warn = P.warn, good = P.fel, bad = P.blood,
   hudMissing = P.blood, hudWarn = P.warn, hudReady = P.gold300, hudIdle = P.slotEdge, hudPlate = a(P.abyss, 0.6),
   slotFull = P.gold300, slotPart = P.gold400, slotOpen = a(P.gold400, 0.55), slotLocked = P.slotEdge,
   rankFull = P.fel, rankPart = P.gold300, scrim = P.abyss,

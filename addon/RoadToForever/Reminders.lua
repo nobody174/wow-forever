@@ -169,7 +169,7 @@ end
 
 local function buildBar()
   local UI = R2F.UI
-  local f = UI.DialogFrame("R2FHudEditBar", UIParent)
+  local f = UI.Dialog("R2FHudEditBar", UIParent)
   f:SetSize(420, 84)
   f:SetPoint("TOP", UIParent, "TOP", 0, -90)
   f:SetFrameStrata("DIALOG")

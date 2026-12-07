@@ -352,6 +352,8 @@ function Library.Init()
   -- What the class trainer offers (Training.lua): read each time the trainer window opens.
   if type(cdb.training) ~= "table" then cdb.training = {} end
   if type(cdb.training.spells) ~= "table" then cdb.training.spells = {} end
+  -- Spells the player hid on the Training tab ("name|rank" -> true): out of the page, Home and the minimap alike.
+  if type(cdb.training.hidden) ~= "table" then cdb.training.hidden = {} end
   -- Movable bags (Bags.lua): per character, because the bag windows
   -- are placed on THIS character's screen layout.
   if type(cdb.bags) ~= "table" then cdb.bags = {} end

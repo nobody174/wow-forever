@@ -488,6 +488,67 @@ function Deco.Window(frame, ctx)
   frame.r2fDeco = d
 end
 
+-- ---------------------------------------------------------------------------
+-- Our dialogs (confirm, name prompt, import, copy, the edit bar, menus). Codex: stone, the panel frame and no stock
+-- dialog backdrop; Classic leaves the game's backdrop as it was. kind "menu": the menu's own fill and a hairline.
+-- ---------------------------------------------------------------------------
+function Deco.Dialog(frame, kind)
+  if frame.r2fDialog then return frame end
+  local d = { parts = {} }
+  frame.r2fDialog = d
+  local menu = kind == "menu"
+  if menu then
+    d.parts = lines(frame, "BORDER", 2)
+  else
+    d.stone = tex(frame, "BACKGROUND", 1, "stone", true)
+    d.stone:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+    d.stone:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
+    d.parts = Deco.NineSlice(frame, frame, 16, 0.25, "BORDER", 1, true, "frame_panel").parts
+  end
+  register(function(on)
+    if d.stone then d.stone:SetShown(on) end
+    for _, t in ipairs(d.parts) do
+      if menu then fill(t, "hairline") end
+      t:SetShown(on)
+    end
+    if frame.SetBackdropBorderColor then frame:SetBackdropBorderColor(1, 1, 1, on and 0 or 1) end
+    if not menu and frame.SetBackdropColor then frame:SetBackdropColor(1, 1, 1, on and 0 or 1) end
+  end)
+  return frame
+end
+
+-- A multi-line edit box (an InputScrollFrameTemplate): Codex hides the template's own border pieces and draws a recessed
+-- plate with a hairline instead.
+function Deco.Box(scroll)
+  if scroll.r2fBox then return scroll end
+  local art = {}
+  if scroll.GetRegions then
+    for _, region in ipairs({ scroll:GetRegions() }) do
+      if region.SetAlpha then art[#art + 1] = region end
+    end
+  end
+  local plate = scroll:CreateTexture(nil, "BACKGROUND", nil, 1)
+  plate:SetPoint("TOPLEFT", scroll, "TOPLEFT", -4, 4)
+  plate:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 4, -4)
+  plate:Hide()
+  local edge = lines(scroll, "BORDER", 2)
+  for _, t in ipairs(edge) do
+    t:ClearAllPoints()
+  end
+  edge[1]:SetPoint("TOPLEFT", plate, "TOPLEFT") edge[1]:SetPoint("TOPRIGHT", plate, "TOPRIGHT")
+  edge[2]:SetPoint("BOTTOMLEFT", plate, "BOTTOMLEFT") edge[2]:SetPoint("BOTTOMRIGHT", plate, "BOTTOMRIGHT")
+  edge[3]:SetPoint("TOPLEFT", plate, "TOPLEFT") edge[3]:SetPoint("BOTTOMLEFT", plate, "BOTTOMLEFT")
+  edge[4]:SetPoint("TOPRIGHT", plate, "TOPRIGHT") edge[4]:SetPoint("BOTTOMRIGHT", plate, "BOTTOMRIGHT")
+  scroll.r2fBox = { plate = plate, edge = edge }
+  register(function(on)
+    fill(plate, "inset")
+    plate:SetShown(on)
+    for _, region in ipairs(art) do region:SetAlpha(on and 0 or 1) end
+    for _, t in ipairs(edge) do fill(t, "hairline") t:SetShown(on) end
+  end)
+  return scroll
+end
+
 -- Called by MainWindow after every look change; alpha = the background opacity.
 function Deco.Apply(frame, alpha)
   local d = frame.r2fDeco

@@ -8686,6 +8686,7 @@ def main():
     test_training()
     test_training_tab()
     test_training_shipped()
+    test_dialog_skin()
     test_talent_game_art()
     test_hunter_aspect()
     test_shaman_maelstrom()
@@ -9471,11 +9472,62 @@ def test_training_tab():
     check(lua.eval("R2F.MainWindow.CurrentTab()") == "training" and lua.eval("R2F.MainWindow.Title()") == "Road to Forever: Training",
           "train tab: opens with its own title")
     find_frames(lua, "f.entry ~= nil and f:IsShown()", "TSL")
-    check(lua.eval("#TSL") == 5, "train tab: one slot per spell (%s)" % lua.eval("#TSL"))
+    check(lua.eval("#TSL") == 3, "train tab: Later is folded: only Train now and Next level show (%s)" % lua.eval("#TSL"))
     lua.execute("TSL[1]:GetScript('OnEnter')(TSL[1])")
     check(lua.eval("GameTooltip:IsShown()") is True, "train tab: hovering a spell shows its tooltip")
+    # The Later heading unfolds the rest.
+    find_frames(lua, "f.text and f.text.__text and f.text.__text:find('Later') ~= nil", "LATB")
+    check(lua.eval("#LATB") == 1 and "(2 spells)" in lua.eval("LATB[1].text.__text"), "train tab: the Later heading counts its spells")
+    lua.execute("LATB[1]:GetScript('OnClick')(LATB[1])")
+    find_frames(lua, "f.entry ~= nil and f:IsShown()", "TSL")
+    check(lua.eval("#TSL") == 5, "train tab: Later unfolded: one slot per spell (%s)" % lua.eval("#TSL"))
+    # Header plate: what can be trained now and the money you hold.
+    find_frames(lua, "f.__kind == 'FontString' and f.__text and f.__text:find('to train now') ~= nil", "HEAD")
+    check(lua.eval("#HEAD") == 1 and "1 spell to train now" in lua.eval("HEAD[1].__text"), "train tab: header plate says what can be trained now")
+    # Hiding a spell takes it out of the page, the counts and the minimap line; the toggle brings it back.
+    lua.execute("R2F.Training.SetHidden(R2F.Training.All()[1], true) R2F.TrainingTab.Refresh()")
+    check(lua.eval("#({R2F.Training.Upcoming(20)})[1]") == 0 and lua.eval("R2F.Training.Summary(20)") is None,
+          "train tab: a hidden spell leaves the page and the Home and minimap counts")
+    check(lua.eval("R2F.Training.HiddenCount()") == 1, "train tab: the hidden spell is counted")
+    check(lua.eval("#({R2F.Training.Upcoming(20, true)})[1]") == 1 and lua.eval("({R2F.Training.Upcoming(20, true)})[1][1].hidden") is True,
+          "train tab: showing hidden brings it back, marked")
+    lua.execute("R2F.Training.SetHidden({ n = 'Arcane Shot', r = 'Rank 3' }, false)")
+    check(lua.eval("R2F.Training.HiddenCount()") == 0, "train tab: unhiding clears it")
     lua.execute("R2FCharDB.training.spells = {} R2F.TrainingTab.Refresh()")
     check(lua.eval("#R2F.Training.Upcoming(20) == 0") is True, "train tab: nothing saved -> empty list")
+
+
+def test_dialog_skin():
+    """Phase 9: every dialog of ours is dressed by Deco.Dialog (stone and panel frame in Codex, the game's backdrop in Classic)."""
+    lua = new_runtime(True)
+    lua.execute("TEST.reset()")
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    lua.execute("""R2F.Theme.Set('codex')
+      R2F.UI.Confirm('Sure?', 'Yes', 'No', function() end)
+      R2F.UI.Prompt('Name', '', 'Save', 'Cancel', function() end)
+      R2F.UI.ShowCopy('text')
+      R2F.ImportFrame.Show()
+      R2F.UI.ContextMenu({ { kind = 'button', text = 'One', func = function() end } })""")
+    for name in ("R2FConfirm", "R2FPrompt", "R2FCopy", "R2FImport", "R2FMenu"):
+        check(lua.eval("_G.%s ~= nil and _G.%s.r2fDialog ~= nil" % (name, name)) is True, "dialog skin: %s is dressed" % name)
+    check(lua.eval("R2FConfirm.r2fDialog.stone:IsShown()") is True, "dialog skin: Codex draws the stone")
+    lua.execute("R2F.Theme.Set('classic')")
+    check(lua.eval("R2FConfirm.r2fDialog.stone:IsShown()") is False, "dialog skin: Classic keeps the game's backdrop")
+    # The multi-line boxes carry the Codex plate too.
+    check(lua.eval("R2FImportScroll == nil or R2FImportScroll.r2fBox ~= nil or R2FImportScrollPlain == nil or R2FImportScrollPlain.r2fBox ~= nil") is True,
+          "dialog skin: the paste box is dressed")
+    # No window of ours builds a bare DialogFrame any more (the main window shell and the legacy fallbacks are the exceptions).
+    import re, pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent / "RoadToForever"
+    bare = []
+    for f in root.rglob("*.lua"):
+        if f.name == "Widgets.lua":
+            continue
+        if re.search(r"DialogFrame\(", f.read_text(encoding="utf-8")):
+            bare.append(f.name)
+    check(not bare, "dialog skin: no bare DialogFrame outside Widgets.lua: %s" % bare)
 
 
 def test_talent_game_art():
@@ -9527,7 +9579,7 @@ def test_training_shipped():
     # The tab shows it, hover goes to the game's own spell tooltip.
     lua.execute("R2F.MainWindow.Show('training')")
     find_frames(lua, "f.entry ~= nil and f:IsShown()", "TS2")
-    check(lua.eval("#TS2") == 3, "shipped: the tab lists %s spells" % lua.eval("#TS2"))
+    check(lua.eval("#TS2") == 2, "shipped: the tab lists %s spells (Later is folded)" % lua.eval("#TS2"))
     lua.execute("""SPELLTIP = nil GameTooltip.SetSpellByID = function(self, id) SPELLTIP = id end
       TS2[1]:GetScript('OnEnter')(TS2[1])""")
     check(lua.eval("SPELLTIP") is not None, "shipped: hover asks the game for the spell's own tooltip")

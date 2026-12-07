@@ -93,7 +93,7 @@ local function fill()
 end
 
 local function build()
-  local f = UI().DialogFrame("R2FCopyChat", UIParent)
+  local f = UI().Dialog("R2FCopyChat", UIParent)
   f:SetSize(540, 380)
   f:SetPoint("CENTER", 0, 20)
   f:SetFrameStrata("DIALOG")

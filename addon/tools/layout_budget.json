@@ -17,13 +17,5 @@
    ]
   }
  },
- "exceptions": [
-  {
-   "check": "outside",
-   "page": "training",
-   "where": "UI-Quickslot2",
-   "detail": "left 7",
-   "reason": "The game's slot frame art has a wide transparent margin around its ring; only the empty margin reaches past the list."
-  }
- ]
+ "exceptions": []
 }

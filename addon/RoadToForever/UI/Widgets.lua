@@ -140,6 +140,11 @@ function UI.DialogFrame(name, parent)
   return f
 end
 
+-- A dialog of ours: the game's dialog frame, dressed by the skin.
+function UI.Dialog(name, parent)
+  return R2F.Deco.Dialog(UI.DialogFrame(name, parent))
+end
+
 local function closeOnEsc(name)
   -- UISpecialFrames is how Blizzard's own Esc handler finds frames to close.
   -- Appending a name is the documented pattern and needs
@@ -269,6 +274,7 @@ function UI.MultiLineEdit(parent, name, width, height)
   end
   scroll:SetSize(width, height)
   edit:SetWidth(width)
+  R2F.Deco.Box(scroll)
   return scroll, edit
 end
 
@@ -279,7 +285,7 @@ end
 local confirm
 
 local function buildConfirm()
-  local f = UI.DialogFrame("R2FConfirm", UIParent)
+  local f = UI.Dialog("R2FConfirm", UIParent)
   f:SetSize(380, 140)
   f:SetPoint("CENTER", 0, 120)
   f:SetFrameStrata("DIALOG")
@@ -337,7 +343,7 @@ local prompt
 
 function UI.Prompt(title, default, acceptLabel, cancelLabel, onAccept)
   if not prompt then
-    local f = UI.DialogFrame("R2FPrompt", UIParent)
+    local f = UI.Dialog("R2FPrompt", UIParent)
     f:SetSize(340, 130)
     f:SetPoint("CENTER", 0, 120)
     f:SetFrameStrata("DIALOG")
@@ -575,6 +581,7 @@ local function buildMenuFrame()
     })
     R2F.Theme.PaintBackdrop(m, "menu")
   end
+  R2F.Deco.Dialog(m, "menu")
   m:SetFrameStrata("DIALOG")
   m:SetClampedToScreen(true)
   m:EnableMouse(true)
@@ -667,7 +674,7 @@ local copyBox
 -- browser or Discord.").
 function UI.ShowCopy(text, hint)
   if not copyBox then
-    local f = UI.DialogFrame("R2FCopy", UIParent)
+    local f = UI.Dialog("R2FCopy", UIParent)
     f:SetSize(420, 220)
     f:SetPoint("CENTER", 0, 80)
     f:SetFrameStrata("DIALOG")

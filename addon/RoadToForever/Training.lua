@@ -154,7 +154,10 @@ end
 
 function Training.Icon(id) return spellIcon(id) end
 
-function Training.All()
+local function hiddenKey(e) return e.n .. "|" .. rankNum(e.r) end
+
+-- Every spell the trainer lists, hidden ones included (the Training tab can show them again).
+function Training.AllRaw()
   local saved = db().spells
   local shipped = R2F.TrainingData and R2F.TrainingData[R2F.playerClass]
   if not shipped then return saved end
@@ -187,6 +190,50 @@ function Training.All()
     if not used[e.n .. "|" .. rankNum(e.r)] then out[#out + 1] = e end
   end
   return out
+end
+
+-- The list every count and line is built from: without what the player hid. `showHidden` (the Training tab's own toggle)
+-- keeps them, each marked `hidden = true`.
+function Training.All(showHidden)
+  local hidden = db().hidden or {}
+  local out = {}
+  for _, e in ipairs(Training.AllRaw()) do
+    if hidden[hiddenKey(e)] then
+      if showHidden then
+        local copy = {}
+        for k, v in pairs(e) do copy[k] = v end
+        copy.hidden = true
+        out[#out + 1] = copy
+      end
+    else
+      out[#out + 1] = e
+    end
+  end
+  return out
+end
+
+function Training.IsHidden(e) return (db().hidden or {})[hiddenKey(e)] == true end
+
+function Training.SetHidden(e, on)
+  local h = db().hidden
+  if not h then h = {} db().hidden = h end
+  h[hiddenKey(e)] = on and true or nil
+end
+
+-- How many spells still to learn are hidden.
+function Training.HiddenCount()
+  local n = 0
+  for _, e in ipairs(Training.AllRaw()) do
+    if e.s ~= "used" and Training.IsHidden(e) then n = n + 1 end
+  end
+  return n
+end
+
+-- What trainable spells cost in all, and what the player has: the Training tab's header.
+function Training.Cost(list)
+  local c = 0
+  for _, e in ipairs(list) do c = c + (e.cost or 0) end
+  return c
 end
 
 
@@ -223,15 +270,15 @@ function Training.Status(level, list)
   end
   table.sort(now, sortSpells)
   table.sort(later, sortSpells)
-  return now, later, nextLevel, #spells > 0
+  return now, later, nextLevel, #spells > 0 or #Training.AllRaw() > 0
 end
 
 -- The Training tab: `now` (trainable at `level`), `nextList` of `nextLevel`, and `later` = { {lvl = 30, list = {...}}, ... }
 -- for every further level up to the cap, in level order. The same entries Status() hides are hidden here.
 Training.CAP = 60
-function Training.Upcoming(level)
+function Training.Upcoming(level, showHidden)
   level = level or UnitLevel("player")
-  local spells = Training.All()
+  local spells = Training.All(showHidden)
   local now, later, nextLevel, known = Training.Status(level, spells)
   local ranked = {}
   for _, e in ipairs(spells) do
@@ -251,7 +298,7 @@ function Training.Upcoming(level)
     table.sort(byLevel[lv], sortSpells)
     out[#out + 1] = { lvl = lv, list = byLevel[lv] }
   end
-  return now, later, nextLevel, out, known
+  return now, later, nextLevel, out, known or #Training.AllRaw() > 0
 end
 
 local function names(list, max)

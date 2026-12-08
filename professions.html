@@ -425,10 +425,10 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     <div class="toolbar">
       <div class="chips" id="classes" role="group" aria-label="Class"></div>
       <div class="chips" id="specs" role="group" aria-label="Spec"></div>
-      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">?</i>Your call</span></div>
+      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">?</i>Your call</span><span><i class="medal m0">–</i>Not confirmed yet</span></div>
     </div>
     <div id="bis-list"></div>
-    <p class="note">The picks are from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). Where another enchant gives more of the same stat, we list it first and their pick second. All other places and the "your call" lines are our own ranking. Enchants whose recipe nobody has found yet are left out of the numbered places, and raid-only formulas are labelled and never moved above their pick. Head and shoulder enchants are not covered.</p>
+    <p class="note">The picks are from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). Where another enchant gives more of the same stat, we list it first and their pick second. All other places and the "your call" lines are our own ranking. Enchants with no confirmed recipe source are listed last without a number and will be updated when the source is known, and raid-only formulas are labelled and never moved above their pick. Head and shoulder enchants are not covered.</p>
   </section>
 
   <section class="view" id="view-ours" hidden>
@@ -471,7 +471,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   <p class="credit" id="ahl-credit" hidden>Material costs come from auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 
-<script src="enchants60.js?v=7"></script>
+<script src="enchants60.js?v=8"></script>
 <script>
 (function () {
   "use strict";
@@ -652,9 +652,10 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function clsOf(spec) { return spec.split(" ")[0]; }
   function classesOf(specs) { return CLASS_ORDER.filter(function (c) { return specs.some(function (s) { return clsOf(s) === c; }); }); }
   var cls = lget(CLS_KEY, "") || "";
-  var PLACE = { 1: "Best", 2: "2nd", 3: "3rd", 4: "4th", opt: "Your call" };
+  var PLACE = { 1: "Best", 2: "2nd", 3: "3rd", 4: "4th", opt: "Your call", tbc: "Not confirmed" };
   function medal(t) {
     if (t === "opt") return '<i class="medal meq" title="Your call: taste or situation">?</i>';
+    if (t === "tbc") return '<i class="medal m0" title="Recipe source not confirmed yet">–</i>';
     return '<i class="medal m' + t + '" title="' + PLACE[t] + '">' + t + "</i>";
   }
   function matsTable(name) {
@@ -680,7 +681,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     else if (slot.stronger.indexOf(name) !== -1) flag = "stronger than ForeverChanges' pick";
     else if (slot.stronger.length && name === slot.published) flag = "ForeverChanges' pick";
     if (r.raid) flag += (flag ? " · " : "") + "formula only from " + r.raid;
-    else if (r.src === "unknown") flag += (flag ? " · " : "") + "nobody has found the recipe yet";
+    else if (r.src === "unknown") flag += (flag ? " · " : "") + "recipe source not confirmed yet, we will update when it is";
     return '<details class="row g-bis" data-k="' + esc(slot.slot + "|" + name) + '"><summary>' + medal(tier) +
       '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + (r.prof !== "Enchanting" ? '<span class="eff">· ' + esc(r.prof) + "</span>" : "") +
       (flag ? '<span class="flag">' + esc(flag) + "</span>" : "") + "</span>" +
@@ -689,7 +690,8 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   }
   function slotBlock(slot) {
     return slot.picks.map(function (n, i) { return optRow(n, i + 1, slot); }).join("") +
-      slot.optional.map(function (n) { return optRow(n, "opt", slot); }).join("");
+      slot.optional.map(function (n) { return optRow(n, "opt", slot); }).join("") +
+      slot.unconfirmed.map(function (n) { return optRow(n, "tbc", slot); }).join("");
   }
   // Group (Gear / Weapons / Shield) -> one block per piece. `jump` adds the piece links.
   function sectioned(items, slotOf, rowFn, jump) {
@@ -756,11 +758,12 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var out = [];
     E60.specs.forEach(function (s) {
       s.slots.forEach(function (sl) {
-        var i = sl.picks.indexOf(name), t = i !== -1 ? i + 1 : sl.optional.indexOf(name) !== -1 ? "opt" : null;
+        var i = sl.picks.indexOf(name), t = i !== -1 ? i + 1 : sl.optional.indexOf(name) !== -1 ? "opt" : sl.unconfirmed.indexOf(name) !== -1 ? "tbc" : null;
         if (t) out.push({ tier: t, who: s.cls + (s.spec === "All specs" ? "" : " " + s.spec) });
       });
     });
-    out.sort(function (a, b) { return (a.tier === "opt" ? 9 : a.tier) - (b.tier === "opt" ? 9 : b.tier); });
+    var order = function (t) { return t === "opt" ? 8 : t === "tbc" ? 9 : t; };
+    out.sort(function (a, b) { return order(a.tier) - order(b.tier); });
     return out;
   }
   function renderOurs() {

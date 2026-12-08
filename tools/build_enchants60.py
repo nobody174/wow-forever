@@ -262,7 +262,9 @@ for key, cls, spec, role, school in SPECS:
             ranked = names("Gloves", school + " Power")
         if cls == "Hunter" and group == "Weapon":
             ranked = names("Weapon", "Agility")  # stat only: melee procs do little for a ranged class
-        # Only enchants somebody can actually learn: a recipe nobody has found is never ranked.
+        # Only enchants somebody can actually learn are ranked. A recipe with no confirmed source is still
+        # shown, after the numbered places and marked as not confirmed.
+        unconfirmed = [n for n in ranked if n in catalog and recipe(n)["src"] == "unknown" and n != first.get(group)]
         known = [n for n in ranked if (n in KITS or n in catalog) and (recipe(n)["src"] != "unknown" or n == first.get(group))]
         top = first.get(group) or (known[0] if known else None)
         if not top:
@@ -278,12 +280,12 @@ for key, cls, spec, role, school in SPECS:
             better.sort(key=lambda n: -sum(stats(recipe(n)["eff"]).get(k, 0) for k in stats(eff)))
         order = better[:1] + [top] + better[1:] + [n for n in known if n != top and n not in better]
         chosen = order[:4]
-        extra = [n for n in optional(role, cls, group) if n in catalog and n not in chosen]
-        for n in chosen + extra:
+        extra = [n for n in optional(role, cls, group) if n in catalog and n not in chosen and n not in unconfirmed]
+        for n in chosen + extra + unconfirmed:
             recipes[n] = recipe(n)
         if group in first:
             firsts.setdefault(chosen[0], []).append(cls + " " + spec)
-        slots.append({"slot": GROUP_SLOT.get(group, recipes[top]["slot"]), "picks": chosen, "optional": extra, "ours": group not in first,
+        slots.append({"slot": GROUP_SLOT.get(group, recipes[top]["slot"]), "picks": chosen, "optional": extra, "unconfirmed": unconfirmed, "ours": group not in first,
                       "published": published, "stronger": [n for n in chosen if n in better]})
     spec_rows.append({"cls": cls, "spec": spec, "slots": slots})
 

@@ -18,8 +18,8 @@ Per-page notes for the hand-written pages. Moved out of CLAUDE.md 2026-10-16.
   (`https://discord.gg/Yh2sTMZksq`). It lifts itself above fixed bottom trays (`.tray`,
   `.xtray`). When something visitor-facing ships, add a plain-words entry at the top of
   `news.json` (and keep `next` in step with BACKLOG) — that's what lights the dot.
-- `prices.json` — site-wide AH prices for professions.html (written by the owner from the
-  site; hand edits fine, keep valid JSON and copper integers).
+- `prices.json` — the owner's own checked prices for professions.html (never AHledger values,
+  their terms forbid storing them; written from the site, hand edits fine, keep valid JSON and copper integers).
 - `library-books.html` — hand-written library-book checklist + Alliance route
   from Stormwind. Not in the top-bar nav (linked from the index plaque), but it
   carries the shared top bar CSS like every other page. Book data is the `BOOKS`

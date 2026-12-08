@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (price trends and AHledger terms)
+- Professions price lists: a 7-day line per material with "cheap now" / "dear now", linking to the item's chart on AHledger.
+- AHledger terms (from 10 Dec): credit links are `nofollow` with the exact words; live prices are dropped after 5 minutes; `prices.json` holds only the owner's own prices (the copied AHledger snapshot and `tools/refresh_prices.py` are gone); "Save as site prices" saves typed prices only. When the live service is down, unpriced materials now show "no price".
+
 ## 2026-12-08 (site polish and weekly check)
 - Professions: class and spec are in the address (`#bis/druid/feral-tank`); phone material rows put the unit price under the name. Home: the title carries the current-page marker, stacked phone buttons centre their labels. Hunter texts say enchants, not gear.
 - The Rehearsal workflow runs every Monday (pages and accessibility); `--only` takes a comma list and a run that checks nothing fails.

@@ -232,6 +232,9 @@ a{color:var(--gold)}
 .mat-name{font-size:13.5px;line-height:1.3}
 .mtag{display:block;min-height:1px;color:var(--muted);font-size:11.5px;line-height:1.2}
 .mat.changed .mtag{color:var(--gold)}
+.trend{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:11.5px;line-height:1.2;white-space:nowrap}
+.trend svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+.trend.cheap{color:var(--ok)}.trend.dear{color:var(--warn)}
 .srcbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px}
 .srcbar label{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .srcbar select{background:var(--stone-900);color:var(--text);border:1px solid var(--edge);border-radius:var(--radius);padding:5px 8px;font:inherit;font-size:13.5px}
@@ -476,7 +479,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     <div class="list-body" id="list-body"></div>
   </aside>
   <p class="credit">Item data (rarity, slot, level) from <a href="https://wowforever.wclbox.com" target="_blank" rel="noopener">WCLBox (新手盒子)</a>, game client data.</p>
-  <p class="credit" id="ahl-credit" hidden>Material costs come from auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
+  <p class="credit" id="ahl-credit" hidden>Material costs come from auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener nofollow">Prices from AHledger</a>.</p>
 </div>
 
 <script src="enchants60.js?v=9"></script>
@@ -581,7 +584,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   // Live AH prices from AHledger (https://ahledger.com). Attribution is required wherever
   // they show. One request for every material (tooltip endpoint, max 100 ids), cached in
   // the browser for LIVE_TTL so page loads are instant and we stay far below the rate limit.
-  var AHL = "https://api.ahledger.com/v1", MARKET_KEY = "wf-prof-market", LIVE_KEY = "wf-prof-live-v1", LIVE_TTL = 10 * 60 * 1000;
+  var AHL = "https://api.ahledger.com/v1", MARKET_KEY = "wf-prof-market", LIVE_KEY = "wf-prof-live-v1", LIVE_TTL = 5 * 60 * 1000; // their max-age: never keep longer
   var DEFAULT_MARKET = "forever.normal.alliance.eu";
   var FEW_LISTED = 10; // fewer listed than this -> median instead of cheapest
   var MARKETS = [
@@ -590,7 +593,11 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   ];
   var market = lget(MARKET_KEY, DEFAULT_MARKET) || DEFAULT_MARKET; // "site" = owner's prices only
   var live = { market: null, at: null, fetched: 0, prices: {}, qty: {}, state: "idle" };
-  (function () { var c = lget(LIVE_KEY, null); if (c && c.market === market && c.prices) { live = c; live.state = "cached"; } })();
+  (function () {
+    var c = lget(LIVE_KEY, null);
+    if (c && c.market === market && c.prices && Date.now() - c.fetched < LIVE_TTL) { live = c; live.state = "cached"; }
+    else try { localStorage.removeItem(LIVE_KEY); } catch (e) { /* blocked */ }
+  })();
   // Finished items we can also buy on the AH (craft or buy). Enchants can't be sold, kits can.
   var PRODUCT_ITEM = { "Heavy Armor Kit": 4265, "Forceful Heavy Armor Kit": 252453, "Mystic Heavy Armor Kit": 252452, "Thick Armor Kit": 8173,
     "Rugged Armor Kit": 15564, "Forceful Thick Armor Kit": 252463, "Mystic Rugged Armor Kit": 252487 };
@@ -832,7 +839,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var opts = MARKETS.map(function (m) { return '<option value="' + esc(m.id) + '"' + (m.id === market ? " selected" : "") + ">Live AH · " + esc(nameOf(m)) + "</option>"; }).join("") +
       '<option value="site"' + (market === "site" ? " selected" : "") + ">Site prices (set by the owner)</option>";
     return '<div class="srcbar"><label>Prices from <select data-act="market" aria-label="Price source">' + opts + "</select></label>" +
-      (liveOn() ? '<span class="hint">Cheapest AH listing per item (middle price when fewer than 10 are listed) from <a href="https://ahledger.com" target="_blank" rel="noopener">AHledger</a>. Vendor items use the vendor price. Type a price to use your own.</span>'
+      (liveOn() ? '<span class="hint">Cheapest AH listing per item (middle price when fewer than 10 are listed). Vendor items use the vendor price. Type a price to use your own. The small line is the middle price over 7 days. <a href="https://ahledger.com" target="_blank" rel="noopener nofollow">Prices from AHledger</a>.</span>'
         : '<span class="hint">The prices the site owner saved last. Type a price to use your own.</span>') + "</div>";
   }
   function priceEditor(prof, open) {
@@ -840,7 +847,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var rows = mats.map(function (m) {
       var p = priceOf(m.id), ch = m.id in mine && mine[m.id] !== base(m.id), tag = matTag(m);
       var v = function (x) { return p == null ? "" : x; };
-      return '<div class="mat' + (ch ? " changed" : "") + (p == null ? " empty" : "") + '" data-mat="' + m.id + '"><div class="mat-name">' + esc(m.name) + '<small class="mtag">' + esc(tag) + "</small></div>" +
+      return '<div class="mat' + (ch ? " changed" : "") + (p == null ? " empty" : "") + '" data-mat="' + m.id + '"><div class="mat-name">' + esc(m.name) + '<small class="mtag">' + esc(tag) + '</small><span class="tslot"></span></div>' +
         '<div class="inputs">' +
         '<label><input type="number" min="0" inputmode="numeric" data-part="g" aria-label="' + esc(m.name) + ' gold" placeholder="–" value="' + v(Math.floor(p / 10000)) + '"><span class="lg">g</span></label>' +
         '<label><input type="number" min="0" max="99" inputmode="numeric" data-part="s" aria-label="' + esc(m.name) + ' silver" placeholder="–" value="' + v(Math.floor(p % 10000 / 100)) + '"><span class="ls">s</span></label>' +
@@ -851,7 +858,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       '<span class="count' + (set < mats.length ? " warn" : "") + '">' + set + " of " + mats.length + " priced · click to edit</span></summary>" +
       '<div class="prices-body">' + sourceBar() + '<div class="matgrid">' + rows + "</div>" +
       '<div class="tools"><button type="button" class="btn" data-act="site"' + (changedCount() ? "" : " disabled") + ">Clear my prices</button>" +
-      (owner ? '<button type="button" class="btn owner" data-act="publish"' + ((changedCount() || liveUsed()) && !busy ? "" : " disabled") + ">Save as site prices</button>" : "") +
+      (owner ? '<button type="button" class="btn owner" data-act="publish"' + (changedCount() && !busy ? "" : " disabled") + ">Save as site prices</button>" : "") +
       '<span class="hint">Every cost updates as you type. Your prices stay in this browser.</span></div></div></details>';
   }
   function costRow(name) {
@@ -873,6 +880,58 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     }
     return sectioned(names, function (n) { return REC[n].slot; }, costRow);
   }
+  // ==== 7-day price trends ===========================================================
+  // One request per material, only while a price list is open. AHledger's terms: keep an
+  // answer no longer than its Cache-Control allows (60s here), so memory only, never storage.
+  var TREND_TTL = 60 * 1000, TREND_MAX = 4, trends = {}, trendQueue = [], trendBusy = 0;
+  function trendWanted(m) { return !!m && liveOn() && !LIVE_OFF[m.id] && baseSrc(m.id) === "live" && !(m.id in mine && mine[m.id] !== base(m.id)); }
+  function trendHTML(m, d) {
+    var buckets = {};
+    (d.series || []).forEach(function (p) { var t = Date.parse(p.t); if (t > 0 && p.median > 0) (buckets[Math.floor(t / 216e5)] = buckets[Math.floor(t / 216e5)] || []).push(p.median); });
+    // One point per 6 hours (the middle of its scans): hourly points are too jagged to read this small.
+    var pts = Object.keys(buckets).sort(function (a, b) { return a - b; }).map(function (k) { var v = buckets[k].sort(function (a, b) { return a - b; }); return [+k, v[Math.floor(v.length / 2)]]; });
+    var url = d.attribution && String(d.attribution.url || "");
+    if (pts.length < 8 || !url || url.indexOf("https://ahledger.com/") !== 0) return "";
+    var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var line = pts.map(function (p) {
+      return (1 + 62 * (p[0] - x0) / (x1 - x0 || 1)).toFixed(1) + "," + (y1 === y0 ? 8 : 15 - 14 * (p[1] - y0) / (y1 - y0)).toFixed(1);
+    }).join(" ");
+    var l = d.latest || {}, r = l.median > 0 && l.median7d > 0 && l.quantity >= FEW_LISTED ? l.median / l.median7d : 1;
+    var word = r <= 0.9 ? "cheap now" : r >= 1.1 ? "dear now" : "";
+    var tip = "Middle price, last 7 days: " + coinText(y0) + " to " + coinText(y1) +
+      (l.median > 0 && l.median7d > 0 ? ". Now " + coinText(l.median) + ", week " + coinText(l.median7d) : "") + ". Opens the chart on AHledger.";
+    return '<a class="trend' + (r <= 0.9 ? " cheap" : r >= 1.1 ? " dear" : "") + '" href="' + esc(url) + '" target="_blank" rel="noopener nofollow" title="' + esc(tip) + '" aria-label="' + esc(m.name + (word ? ", " + word : "") + ". " + tip) + '">' +
+      '<svg viewBox="0 0 64 16" width="64" height="16" aria-hidden="true"><polyline points="' + line + '"/></svg>' + (word ? "<span>" + word + "</span>" : "") + "</a>";
+  }
+  function paintTrends() {
+    document.querySelectorAll("[data-costs]").forEach(function (view) {
+      var panel = view.querySelector("details.prices");
+      if (view.hidden || !panel || !panel.open) return;
+      panel.querySelectorAll(".mat").forEach(function (row) {
+        var m = MAT_BY_ID[row.dataset.mat], slot = row.querySelector(".tslot"), html = "";
+        if (trendWanted(m)) {
+          var key = market + "/" + m.item, hit = trends[key];
+          if (hit && !hit.pending && Date.now() - hit.at >= TREND_TTL) hit = null;
+          if (!hit) { trends[key] = { pending: true }; trendQueue.push({ key: key, market: market, item: m.item }); }
+          else if (hit.data) html = trendHTML(m, hit.data);
+          else if (hit.pending) return; // leave what is there until the answer lands
+        }
+        if (slot.innerHTML !== html) slot.innerHTML = html;
+      });
+    });
+    nextTrend();
+  }
+  function nextTrend() {
+    while (trendBusy < TREND_MAX && trendQueue.length) (function (job) {
+      trendBusy++;
+      fetch(AHL + "/prices/" + encodeURIComponent(job.market) + "/" + job.item + "?range=7d")
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (d) { trendBusy--; trends[job.key] = { at: Date.now(), data: d }; paintTrends(); });
+    })(trendQueue.shift());
+  }
+  document.addEventListener("toggle", function (e) { if (e.target.matches && e.target.matches("details.prices")) paintTrends(); }, true);
+
   function renderCosts() {
     Object.keys(COST_VIEWS).forEach(function (prof) {
       var el = $("view-" + prof), wasOpen = el.querySelector("details.prices") ? el.querySelector("details.prices").open : false;
@@ -884,6 +943,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
         '<div class="cl">' + costList(prof) + "</div>";
       restoreOpen("#view-" + prof + " .cl", open);
     });
+    paintTrends();
   }
   // Typing a price: redraw everything except the price inputs.
   function refreshAfterPrice() {
@@ -896,9 +956,9 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       cnt.textContent = set + " of " + mats.length + " priced · click to edit"; cnt.classList.toggle("warn", set < mats.length);
       el.querySelectorAll(".mat").forEach(function (m) { var id = m.dataset.mat; m.classList.toggle("changed", id in mine && mine[id] !== base(id)); m.querySelector(".mtag").textContent = matTag(MAT_BY_ID[id]); m.classList.toggle("empty", priceOf(id) == null); });
       var b = el.querySelector('[data-act="site"]'); if (b) b.disabled = !changedCount();
-      var pb = el.querySelector('[data-act="publish"]'); if (pb) pb.disabled = !(changedCount() || liveUsed()) || busy;
+      var pb = el.querySelector('[data-act="publish"]'); if (pb) pb.disabled = !changedCount() || busy;
     });
-    renderBis(); renderOurs(); renderList();
+    renderBis(); renderOurs(); renderList(); paintTrends();
   }
   document.querySelectorAll("[data-costs]").forEach(function (el) {
     el.addEventListener("input", function (e) {
@@ -978,7 +1038,11 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       lset(LIVE_KEY, live);
       Object.keys(mine).forEach(function (k) { if (mine[k] === base(k)) delete mine[k]; });
       lset(MY_PRICES, mine);
-    }).catch(function () { if (want === market && live.market !== want) live.state = "error"; }).then(function () { if (want === market) renderAll(); });
+    }).catch(function () {
+      if (want !== market || (live.market === want && Date.now() - live.fetched < LIVE_TTL)) return;
+      live = { market: null, at: null, fetched: 0, prices: {}, qty: {}, state: "error" };
+      try { localStorage.removeItem(LIVE_KEY); } catch (e) { /* blocked */ }
+    }).then(function () { if (want === market) renderAll(); });
   }
   function loadMarkets() {
     fetch(AHL + "/markets").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -1037,7 +1101,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     }).join("");
     $("list-body").innerHTML = "<h4>To make</h4>" + items + "<h4>Materials to buy</h4>" + buy +
       '<div class="list-total"><span>Total' + (sh.missing.length ? " (without " + sh.missing.length + " unpriced)" : "") + "</span>" + coin(sh.total) + "</div>" +
-      '<p class="list-note">' + (liveUsed() ? 'Live AH prices, <a href="https://ahledger.com" target="_blank" rel="noopener">from AHledger</a>, plus any prices you typed.' : "Site prices plus any prices you typed.") + "</p>" +
+      '<p class="list-note">' + (liveUsed() ? 'Live AH prices plus any prices you typed. <a href="https://ahledger.com" target="_blank" rel="noopener nofollow">Prices from AHledger</a>.' : "Site prices plus any prices you typed.") + "</p>" +
       '<div class="list-tools"><button type="button" class="btn primary" data-list="copy">Copy list</button><button type="button" class="btn" data-list="clear">Clear list</button></div>';
   }
   function listText() {
@@ -1493,9 +1557,10 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       renderOwner();
     });
   });
-  // Commit this browser's prices as prices.json. One retry on a sha conflict.
+  // Commit the prices the owner typed into prices.json (never live AHledger prices: their
+  // terms forbid keeping them). One retry on a sha conflict.
   function publish(tries) {
-    var all = {}; MATS.forEach(function (m) { all[m.id] = priceOf(m.id); });
+    var all = {}; MATS.forEach(function (m) { all[m.id] = m.id in mine ? mine[m.id] : m.id in site.prices ? site.prices[m.id] : null; });
     var t = new Date(), d = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
     var body = { updated: d, by: owner.login, prices: all };
     busy = true; msg = { kind: "ok", text: "Saving to GitHub…" }; renderOwner();
@@ -1523,6 +1588,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     VIEWS.forEach(function (x) { $("view-" + x).hidden = x !== v; });
     document.querySelectorAll(".pf-mode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === v)); });
     $("ownerbox").hidden = !(v === "enchanting" || v === "leatherworking" || v === "crafters");
+    paintTrends();
   }
   function fromHash() {
     var h = decodeURIComponent(location.hash.slice(1)).toLowerCase().split("/");
@@ -1561,6 +1627,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   loadLive(false);
   loadMarkets();
   setInterval(function () { if (!document.hidden) loadLive(false); }, LIVE_TTL);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { loadLive(false); paintTrends(); } });
 })();
 </script>
 <script>window.whTooltips = { colorLinks: false, iconizeLinks: true, renameLinks: false, iconSize: "small" };</script>

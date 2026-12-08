@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-08", "title": "Price trends", "text": "Open Material prices under Enchanting or Leatherworking costs: each material now has a small line for the last 7 days, marked cheap now or dear now. Click a line for the full chart on AHledger.", "link": "professions.html#enchanting"},
     {"date": "2026-12-08", "title": "Link your spec, and library books updated", "text": "A Professions link now keeps your class and spec. Ataeric has been found in The Sepulcher, so 39 of the 40 library books can be collected. All macros are confirmed and lost their test labels, and material lists read better on phones.", "link": "library-books.html"},
     {"date": "2026-12-08", "title": "Road to Forever addon 0.94.2", "text": "A small fix: the Talents tab no longer shows Next point in this build while your talents need a reset first.", "link": "addons.html"},
     {"date": "2026-12-08", "title": "Buttons out of the way on phones", "text": "The Shopping list and Bound Builds buttons now stay hidden while you read down a page and come back when you scroll up. Builds links ending in a class name, such as #priest, work too.", "link": "professions.html"},
@@ -473,10 +474,6 @@
     {
       "title": "Road to Forever addon, tested in game",
       "text": "A full test pass in game before we call it version 1.0."
-    },
-    {
-      "title": "Price trends",
-      "text": "A small 7-day price line for each material, so you can see if now is a good time to buy."
     },
     {
       "title": "More crafters in Our crafts",

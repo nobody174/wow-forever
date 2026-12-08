@@ -35,21 +35,26 @@ Notes for professions.html (enchants, costs, live prices, Crafters). Moved out o
     `prices.json`. `LIVE_OFF` lists materials whose AHledger price is known wrong (Sulfuric Acid: ~3s there vs 19s 90c each in game, owner-checked 2026-10-07); they always use the site price. Every `MATS` entry carries its WoW item id (5th field; Forever-only mats
     have 2494xx ids, checked against AHledger names 2026-10-07). Market in localStorage
     `wf-prof-market` (default `forever.normal.alliance.eu`, switched 2026-11-13, `"site"` = owner prices only),
-    last response cached in `wf-prof-live-v1`, refetched every 10 min. AHledger's terms
-    REQUIRE the "Prices from AHledger" link wherever their prices show (`#ahl-credit` +
-    the price editor hint) — never remove it. The shell can't reach AHledger; test with a
-    Playwright route fixture, verify live in Chrome.
+    last response cached in `wf-prof-live-v1` and dropped after 5 min.
+  - AHledger's terms (ahledger.com/developers#terms, read 2026-12-08; the page blocks scripts, ask the owner to open it):
+    link the words "Prices from AHledger" wherever their data shows, `rel="nofollow"`; one item = its item page
+    (`attribution.url`), a list = ahledger.com. From 10 Dec 2026: keep answers no longer than `Cache-Control` max-age
+    (tooltip 300s, history 60s), no archive or dataset without a commercial licence (so never write their prices to the
+    repo), and a money-making site (ads, subscriptions, sponsors) needs a licence. Rate limit header: 300 per minute.
+  - 7-day trend: `/v1/prices/<market>/<itemId>?range=7d`, one request per material, only while a price list is open,
+    4 at a time, kept 60s in memory. Line = median per 6 hours; "cheap now" / "dear now" = `latest.median` 10% under /
+    over `latest.median7d` with at least 10 listed. No line for vendor, typed, `LIVE_OFF` or unlisted materials.
   - Craft or buy: `PRODUCT_ITEM` maps kits to their WoW item ids (Heavy 4265, Forceful
     252453, Mystic 252452, Thick 8173); the live fetch includes them and kit rows show
     craft cost vs AH price (`cobTag`/`cobLine`). Enchants can't be sold, so kits only.
   - Shopping list: `list` = `{recipeName: qty}` in localStorage `wf-prof-list-v1`;
     `addBtn(name)` in every open row, drawer `#list-drawer` (same look as the Saved builds
     drawer), `#list` hash opens it.
-  - Prices: site-wide prices in `prices.json` (`{updated, by, prices: {matId: copper|null}}`),
+  - Prices: the owner's OWN checked prices in `prices.json` (`{updated, by, prices: {matId: copper|null}}`; never AHledger values),
     fetched no-store; `MATS` prices are only the fallback. Visitors' own edits are per
     browser (localStorage `wf-prof-prices-v1`) with "Use site prices". The owner signs in
     at the bottom of the cost views with the SAME GitHub token/key as Group picks
-    (`wf-owner-gh`) and presses **Save as site prices** (PUT `prices.json` via the contents
+    (`wf-owner-gh`) and presses **Save as site prices** (typed prices only; PUT `prices.json` via the contents
     API, one retry on a sha conflict). New material: add it to `MATS` (and prices.json).
     Class filter persists in localStorage `wf-prof-class`, sort toggle in `wf-prof-sorted`.
   - Sources were checked against Wowhead's Forever data in a real browser (the cloud can't

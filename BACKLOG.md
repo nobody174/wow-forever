@@ -9,7 +9,6 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
   Check it with the next fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).
 - Macros: a spell you have not learned shows the macro's own icon or the question mark; the real icon needs the spell id from
   `TrainingData`. Parked, small.
-- Buff reminder: still to be sent what the buff list does in a fight and in a dungeon (aura probe, TESTING 7.12).
 - Ground markers: add macros / coordinates for the Hunter trainer and general goods vendor in the Skyborne starting zone.
 - One-click "learn next point" (after TESTING 4.2 passes).
 - More countdowns on request (`Timers.TRACK`).
@@ -29,10 +28,6 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Marksmanship tree: Mobalytics lists an Improved Serpent Sting that Wowhead's Forever data lacks; check share links if it is added.
 - Paladin "Crusade" talent is missing from Wowhead's Forever data; re-check the Retribution build when it appears.
 - Three Shaman Elemental codes keep one point in the talent that replaced a removed one (Call of Thunder): confirm that is wanted.
-- Macros marked "Test in beta": decide each in the live game (TESTING 13 and 14). Paladin Blessing of Salvation / Light /
-  Sanctuary are not in the current data and probably cannot work.
-- Community macros not yet tested in game; `check_macro_spells.py` warns about some (items, racials, Revive Pet,
-  Tranquilizing Shot, Binding Heal).
 - `/console` combat lockdown: unconfirmed which CVars are blocked in combat (low).
 - Library books: Books on Map Forever lists 38, our page 40 (likely Ataeric and The Liminal and the Arcane); confirm in the
   addon's book list first.

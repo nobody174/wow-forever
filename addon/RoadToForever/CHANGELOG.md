@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## Unreleased
+- Macros: the "Test in beta" labels are gone from the notes.
+
 ## 0.94.2 (2026-12-08)
 - Talents: "Next point in this build" is hidden while your talents differ from the build and need a reset first. Nothing else changes.
 

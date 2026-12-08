@@ -16,4 +16,4 @@ No new or removed files in 5.107 or 5.144.
 
 
 ## Cannot be tested yet (needs higher level / talents / release)
-4.13 group picks (needs an owner publish) · 13.9 Druid Starsurge / Sunfire / Starfall / Lacerate macros · 13.11 Dire Bear Form at 40 · 14.1 Hunter Strider Kick · 14.2 Paladin Twist of Light seal swap · 14.4 Shaman Elemental Mastery
+4.13 group picks (needs an owner publish)

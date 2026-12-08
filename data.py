@@ -124,8 +124,6 @@ PET_ICON_NOTE = ("No #showtooltip: /petattack is not a spell, so it would show a
 
 # --- 2. Builder helpers + macro type labels ---------------------------------
 
-# Prefix for notes on macros that still need checking in the Forever beta.
-BETA = "Test in beta: "
 
 # "Cooldown + spell" buttons: a Forever macro stops at the first spell you know but can't use right now, and a spell on
 # cooldown counts, so while the first one recharges the second one does not go out from that button either (owner test
@@ -517,7 +515,7 @@ CLASSES = [
     # DRUID
     # Spell names and levels checked against Wowhead's Forever druid ability list (2026-10-14).
     # Sources for the macro ideas: classicwowforever.com, forg.gg, rankedboost.com (Forever druid pages) and the
-    # Forever beta forum thread on the Cat Form + Prowl macro. None of it is tested in game yet.
+    # Forever beta forum thread on the Cat Form + Prowl macro. Confirmed good by the owner 2026-12-08.
     # -------------------------------------------------------------------- #
     {"name": "Druid", "color": "#FF7D0A", "sections": [
 
@@ -535,7 +533,7 @@ CLASSES = [
                 M("Heal from any form (Healing Touch, Shift = Regrowth)",
                   "#showtooltip Healing Touch\n/cancelform\n/cast [mod:shift, @mouseover, help, nodead][mod:shift, help, nodead]"
                   "[mod:shift, @player] Regrowth; [@mouseover, help, nodead][help, nodead][@player] Healing Touch",
-                  BETA + "Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly "
+                  "Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly "
                   "target it heals you.", short="HealForm"),
                 M("Rebirth in combat, Revive outside it",
                   "#showtooltip [combat] Rebirth; Revive\n"
@@ -545,7 +543,7 @@ CLASSES = [
                   "Leave Bear / Cat Form first.", short="Rebirth@"),
                 M("Innervate (mouseover)",
                   "#showtooltip Innervate\n/cancelform\n/cast [@mouseover, help, nodead][help, nodead][@player] Innervate",
-                  BETA + "Level 40. Leaves your form first, even when Innervate is on cooldown: keep it off your tanking bar.",
+                  "Level 40. Leaves your form first, even when Innervate is on cooldown: keep it off your tanking bar.",
                   short="Innervate@"),
             ]),
             G(CLEAN, [
@@ -565,7 +563,7 @@ CLASSES = [
             G(PANIC, [
                 M("Barkskin (Shift = Nature's Grasp)",
                   "#showtooltip [mod:shift] Nature's Grasp; Barkskin\n/cast [mod:shift] Nature's Grasp; Barkskin",
-                  BETA + "Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.", short="Bark/Grasp"),
+                  "Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.", short="Bark/Grasp"),
             ]),
             G(QOL, [
                 M("Cat Form (Shift = Bear Form)",
@@ -595,69 +593,69 @@ CLASSES = [
                   "Level 40. Channelled: keep still.", short="Hurricane"),
                 M("Starfire (back into Moonkin, Ctrl = Wrath)",
                   "#showtooltip Starfire\n/cast [noform] Moonkin Form; [mod:ctrl] Wrath; Starfire",
-                  BETA + "Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, "
+                  "Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, "
                   "or Wrath while Ctrl is held. Leave out the first part if you don't have the talent.", short="StarMoon"),
-                M("Starsurge", dpsHarm("Starsurge"), BETA + "Forever's own Starsurge (3 sec cast, long range, Arcane damage), not a rune: learn it from your class trainer or talents.",
+                M("Starsurge", dpsHarm("Starsurge"), "Forever's own Starsurge (3 sec cast, long range, Arcane damage), not a rune: learn it from your class trainer or talents.",
                   short="Starsurge"),
-                M("Sunfire", dpsHarm("Sunfire"), BETA + "Forever's own Sunfire (1.5 sec cast, Fire damage), not a rune: learn it from your class trainer or talents.",
+                M("Sunfire", dpsHarm("Sunfire"), "Forever's own Sunfire (1.5 sec cast, Fire damage), not a rune: learn it from your class trainer or talents.",
                   short="Sunfire"),
                 M("Starfall", "#showtooltip Starfall\n/cast Starfall",
-                  BETA + "Forever's own Starfall (2 sec cast), not a rune: check that your class trainer or talents give it to you.", short="Starfall"),
+                  "Forever's own Starfall (2 sec cast), not a rune: learn it from your class trainer or talents.", short="Starfall"),
             ]),
         ]},
 
         {"spec": "Feral", "groups": [
             G(DPS, [
-                M("Maul", bear("Maul"), BETA + "Level 10. Shifts into Bear Form first, then queues Maul on your next hit. "
+                M("Maul", bear("Maul"), "Level 10. Shifts into Bear Form first, then queues Maul on your next hit. "
                   "The 1 is Bear Form's place on the form bar. From level 40 write Dire Bear Form in every Bear macro.",
                   short="Maul"),
-                M("Swipe", bear_self("Swipe"), BETA + "Bear AoE. Shifts into Bear Form first.", short="Swipe"),
-                M("Lacerate", bear("Lacerate"), BETA + "Bear bleed that stacks. A trainer spell in Forever, not a rune (Rank 2 is level 50).", short="Lacerate"),
-                M("Demoralizing Roar", bear_self("Demoralizing Roar"), BETA + "Level 10. Shifts into Bear Form first.",
+                M("Swipe", bear_self("Swipe"), "Bear AoE. Shifts into Bear Form first.", short="Swipe"),
+                M("Lacerate", bear("Lacerate"), "Bear bleed that stacks. A trainer spell in Forever, not a rune (Rank 2 is level 50).", short="Lacerate"),
+                M("Demoralizing Roar", bear_self("Demoralizing Roar"), "Level 10. Shifts into Bear Form first.",
                   short="DemoRoar"),
-                M("Bash", bear("Bash"), BETA + "Level 14. Stun, and interrupts a cast. Shifts into Bear Form first.", short="Bash"),
-                M("Claw", cat("Claw"), BETA + "Level 20. Shifts into Cat Form first. 3 = Cat Form's place on the form bar "
+                M("Bash", bear("Bash"), "Level 14. Stun, and interrupts a cast. Shifts into Bear Form first.", short="Bash"),
+                M("Claw", cat("Claw"), "Level 20. Shifts into Cat Form first. 3 = Cat Form's place on the form bar "
                   "(Bear, Aquatic, Cat): if you haven't learned Aquatic Form (16), change 3 to 2.", short="Claw"),
-                M("Shred", cat("Shred"), BETA + "Level 22. Behind the target. Shifts into Cat Form first (3, or 2 without "
+                M("Shred", cat("Shred"), "Level 22. Behind the target. Shifts into Cat Form first (3, or 2 without "
                   "Aquatic Form).", short="Shred"),
-                M("Rake", cat("Rake"), BETA + "Level 24. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+                M("Rake", cat("Rake"), "Level 24. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
                   short="Rake"),
-                M("Rip", cat("Rip"), BETA + "Level 20, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+                M("Rip", cat("Rip"), "Level 20, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
                   short="Rip"),
-                M("Ferocious Bite", cat("Ferocious Bite"), BETA + "Level 32, combo points. Shifts into Cat Form first "
+                M("Ferocious Bite", cat("Ferocious Bite"), "Level 32, combo points. Shifts into Cat Form first "
                   "(3, or 2 without Aquatic Form).", short="FeroBite"),
-                M("Ravage (from stealth)", cat("Ravage"), BETA + "Level 32. Needs Prowl, behind the target.", short="Ravage"),
-                M("Pounce (from stealth)", cat("Pounce"), BETA + "Level 36. Needs Prowl, stuns.", short="Pounce"),
-                M("Tiger's Fury", cat_self("Tiger's Fury"), BETA + "Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+                M("Ravage (from stealth)", cat("Ravage"), "Level 32. Needs Prowl, behind the target.", short="Ravage"),
+                M("Pounce (from stealth)", cat("Pounce"), "Level 36. Needs Prowl, stuns.", short="Pounce"),
+                M("Tiger's Fury", cat_self("Tiger's Fury"), "Shifts into Cat Form first (3, or 2 without Aquatic Form).",
                   short="TigersFury"),
-                M("Dash", cat_self("Dash"), BETA + "Level 26. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+                M("Dash", cat_self("Dash"), "Level 26. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
                   short="Dash"),
             ]),
             G(TARGET, [
                 M("Growl (mouseover)",
                   "#showtooltip Growl\n/cast [noform:1] Bear Form; [@mouseover, harm, nodead][harm, nodead] Growl",
-                  BETA + "Level 10. Taunts what is under your mouse, else your target. Shifts into Bear Form first.",
+                  "Level 10. Taunts what is under your mouse, else your target. Shifts into Bear Form first.",
                   short="Growl@"),
-                M("Challenging Roar", bear_self("Challenging Roar"), BETA + "Level 28. Taunts everything around you; long "
+                M("Challenging Roar", bear_self("Challenging Roar"), "Level 28. Taunts everything around you; long "
                   "cooldown.", short="ChallRoar"),
             ]),
             G(PANIC, [
-                M("Frenzied Regeneration", bear_self("Frenzied Regeneration"), BETA + "Level 36. Turns rage into health.",
+                M("Frenzied Regeneration", bear_self("Frenzied Regeneration"), "Level 36. Turns rage into health.",
                   short="FrenzyRegen"),
-                M("Enrage", bear_self("Enrage"), BETA + "Level 12. Gives rage; lowers your armor while it lasts.", short="Enrage"),
+                M("Enrage", bear_self("Enrage"), "Level 12. Gives rage; lowers your armor while it lasts.", short="Enrage"),
             ]),
             G(QOL, [
                 M("Bear Form (no accidental unshift)", "#showtooltip Bear Form\n/cast [noform:1] Bear Form",
-                  BETA + "Does nothing if you are already a bear. From level 40 write Dire Bear Form.", short="BearForm"),
+                  "Does nothing if you are already a bear. From level 40 write Dire Bear Form.", short="BearForm"),
                 M("Cat Form + Prowl",
                   "#showtooltip Prowl\n/cast [noform:3] Cat Form; [nostealth] Prowl",
-                  BETA + "Press once for Cat Form, again for Prowl. Pressing it while stealthed doesn't break stealth. "
+                  "Press once for Cat Form, again for Prowl. Pressing it while stealthed doesn't break stealth. "
                   "3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): without Aquatic Form change 3 to 2.",
                   short="CatProwl"),
             ]),
             G(FOCUS, [
                 M("Bash focus", "#showtooltip Bash\n/cast [noform:1] Bear Form; [@focus, harm, exists][harm] Bash",
-                  BETA + "Shifts into Bear Form first.", short="Bash F"),
+                  "Shifts into Bear Form first.", short="Bash F"),
             ]),
         ]},
 
@@ -835,10 +833,10 @@ CLASSES = [
 
         {"spec": "Survival", "groups": [
             G(DPS, [
-                M("Raptor Strike", melee("Raptor Strike"), BETA + "Queues on your next swing and turns on auto-attack.", short="SurvRaptor"),
-                M("Mongoose Bite", dpsHarm("Mongoose Bite"), BETA + "Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.",
+                M("Raptor Strike", melee("Raptor Strike"), "Queues on your next swing and turns on auto-attack.", short="SurvRaptor"),
+                M("Mongoose Bite", dpsHarm("Mongoose Bite"), "Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.",
                   short="Mongoose"),
-                M("Strider Kick", dpsHarm("Strider Kick"), BETA + "Survival talent (level 30); its own button for the same reason.", short="StriderKick"),
+                M("Strider Kick", dpsHarm("Strider Kick"), "Survival talent (level 30); its own button for the same reason.", short="StriderKick"),
             ]),
         ]},
     ]},
@@ -855,7 +853,7 @@ CLASSES = [
                   "New baseline strike in Forever (level 6, 12 sec cooldown).", short="HStrike"),
                 M("Judgement + Holy Strike",
                   "#showtooltip Judgement\n/startattack [harm]\n/cast [harm] Judgement\n/cast [harm] Holy Strike",
-                  BETA + "Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown "
+                  "Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown "
                   "(a macro stops after the first spell that does); if Holy Strike never fires after Judgement, tell me.",
                   short="Judge+HS"),
                 M("Hammer of Justice", dpsMO("Hammer of Justice"),
@@ -926,7 +924,7 @@ CLASSES = [
             G(QOL, [
                 M("Seal swap: Command <> Righteousness",
                   "#showtooltip\n/castsequence Seal of Command, Seal of Righteousness",
-                  BETA + "with the Twist of Light talent, switching seals lets your next swing "
+                  "With the Twist of Light talent, switching seals lets your next swing "
                   "also apply the old seal. Swap between swings.", short="Twist"),
             ]),
             G(FOCUS, [
@@ -986,7 +984,7 @@ CLASSES = [
                   "/cast [nostance:1] Battle Stance\n"
                   "/cast [stance:1] Retaliation\n"
                   "/cast [stance:1] Defensive Stance",
-                  BETA + "Press twice. 1st: equips your 2H (shield goes to bags, keep a free slot) and "
+                  "Press twice. 1st: equips your 2H (shield goes to bags, keep a free slot) and "
                   "swaps to Battle Stance. 2nd: Retaliation, then back to Defensive. Does the swap back fire "
                   "in the same press? If not, use your Stance swap button: a 3rd press won't do it, since "
                   "Forever macros stop at Retaliation once it's on cooldown. Retaliation hits back with your "
@@ -1044,12 +1042,12 @@ CLASSES = [
                   "(best threat per rage). Its own button because Forever macros stop at the first spell you know but can't use right now, so \"Revenge, else Sunder\" never reaches Sunder (tested 2026-10-09).", short="Rev"),
                 M("Shield Block + Sunder Armor",
                   "#showtooltip Shield Block\n/startattack [harm]\n/cast Shield Block\n/cast [harm] Sunder Armor",
-                  BETA + "Shield Block is off the global cooldown, so it fires with Sunder in one press. "
+                  "Shield Block is off the global cooldown, so it fires with Sunder in one press. "
                   "Unknown on Forever: whether Sunder still goes out while Shield Block is on cooldown "
                   "(if not, use plain Sunder between blocks). Needs a shield and Defensive Stance.", short="SBlk+Sund"),
                 M("Shield Block + Revenge",
                   "#showtooltip Shield Block\n/startattack [harm]\n/cast Shield Block\n/cast [harm] Revenge",
-                  BETA + "Shield Block is off the global cooldown, so it fires with Revenge in one press. "
+                  "Shield Block is off the global cooldown, so it fires with Revenge in one press. "
                   "Forever stops a macro at the first spell you know but can't use right now, so while Shield Block "
                   "is on cooldown Revenge will not go out from this button: use the plain Revenge button then. "
                   "Needs a shield and Defensive Stance.", short="SBlk+Rev"),

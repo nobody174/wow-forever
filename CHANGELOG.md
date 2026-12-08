@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (macros confirmed)
+- All macros confirmed good by the owner: "Test in beta" labels removed from the site and the addon (addon part unreleased).
+
 ## 2026-12-08 (addon 0.94.2)
 - Released: no "Next point" line on the Talents tab while a talent reset is needed.
 

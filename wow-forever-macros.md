@@ -1565,7 +1565,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Mouseover healing / utility
 
-**Heal from any form (Healing Touch, Shift = Regrowth)** (`HealForm`) — Test in beta: Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly target it heals you.
+**Heal from any form (Healing Touch, Shift = Regrowth)** (`HealForm`) — Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly target it heals you.
 ```
 #showtooltip Healing Touch
 /cancelform
@@ -1579,7 +1579,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, dead, nocombat][help, dead, nocombat] Revive
 ```
 
-**Innervate (mouseover)** (`Innervate@`) — Test in beta: Level 40. Leaves your form first, even when Innervate is on cooldown: keep it off your tanking bar.
+**Innervate (mouseover)** (`Innervate@`) — Level 40. Leaves your form first, even when Innervate is on cooldown: keep it off your tanking bar.
 ```
 #showtooltip Innervate
 /cancelform
@@ -1655,7 +1655,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Panic / defensive
 
-**Barkskin (Shift = Nature's Grasp)** (`Bark/Grasp`) — Test in beta: Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.
+**Barkskin (Shift = Nature's Grasp)** (`Bark/Grasp`) — Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.
 ```
 #showtooltip [mod:shift] Nature's Grasp; Barkskin
 /cast [mod:shift] Nature's Grasp; Barkskin
@@ -1746,25 +1746,25 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@cursor] Hurricane
 ```
 
-**Starfire (back into Moonkin, Ctrl = Wrath)** (`StarMoon`) — Test in beta: Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, or Wrath while Ctrl is held. Leave out the first part if you don't have the talent.
+**Starfire (back into Moonkin, Ctrl = Wrath)** (`StarMoon`) — Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, or Wrath while Ctrl is held. Leave out the first part if you don't have the talent.
 ```
 #showtooltip Starfire
 /cast [noform] Moonkin Form; [mod:ctrl] Wrath; Starfire
 ```
 
-**Starsurge** (`Starsurge`) — Test in beta: Forever's own Starsurge (3 sec cast, long range, Arcane damage), not a rune: learn it from your class trainer or talents.
+**Starsurge** (`Starsurge`) — Forever's own Starsurge (3 sec cast, long range, Arcane damage), not a rune: learn it from your class trainer or talents.
 ```
 #showtooltip Starsurge
 /cast [harm] Starsurge
 ```
 
-**Sunfire** (`Sunfire`) — Test in beta: Forever's own Sunfire (1.5 sec cast, Fire damage), not a rune: learn it from your class trainer or talents.
+**Sunfire** (`Sunfire`) — Forever's own Sunfire (1.5 sec cast, Fire damage), not a rune: learn it from your class trainer or talents.
 ```
 #showtooltip Sunfire
 /cast [harm] Sunfire
 ```
 
-**Starfall** (`Starfall`) — Test in beta: Forever's own Starfall (2 sec cast), not a rune: check that your class trainer or talents give it to you.
+**Starfall** (`Starfall`) — Forever's own Starfall (2 sec cast), not a rune: learn it from your class trainer or talents.
 ```
 #showtooltip Starfall
 /cast Starfall
@@ -1811,95 +1811,95 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Maul** (`Maul`) — Test in beta: Level 10. Shifts into Bear Form first, then queues Maul on your next hit. The 1 is Bear Form's place on the form bar. From level 40 write Dire Bear Form in every Bear macro.
+**Maul** (`Maul`) — Level 10. Shifts into Bear Form first, then queues Maul on your next hit. The 1 is Bear Form's place on the form bar. From level 40 write Dire Bear Form in every Bear macro.
 ```
 #showtooltip Maul
 /startattack [harm]
 /cast [noform:1] Bear Form; [harm] Maul
 ```
 
-**Swipe** (`Swipe`) — Test in beta: Bear AoE. Shifts into Bear Form first.
+**Swipe** (`Swipe`) — Bear AoE. Shifts into Bear Form first.
 ```
 #showtooltip Swipe
 /cast [noform:1] Bear Form; Swipe
 ```
 
-**Lacerate** (`Lacerate`) — Test in beta: Bear bleed that stacks. A trainer spell in Forever, not a rune (Rank 2 is level 50).
+**Lacerate** (`Lacerate`) — Bear bleed that stacks. A trainer spell in Forever, not a rune (Rank 2 is level 50).
 ```
 #showtooltip Lacerate
 /startattack [harm]
 /cast [noform:1] Bear Form; [harm] Lacerate
 ```
 
-**Demoralizing Roar** (`DemoRoar`) — Test in beta: Level 10. Shifts into Bear Form first.
+**Demoralizing Roar** (`DemoRoar`) — Level 10. Shifts into Bear Form first.
 ```
 #showtooltip Demoralizing Roar
 /cast [noform:1] Bear Form; Demoralizing Roar
 ```
 
-**Bash** (`Bash`) — Test in beta: Level 14. Stun, and interrupts a cast. Shifts into Bear Form first.
+**Bash** (`Bash`) — Level 14. Stun, and interrupts a cast. Shifts into Bear Form first.
 ```
 #showtooltip Bash
 /startattack [harm]
 /cast [noform:1] Bear Form; [harm] Bash
 ```
 
-**Claw** (`Claw`) — Test in beta: Level 20. Shifts into Cat Form first. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): if you haven't learned Aquatic Form (16), change 3 to 2.
+**Claw** (`Claw`) — Level 20. Shifts into Cat Form first. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): if you haven't learned Aquatic Form (16), change 3 to 2.
 ```
 #showtooltip Claw
 /startattack [harm]
 /cast [noform:3] Cat Form; [harm] Claw
 ```
 
-**Shred** (`Shred`) — Test in beta: Level 22. Behind the target. Shifts into Cat Form first (3, or 2 without Aquatic Form).
+**Shred** (`Shred`) — Level 22. Behind the target. Shifts into Cat Form first (3, or 2 without Aquatic Form).
 ```
 #showtooltip Shred
 /startattack [harm]
 /cast [noform:3] Cat Form; [harm] Shred
 ```
 
-**Rake** (`Rake`) — Test in beta: Level 24. Shifts into Cat Form first (3, or 2 without Aquatic Form).
+**Rake** (`Rake`) — Level 24. Shifts into Cat Form first (3, or 2 without Aquatic Form).
 ```
 #showtooltip Rake
 /startattack [harm]
 /cast [noform:3] Cat Form; [harm] Rake
 ```
 
-**Rip** (`Rip`) — Test in beta: Level 20, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).
+**Rip** (`Rip`) — Level 20, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).
 ```
 #showtooltip Rip
 /startattack [harm]
 /cast [noform:3] Cat Form; [harm] Rip
 ```
 
-**Ferocious Bite** (`FeroBite`) — Test in beta: Level 32, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).
+**Ferocious Bite** (`FeroBite`) — Level 32, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).
 ```
 #showtooltip Ferocious Bite
 /startattack [harm]
 /cast [noform:3] Cat Form; [harm] Ferocious Bite
 ```
 
-**Ravage (from stealth)** (`Ravage`) — Test in beta: Level 32. Needs Prowl, behind the target.
+**Ravage (from stealth)** (`Ravage`) — Level 32. Needs Prowl, behind the target.
 ```
 #showtooltip Ravage
 /startattack [harm]
 /cast [noform:3] Cat Form; [harm] Ravage
 ```
 
-**Pounce (from stealth)** (`Pounce`) — Test in beta: Level 36. Needs Prowl, stuns.
+**Pounce (from stealth)** (`Pounce`) — Level 36. Needs Prowl, stuns.
 ```
 #showtooltip Pounce
 /startattack [harm]
 /cast [noform:3] Cat Form; [harm] Pounce
 ```
 
-**Tiger's Fury** (`TigersFury`) — Test in beta: Shifts into Cat Form first (3, or 2 without Aquatic Form).
+**Tiger's Fury** (`TigersFury`) — Shifts into Cat Form first (3, or 2 without Aquatic Form).
 ```
 #showtooltip Tiger's Fury
 /cast [noform:3] Cat Form; Tiger's Fury
 ```
 
-**Dash** (`Dash`) — Test in beta: Level 26. Shifts into Cat Form first (3, or 2 without Aquatic Form).
+**Dash** (`Dash`) — Level 26. Shifts into Cat Form first (3, or 2 without Aquatic Form).
 ```
 #showtooltip Dash
 /cast [noform:3] Cat Form; Dash
@@ -1967,13 +1967,13 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Panic / defensive
 
-**Frenzied Regeneration** (`FrenzyRegen`) — Test in beta: Level 36. Turns rage into health.
+**Frenzied Regeneration** (`FrenzyRegen`) — Level 36. Turns rage into health.
 ```
 #showtooltip Frenzied Regeneration
 /cast [noform:1] Bear Form; Frenzied Regeneration
 ```
 
-**Enrage** (`Enrage`) — Test in beta: Level 12. Gives rage; lowers your armor while it lasts.
+**Enrage** (`Enrage`) — Level 12. Gives rage; lowers your armor while it lasts.
 ```
 #showtooltip Enrage
 /cast [noform:1] Bear Form; Enrage
@@ -1995,13 +1995,13 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Targeting helpers
 
-**Growl (mouseover)** (`Growl@`) — Test in beta: Level 10. Taunts what is under your mouse, else your target. Shifts into Bear Form first.
+**Growl (mouseover)** (`Growl@`) — Level 10. Taunts what is under your mouse, else your target. Shifts into Bear Form first.
 ```
 #showtooltip Growl
 /cast [noform:1] Bear Form; [@mouseover, harm, nodead][harm, nodead] Growl
 ```
 
-**Challenging Roar** (`ChallRoar`) — Test in beta: Level 28. Taunts everything around you; long cooldown.
+**Challenging Roar** (`ChallRoar`) — Level 28. Taunts everything around you; long cooldown.
 ```
 #showtooltip Challenging Roar
 /cast [noform:1] Bear Form; Challenging Roar
@@ -2009,13 +2009,13 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Class QoL
 
-**Bear Form (no accidental unshift)** (`BearForm`) — Test in beta: Does nothing if you are already a bear. From level 40 write Dire Bear Form.
+**Bear Form (no accidental unshift)** (`BearForm`) — Does nothing if you are already a bear. From level 40 write Dire Bear Form.
 ```
 #showtooltip Bear Form
 /cast [noform:1] Bear Form
 ```
 
-**Cat Form + Prowl** (`CatProwl`) — Test in beta: Press once for Cat Form, again for Prowl. Pressing it while stealthed doesn't break stealth. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): without Aquatic Form change 3 to 2.
+**Cat Form + Prowl** (`CatProwl`) — Press once for Cat Form, again for Prowl. Pressing it while stealthed doesn't break stealth. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): without Aquatic Form change 3 to 2.
 ```
 #showtooltip Prowl
 /cast [noform:3] Cat Form; [nostealth] Prowl
@@ -2023,7 +2023,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Focus
 
-**Bash focus** (`Bash F`) — Test in beta: Shifts into Bear Form first.
+**Bash focus** (`Bash F`) — Shifts into Bear Form first.
 ```
 #showtooltip Bash
 /cast [noform:1] Bear Form; [@focus, harm, exists][harm] Bash
@@ -2735,20 +2735,20 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Raptor Strike** (`SurvRaptor`) — Test in beta: Queues on your next swing and turns on auto-attack.
+**Raptor Strike** (`SurvRaptor`) — Queues on your next swing and turns on auto-attack.
 ```
 #showtooltip Raptor Strike
 /startattack [harm]
 /cast [harm] Raptor Strike
 ```
 
-**Mongoose Bite** (`Mongoose`) — Test in beta: Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.
+**Mongoose Bite** (`Mongoose`) — Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.
 ```
 #showtooltip Mongoose Bite
 /cast [harm] Mongoose Bite
 ```
 
-**Strider Kick** (`StriderKick`) — Test in beta: Survival talent (level 30); its own button for the same reason.
+**Strider Kick** (`StriderKick`) — Survival talent (level 30); its own button for the same reason.
 ```
 #showtooltip Strider Kick
 /cast [harm] Strider Kick
@@ -2788,7 +2788,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Holy Strike
 ```
 
-**Judgement + Holy Strike** (`Judge+HS`) — Test in beta: Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown (a macro stops after the first spell that does); if Holy Strike never fires after Judgement, tell me.
+**Judgement + Holy Strike** (`Judge+HS`) — Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown (a macro stops after the first spell that does); if Holy Strike never fires after Judgement, tell me.
 ```
 #showtooltip Judgement
 /startattack [harm]
@@ -3124,7 +3124,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Class QoL
 
-**Seal swap: Command <> Righteousness** (`Twist`) — Test in beta: with the Twist of Light talent, switching seals lets your next swing also apply the old seal. Swap between swings.
+**Seal swap: Command <> Righteousness** (`Twist`) — With the Twist of Light talent, switching seals lets your next swing also apply the old seal. Swap between swings.
 ```
 #showtooltip
 /castsequence Seal of Command, Seal of Righteousness
@@ -3230,7 +3230,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [stance:1] Retaliation; [stance:2] Shield Wall; [stance:3] Recklessness
 ```
 
-**Retaliation with 2H (from Defensive)** (`Retal2H`) — Test in beta: Press twice. 1st: equips your 2H (shield goes to bags, keep a free slot) and swaps to Battle Stance. 2nd: Retaliation, then back to Defensive. Does the swap back fire in the same press? If not, use your Stance swap button: a 3rd press won't do it, since Forever macros stop at Retaliation once it's on cooldown. Retaliation hits back with your weapon, so the 2H makes it hit much harder vs packs. Fill in your own 2H name; swap back to 1H + shield yourself.
+**Retaliation with 2H (from Defensive)** (`Retal2H`) — Press twice. 1st: equips your 2H (shield goes to bags, keep a free slot) and swaps to Battle Stance. 2nd: Retaliation, then back to Defensive. Does the swap back fire in the same press? If not, use your Stance swap button: a 3rd press won't do it, since Forever macros stop at Retaliation once it's on cooldown. Retaliation hits back with your weapon, so the 2H makes it hit much harder vs packs. Fill in your own 2H name; swap back to 1H + shield yourself.
 ```
 #showtooltip Retaliation
 /equip Your Two-Hander Name
@@ -3420,7 +3420,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Revenge
 ```
 
-**Shield Block + Sunder Armor** (`SBlk+Sund`) — Test in beta: Shield Block is off the global cooldown, so it fires with Sunder in one press. Unknown on Forever: whether Sunder still goes out while Shield Block is on cooldown (if not, use plain Sunder between blocks). Needs a shield and Defensive Stance. While the first spell is on cooldown this button does nothing: use the plain spell button then.
+**Shield Block + Sunder Armor** (`SBlk+Sund`) — Shield Block is off the global cooldown, so it fires with Sunder in one press. Unknown on Forever: whether Sunder still goes out while Shield Block is on cooldown (if not, use plain Sunder between blocks). Needs a shield and Defensive Stance. While the first spell is on cooldown this button does nothing: use the plain spell button then.
 ```
 #showtooltip Shield Block
 /startattack [harm]
@@ -3428,7 +3428,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Sunder Armor
 ```
 
-**Shield Block + Revenge** (`SBlk+Rev`) — Test in beta: Shield Block is off the global cooldown, so it fires with Revenge in one press. Forever stops a macro at the first spell you know but can't use right now, so while Shield Block is on cooldown Revenge will not go out from this button: use the plain Revenge button then. Needs a shield and Defensive Stance.
+**Shield Block + Revenge** (`SBlk+Rev`) — Shield Block is off the global cooldown, so it fires with Revenge in one press. Forever stops a macro at the first spell you know but can't use right now, so while Shield Block is on cooldown Revenge will not go out from this button: use the plain Revenge button then. Needs a shield and Defensive Stance.
 ```
 #showtooltip Shield Block
 /startattack [harm]

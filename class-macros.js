@@ -3080,7 +3080,7 @@ window.CLASS_MACROS = {
    "Starfire (back into Moonkin, Ctrl = Wrath)",
    "",
    "",
-   "Test in beta: Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, or Wrath while Ctrl is held. Leave out the first part if you don't have the talent.",
+   "Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, or Wrath while Ctrl is held. Leave out the first part if you don't have the talent.",
    "#showtooltip Starfire\n/cast [noform] Moonkin Form; [mod:ctrl] Wrath; Starfire",
    [],
    [
@@ -3095,7 +3095,7 @@ window.CLASS_MACROS = {
    "Starsurge",
    "",
    "",
-   "Test in beta: Forever's own Starsurge (3 sec cast, long range, Arcane damage), not a rune: learn it from your class trainer or talents.",
+   "Forever's own Starsurge (3 sec cast, long range, Arcane damage), not a rune: learn it from your class trainer or talents.",
    "#showtooltip Starsurge\n/cast [harm] Starsurge",
    [],
    [
@@ -3108,7 +3108,7 @@ window.CLASS_MACROS = {
    "Sunfire",
    "",
    "",
-   "Test in beta: Forever's own Sunfire (1.5 sec cast, Fire damage), not a rune: learn it from your class trainer or talents.",
+   "Forever's own Sunfire (1.5 sec cast, Fire damage), not a rune: learn it from your class trainer or talents.",
    "#showtooltip Sunfire\n/cast [harm] Sunfire",
    [],
    [
@@ -3121,7 +3121,7 @@ window.CLASS_MACROS = {
    "Starfall",
    "",
    "",
-   "Test in beta: Forever's own Starfall (2 sec cast), not a rune: check that your class trainer or talents give it to you.",
+   "Forever's own Starfall (2 sec cast), not a rune: learn it from your class trainer or talents.",
    "#showtooltip Starfall\n/cast Starfall",
    [],
    [
@@ -3134,7 +3134,7 @@ window.CLASS_MACROS = {
    "Maul",
    "",
    "",
-   "Test in beta: Level 10. Shifts into Bear Form first, then queues Maul on your next hit. The 1 is Bear Form's place on the form bar. From level 40 write Dire Bear Form in every Bear macro.",
+   "Level 10. Shifts into Bear Form first, then queues Maul on your next hit. The 1 is Bear Form's place on the form bar. From level 40 write Dire Bear Form in every Bear macro.",
    "#showtooltip Maul\n/startattack [harm]\n/cast [noform:1] Bear Form; [harm] Maul",
    [],
    [
@@ -3148,7 +3148,7 @@ window.CLASS_MACROS = {
    "Swipe",
    "",
    "",
-   "Test in beta: Bear AoE. Shifts into Bear Form first.",
+   "Bear AoE. Shifts into Bear Form first.",
    "#showtooltip Swipe\n/cast [noform:1] Bear Form; Swipe",
    [],
    [
@@ -3162,7 +3162,7 @@ window.CLASS_MACROS = {
    "Lacerate",
    "",
    "",
-   "Test in beta: Bear bleed that stacks. A trainer spell in Forever, not a rune (Rank 2 is level 50).",
+   "Bear bleed that stacks. A trainer spell in Forever, not a rune (Rank 2 is level 50).",
    "#showtooltip Lacerate\n/startattack [harm]\n/cast [noform:1] Bear Form; [harm] Lacerate",
    [],
    [
@@ -3176,7 +3176,7 @@ window.CLASS_MACROS = {
    "Demoralizing Roar",
    "",
    "",
-   "Test in beta: Level 10. Shifts into Bear Form first.",
+   "Level 10. Shifts into Bear Form first.",
    "#showtooltip Demoralizing Roar\n/cast [noform:1] Bear Form; Demoralizing Roar",
    [],
    [
@@ -3190,7 +3190,7 @@ window.CLASS_MACROS = {
    "Bash",
    "",
    "",
-   "Test in beta: Level 14. Stun, and interrupts a cast. Shifts into Bear Form first.",
+   "Level 14. Stun, and interrupts a cast. Shifts into Bear Form first.",
    "#showtooltip Bash\n/startattack [harm]\n/cast [noform:1] Bear Form; [harm] Bash",
    [],
    [
@@ -3204,7 +3204,7 @@ window.CLASS_MACROS = {
    "Claw",
    "",
    "",
-   "Test in beta: Level 20. Shifts into Cat Form first. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): if you haven't learned Aquatic Form (16), change 3 to 2.",
+   "Level 20. Shifts into Cat Form first. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): if you haven't learned Aquatic Form (16), change 3 to 2.",
    "#showtooltip Claw\n/startattack [harm]\n/cast [noform:3] Cat Form; [harm] Claw",
    [],
    [
@@ -3218,7 +3218,7 @@ window.CLASS_MACROS = {
    "Shred",
    "",
    "",
-   "Test in beta: Level 22. Behind the target. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+   "Level 22. Behind the target. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
    "#showtooltip Shred\n/startattack [harm]\n/cast [noform:3] Cat Form; [harm] Shred",
    [],
    [
@@ -3232,7 +3232,7 @@ window.CLASS_MACROS = {
    "Rake",
    "",
    "",
-   "Test in beta: Level 24. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+   "Level 24. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
    "#showtooltip Rake\n/startattack [harm]\n/cast [noform:3] Cat Form; [harm] Rake",
    [],
    [
@@ -3246,7 +3246,7 @@ window.CLASS_MACROS = {
    "Rip",
    "",
    "",
-   "Test in beta: Level 20, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+   "Level 20, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
    "#showtooltip Rip\n/startattack [harm]\n/cast [noform:3] Cat Form; [harm] Rip",
    [],
    [
@@ -3260,7 +3260,7 @@ window.CLASS_MACROS = {
    "Ferocious Bite",
    "",
    "",
-   "Test in beta: Level 32, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+   "Level 32, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
    "#showtooltip Ferocious Bite\n/startattack [harm]\n/cast [noform:3] Cat Form; [harm] Ferocious Bite",
    [],
    [
@@ -3274,7 +3274,7 @@ window.CLASS_MACROS = {
    "Ravage (from stealth)",
    "",
    "",
-   "Test in beta: Level 32. Needs Prowl, behind the target.",
+   "Level 32. Needs Prowl, behind the target.",
    "#showtooltip Ravage\n/startattack [harm]\n/cast [noform:3] Cat Form; [harm] Ravage",
    [],
    [
@@ -3288,7 +3288,7 @@ window.CLASS_MACROS = {
    "Pounce (from stealth)",
    "",
    "",
-   "Test in beta: Level 36. Needs Prowl, stuns.",
+   "Level 36. Needs Prowl, stuns.",
    "#showtooltip Pounce\n/startattack [harm]\n/cast [noform:3] Cat Form; [harm] Pounce",
    [],
    [
@@ -3302,7 +3302,7 @@ window.CLASS_MACROS = {
    "Tiger's Fury",
    "",
    "",
-   "Test in beta: Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+   "Shifts into Cat Form first (3, or 2 without Aquatic Form).",
    "#showtooltip Tiger's Fury\n/cast [noform:3] Cat Form; Tiger's Fury",
    [],
    [
@@ -3316,7 +3316,7 @@ window.CLASS_MACROS = {
    "Dash",
    "",
    "",
-   "Test in beta: Level 26. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
+   "Level 26. Shifts into Cat Form first (3, or 2 without Aquatic Form).",
    "#showtooltip Dash\n/cast [noform:3] Cat Form; Dash",
    [],
    [
@@ -3579,7 +3579,7 @@ window.CLASS_MACROS = {
    "Heal from any form (Healing Touch, Shift = Regrowth)",
    "",
    "",
-   "Test in beta: Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly target it heals you.",
+   "Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly target it heals you.",
    "#showtooltip Healing Touch\n/cancelform\n/cast [mod:shift, @mouseover, help, nodead][mod:shift, help, nodead][mod:shift, @player] Regrowth; [@mouseover, help, nodead][help, nodead][@player] Healing Touch",
    [],
    [
@@ -3607,7 +3607,7 @@ window.CLASS_MACROS = {
    "Innervate (mouseover)",
    "Mana for who you hover.",
    "One press even while shifted.",
-   "Test in beta: Level 40. Leaves your form first, even when Innervate is on cooldown: keep it off your tanking bar.",
+   "Level 40. Leaves your form first, even when Innervate is on cooldown: keep it off your tanking bar.",
    "#showtooltip Innervate\n/cancelform\n/cast [@mouseover, help, nodead][help, nodead][@player] Innervate",
    [],
    [
@@ -3913,7 +3913,7 @@ window.CLASS_MACROS = {
    "Barkskin (Shift = Nature's Grasp)",
    "",
    "",
-   "Test in beta: Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.",
+   "Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.",
    "#showtooltip [mod:shift] Nature's Grasp; Barkskin\n/cast [mod:shift] Nature's Grasp; Barkskin",
    [],
    [
@@ -3927,7 +3927,7 @@ window.CLASS_MACROS = {
    "Frenzied Regeneration",
    "",
    "",
-   "Test in beta: Level 36. Turns rage into health.",
+   "Level 36. Turns rage into health.",
    "#showtooltip Frenzied Regeneration\n/cast [noform:1] Bear Form; Frenzied Regeneration",
    [],
    [
@@ -3941,7 +3941,7 @@ window.CLASS_MACROS = {
    "Enrage",
    "",
    "",
-   "Test in beta: Level 12. Gives rage; lowers your armor while it lasts.",
+   "Level 12. Gives rage; lowers your armor while it lasts.",
    "#showtooltip Enrage\n/cast [noform:1] Bear Form; Enrage",
    [],
    [
@@ -3991,7 +3991,7 @@ window.CLASS_MACROS = {
    "Growl (mouseover)",
    "",
    "",
-   "Test in beta: Level 10. Taunts what is under your mouse, else your target. Shifts into Bear Form first.",
+   "Level 10. Taunts what is under your mouse, else your target. Shifts into Bear Form first.",
    "#showtooltip Growl\n/cast [noform:1] Bear Form; [@mouseover, harm, nodead][harm, nodead] Growl",
    [],
    [
@@ -4005,7 +4005,7 @@ window.CLASS_MACROS = {
    "Challenging Roar",
    "",
    "",
-   "Test in beta: Level 28. Taunts everything around you; long cooldown.",
+   "Level 28. Taunts everything around you; long cooldown.",
    "#showtooltip Challenging Roar\n/cast [noform:1] Bear Form; Challenging Roar",
    [],
    [
@@ -4072,7 +4072,7 @@ window.CLASS_MACROS = {
    "Bear Form (no accidental unshift)",
    "",
    "",
-   "Test in beta: Does nothing if you are already a bear. From level 40 write Dire Bear Form.",
+   "Does nothing if you are already a bear. From level 40 write Dire Bear Form.",
    "#showtooltip Bear Form\n/cast [noform:1] Bear Form",
    [],
    [
@@ -4085,7 +4085,7 @@ window.CLASS_MACROS = {
    "Cat Form + Prowl",
    "One key into stealth.",
    "Press twice from caster form.",
-   "Test in beta: Press once for Cat Form, again for Prowl. Pressing it while stealthed doesn't break stealth. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): without Aquatic Form change 3 to 2.",
+   "Press once for Cat Form, again for Prowl. Pressing it while stealthed doesn't break stealth. 3 = Cat Form's place on the form bar (Bear, Aquatic, Cat): without Aquatic Form change 3 to 2.",
    "#showtooltip Prowl\n/cast [noform:3] Cat Form; [nostealth] Prowl",
    [],
    [
@@ -4171,7 +4171,7 @@ window.CLASS_MACROS = {
    "Bash focus",
    "",
    "",
-   "Test in beta: Shifts into Bear Form first.",
+   "Shifts into Bear Form first.",
    "#showtooltip Bash\n/cast [noform:1] Bear Form; [@focus, harm, exists][harm] Bash",
    [],
    [
@@ -4985,7 +4985,7 @@ window.CLASS_MACROS = {
    "Raptor Strike",
    "",
    "",
-   "Test in beta: Queues on your next swing and turns on auto-attack.",
+   "Queues on your next swing and turns on auto-attack.",
    "#showtooltip Raptor Strike\n/startattack [harm]\n/cast [harm] Raptor Strike",
    [],
    [
@@ -4998,7 +4998,7 @@ window.CLASS_MACROS = {
    "Mongoose Bite",
    "",
    "",
-   "Test in beta: Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.",
+   "Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.",
    "#showtooltip Mongoose Bite\n/cast [harm] Mongoose Bite",
    [],
    [
@@ -5011,7 +5011,7 @@ window.CLASS_MACROS = {
    "Strider Kick",
    "Strider Kick with your swing running.",
    "Starts your attack as you kick.",
-   "Test in beta: Survival talent (level 30); its own button for the same reason.",
+   "Survival talent (level 30); its own button for the same reason.",
    "#showtooltip Strider Kick\n/cast [harm] Strider Kick",
    [],
    [
@@ -5606,7 +5606,7 @@ window.CLASS_MACROS = {
    "Judgement + Holy Strike",
    "",
    "",
-   "Test in beta: Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown (a macro stops after the first spell that does); if Holy Strike never fires after Judgement, tell me.",
+   "Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown (a macro stops after the first spell that does); if Holy Strike never fires after Judgement, tell me.",
    "#showtooltip Judgement\n/startattack [harm]\n/cast [harm] Judgement\n/cast [harm] Holy Strike",
    [],
    [
@@ -6215,7 +6215,7 @@ window.CLASS_MACROS = {
    "Seal swap: Command <> Righteousness",
    "Alternates Command and Righteousness.",
    "Switch at 3 stacks to spend them, then press again to go back.",
-   "Test in beta: with the Twist of Light talent, switching seals lets your next swing also apply the old seal. Swap between swings.",
+   "With the Twist of Light talent, switching seals lets your next swing also apply the old seal. Swap between swings.",
    "#showtooltip\n/castsequence Seal of Command, Seal of Righteousness",
    [],
    [
@@ -6454,7 +6454,7 @@ window.CLASS_MACROS = {
    "Shield Block + Sunder Armor",
    "",
    "",
-   "Test in beta: Shield Block is off the global cooldown, so it fires with Sunder in one press. Unknown on Forever: whether Sunder still goes out while Shield Block is on cooldown (if not, use plain Sunder between blocks). Needs a shield and Defensive Stance. While the first spell is on cooldown this button does nothing: use the plain spell button then.",
+   "Shield Block is off the global cooldown, so it fires with Sunder in one press. Unknown on Forever: whether Sunder still goes out while Shield Block is on cooldown (if not, use plain Sunder between blocks). Needs a shield and Defensive Stance. While the first spell is on cooldown this button does nothing: use the plain spell button then.",
    "#showtooltip Shield Block\n/startattack [harm]\n/cast Shield Block\n/cast [harm] Sunder Armor",
    [],
    [
@@ -6468,7 +6468,7 @@ window.CLASS_MACROS = {
    "Shield Block + Revenge",
    "",
    "",
-   "Test in beta: Shield Block is off the global cooldown, so it fires with Revenge in one press. Forever stops a macro at the first spell you know but can't use right now, so while Shield Block is on cooldown Revenge will not go out from this button: use the plain Revenge button then. Needs a shield and Defensive Stance.",
+   "Shield Block is off the global cooldown, so it fires with Revenge in one press. Forever stops a macro at the first spell you know but can't use right now, so while Shield Block is on cooldown Revenge will not go out from this button: use the plain Revenge button then. Needs a shield and Defensive Stance.",
    "#showtooltip Shield Block\n/startattack [harm]\n/cast Shield Block\n/cast [harm] Revenge",
    [],
    [
@@ -6769,7 +6769,7 @@ window.CLASS_MACROS = {
    "Retaliation with 2H (from Defensive)",
    "",
    "",
-   "Test in beta: Press twice. 1st: equips your 2H (shield goes to bags, keep a free slot) and swaps to Battle Stance. 2nd: Retaliation, then back to Defensive. Does the swap back fire in the same press? If not, use your Stance swap button: a 3rd press won't do it, since Forever macros stop at Retaliation once it's on cooldown. Retaliation hits back with your weapon, so the 2H makes it hit much harder vs packs. Fill in your own 2H name; swap back to 1H + shield yourself.",
+   "Press twice. 1st: equips your 2H (shield goes to bags, keep a free slot) and swaps to Battle Stance. 2nd: Retaliation, then back to Defensive. Does the swap back fire in the same press? If not, use your Stance swap button: a 3rd press won't do it, since Forever macros stop at Retaliation once it's on cooldown. Retaliation hits back with your weapon, so the 2H makes it hit much harder vs packs. Fill in your own 2H name; swap back to 1H + shield yourself.",
    "#showtooltip Retaliation\n/equip Your Two-Hander Name\n/cast [nostance:1] Battle Stance\n/cast [stance:1] Retaliation\n/cast [stance:1] Defensive Stance",
    [],
    [

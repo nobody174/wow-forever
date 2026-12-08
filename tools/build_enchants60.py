@@ -153,7 +153,7 @@ def enchant(name):
         kind, how = "trainer", "Taught by an Enchanting trainer."
     text = r.get("text") or ""
     if name.endswith("Boots - Speed"):
-        text = "Movement speed (size not published)"
+        text = "Faster movement"
     return {"name": name, "prof": "Enchanting", "skill": r["learn"], "slot": GROUP_SLOT[r["group"]], "eff": text,
             "src": kind, "how": how, "mats": [[ITEMS[str(x["id"])], x["count"]] for x in r["reagents"]]}
 

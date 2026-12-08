@@ -128,7 +128,8 @@ a{color:var(--gold)}
 /* Medal: tier marker */
 .medal{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:var(--radius);font:700 11px/1 var(--sans);color:var(--stone-900);background:var(--m)}
 .m1{--m:var(--t1)} .m2{--m:var(--t2)} .m3{--m:var(--t3)} .m4{--m:var(--vellum-dim)}
-#specs{margin-top:8px}
+#specs{flex-basis:100%;order:1}
+.toolbar .legend{order:2}
 #specs[hidden]{display:none}
 .piece .g-bis > summary .what .flag{display:block;margin-left:0}
 .m0{--m:transparent;color:var(--muted);border:1px dashed var(--edge)}
@@ -419,7 +420,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   </div></div>
 
   <section class="view" id="view-bis">
-    <p class="intro">Pick your class and spec. Each slot lists the best enchant first, then up to three fallbacks. A slot with fewer lines simply has no other sensible choice. <b>Your call</b> marks enchants that are a matter of taste, such as movement speed.</p>
+    <p class="intro">Pick your class, and your spec where there is more than one list. Each slot lists the best enchant first, then up to three fallbacks. A slot with fewer lines simply has no other sensible choice. <b>Your call</b> marks enchants that are a matter of taste, such as movement speed.</p>
     <div class="toolbar">
       <div class="chips" id="classes" role="group" aria-label="Class"></div>
       <div class="chips" id="specs" role="group" aria-label="Spec"></div>
@@ -466,10 +467,10 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     <div class="list-body" id="list-body"></div>
   </aside>
   <p class="credit">Item data (rarity, slot, level) from <a href="https://wowforever.wclbox.com" target="_blank" rel="noopener">WCLBox (新手盒子)</a>, game client data.</p>
-  <p class="credit" id="ahl-credit" hidden>Material costs use live auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
+  <p class="credit" id="ahl-credit" hidden>Material costs come from auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 
-<script src="enchants60.js?v=3"></script>
+<script src="enchants60.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -617,7 +618,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function costHTML(name) {
     var c = cost(name);
     if (!c) return "";
-    if (c.missing.length) return '<span class="nocost" title="Needs an AH price for: ' + esc(c.missing.join(", ")) + ' (set it under Enchanting costs)">—</span>';
+    if (c.missing.length) return '<span class="nocost" title="Needs an AH price for: ' + esc(c.missing.join(", ")) + ' (set it under Enchanting costs)">no price</span>';
     return coin(c.total);
   }
   function coinText(cp) {
@@ -674,8 +675,8 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function currentSpec() { var l = specsOf(cls); return l.filter(function (s) { return s.spec === specPick[cls]; })[0] || l[0]; }
   function optRow(name, tier, slot) {
     var r = REC[name], who = crafters(name), flag = "";
-    if (tier === 1 && slot.ours) flag = "our pick: ForeverChanges lists none here";
-    else if (slot.stronger.indexOf(name) !== -1) flag = "bigger numbers than the first pick";
+    if (tier === 1 && slot.ours) flag = "our suggestion, no published pick for this slot";
+    else if (slot.stronger.indexOf(name) !== -1) flag = "stronger on paper than the first pick, which is ForeverChanges' choice (no reason given)";
     return '<details class="row g-bis" data-k="' + esc(slot.slot + "|" + name) + '"><summary>' + medal(tier) +
       '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + (r.prof !== "Enchanting" ? '<span class="eff">· ' + esc(r.prof) + "</span>" : "") +
       (flag ? '<span class="flag">' + esc(flag) + "</span>" : "") + "</span>" +
@@ -767,7 +768,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       var useText = uses.map(function (u) { return PLACE[u.tier] + " for " + u.who; });
       return '<details class="row g-our" data-k="' + esc(name) + '"><summary><span class="slot">' + crafterHTML(crafters(name)) + "</span>" +
         '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + cobTag(name) + "</span>" +
-        '<span class="cover">' + medal(best.tier) + '<span class="who">' + esc(PLACE[best.tier]) + (uses.length > 1 ? " (+" + (uses.length - 1) + " more)" : "") + "</span></span>" +
+        '<span class="cover">' + medal(best.tier) + '<span class="who">' + esc(PLACE[best.tier]) + (uses.length > 1 ? " (+" + (uses.length - 1) + (uses.length > 2 ? " other specs)" : " other spec)") : "") + "</span></span>" +
         '<span class="cost">' + costHTML(name) + '</span><span class="chev" aria-hidden="true">›</span></summary>' +
         '<div class="open">' + matsTable(name) + cobLine(name) + '<p class="where">Used as ' + esc(useText.join("; ")) + ".</p>" + addBtn(name) + "</div></details>";
     });
@@ -857,7 +858,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       var el = $("view-" + prof), wasOpen = el.querySelector("details.prices") ? el.querySelector("details.prices").open : false;
       var open = keepOpen("#view-" + prof + " .cl");
       el.innerHTML = (prof === "enchanting" ? '<p class="intro">What every level 60 enchant on the BiS tab costs to make at the prices below. Open a row for the materials.</p>'
-        : '<p class="intro">Level 60 armor kits for hands and legs. Open a row for the materials.</p>') +
+        : '<p class="intro">Armor kits you can use at level 60, for hands and legs. Open a row for the materials.</p>') +
         priceEditor(prof, wasOpen) +
         '<div class="tools" style="margin:0 0 12px"><button type="button" class="btn" data-act="sort" aria-pressed="' + !!lget(SORT_KEY, false) + '">' + (lget(SORT_KEY, false) ? "Group by slot" : "Sort by cost") + "</button></div>" +
         '<div class="cl">' + costList(prof) + "</div>";
@@ -968,7 +969,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     }).catch(function () { /* keep the built-in list */ });
   }
   function renderCredit() {
-    $("ahl-credit").hidden = !liveUsed();
+    $("ahl-credit").hidden = false;
   }
 
   // ==== Shopping list (per browser) ==================================================

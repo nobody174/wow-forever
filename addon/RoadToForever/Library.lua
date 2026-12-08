@@ -355,6 +355,11 @@ function Library.Init()
   -- windows, keyed by profession name. Rebuilt each time a window opens.
   if type(cdb.professions) ~= "table" then cdb.professions = {} end
   -- What the class trainer offers (Training.lua): read each time the trainer window opens.
+  if type(cdb.av) ~= "table" then cdb.av = {} end
+  for _, key in ipairs({ "wins", "losses", "winRep", "lossRep", "winRepN", "lossRepN" }) do
+    if type(cdb.av[key]) ~= "number" then cdb.av[key] = 0 end
+  end
+  if type(cdb.av.current) ~= "table" then cdb.av.current = nil end
   if type(cdb.training) ~= "table" then cdb.training = {} end
   if type(cdb.training.spells) ~= "table" then cdb.training.spells = {} end
   -- Spells the player hid on the Training tab ("name|rank" -> true): out of the page, Home and the minimap alike.

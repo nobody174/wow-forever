@@ -2473,6 +2473,44 @@ def gameplay_runtime(preset=None, token=None, api=True):
     return lua, T
 
 
+def test_alterac_valley():
+    """The Alterac Valley counter: result and real reputation per match, per character."""
+    lua, T = gameplay_runtime()
+    lua.execute("""MAP, WINNER, REP = 0, nil, 1000
+      UnitFactionGroup = function() return 'Alliance' end
+      GetInstanceInfo = function() return 'x', 'pvp', 0, '', 0, 0, false, MAP end
+      GetBattlefieldWinner = function() return WINNER end
+      C_PvP, C_Reputation = nil, nil
+      GetFactionInfoByID = function(id) assert(id == 730) return 'Stormpike', '', 4, 0, 3000, REP end""")
+    check(lua.eval("R2FDB.gameplay.avcount") is not True, "av: ships off")
+    lua.execute("R2F.Gameplay.SetOn('avcount', true)")
+
+    def match(winner, gained):
+        lua.execute("MAP, WINNER = 30, nil")
+        T.fire("PLAYER_ENTERING_WORLD")
+        lua.execute("WINNER = %s" % winner)
+        T.fire("UPDATE_BATTLEFIELD_SCORE")
+        T.fire("UPDATE_BATTLEFIELD_SCORE")
+        lua.execute("REP = REP + %d MAP = 0" % gained)
+        T.fire("PLAYER_ENTERING_WORLD")
+
+    match(1, 1200)
+    match(0, 800)
+    got = [lua.eval("R2FCharDB.av." + k) for k in ("wins", "losses", "winRep", "lossRep")]
+    check(got == [1, 1, 1200, 800], "av: one win and one loss with the reputation each gave: %s" % got)
+    lines = " | ".join(lua.eval("R2F.AlteracValley.Lines()[%d]" % i) for i in range(1, 4))
+    check("1 wins, 1 losses (2 matches)" in lines and "39000 reputation, about 39 more matches" in lines,
+          "av: totals and the matches left at your own average: %s" % lines)
+    # Walking out before the end counts nothing.
+    lua.execute("MAP, WINNER = 30, nil")
+    T.fire("PLAYER_ENTERING_WORLD")
+    lua.execute("MAP = 0")
+    T.fire("PLAYER_ENTERING_WORLD")
+    check(lua.eval("R2FCharDB.av.wins + R2FCharDB.av.losses") == 2, "av: leaving early is not counted")
+    lua.execute('SlashCmdList.R2F("av reset")')
+    check(lua.eval("R2FCharDB.av.wins + R2FCharDB.av.losses + R2FCharDB.av.winRep") == 0, "av: /r2f av reset")
+
+
 def test_gameplay():
     """ADDON_PLAN 17 step 1: Gameplay tab with repair, sell grey, block duels, error filter, XP bar text."""
     lua, T = gameplay_runtime()
@@ -8636,6 +8674,7 @@ def main():
     test_ranks()
     test_gameplay()
     test_gameplay_extras()
+    test_alterac_valley()
     test_combat_banner()
     test_setup()
     test_general()

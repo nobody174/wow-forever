@@ -205,6 +205,8 @@ local function printHelp()
 end
 
 local COMMANDS = {
+  av = function() R2F.AlteracValley.Print() end,
+  ["av reset"] = function() R2F.AlteracValley.Reset() end,
   [""] = function() R2F.MainWindow.Toggle() end,
   open = function() R2F.MainWindow.Show() end,
   macros = function() R2F.MainWindow.Show("macros") end,

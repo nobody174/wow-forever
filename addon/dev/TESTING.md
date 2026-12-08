@@ -7,7 +7,9 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 **Setup:** newest release zip in AddOns, `/console scriptErrors 1`. Taint check: `/console taintLog 1`, play, `/reload`, search `Logs\taint.log` for `RoadToForever`.
 
 ## To test
-No new or removed files in 5.107 or 5.144.
+5.162 adds a file: close the game fully and start it again, `/reload` is not enough.
+
+- **5.162 Alterac Valley counter (unreleased, 2026-12-08):** tick Tweaks > Alerts > Alterac Valley counter on the character. `/r2f av` shows 0 matches and the reputation left to Exalted (check it against your reputation panel: 42000 minus what you have from Neutral). Play a match and leave: chat says won or lost with the reputation gained (compare with the combat log), and `/r2f av` counts it. Leaving a match early counts nothing.
 
 
 

@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## Unreleased
+- Alterac Valley counter (Tweaks > Alerts, off until ticked): wins, losses, reputation per match and about how many matches are left to Exalted, per character. `/r2f av`.
+
 ## 0.94.5 (2026-12-08)
 - Recommended builds follow the guides after the balance patch (Rogue, Hunter, Shaman, Feral tank).
 

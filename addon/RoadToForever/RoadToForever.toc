@@ -63,6 +63,7 @@ Waypoint.lua
 Nav.lua
 TrainingData.lua
 Training.lua
+AlteracValley.lua
 Theme.lua
 UI\Widgets.lua
 UI\ImportFrame.lua

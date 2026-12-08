@@ -54,7 +54,7 @@ Tab.PAGES = {
   { key = "screen", label = "GP_PAGE_SCREEN", features = { "errorfilter", "xpbar", "copychat", "duels", "updatecheck" } },
   { key = "bags", label = "GP_PAGE_BAGS", features = { "bagslots", "bagsort" } },
   { key = "alerts", label = "GP_PAGE_ALERTS",
-    features = { "reactalert", "reactlock", "reactblizz", "training", "flighttimer", "rarefinder" } },
+    features = { "reactalert", "reactlock", "reactblizz", "training", "flighttimer", "rarefinder", "avcount" } },
   { key = "arrow", label = "GP_PAGE_ARROW", features = { "corpsearrow" } },
   { key = "icons", label = "GP_PAGE_ICONS", features = {} },
   { key = "bars", label = "GP_PAGE_BARS", features = { "barrange", "barresource", "barcd", "barcdbig" } },

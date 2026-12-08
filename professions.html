@@ -129,6 +129,7 @@ a{color:var(--gold)}
 .medal{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:var(--radius);font:700 11px/1 var(--sans);color:var(--stone-900);background:var(--m)}
 .m1{--m:var(--t1)} .m2{--m:var(--t2)} .m3{--m:var(--t3)} .m4{--m:var(--vellum-dim)}
 #specs{flex-basis:100%;order:1}
+.hand-note{margin:0 0 6px;font-size:13px;color:var(--muted)}
 .toolbar .legend{order:2}
 #specs[hidden]{display:none}
 .piece .g-bis > summary .what .flag{display:block;margin-left:0}
@@ -470,7 +471,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   <p class="credit" id="ahl-credit" hidden>Material costs come from auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 
-<script src="enchants60.js?v=4"></script>
+<script src="enchants60.js?v=5"></script>
 <script>
 (function () {
   "use strict";
@@ -603,7 +604,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   // cost(recipe) -> {total, missing: [mat names without a price], ok}
   function cost(name) {
     var r = REC[name], total = 0, missing = [];
-    if (!r || (r.prof !== "Enchanting" && r.prof !== "Leatherworking")) return null;
+    if (!r) return null;
     r.mats.forEach(function (m) { var mat = MAT_BY_NAME[m[0]], p = mat ? priceOf(mat.id) : null; if (p == null) missing.push(m[0]); else total += p * m[1]; });
     return { total: total, missing: missing };
   }
@@ -719,7 +720,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
         if (pc.id === "hands") slots = slots.filter(function (s) { return s.slot !== "Hands, Legs"; });
         if (!slots.length) return "";
         nav.push('<a class="jump" href="#" data-jump="' + pc.id + '">' + esc(pc.t) + "</a>");
-        return '<div class="piece" id="p-' + pc.id + '"><h3>' + esc(pc.id === "legs" ? "Legs or hands (armor kit)" : pc.t) + '</h3><div class="list">' + slots.map(slotBlock).join("") + "</div></div>";
+        return '<div class="piece" id="p-' + pc.id + '"><h3>' + esc(pc.id === "legs" ? "Legs or hands (armor kit)" : pc.t) + '</h3>' + (pc.id === "onehand" || pc.id === "twohand" ? '<p class="hand-note">' + (pc.id === "twohand" ? "Enchants named “2H Weapon” fit two-handers only." : "Dual wielding? Each weapon takes its own enchant. “2H Weapon” enchants do not fit here.") + "</p>" : "") + '<div class="list">' + slots.map(slotBlock).join("") + "</div></div>";
       }).join("");
       return pieces ? '<section class="sec"><h2>' + esc(sec.t) + "</h2>" + pieces + "</section>" : "";
     }).join("");

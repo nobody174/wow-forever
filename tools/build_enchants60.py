@@ -249,12 +249,14 @@ for key, cls, spec, role, school in SPECS:
             first[group] = name
     slots = []
     for group in ORDER:
-        dual = group == "Weapon" and cls == "Warrior" and role == "str"  # Fury dual-wields; their page lists none
+        dual = group == "Weapon" and (cls == "Hunter" or (cls == "Warrior" and role == "str"))  # they can dual-wield; no pick listed
         if group not in first and group not in ALWAYS and not dual:
             continue
         ranked = RANK[role].get(group, [])
         if group == "Gloves" and role == "spell":
             ranked = names("Gloves", school + " Power")
+        if cls == "Hunter" and group == "Weapon":
+            ranked = names("Weapon", "Agility")  # stat only: melee procs do little for a ranged class
         known = [n for n in ranked if n in KITS or n in catalog]
         top = first.get(group) or (known[0] if known else None)
         if not top:

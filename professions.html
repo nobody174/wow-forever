@@ -428,7 +428,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">?</i>Your call</span></div>
     </div>
     <div id="bis-list"></div>
-    <p class="note">The first pick in each slot is from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). The 2nd to 4th places and the "your call" lines are our own ranking, not theirs. Head and shoulder enchants are not covered.</p>
+    <p class="note">The picks are from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). Where another enchant gives more of the same stat, we list it first and their pick second. All other places and the "your call" lines are our own ranking. Enchants whose recipe nobody has found yet are left out of the numbered places, and raid-only formulas are labelled and never moved above their pick. Head and shoulder enchants are not covered.</p>
   </section>
 
   <section class="view" id="view-ours" hidden>
@@ -471,7 +471,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   <p class="credit" id="ahl-credit" hidden>Material costs come from auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 
-<script src="enchants60.js?v=5"></script>
+<script src="enchants60.js?v=7"></script>
 <script>
 (function () {
   "use strict";
@@ -534,7 +534,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   var REC = {};
   // "Stamina +5" -> "+5 Stamina", to read the same as the stand-ins.
   function effText(e) { var m = /^([A-Za-z ]+) \+(\d+)$/.exec(e); return m ? "+" + m[2] + " " + m[1] : e; }
-  DATA.forEach(function (d) { REC[d.name] = { name: d.name, prof: d.prof, skill: d.skill, eff: effText(d.eff), src: d.src, how: d.how, mats: d.mats, slot: d.slot }; });
+  DATA.forEach(function (d) { REC[d.name] = { name: d.name, prof: d.prof, skill: d.skill, eff: effText(d.eff), src: d.src, how: d.how, mats: d.mats, slot: d.slot, raid: d.raid || "" }; });
   function short(n) { return n.replace(/^Enchant /, ""); }
   function crafters(name) { return CRAFTERS.filter(function (c) { return c.knows.indexOf(name) !== -1; }); }
   // Imported characters (crafters.json, from the addon) join CRAFTERS by name, so the
@@ -677,7 +677,10 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function optRow(name, tier, slot) {
     var r = REC[name], who = crafters(name), flag = "";
     if (tier === 1 && slot.ours) flag = "our suggestion, no published pick for this slot";
-    else if (slot.stronger.indexOf(name) !== -1) flag = "stronger on paper than the first pick, which is ForeverChanges' choice (no reason given)";
+    else if (slot.stronger.indexOf(name) !== -1) flag = "stronger than ForeverChanges' pick";
+    else if (slot.stronger.length && name === slot.published) flag = "ForeverChanges' pick";
+    if (r.raid) flag += (flag ? " · " : "") + "formula only from " + r.raid;
+    else if (r.src === "unknown") flag += (flag ? " · " : "") + "nobody has found the recipe yet";
     return '<details class="row g-bis" data-k="' + esc(slot.slot + "|" + name) + '"><summary>' + medal(tier) +
       '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + (r.prof !== "Enchanting" ? '<span class="eff">· ' + esc(r.prof) + "</span>" : "") +
       (flag ? '<span class="flag">' + esc(flag) + "</span>" : "") + "</span>" +

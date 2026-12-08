@@ -85,6 +85,29 @@ local function realmSuffix()
   return (realm:gsub("[%s%-']", ""))
 end
 
+-- Characters taken out of the mail list with their X: R2FDB.mailHidden[realm][key] = true. Kept
+-- apart from db.chars so that logging in on one again doesn't bring it back.
+local function hiddenChars()
+  local db = R2F.Library.db
+  local realm = GetRealmName and GetRealmName() or ""
+  db.mailHidden = db.mailHidden or {}
+  db.mailHidden[realm] = db.mailHidden[realm] or {}
+  return db.mailHidden[realm]
+end
+
+function Gameplay.HideFromMail(key) hiddenChars()[key] = true end
+
+function Gameplay.HiddenFromMail()
+  local n = 0
+  for _ in pairs(hiddenChars()) do n = n + 1 end
+  return n
+end
+
+function Gameplay.ShowAllInMail()
+  local hidden = hiddenChars()
+  for key in pairs(hidden) do hidden[key] = nil end
+end
+
 -- Your other characters on this realm and faction, sorted by name:
 -- { { name =, full = "Name-Realm", class =, level = }, ... }. On this client mail needs the
 -- FULL name (a bare name doesn't arrive).
@@ -96,11 +119,12 @@ function Gameplay.OtherCharacters()
   local meFull = GetUnitName and GetUnitName("player", true)
   if type(meFull) ~= "string" or (issecretvalue and issecretvalue(meFull)) then meFull = nil end
   local faction = UnitFactionGroup and (UnitFactionGroup("player")) or ""
+  local hidden = hiddenChars()
   for key, c in pairs((db.chars and realm and db.chars[realm]) or {}) do
     local name = c.name or key
     local isMe = (meFull and c.full) and c.full == meFull or (not (meFull and c.full) and name == me)
-    if not isMe and (c.faction == faction or faction == "" or c.faction == "") then
-      out[#out + 1] = { name = name, full = c.full or (name .. "-" .. realmSuffix()), class = c.class, level = c.level or 0 }
+    if not isMe and not hidden[key] and (c.faction == faction or faction == "" or c.faction == "") then
+      out[#out + 1] = { key = key, name = name, full = c.full or (name .. "-" .. realmSuffix()), class = c.class, level = c.level or 0 }
     end
   end
   table.sort(out, function(a, b) return (a.full or a.name) < (b.full or b.name) end)
@@ -123,10 +147,11 @@ local function mailBox()
   return _G.SendMailNameEditBox
 end
 
-local function openAltMenu()
+local function openAltMenu(stay)
   local items = { { kind = "title", text = L.GP_MAIL_TITLE } }
   local alts = Gameplay.OtherCharacters()
-  if #alts == 0 then
+  local hidden = Gameplay.HiddenFromMail()
+  if #alts == 0 and hidden == 0 then
     items[#items + 1] = { kind = "title", text = L.GP_MAIL_NONE }
   end
   for _, a in ipairs(alts) do
@@ -140,11 +165,23 @@ local function openAltMenu()
           if box.SetCursorPosition then box:SetCursorPosition(#a.full) end
         end
       end,
+      removeTip = L.GP_MAIL_REMOVE,
+      onRemove = function()
+        Gameplay.HideFromMail(a.key)
+        openAltMenu(true)
+      end,
     }
+  end
+  if hidden > 0 then
+    items[#items + 1] = { kind = "button", text = L.GP_MAIL_RESTORE:format(hidden),
+      func = function()
+        Gameplay.ShowAllInMail()
+        openAltMenu()
+      end }
   end
   items[#items + 1] = { kind = "divider" }
   items[#items + 1] = { kind = "title", text = L.GP_MAIL_FOOT }
-  R2F.UI.ContextMenu(items)
+  R2F.UI.ContextMenu(items, stay)
 end
 
 local function ensureMailButton()
@@ -159,7 +196,7 @@ local function ensureMailButton()
     local arrow = mailButton:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     arrow:SetPoint("CENTER", 0, 1)
     arrow:SetText("v")
-    mailButton:SetScript("OnClick", function(self) openAltMenu(self) end)
+    mailButton:SetScript("OnClick", function() openAltMenu() end)
     mailButton:SetScript("OnEnter", function(self)
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       GameTooltip:AddLine(L.GP_MAIL_TIP, 1, 1, 1, true)

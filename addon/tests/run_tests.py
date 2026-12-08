@@ -2766,7 +2766,17 @@ def test_gameplay_extras():
     check(lua.eval("R2F.Gameplay.OtherCharacters()[1].full") == "Alice-Realm", "17.2 without a normalised realm name the realm name is used")
     lua.execute("GetRealmName = function() return 'Mad Fury' end")
     check(lua.eval("R2F.Gameplay.OtherCharacters()") is not None, "17.2 realm names with spaces do not break the list")
-    lua.execute("R2FDB.chars.Realm.Alice = nil R2FMailAltsButton:Click()")
+    lua.execute("GetRealmName = function() return 'Realm' end R2FMailAltsButton:Click()")
+    before = lua.eval("#R2F.Gameplay.OtherCharacters()")
+    lua.execute("MENU[2].onRemove()")
+    check(lua.eval("#R2F.Gameplay.OtherCharacters()") == before - 1 and lua.eval("R2F.Gameplay.HiddenFromMail()") == 1,
+          "17.2 the X takes a character off the mail list")
+    check(lua.eval("(function() for _, i in ipairs(MENU) do if i.text == 'Show removed (1)' then RESTORE = i return true end end return false end)()"),
+          "17.2 the menu offers to show removed characters")
+    lua.execute("RESTORE.func()")
+    check(lua.eval("#R2F.Gameplay.OtherCharacters()") == before and lua.eval("R2F.Gameplay.HiddenFromMail()") == 0,
+          "17.2 Show removed brings them all back")
+    lua.execute("GetRealmName = function() return 'Mad Fury' end R2FDB.chars.Realm.Alice = nil R2FMailAltsButton:Click()")
     check(lua.eval("#MENU") == 4 and "No other characters" in lua.eval("MENU[2].text"), "17.2 no other characters: the menu says so")
     lua.execute("R2F.Gameplay.SetOn('mailalts', false)")
     check(lua.eval("R2FMailAltsButton:IsShown()") is False, "17.2 mail off again: the button goes")

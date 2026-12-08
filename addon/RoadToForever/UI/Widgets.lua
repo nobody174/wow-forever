@@ -611,7 +611,8 @@ end
 -- ---------------------------------------------------------------------------
 
 -- items = { { kind = "title" | "button" | "check" | "divider", text =,
---             func = function() end, isChecked = function() return bool end }, ... }
+--             func = function() end, isChecked = function() return bool end,
+--             onRemove = function() end, removeTip = }, ... }  -- onRemove: a small X on the row
 --
 -- Why not UIDropDownMenu / EasyMenu: those write Blizzard's shared
 -- UIDROPDOWNMENU_* globals, the classic source of "action blocked" taint in
@@ -669,11 +670,30 @@ local function menuRow(m, i)
   r.line:SetPoint("LEFT", 4, 0)
   -- Stay open while the mouse moves over the rows (they're the menu too).
   r:SetScript("OnLeave", function() local s = m:GetScript("OnLeave"); if s then s(m) end end)
+  r.remove = CreateFrame("Button", nil, r)
+  r.remove:SetSize(ROW_H - 2, ROW_H - 2)
+  r.remove:SetPoint("RIGHT", 0, 0)
+  r.remove:SetNormalTexture("Interface\\Buttons\\UI-StopButton")
+  r.remove:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+  r.remove:SetScript("OnClick", function()
+    if r.item and r.item.onRemove then r.item.onRemove() end
+  end)
+  r.remove:SetScript("OnEnter", function(self)
+    if not (r.item and r.item.removeTip) then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(r.item.removeTip, 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  r.remove:SetScript("OnLeave", function()
+    GameTooltip:Hide()
+    local s = m:GetScript("OnLeave"); if s then s(m) end
+  end)
   m.rows[i] = r
   return r
 end
 
-function UI.ContextMenu(items)
+-- stay = redraw in place (after a row was removed) instead of moving to the cursor.
+function UI.ContextMenu(items, stay)
   menuFrame = menuFrame or buildMenuFrame()
   local m = menuFrame
   m.items = items
@@ -703,10 +723,12 @@ function UI.ContextMenu(items)
       m:Hide()
       if self.item and self.item.func then self.item.func() end
     end)
+    r.remove:SetShown(it.onRemove ~= nil)
     r:Show()
   end
   for i = #items + 1, #m.rows do m.rows[i]:Hide(); m.rows[i].item = nil end
   m:SetSize(MENU_W, #items * ROW_H + 16)
+  if stay and m:IsShown() then return m end
   m:ClearAllPoints()
   -- Under the cursor, so the mouse starts inside it.
   local x, y = GetCursorPosition()

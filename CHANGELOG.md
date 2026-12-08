@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (phone floating buttons)
+- Shopping list and Bound Builds buttons no longer sit on the text while you read: on phones and tablets they stay hidden after scrolling down and return on scrolling up, at the end of the page or after adding to the list.
+
 ## 2026-12-08 (two small bugs)
 - Builds: a link ending in `#priest` opens that class, like `?class=Priest`. Addon (unreleased): no "Next point" line while the talents need a reset (test 5.157).
 

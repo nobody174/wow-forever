@@ -28,17 +28,24 @@
   }
   chip();
   window.addEventListener("wf-my-class", chip);
-  // Floating buttons (Saved builds, Shopping list) slide out of the way while the page scrolls and come back when it stops.
+  // Floating buttons (Saved builds, Shopping list) slide out of the way while the page scrolls. Wide screens get
+  // them back when it stops. Phones and tablets, where they sit on top of the text, keep them away while you read
+  // down; scrolling up, reaching the end or adding to the shopping list brings them back.
   var lastY = window.scrollY, awayTimer = 0;
-  function early() { document.body.classList.toggle("fab-early", window.scrollY < 260); }   // phones: no floating button on top of the first screen
+  var narrow = window.matchMedia("(max-width:1280px),(max-height:640px)");
+  function early() { document.body.classList.toggle("fab-early", window.scrollY < 260); }   // no floating button on top of the first screen
+  function back() { document.body.classList.remove("fab-away"); }
   early();
   window.addEventListener("scroll", function () {
-    var y = window.scrollY, moved = Math.abs(y - lastY); lastY = y; early();
-    if (moved < 6) return;
-    document.body.classList.add("fab-away");
+    var y = window.scrollY, moved = y - lastY; lastY = y; early();
+    if (Math.abs(moved) < 6) return;
     clearTimeout(awayTimer);
-    awayTimer = setTimeout(function () { document.body.classList.remove("fab-away"); }, 350);
+    var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+    if (narrow.matches) { document.body.classList.toggle("fab-away", moved > 0 && !atEnd); return; }
+    document.body.classList.add("fab-away");
+    awayTimer = setTimeout(back, 350);
   }, { passive: true });
+  document.addEventListener("click", function (e) { if (e.target.closest(".add-btn")) back(); });
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   window.addEventListener("scroll", solid, { passive: true });

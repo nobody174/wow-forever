@@ -1,6 +1,6 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.94.5 (2026-12-08)
 - Recommended builds follow the guides after the balance patch (Rogue, Hunter, Shaman, Feral tank).
 
 ## 0.94.4 (2026-12-08)

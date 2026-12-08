@@ -7,9 +7,8 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 **Setup:** newest release zip in AddOns, `/console scriptErrors 1`. Taint check: `/console taintLog 1`, play, `/reload`, search `Logs\taint.log` for `RoadToForever`.
 
 ## To test
-No new or removed files in 5.107, 5.144 or 5.161.
+No new or removed files in 5.107 or 5.144.
 
-- **5.161 Builds after the balance patch (unreleased, 2026-12-08):** on the website's Builds page, look at Rogue, Hunter, Shaman and Druid (Feral tank): names and descriptions read right and the talent trees show. In game, the Talents tab's recommended builds list the same ones; pick one on your Shaman or Hunter and check it fits.
 
 
 

@@ -148,5 +148,6 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 - *2026-12-08:* 5.157, no "Next point in this build" line while a talent reset is needed; the line is back with a matching build.
 - *2026-12-08:* 5.158, the X on the mail list of your characters.
 - *2026-12-08:* 5.159 quest spells on the Training tab, 5.160 real icons for unlearned spells in the Macro Book.
+- *2026-12-08:* 5.161 builds after the balance patch, website and Talents tab.
 
 **Dropped by the owner:** combat drag steps of the old section 6, Questie Ctrl + click (TomTom stand-in code stays, harmless), TomTom waypoint tests, "Required level" slider (removed 0.50.0), the old Classic-API talent learning checks.

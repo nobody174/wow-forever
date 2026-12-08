@@ -6,7 +6,7 @@ history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
 ## 2026-12-08 (builds after the balance patch)
-- Followed Wowhead's updated builds (read 8 Dec): Subtlety deep, Marksmanship and weaving Survival raid, both Elemental raid and PvP builds, Enhancement dungeon, Feral tank leveling; "pure bear" became "deep bear" and a "cat first" tank build is new. Other sources were not compared. Addon part unreleased.
+- Followed Wowhead's updated builds (read 8 Dec): Subtlety deep, Marksmanship and weaving Survival raid, both Elemental raid and PvP builds, Enhancement dungeon, Feral tank leveling; "pure bear" became "deep bear" and a "cat first" tank build is new. Other sources were not compared. Addon 0.94.5.
 
 ## 2026-12-08 (addon 0.94.4: quest spells, macro icons, talent text)
 - Training lists class quest spells (race-bound ones only for that race), outside the train-now count. Macro Book shows real icons for unlearned spells. Training data re-read from Wowhead (31 quest spells added, 313 estimated prices changed, Tiger's Fury no longer listed there).

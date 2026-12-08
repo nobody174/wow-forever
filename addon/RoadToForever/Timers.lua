@@ -206,7 +206,7 @@ end
 local function missingNag(def, d, sec, readable)
   if not (def.missing and d.remindMissing and sec == nil and readable) then return false end
   if UnitIsDeadOrGhost and UnitIsDeadOrGhost("player") then return false end
-  return not Timers.QuietSpot()
+  return not (Timers.QuietSpot() or R2F.Reminders.Quiet())
 end
 
 local function update(def)

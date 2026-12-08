@@ -49,6 +49,14 @@ function Reminders.SetState(f, state)
   f.border:SetColorTexture(c[1], c[2], c[3], 1)
 end
 
+-- Upkeep reminders stay quiet in a battleground or arena (nobody re-buffs after every death), unless the player
+-- ticked them back on (R2FDB.remindersInBG). Procs, stance and countdowns do not ask this.
+function Reminders.Quiet()
+  if R2F.Library.db.remindersInBG or not IsInInstance then return false end
+  local _, kind = IsInInstance()
+  return kind == "pvp" or kind == "arena"
+end
+
 function Reminders.Register(def)
   Reminders.LIST[#Reminders.LIST + 1] = def
 end

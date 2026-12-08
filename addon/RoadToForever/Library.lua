@@ -210,6 +210,8 @@ function Library.Init()
   if type(am.x) ~= "number" then am.x = 327 end
   if type(am.y) ~= "number" then am.y = 550 end
   if type(am.threshold) ~= "number" or am.threshold < 50 or am.threshold > 1000 then am.threshold = 200 end
+  -- Upkeep reminders in battlegrounds (Reminders.Quiet): off.
+  if type(db.remindersInBG) ~= "boolean" then db.remindersInBG = false end
   -- Repair reminder (Repair.lua).
   if type(db.repair) ~= "table" then db.repair = {} end
   local rp = db.repair

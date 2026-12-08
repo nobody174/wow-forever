@@ -255,6 +255,17 @@ function Tab.BuildList(f, x, y, width)
     mv:SetPoint("TOPLEFT", x + 2, y)
     mv:SetScript("OnClick", function() R2F.Reminders.EditStart() end)
     page.moveButton = mv
+    local bg = UI.CheckButton(f, L.REM_IN_BG)
+    bg:SetPoint("TOPLEFT", x + 164, y - 1)
+    if bg.SetChecked then bg:SetChecked(R2F.Library.db.remindersInBG) end
+    bg:SetScript("OnClick", function()
+      local on = not R2F.Library.db.remindersInBG
+      R2F.Library.db.remindersInBG = on
+      if bg.SetChecked then bg:SetChecked(on) end
+      for _, def in ipairs(R2F.Reminders.ForPlayer()) do def.module.Apply() end
+    end)
+    tip(bg, L.REM_IN_BG_TIP)
+    page.bgCheck = bg
     y = y - 32
     listTop = -y
   end

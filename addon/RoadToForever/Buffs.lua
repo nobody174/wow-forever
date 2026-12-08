@@ -117,7 +117,7 @@ end
 -- when your auras can't be read.
 function Buffs.Missing()
   local d = db()
-  if not d.shown then return {} end
+  if not d.shown or R2F.Reminders.Quiet() then return {} end
   local classes = Buffs.GroupClasses()
   if next(classes) == nil then return {} end
   if UnitIsDeadOrGhost and UnitIsDeadOrGhost("player") then return {} end
@@ -151,7 +151,7 @@ function Buffs.Update()
   local missing = Buffs.Missing()
   -- Unlocked with nothing missing (alone or in a full-buffed group): one dimmed sample icon so you
   -- can drag it into place (lock it to hide it).
-  local sample = (#missing == 0) and d.shown and not d.lock
+  local sample = (#missing == 0) and d.shown and not d.lock and not R2F.Reminders.Quiet()
   if #missing == 0 and not sample then
     frame:Hide()
     for _, e in ipairs(extras) do e:Hide() end

@@ -80,7 +80,7 @@ function Tracking.Update()
   local needs, _, texture = Tracking.State()
   -- Only while a tracking is needed (otherwise it would stay up, grey, while
   -- tracking is on). To place it, switch your tracking off: it appears and can be dragged.
-  local show = Tracking.Applies() and d.shown and needs
+  local show = Tracking.Applies() and d.shown and needs and not R2F.Reminders.Quiet()
   frame:SetShown(show)
   if not show then return end
   R2F.Reminders.SetState(frame, needs and "warn" or "idle")

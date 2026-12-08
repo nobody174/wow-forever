@@ -3361,6 +3361,20 @@ def tracking_runtime(token="PRIEST", tracks=True, preset=None):
     return lua, T
 
 
+def test_quiet_in_battlegrounds():
+    """Upkeep reminders hide in a battleground, come back outside, and can be ticked back on."""
+    lua, T = tracking_runtime()
+    lua.execute("R2F.Tracking.SetShown(true)")
+    shown = "return R2FTrackingFrame:IsShown()"
+    check(lua.execute(shown) is True, "bg quiet: the tracking reminder shows in the world")
+    lua.execute("IsInInstance = function() return true, 'pvp' end R2F.Tracking.Update()")
+    check(lua.execute(shown) is False, "bg quiet: hidden in a battleground by default")
+    lua.execute("R2FDB.remindersInBG = true R2F.Tracking.Update()")
+    check(lua.execute(shown) is True, "bg quiet: ticked back on, it shows")
+    lua.execute("R2FDB.remindersInBG = false IsInInstance = function() return true, 'party' end R2F.Tracking.Update()")
+    check(lua.execute(shown) is True, "bg quiet: dungeons are not quiet")
+
+
 def test_tracking():
     """ADDON_PLAN 17.1 step 5 (first cut): the minimap-tracking reminder (Find Minerals / Herbs / Treasure)."""
     lua, T = tracking_runtime()
@@ -8684,6 +8698,7 @@ def main():
     test_questzone()
     test_reactalert()
     test_gossipshop()
+    test_quiet_in_battlegrounds()
     test_tracking()
     test_aura_probe()
     test_ui_smoke(True, fx)

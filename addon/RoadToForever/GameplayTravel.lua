@@ -151,6 +151,7 @@ local announced = {}           -- guid -> time
 
 -- Says it once per rare (per REMEMBER seconds). Returns true when it did.
 local function announce(guid, name, where)
+  if R2F.Reminders.Quiet() then return false end
   local t = now()
   if announced[guid] and t - announced[guid] < REMEMBER then return false end
   announced[guid] = t

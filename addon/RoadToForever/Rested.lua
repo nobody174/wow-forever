@@ -38,7 +38,7 @@ function Rested.Update()
   local d = db()
   local pct = Rested.Percent()
   local has = pct ~= nil and pct > 0
-  local show = d.shown and pct ~= nil and (has or not d.lock)
+  local show = d.shown and pct ~= nil and (has or not d.lock) and not R2F.Reminders.Quiet()
   frame:SetShown(show)
   if not show then return end
   R2F.Reminders.SetState(frame, has and "ready" or "idle")

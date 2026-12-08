@@ -53,7 +53,7 @@ function Repair.Update()
   local d = db()
   local pct = Repair.Worst()
   local low = Repair.IsLow(pct)
-  local show = d.shown and (low or not d.lock)
+  local show = d.shown and (low or not d.lock) and not R2F.Reminders.Quiet()
   frame:SetShown(show)
   if not show then return end
   R2F.Reminders.SetState(frame, low and "missing" or "idle")

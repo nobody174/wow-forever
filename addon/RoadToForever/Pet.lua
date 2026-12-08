@@ -51,7 +51,7 @@ function Pet.Update()
   if not frame then return end
   local d = db()
   local problem = Pet.Problem()
-  local show = d.shown and (problem ~= nil or not d.lock)
+  local show = d.shown and (problem ~= nil or not d.lock) and not R2F.Reminders.Quiet()
   frame:SetShown(show)
   if not show then return end
   R2F.Reminders.SetState(frame, problem and "missing" or "idle")

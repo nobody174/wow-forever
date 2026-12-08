@@ -1,6 +1,8 @@
 # Road to Forever changelog
 
 ## Unreleased
+
+- Quiet in battlegrounds: upkeep reminders and rare alerts no longer show in battlegrounds and arenas. Tick "Also in battlegrounds" on the Reminders page to get them back.
 - Alterac Valley counter (Tweaks > Alerts, off until ticked): wins, losses, reputation per match and about how many matches are left to Exalted, per character. `/r2f av`.
 
 ## 0.94.5 (2026-12-08)

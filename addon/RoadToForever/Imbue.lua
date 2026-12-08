@@ -49,7 +49,7 @@ function Imbue.Update()
   if not frame then return end
   local d = db()
   local missing = Imbue.Missing()
-  local show = d.shown and (missing or not d.lock)
+  local show = d.shown and (missing or not d.lock) and not R2F.Reminders.Quiet()
   frame:SetShown(show)
   if not show then return end
   R2F.Reminders.SetState(frame, missing and "missing" or "idle")

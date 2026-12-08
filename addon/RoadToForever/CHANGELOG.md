@@ -1,6 +1,6 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.94.3 (2026-12-08)
 - Mail: each character in the list has an X to take it off; "Show removed" brings them back.
 - Macros: the "Test in beta" labels are gone from the notes.
 

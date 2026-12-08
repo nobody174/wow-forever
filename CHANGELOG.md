@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (addon 0.94.3)
+- Mail list: an X takes a character off, "Show removed" brings them back. Macro notes lost their "Test in beta" labels.
+
 ## 2026-12-08 (price trends and AHledger terms)
 - Professions price lists: a 7-day line per material with "cheap now" / "dear now", linking to the item's chart on AHledger.
 - AHledger terms (from 10 Dec): credit links are `nofollow` with the exact words; live prices are dropped after 5 minutes; `prices.json` holds only the owner's own prices (the copied AHledger snapshot and `tools/refresh_prices.py` are gone); "Save as site prices" saves typed prices only. When the live service is down, unpriced materials now show "no price".

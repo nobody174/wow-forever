@@ -1,6 +1,7 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.94.4 (2026-12-08)
+- Talent tooltips updated to the current numbers (Rogue, Hunter, Paladin, Druid, Shaman and Shadow Priest changes). No talent moved.
 - Training: spells a class quest gives (Bear Form, Berserker Stance, Felhunter and others) are listed, marked "quest". They do not count in the train-now number or its cost.
 - Macro Book: a spell you have not learned shows its real icon, greyed out.
 

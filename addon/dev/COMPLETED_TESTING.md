@@ -147,5 +147,6 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 - *2026-12-08:* all macros confirmed good by the owner (13.9, 13.11, 14.1, 14.2, 14.4, 5.108; reopen if one turns out wrong). 7.12 buff reminder: silent in a fight, reminds in a dungeon out of combat.
 - *2026-12-08:* 5.157, no "Next point in this build" line while a talent reset is needed; the line is back with a matching build.
 - *2026-12-08:* 5.158, the X on the mail list of your characters.
+- *2026-12-08:* 5.159 quest spells on the Training tab, 5.160 real icons for unlearned spells in the Macro Book.
 
 **Dropped by the owner:** combat drag steps of the old section 6, Questie Ctrl + click (TomTom stand-in code stays, harmless), TomTom waypoint tests, "Required level" slider (removed 0.50.0), the old Classic-API talent learning checks.

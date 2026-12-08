@@ -213,7 +213,7 @@ footer a{color:var(--text)}
   <main id="trips" style="display:flex;flex-direction:column;gap:30px"></main>
 
   <footer>
-    <span>Open questions: the eight L60 books may not count toward 10/20/25. Ataeric and The Liminal and the Arcane may turn up at new spots by launch. If the L60 books don't count, grab Venomous Journeys early to reach 25.</span>
+    <span>Open questions: the eight L60 books may not count toward 10/20/25. Of the 40 books, 39 can be found in Forever (checked 8 Dec 2026). If the L60 books don't count, grab Venomous Journeys early to reach 25.</span>
     <span>Loot through walls: <span class="mono">/console cameraDistanceMaxZoomFactor 4</span> (Defensive Magics 101, Undead Potatoes, A Web of Lies).</span>
     <span>Sources: <a href="https://www.zockify.com/forever/library-books/" target="_blank" rel="noopener">Zockify</a> · <a href="https://wowsod.pro/articles/wow-forever-library-books-friend-of-the-library" target="_blank" rel="noopener">WoWSoD Pro</a> · <a href="https://www.wowhead.com/forever/news/everyone-can-collect-books-for-rewards-in-wow-forever-383141" target="_blank" rel="noopener">Wowhead</a> · <a href="https://foreverchanges.pro/library-books" target="_blank" rel="noopener">ForeverChanges</a></span>
   </footer>
@@ -260,8 +260,8 @@ const BOOKS = {
   light: { n: "A Study of the Light", z: "Eastern Plaguelands", c: [71.8, 48.2], w: "Inside Light's Hope Chapel. Moved from SoD's 81.7, 57.8.", t: ["l60"] },
   apoth: { n: "The Apothecary's Metaphysical Primer", z: "Tirisfal Glades", c: [59.4, 52.3], w: "Brill apothecary shop. Horde-only turn-in.", skip: true },
   tazo:  { n: "The Lessons of Ta'zo", z: "Orgrimmar", c: [38.7, 78.4], w: "Valley of Spirits tablet. Horde-only turn-in.", skip: true },
-  ataer: { n: "Ataeric: On Arcane Curiosities", z: "Silverpine Forest", c: null, w: "Not found in Forever yet (SoD spot was the Sepulcher, 43.4, 41.2).", skip: true },
-  limin: { n: "The Liminal and the Arcane", z: "Feralas", c: null, w: "Not found in Forever yet (SoD spot was south of Jademir Lake, 50.6, 15.7).", skip: true }
+  ataer: { n: "Ataeric: On Arcane Curiosities", z: "Silverpine Forest", c: [43.4, 41.2], w: "The Sepulcher, down the stairs inside the main building, right-hand corner. A Horde town: risky for Alliance, so not in the route.", skip: true },
+  limin: { n: "The Liminal and the Arcane", z: "Feralas", c: null, w: "Cannot be collected: it sat behind a Season of Discovery portal that Forever does not have. Some guides still list the old spot.", skip: true }
 };
 
 const TRIPS = [
@@ -310,7 +310,7 @@ const TRIPS = [
     "Fly to Chillwind Camp.", "pota", "necro",
     "East into Eastern Plaguelands.", "knight", "scour", "light",
     "Take Light's Hope flight path home. All but Venomous Journeys go to Jennea." ] },
-  { k: "—", title: "Not collectable for Alliance", lvl: "Horde-only turn-ins or missing in Forever", skip: true, steps: ["apoth", "tazo", "ataer", "limin"] }
+  { k: "—", title: "Not on the route", lvl: "Horde places, or missing in Forever", skip: true, steps: ["apoth", "tazo", "ataer", "limin"] }
 ];
 
 const TAGS = { ally: ["Alliance-only turn-in", "ally"], group: ["Group", "hard"], hard: ["Hard solo", "hard"], l60: ["L60 · Jennea", "l60"], bonus: ["Bonus", ""] };

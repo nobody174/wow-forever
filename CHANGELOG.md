@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (library books)
+- Ataeric has been found (The Sepulcher, 43.4, 41.2); The Liminal and the Arcane cannot be collected in Forever. 40 books listed, 39 obtainable.
+
 ## 2026-12-08 (macros confirmed)
 - All macros confirmed good by the owner: "Test in beta" labels removed from the site and the addon (addon part unreleased).
 

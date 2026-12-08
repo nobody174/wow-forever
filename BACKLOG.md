@@ -29,8 +29,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Paladin "Crusade" talent is missing from Wowhead's Forever data; re-check the Retribution build when it appears.
 - Three Shaman Elemental codes keep one point in the talent that replaced a removed one (Call of Thunder): confirm that is wanted.
 - `/console` combat lockdown: unconfirmed which CVars are blocked in combat (low).
-- Library books: Books on Map Forever lists 38, our page 40 (likely Ataeric and The Liminal and the Arcane); confirm in the
-  addon's book list first.
+- Library books: check that The Apothecary's Metaphysical Primer really cannot be handed in by Alliance (our page says so; newer guides only rule out Ta'zo).
 - Trainer list: decide whether quest-given spells (Bear Form, Berserker Stance, Felhunter) show as "quest" rows without a price.
 
 ## Site

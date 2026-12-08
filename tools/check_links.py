@@ -168,7 +168,7 @@ def main():
         man = json.loads(read("manifest.webmanifest"))
         for ic in man.get("icons", []):
             checked += 1
-            if not os.path.exists(os.path.join(ROOT, ic["src"])):
+            if not os.path.exists(os.path.join(ROOT, ic["src"].split("?")[0])):
                 problems.append("manifest.webmanifest: icon '%s' does not exist" % ic["src"])
         for key in ("start_url",):
             if key in man and not os.path.exists(os.path.join(ROOT, man[key].split("?")[0].split("#")[0] or "index.html")):

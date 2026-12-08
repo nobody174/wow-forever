@@ -127,7 +127,10 @@ a{color:var(--gold)}
 
 /* Medal: tier marker */
 .medal{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:var(--radius);font:700 11px/1 var(--sans);color:var(--stone-900);background:var(--m)}
-.m1{--m:var(--t1)} .m2{--m:var(--t2)} .m3{--m:var(--t3)}
+.m1{--m:var(--t1)} .m2{--m:var(--t2)} .m3{--m:var(--t3)} .m4{--m:var(--vellum-dim)}
+#specs{margin-top:8px}
+#specs[hidden]{display:none}
+.piece .g-bis > summary .what .flag{display:block;margin-left:0}
 .m0{--m:transparent;color:var(--muted);border:1px dashed var(--edge)}
 .mup{--m:var(--ok)}
 .meq{--m:var(--t1);opacity:.85}
@@ -142,7 +145,7 @@ a{color:var(--gold)}
 .sec h2 + .piece h3{margin-top:4px}
 /* Inside a piece the slot is the heading, so rows drop their slot column. */
 .piece .g-bis .slot,.piece .g-cost .slot{display:none}
-.piece .g-bis > summary{grid-template-columns:minmax(0,1fr) 190px 112px 112px 14px}
+.piece .g-bis > summary{grid-template-columns:22px minmax(0,1fr) 170px 112px 14px}
 .piece .g-cost > summary{grid-template-columns:minmax(0,1fr) 170px 112px 14px}
 .piece .open{padding-left:28px}
 .jumps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
@@ -365,6 +368,8 @@ body.list-open .list-drawer{transform:none;visibility:visible}
 
 @media (max-width:820px){
   .g-bis > summary,.g-cost > summary,.g-our > summary,.piece .g-bis > summary,.piece .g-cost > summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:4px 10px}
+  .piece .g-bis > summary{grid-template-columns:22px minmax(0,1fr) auto 14px}
+  .piece .g-bis > summary .cover{grid-column:2 / -1}
   .piece .open{padding-left:14px}
   .row > summary .slot{grid-column:1 / -1;font-size:12px}
   .g-bis > summary .dots{display:none}
@@ -403,7 +408,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
 <script src="nav.js?v=7" defer></script>
 <div class="wrap" role="main">
   <h1>Professions</h1>
-  <p class="lede">The enchants the level 30 BiS lists ask for, what to use until you can get them, and who in our group can make what. Based on the level 30 BiS lists (the level 60 lists come when ForeverChanges publishes them).</p>
+  <p class="lede">The best enchants for level 60, slot by slot for each class and spec, with what they cost on the auction house and who in our group can make them.</p>
 
   <div class="pf-modes"><div class="pf-mode" role="group" aria-label="View">
     <button type="button" data-view="bis" aria-pressed="true">BiS enchants</button>
@@ -414,13 +419,14 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   </div></div>
 
   <section class="view" id="view-bis">
-    <p class="intro">One row per enchant the BiS lists recommend. Open a row for the best, second best and third best enchant for that slot, so you can enchant a placeholder before you have your BiS gear.</p>
+    <p class="intro">Pick your class and spec. Each slot lists the best enchant first, then up to three fallbacks. A slot with fewer lines simply has no other sensible choice. <b>Your call</b> marks enchants that are a matter of taste, such as movement speed.</p>
     <div class="toolbar">
-      <div class="chips" id="classes" role="group" aria-label="Show enchants for"></div>
-      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>BiS</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span></div>
+      <div class="chips" id="classes" role="group" aria-label="Class"></div>
+      <div class="chips" id="specs" role="group" aria-label="Spec"></div>
+      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">?</i>Your call</span></div>
     </div>
     <div id="bis-list"></div>
-    <p class="note">BiS picks come from <a href="https://foreverchanges.pro/bis" target="_blank" rel="noopener">ForeverChanges' level 30 BiS lists</a> (all 36 class and spec pages, spec pages re-read 21 Nov 2026). Second and third best, effects and where to get each recipe come from Wowhead's WoW Forever data (beta, same day). Faded spec tags are PvP lists.</p>
+    <p class="note">The first pick in each slot is from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). The 2nd to 4th places and the "your call" lines are our own ranking, not theirs. Head and shoulder enchants are not covered.</p>
   </section>
 
   <section class="view" id="view-ours" hidden>
@@ -463,6 +469,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   <p class="credit" id="ahl-credit" hidden>Material costs use live auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 
+<script src="enchants60.js?v=1"></script>
 <script>
 (function () {
   "use strict";
@@ -508,191 +515,24 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     ["sthread", "Silken Thread", "leatherworking", null, 4291]
   ].map(function (m) { return { id: m[0], name: m[1], prof: m[2], price: m[3], item: m[4], vendor: VENDOR_ITEM[m[4]] }; });
   var MAT_BY_NAME = {}, MAT_BY_ID = {};
+  // Materials the level 60 recipes need that the list above lacks: priced live by item id.
+  var E60 = window.ENCH60;
+  E60.mats.forEach(function (m) {
+    if (MATS.some(function (x) { return x.name === m[0]; })) return;
+    var prof = /Leather|Hide|Scale|Armor Kit|Elixir|Potion|Thread/.test(m[0]) ? "leatherworking" : "enchanting";
+    MATS.push({ id: "i" + m[1], name: m[0], prof: prof, price: null, item: m[1], vendor: VENDOR_ITEM[m[1]] });
+  });
   MATS.forEach(function (m) { MAT_BY_NAME[m.name] = m; MAT_BY_ID[m.id] = m; });
 
-  // ==== BiS enchants from ForeverChanges (36 spec pages, 2026-10-06) ===============
-  var FC = "https://foreverchanges.pro";
-  var AGI_MELEE = ["Hunter PvE", "Hunter PvP", "Rogue Combat PvE", "Rogue Assassination PvE", "Rogue Subtlety PvP", "Druid Feral PvE"];
-  var CASTERS_PVE = ["Priest Shadow PvE", "Shaman Elemental PvE", "Druid Balance PvE", "Mage Frost PvE", "Mage Fire PvE", "Mage Arcane PvE", "Warlock PvE"];
-
-  // BiS enchants from foreverchanges.pro/bis (all 36 spec pages, 2026-10-06).
-  // have: true = the owner knows it (default for "I can do"). note: lower rank the owner knows.
-  var DATA = [
-    { name: "Enchant Necklace - Agility", prof: "Enchanting", skill: 210, slot: "Neck", eff: "Agility +5", item: "/item/249504",
-      src: "favor", how: "Formula sold by Alynsia in Redridge Mountains (Alliance) and Beneris in The Barrens (Horde) for 120 Merchant’s Favor. Merchant’s Favor comes from turning in crates to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).", formula: true,
-      mats: [["Greater Nether Essence", 2], ["Large Radiant Shard", 8], ["Dream Dust", 6], ["Sulfuric Acid", 4], ["Magenta Dye", 4]],
-      specs: ["Hunter PvE", "Hunter PvP", "Rogue Combat PvE", "Rogue Assassination PvE", "Rogue Subtlety PvP", "Druid Feral PvE", "Druid Feral PvP"] },
-    { name: "Enchant Necklace - Strength", prof: "Enchanting", skill: 210, slot: "Neck", eff: "Strength +5", item: "/item/249496",
-      src: "favor", how: "Formula sold by Alynsia in Redridge Mountains (Alliance) and Beneris in The Barrens (Horde) for 120 Merchant’s Favor. Merchant’s Favor comes from turning in crates to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).", formula: true,
-      mats: [["Greater Nether Essence", 4], ["Large Radiant Shard", 4], ["Dream Dust", 10], ["Sulfuric Acid", 4], ["Bauxite", 4]],
-      specs: ["Warrior Arms PvE", "Warrior PvP", "Paladin Retribution PvE", "Paladin Retribution PvP", "Shaman Enhancement PvE", "Shaman Enhancement PvP"] },
-    { name: "Enchant Necklace - Spell Power", prof: "Enchanting", skill: 210, slot: "Neck", eff: "+6 Spell Power", item: "/item/249502",
-      src: "favor", how: "Formula sold by Alynsia in Redridge Mountains (Alliance) and Beneris in The Barrens (Horde) for 120 Merchant’s Favor. Merchant’s Favor comes from turning in crates to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).", formula: true,
-      mats: [["Greater Nether Essence", 5], ["Large Radiant Shard", 3], ["Dream Dust", 8], ["Cerulean Dye", 4], ["Magenta Dye", 4]],
-      specs: CASTERS_PVE.concat(["Priest Shadow PvP", "Druid Balance PvP", "Shaman Elemental PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP", "Paladin Shockadin PvP", "Paladin Tank"]) },
-    { name: "Enchant Necklace - Healing Power", prof: "Enchanting", skill: 210, slot: "Neck", eff: "Healing +11, Damage Spells +4", item: "/item/249503",
-      src: "favor", how: "Formula sold by Alynsia in Redridge Mountains (Alliance) and Beneris in The Barrens (Horde) for 120 Merchant’s Favor. Merchant’s Favor comes from turning in crates to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).", formula: true,
-      mats: [["Greater Nether Essence", 3], ["Large Radiant Shard", 5], ["Dream Dust", 4], ["Pyrite", 4], ["Rosecap", 4]],
-      specs: ["Priest Holy", "Priest Discipline PvP", "Shaman Restoration", "Paladin Holy PvE", "Paladin Holy PvP", "Druid Restoration"] },
-    { name: "Enchant Necklace - Deflection", prof: "Enchanting", skill: 210, slot: "Neck", eff: "Defense +5", item: "/item/249505",
-      src: "favor", how: "Formula sold by Alynsia in Redridge Mountains (Alliance) and Beneris in The Barrens (Horde) for 120 Merchant’s Favor. Merchant’s Favor comes from turning in crates to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).", formula: true,
-      mats: [["Greater Nether Essence", 8], ["Large Radiant Shard", 2], ["Dream Dust", 2], ["Cerulean Dye", 4], ["Magenta Dye", 4]],
-      specs: ["Warrior Tank", "Druid Tank"] },
-    { name: "Enchant Cloak - Minor Agility", prof: "Enchanting", skill: 110, slot: "Back", eff: "Agility +3", item: "/item/11039",
-      src: "vendor", how: "Formula sold by Dalria in Ashenvale (Alliance, about 8s 42c, unlimited) and Kulwia in Stonetalon Mountains (Horde, limited stock). Also a rare world drop from about 200 level 15–30 mobs (Duskwood skeletons, Redridge gnolls and orcs, Westfall), so it can show up on the AH.", formula: true,
-      mats: [["Lesser Astral Essence", 1]],
-      specs: ["Hunter PvE", "Hunter PvP", "Rogue Combat PvE", "Rogue Assassination PvE", "Rogue Subtlety PvP", "Druid Feral PvE", "Druid Feral PvP", "Warrior Arms PvE", "Warrior PvP", "Paladin Retribution PvE", "Paladin Retribution PvP", "Shaman Enhancement PvE", "Shaman Enhancement PvP"] },
-    { name: "Enchant Cloak - Greater Defense", prof: "Enchanting", skill: 205, slot: "Back", eff: "Armor +60",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 42s.", mats: [["Vision Dust", 1]],
-      specs: CASTERS_PVE.concat(["Priest Holy", "Priest Shadow PvP", "Priest Discipline PvP", "Shaman Restoration", "Shaman Elemental PvP", "Paladin Holy PvE", "Paladin Holy PvP", "Paladin Shockadin PvP", "Paladin Tank", "Druid Restoration", "Druid Balance PvP", "Druid Tank", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP", "Warrior Tank"]) },
-    { name: "Enchant Chest - Lesser Stats", prof: "Enchanting", skill: 200, slot: "Chest", eff: "All Stats +2",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 40s.", mats: [["Greater Mystic Essence", 1], ["Vision Dust", 1], ["Large Glowing Shard", 1]],
-      specs: CASTERS_PVE.concat(["Hunter PvE", "Hunter PvP", "Rogue Combat PvE", "Rogue Assassination PvE", "Rogue Subtlety PvP", "Druid Feral PvE", "Druid Restoration", "Priest Holy", "Shaman Restoration", "Shaman Enhancement PvE", "Paladin Holy PvE", "Paladin Retribution PvE", "Warrior Arms PvE", "Warrior PvP"]) },
-    { name: "Enchant Chest - Superior Stamina", prof: "Enchanting", skill: 220, slot: "Chest", eff: "Stamina +8",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 48s.", mats: [["Vision Dust", 3]], note: "Stamina",
-      specs: ["Warrior Tank", "Paladin Tank", "Druid Tank", "Druid Feral PvP", "Druid Balance PvP", "Priest Shadow PvP", "Priest Discipline PvP", "Shaman Elemental PvP", "Shaman Enhancement PvP", "Paladin Holy PvP", "Paladin Retribution PvP", "Paladin Shockadin PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP"] },
-    { name: "Enchant Bracer - Minor Agility", prof: "Enchanting", skill: 80, slot: "Wrist", eff: "Agility +3", have: true,
-      src: "trainer", how: "Taught by any Enchanting trainer.", mats: [["Strange Dust", 1], ["Lesser Magic Essence", 2]],
-      specs: AGI_MELEE },
-    { name: "Enchant Bracer - Lesser Intellect", prof: "Enchanting", skill: 150, slot: "Wrist", eff: "Intellect +3",
-      src: "trainer", how: "Taught by the Expert Enchanters in the capitals: Gimble Thistlefuzz (Ironforge), Lucan Cordell (Stormwind), Taladan (Darnassus), Xylinnia Starshine (Feralas); Horde: Godan (Orgrimmar), Teg Dawnstrider (Thunder Bluff), Lavinia Crowe (Undercity). The Artisan trainers teach it too. Training cost 25s.", mats: [["Greater Astral Essence", 1]],
-      specs: CASTERS_PVE },
-    { name: "Enchant Bracer - Stamina", prof: "Enchanting", skill: 170, slot: "Wrist", eff: "Stamina +5",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 28s.", mats: [["Soul Dust", 3]], note: "Lesser Stamina",
-      specs: ["Warrior Tank", "Paladin Tank", "Druid Tank", "Druid Feral PvP", "Druid Balance PvP", "Priest Shadow PvP", "Priest Discipline PvP", "Shaman Elemental PvP", "Shaman Enhancement PvP", "Paladin Holy PvP", "Paladin Retribution PvP", "Paladin Shockadin PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP"] },
-    { name: "Enchant Bracer - Strength", prof: "Enchanting", skill: 180, slot: "Wrist", eff: "Strength +5",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 36s.", mats: [["Vision Dust", 1]],
-      specs: ["Warrior Arms PvE", "Warrior PvP", "Paladin Retribution PvE", "Shaman Enhancement PvE"] },
-    { name: "Enchant Bracer - Lesser Healing Power", prof: "Enchanting", skill: 205, slot: "Wrist", eff: "Healing +16, Damage Spells +6", item: "/item/249489",
-      src: "rep", how: "Three ways, all in Desolace: reward from the quest “Mysterious Mysticism” (level 35, needs level 30), or buy it from Molkar, Gelkis Clan Quartermaster (15 Carved Centaur Totems) or Gorhak, Magram Clan Quartermaster (60 Carved Centaur Totems). Totems drop from the Kolkar, Magram, Gelkis and Maraudine centaurs (level 30–40).", formula: true,
-      mats: [["Lesser Mystic Essence", 2]],
-      specs: ["Priest Holy", "Shaman Restoration", "Paladin Holy PvE", "Druid Restoration"] },
-    { name: "Enchant Gloves - Agility", prof: "Enchanting", skill: 210, slot: "Hands", eff: "Agility +7",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 44s.", mats: [["Vision Dust", 1]],
-      specs: ["Hunter PvE", "Hunter PvP", "Rogue Combat PvE", "Rogue Assassination PvE", "Rogue Subtlety PvP", "Druid Feral PvE", "Druid Feral PvP", "Druid Tank", "Warrior Tank"] },
-    { name: "Enchant Gloves - Strength", prof: "Enchanting", skill: 225, slot: "Hands", eff: "Strength +7",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 50s.", mats: [["Lesser Nether Essence", 1], ["Vision Dust", 2]],
-      specs: ["Warrior Arms PvE", "Warrior PvP", "Paladin Retribution PvE", "Paladin Retribution PvP", "Paladin Shockadin PvP", "Shaman Enhancement PvE", "Shaman Enhancement PvP"] },
-    { name: "Enchant Boots - Lesser Agility", prof: "Enchanting", skill: 160, slot: "Feet", eff: "Agility +4",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 28s.", mats: [["Soul Dust", 1]],
-      specs: ["Hunter PvE", "Rogue Combat PvE", "Rogue Assassination PvE", "Warrior Arms PvE", "Paladin Retribution PvE"] },
-    { name: "Enchant Boots - Stamina", prof: "Enchanting", skill: 215, slot: "Feet", eff: "Stamina +5",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 46s.", mats: [["Vision Dust", 2]], note: "Minor Stamina",
-      specs: ["Warrior Tank", "Paladin Tank", "Druid Tank", "Paladin Retribution PvP", "Mage Frost PvE", "Mage Fire PvE", "Mage Arcane PvE", "Warlock PvE"] },
-    { name: "Enchant Boots - Minor Speed", prof: "Enchanting", skill: 225, slot: "Feet", eff: "Minor Speed Increase",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 50s.", mats: [["Small Radiant Shard", 1], ["Aquamarine", 1], ["Lesser Nether Essence", 1]],
-      specs: ["Priest Shadow PvE", "Priest Holy", "Priest Shadow PvP", "Priest Discipline PvP", "Shaman Elemental PvE", "Shaman Elemental PvP", "Shaman Enhancement PvE", "Shaman Enhancement PvP", "Shaman Restoration", "Druid Balance PvE", "Druid Balance PvP", "Druid Feral PvE", "Druid Feral PvP", "Druid Restoration", "Paladin Holy PvE", "Paladin Holy PvP", "Paladin Shockadin PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP", "Hunter PvP", "Rogue Subtlety PvP", "Warrior PvP"] },
-    { name: "Enchant Shield - Lesser Stamina", prof: "Enchanting", skill: 155, slot: "Shield", eff: "Stamina +5",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 26s.", mats: [["Lesser Mystic Essence", 1]], note: "Minor Stamina",
-      specs: ["Shaman Elemental PvE", "Shaman Elemental PvP", "Shaman Enhancement PvE", "Shaman Enhancement PvP", "Paladin Holy PvE", "Paladin Holy PvP", "Paladin Shockadin PvP"] },
-    { name: "Enchant Shield - Spirit", prof: "Enchanting", skill: 180, slot: "Shield", eff: "Spirit +5",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 32s.", mats: [["Lesser Mystic Essence", 1], ["Vision Dust", 1]], note: "Lesser Spirit",
-      specs: ["Shaman Restoration"] },
-    { name: "Enchant Weapon - Striking", prof: "Enchanting", skill: 195, slot: "Weapon", eff: "Weapon Damage +3",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 40s.", mats: [["Greater Mystic Essence", 1], ["Large Glowing Shard", 1]], note: "Lesser Striking",
-      specs: ["Rogue Combat PvE", "Rogue Assassination PvE", "Rogue Subtlety PvP", "Shaman Enhancement PvE", "Shaman Enhancement PvP", "Paladin Shockadin PvP"] },
-    { name: "Enchant Weapon - Revelation", prof: "Enchanting", skill: 140, slot: "Weapon", eff: "Revelation (proc)", item: "/item/249481",
-      src: "favor", how: "Formula sold by Alynsia in Redridge Mountains (Alliance) and Beneris in The Barrens (Horde) for 45 Merchant’s Favor. Merchant’s Favor comes from turning in crates to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde). Its proc rate isn't known yet; it's listed because a one-hand caster weapon has nothing else at this skill.", formula: true,
-      mats: [["Soul Dust", 8], ["Large Glimmering Shard", 6], ["Greater Astral Essence", 2], ["Cerulean Dye", 4], ["Sulfuric Acid", 4]],
-      specs: CASTERS_PVE.concat(["Priest Holy", "Priest Shadow PvP", "Priest Discipline PvP", "Shaman Restoration", "Shaman Elemental PvP", "Druid Restoration", "Druid Balance PvP", "Paladin Holy PvE", "Paladin Holy PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP"]) },
-    { name: "Enchant Weapon - Recovery", prof: "Enchanting", skill: 140, slot: "Weapon", eff: "Recovery (proc)", item: "/item/249480",
-      src: "favor", how: "Formula sold by Alynsia in Redridge Mountains (Alliance) and Beneris in The Barrens (Horde) for 45 Merchant’s Favor. Merchant’s Favor comes from turning in crates to the Azeroth Commerce Authority (Alliance) or Durotar Supply and Logistics (Horde).", formula: true,
-      mats: [["Soul Dust", 6], ["Large Glimmering Shard", 4], ["Greater Astral Essence", 6], ["Pyrite", 4], ["Silver Ore", 4]],
-      specs: ["Warrior Tank", "Paladin Tank"] },
-    { name: "Enchant 2H Weapon - Lesser Intellect", prof: "Enchanting", skill: 100, slot: "2H Weapon", eff: "Intellect +5", item: "/item/6349",
-      src: "vendor", how: "Formula sold by Tilli Thistlefuzz in Ironforge (Alliance, about 5s); Horde: Kithas (Orgrimmar), Nata Dawnstrider (Thunder Bluff), Leo Sarn (Silverpine Forest).", formula: true,
-      mats: [["Lesser Magic Essence", 4]],
-      specs: CASTERS_PVE.concat(["Priest Holy", "Priest Shadow PvP", "Priest Discipline PvP", "Shaman Restoration", "Shaman Elemental PvP", "Druid Restoration", "Druid Balance PvP", "Paladin Holy PvE", "Paladin Holy PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP", "Hunter PvE", "Hunter PvP"]) },
-    { name: "Enchant 2H Weapon - Impact", prof: "Enchanting", skill: 200, slot: "2H Weapon", eff: "Weapon Damage +6",
-      src: "artisan", how: "Not taught by the city trainers in Forever. Only the Artisan/Master trainers teach it: Kitta Firewind (Elwynn Forest, Alliance), Vanessa Sellers (Alterac Mountains, Alliance), Melanie Sable (Riverglades, both factions), Annora (Uldaman, both factions); Horde: Hgarth (Stonetalon Mountains). Training cost 40s.", mats: [["Vision Dust", 2], ["Large Glowing Shard", 1]], note: "Minor Impact",
-      specs: ["Warrior Arms PvE", "Warrior PvP", "Paladin Retribution PvE", "Paladin Retribution PvP", "Shaman Enhancement PvE", "Shaman Enhancement PvP", "Druid Feral PvE", "Druid Feral PvP", "Druid Tank"] },
-
-    // Not Enchanting
-    { name: "Forceful Heavy Armor Kit", prof: "Leatherworking", skill: 135, have: true, slot: "Legs", eff: "Attack Power +6, Armor +24", item: "/item/252812",
-      src: "vendor", how: "Pattern sold by Saenorion in Darnassus and Mahu in Thunder Bluff.",
-      mats: [["Heavy Armor Kit", 1], ["Soul Dust", 2], ["Elixir of Giant Growth", 2]],
-      specs: ["Hunter PvE", "Rogue Combat PvE", "Rogue Assassination PvE", "Druid Feral PvE", "Warrior Arms PvE", "Paladin Retribution PvE", "Shaman Enhancement PvE"] },
-    { name: "Mystic Heavy Armor Kit", prof: "Leatherworking", skill: 135, have: true, slot: "Hands, Legs", eff: "Spell Power +4, Armor +24", item: "/item/252811",
-      src: "vendor", how: "Pattern sold by Saenorion in Darnassus and Mahu in Thunder Bluff.",
-      mats: [["Heavy Armor Kit", 1], ["Soul Dust", 2], ["Lesser Mana Potion", 2]],
-      specs: CASTERS_PVE.concat(["Priest Holy", "Shaman Restoration", "Paladin Holy PvE", "Druid Restoration"]) },
-    { name: "Heavy Armor Kit", prof: "Leatherworking", skill: 150, have: true, slot: "Hands, Legs", eff: "Stamina +3, Armor +24",
-      src: "trainer", how: "Taught by the Leatherworking trainer at 150 (7s 50c).", mats: [["Heavy Leather", 5], ["Fine Thread", 1]],
-      specs: ["Paladin Tank", "Priest Shadow PvP", "Priest Discipline PvP", "Paladin Holy PvP", "Druid Balance PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP"] },
-    { name: "Thick Armor Kit", prof: "Leatherworking", skill: 200, slot: "Hands, Legs", eff: "Stamina +4, Armor +32",
-      src: "trainer", how: "Taught by the Leatherworking trainer at 200 (18s).", mats: [["Thick Leather", 5], ["Silken Thread", 1]],
-      specs: ["Warrior Tank", "Paladin Tank", "Druid Tank", "Warrior PvP", "Rogue Subtlety PvP", "Hunter PvP", "Druid Feral PvP", "Druid Balance PvP", "Priest Shadow PvP", "Priest Discipline PvP", "Shaman Elemental PvP", "Shaman Enhancement PvP", "Paladin Retribution PvP", "Paladin Shockadin PvP", "Mage Frost PvP", "Mage Fire PvP", "Warlock PvP"] },
-    { name: "Deadly Scope", prof: "Engineering", skill: 210, slot: "Ranged", eff: "Scope +5 Damage", item: "/item/10602",
-      src: "vendor", how: "Schematic sold by Knaz Blunderflame in Stranglethorn Vale (30s) and Yuka Screwspigot in Burning Steppes (31s 57c), both limited stock.",
-      mats: [["Mithril Tube", 1], ["Aquamarine", 2], ["Thick Leather", 2]],
-      specs: ["Hunter PvE", "Hunter PvP"] },
-    { name: "Iron Shield Spike", prof: "Blacksmithing", skill: 125, slot: "Shield", eff: "Iron Spike (8-12 damage)", item: "/item/6044",
-      src: "drop", how: "Plans are not sold anywhere. Rare drop from about 200 mobs: dungeons Blackfathom Deeps, Razorfen Kraul, Scarlet Monastery and Shadowfang Keep (Baron Silverlaine), plus world mobs in Duskwood, Wetlands, Hillsbrad, Ashenvale and Thousand Needles. Under 0.4% each; watch the AH.",
-      mats: [["Iron Bar", 6], ["Coarse Grinding Stone", 4]],
-      specs: ["Warrior Tank", "Paladin Tank"] }
-  ];
-
-  // ==== Stand-ins: Forever recipes that give less of the same thing (Wowhead, 2026-10-07)
-  var CITY = "Taught by the city Enchanting trainers (Expert or higher)";
-  var ARTISAN = "Not at city trainers in Forever: only Kitta Firewind (Elwynn), Vanessa Sellers (Alterac), Melanie Sable (Riverglades) or Annora (Uldaman); Horde: Hgarth (Stonetalon)";
-  var ALT = [
-    { name: "Enchant Cloak - Defense", skill: 155, eff: "+30 Armor", src: "artisan", how: ARTISAN + ". Training 26s.", mats: [["Small Glowing Shard", 1], ["Soul Dust", 1]] },
-    { name: "Enchant Cloak - Lesser Protection", skill: 115, eff: "+20 Armor", src: "trainer", how: CITY + ". Training 8s.", mats: [["Strange Dust", 3], ["Small Glimmering Shard", 1]] },
-    { name: "Enchant Chest - Minor Stats", skill: 150, eff: "+1 All Stats", src: "trainer", how: CITY + ". Training 25s.", mats: [["Lesser Astral Essence", 1], ["Soul Dust", 1], ["Large Glimmering Shard", 1]] },
-    { name: "Enchant Chest - Greater Stamina", skill: 160, eff: "+6 Stamina", src: "artisan", how: ARTISAN + ". Training 27s.", mats: [["Soul Dust", 2]] },
-    { name: "Enchant Chest - Stamina", skill: 120, eff: "+4 Stamina", src: "trainer", how: CITY + ". Training 10s.", mats: [["Strange Dust", 2], ["Lesser Astral Essence", 1]] },
-    { name: "Enchant Bracer - Lesser Agility", skill: 140, eff: "+4 Agility", src: "rep", how: "Desolace: quest “Mysterious Mysticism”, or Molkar (15 Carved Centaur Totems) or Gorhak (60 totems).", mats: [["Lesser Mystic Essence", 1]] },
-    { name: "Enchant Bracer - Lesser Stamina", skill: 130, eff: "+4 Stamina", src: "trainer", how: CITY + ". Training 15s.", mats: [["Soul Dust", 1]] },
-    { name: "Enchant Bracer - Minor Stamina", skill: 50, eff: "+3 Stamina", src: "trainer", how: "Any Enchanting trainer. Training 2s 50c.", mats: [["Strange Dust", 2]] },
-    { name: "Enchant Bracer - Lesser Strength", skill: 140, eff: "+4 Strength", src: "vendor", how: "Formula from Dalria in Ashenvale (Alliance, 26s 31c) or Kulwia in Stonetalon Mountains (Horde).", mats: [["Soul Dust", 1]] },
-    { name: "Enchant Bracer - Minor Strength", skill: 80, eff: "+3 Strength", src: "drop", how: "Formula is a world drop (for example Defias Magicians in Westfall) and comes in lockboxes.", mats: [["Strange Dust", 3]] },
-    { name: "Enchant Bracer - Minor Intellect", skill: 70, eff: "+3 Intellect", src: "drop", how: "Formula only drops from Vile Fin Tidehunters in Silverpine Forest (0.4%).", mats: [["Lesser Magic Essence", 1]] },
-    { name: "Enchant Bracer - Minor Healing Power", skill: 90, eff: "Healing +8, Damage Spells +3", src: "drop", how: "Formula only drops from Dark Strand Cultists in Ashenvale (0.1%, very rare).", mats: [["Lesser Magic Essence", 2]] },
-    { name: "Enchant Boots - Minor Agility", skill: 125, eff: "+3 Agility", src: "vendor", how: "Formula from Zixil, a wandering vendor in Hillsbrad Foothills (both factions, 10s, limited stock); Horde also Nata Dawnstrider (Thunder Bluff).", mats: [["Strange Dust", 3], ["Lesser Astral Essence", 1]] },
-    { name: "Enchant Boots - Lesser Stamina", skill: 170, eff: "+4 Stamina", src: "artisan", how: ARTISAN + ". Training 28s.", mats: [["Soul Dust", 2]] },
-    { name: "Enchant Boots - Minor Stamina", skill: 125, eff: "+3 Stamina", src: "trainer", how: CITY + ". Training 14s.", mats: [["Strange Dust", 4]] },
-    { name: "Enchant Weapon - Lesser Striking", skill: 140, eff: "+2 Weapon Damage", src: "trainer", how: CITY + ". Training 20s.", mats: [["Soul Dust", 1], ["Large Glimmering Shard", 1]] },
-    { name: "Enchant Weapon - Minor Striking", skill: 90, eff: "+1 Weapon Damage", src: "trainer", how: CITY + ". Training 5s.", mats: [["Strange Dust", 1], ["Lesser Magic Essence", 1], ["Small Glimmering Shard", 1]] },
-    { name: "Enchant Weapon - Insight", skill: 140, eff: "Chance on spell cast: +100% Spirit for 10 sec", src: "favor", how: "Formula from Alynsia in Redridge (Alliance) or Beneris in The Barrens (Horde) for 45 Merchant’s Favor.", mats: [["Strange Dust", 10], ["Large Glimmering Shard", 4], ["Greater Astral Essence", 4], ["Pyrite", 4], ["Frilled Lichen", 4]] },
-    { name: "Enchant 2H Weapon - Lesser Impact", skill: 145, eff: "+5 Weapon Damage", src: "trainer", how: CITY + ". Training 24s.", mats: [["Soul Dust", 1], ["Large Glimmering Shard", 1]] },
-    { name: "Enchant 2H Weapon - Minor Impact", skill: 100, eff: "+4 Weapon Damage", src: "trainer", how: CITY + ". Training 5s.", mats: [["Strange Dust", 1], ["Small Glimmering Shard", 1]] },
-    { name: "Enchant 2H Weapon - Lesser Spirit", skill: 110, eff: "+5 Spirit", src: "drop", how: "Formula is a world drop (Shadowhide and Blackrock mobs in Redridge) and comes in lockboxes.", mats: [["Lesser Astral Essence", 1], ["Strange Dust", 3]] },
-    { name: "Enchant Shield - Minor Stamina", skill: 105, eff: "+3 Stamina", src: "trainer", how: CITY + ". Training 6s.", mats: [["Lesser Astral Essence", 1], ["Strange Dust", 1]] },
-    { name: "Enchant Shield - Lesser Spirit", skill: 130, eff: "+3 Spirit", src: "trainer", how: CITY + ". Training 15s.", mats: [["Lesser Astral Essence", 1], ["Strange Dust", 2]] }
-  ];
-  // BiS recipe -> [2nd best, 3rd best]; up = stronger than the list's pick; same = equal bonus, easier to get.
-  var LADDER = {
-    "Enchant Cloak - Greater Defense": { alts: ["Enchant Cloak - Defense", "Enchant Cloak - Lesser Protection"] },
-    "Enchant Chest - Lesser Stats": { alts: ["Enchant Chest - Minor Stats"] },
-    "Enchant Chest - Superior Stamina": { alts: ["Enchant Chest - Greater Stamina", "Enchant Chest - Stamina"] },
-    "Enchant Bracer - Minor Agility": { up: ["Enchant Bracer - Lesser Agility"] },
-    "Enchant Bracer - Stamina": { alts: ["Enchant Bracer - Lesser Stamina", "Enchant Bracer - Minor Stamina"] },
-    "Enchant Bracer - Strength": { alts: ["Enchant Bracer - Lesser Strength", "Enchant Bracer - Minor Strength"] },
-    "Enchant Bracer - Lesser Intellect": { alts: ["Enchant Bracer - Minor Intellect"] },
-    "Enchant Bracer - Lesser Healing Power": { alts: ["Enchant Bracer - Minor Healing Power", "Enchant Bracer - Lesser Intellect"] },
-    "Enchant Boots - Lesser Agility": { alts: ["Enchant Boots - Minor Agility"] },
-    "Enchant Boots - Stamina": { alts: ["Enchant Boots - Lesser Stamina", "Enchant Boots - Minor Stamina"] },
-    "Enchant Boots - Minor Speed": { none: "No cheaper speed enchant. Use a Stamina or Agility boot enchant until then." },
-    "Enchant Gloves - Agility": { none: "No smaller Agility glove enchant exists in Forever up to skill 225." },
-    "Enchant Gloves - Strength": { none: "No smaller Strength glove enchant exists in Forever up to skill 225." },
-    "Enchant Weapon - Striking": { alts: ["Enchant Weapon - Lesser Striking", "Enchant Weapon - Minor Striking"] },
-    "Enchant Weapon - Revelation": { alts: ["Enchant Weapon - Insight"] },
-    "Enchant Weapon - Recovery": { alts: ["Enchant Weapon - Striking", "Enchant Weapon - Lesser Striking"] },
-    "Enchant 2H Weapon - Impact": { alts: ["Enchant 2H Weapon - Lesser Impact", "Enchant 2H Weapon - Minor Impact"] },
-    "Enchant 2H Weapon - Lesser Intellect": { alts: ["Enchant 2H Weapon - Lesser Spirit"] },
-    "Enchant Shield - Lesser Stamina": { alts: ["Enchant Shield - Minor Stamina"] },
-    "Enchant Shield - Spirit": { alts: ["Enchant Shield - Lesser Spirit"] },
-    "Thick Armor Kit": { alts: ["Heavy Armor Kit"] },
-    "Forceful Heavy Armor Kit": { alts: ["Heavy Armor Kit"] },
-    "Mystic Heavy Armor Kit": { alts: ["Heavy Armor Kit"] }
-  };
+  // ==== Level 60 enchants: enchants60.js (tools/build_enchants60.py) =================
+  // First pick per slot from ForeverChanges' level 60 lists; 2nd to 4th are our own ranking.
+  var DATA = E60.recipes;
 
   // ==== Catalog ======================================================================
   var REC = {};
   // "Stamina +5" -> "+5 Stamina", to read the same as the stand-ins.
   function effText(e) { var m = /^([A-Za-z ]+) \+(\d+)$/.exec(e); return m ? "+" + m[2] + " " + m[1] : e; }
-  DATA.forEach(function (d) { REC[d.name] = { name: d.name, prof: d.prof, skill: d.skill, eff: effText(d.eff), src: d.src, how: d.how, mats: d.mats, slot: d.slot, specs: d.specs, bis: true }; });
-  ALT.forEach(function (a) { if (!REC[a.name]) REC[a.name] = Object.assign({ prof: "Enchanting" }, a); });
+  DATA.forEach(function (d) { REC[d.name] = { name: d.name, prof: d.prof, skill: d.skill, eff: effText(d.eff), src: d.src, how: d.how, mats: d.mats, slot: d.slot }; });
   function short(n) { return n.replace(/^Enchant /, ""); }
   function crafters(name) { return CRAFTERS.filter(function (c) { return c.knows.indexOf(name) !== -1; }); }
   // Imported characters (crafters.json, from the addon) join CRAFTERS by name, so the
@@ -710,22 +550,6 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   }
   function crafterHTML(list) { return list.map(function (c) { return '<span class="crafter" style="--tc:' + c.color + '">' + esc(c.name) + "</span>"; }).join(" "); }
 
-  // A need = one BiS recipe and its ladder of stand-ins.
-  var NEEDS = DATA.map(function (d) {
-    var L = LADDER[d.name] || {};
-    var opts = [{ r: d.name, tier: 1 }];
-    (L.up || []).forEach(function (n) { opts.unshift({ r: n, tier: "up" }); });
-    (L.alts || []).forEach(function (n, i) { opts.push({ r: n, tier: (L.same || []).indexOf(n) !== -1 ? "same" : i + 2 }); });
-    return { key: d.name, slot: d.slot, specs: d.specs, opts: opts, none: L.none || "" };
-  });
-  // Best tier our group covers: 1 (or "up"/"same") beats 2 beats 3.
-  function rank(t) { return t === "up" ? 0 : t === "same" ? 1 : t; }
-  function coverage(n) {
-    var best = null;
-    n.opts.forEach(function (o) { var c = crafters(o.r); if (c.length && (!best || rank(o.tier) < rank(best.tier))) best = { tier: o.tier, r: o.r, who: c }; });
-    return best;
-  }
-
   // ==== Layout: gear, then weapons, then shield =======================================
   // Each piece lists the slots it shows; armor kits ("Hands, Legs") show under both.
   var SECTIONS = [
@@ -735,7 +559,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
       { id: "legs", t: "Legs", slots: ["Legs", "Hands, Legs"] }, { id: "feet", t: "Feet", slots: ["Feet"] }] },
     { t: "Weapons", pieces: [
       { id: "onehand", t: "One-hand", slots: ["Weapon"] }, { id: "twohand", t: "Two-hand", slots: ["2H Weapon"] }, { id: "ranged", t: "Ranged", slots: ["Ranged"] }] },
-    { t: "Shield", pieces: [{ id: "shield", t: "Shield", slots: ["Shield"] }] }
+    { t: "Shield and off-hand", pieces: [{ id: "shield", t: "Shield", slots: ["Shield"] }, { id: "offhand", t: "Off-hand", slots: ["Off-Hand"] }] }
   ];
   var SLOT_LABEL = { "Weapon": "One-hand", "2H Weapon": "Two-hand", "Hands, Legs": "Hands or legs" };
   function slotLabel(s) { return SLOT_LABEL[s] || s; }
@@ -758,7 +582,8 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   var live = { market: null, at: null, fetched: 0, prices: {}, qty: {}, state: "idle" };
   (function () { var c = lget(LIVE_KEY, null); if (c && c.market === market && c.prices) { live = c; live.state = "cached"; } })();
   // Finished items we can also buy on the AH (craft or buy). Enchants can't be sold, kits can.
-  var PRODUCT_ITEM = { "Heavy Armor Kit": 4265, "Forceful Heavy Armor Kit": 252453, "Mystic Heavy Armor Kit": 252452, "Thick Armor Kit": 8173 };
+  var PRODUCT_ITEM = { "Heavy Armor Kit": 4265, "Forceful Heavy Armor Kit": 252453, "Mystic Heavy Armor Kit": 252452, "Thick Armor Kit": 8173,
+    "Rugged Armor Kit": 15564, "Forceful Thick Armor Kit": 252463, "Mystic Rugged Armor Kit": 252487 };
   function liveOn() { return market !== "site"; }
   function livePrice(id) { var m = MAT_BY_ID[id]; return !LIVE_OFF[id] && liveOn() && live.market === market && m && live.prices[m.item] != null ? live.prices[m.item] : null; }
   // base = what a price is when the visitor hasn't typed one: vendor > live AH > site prices.
@@ -825,13 +650,11 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function clsOf(spec) { return spec.split(" ")[0]; }
   function classesOf(specs) { return CLASS_ORDER.filter(function (c) { return specs.some(function (s) { return clsOf(s) === c; }); }); }
   var cls = lget(CLS_KEY, "") || "";
+  var PLACE = { 1: "Best", 2: "2nd", 3: "3rd", 4: "4th", opt: "Your call" };
   function medal(t) {
-    if (t === "up") return '<i class="medal mup" title="Stronger than the list’s pick">+</i>';
-    if (t === "same") return '<i class="medal meq" title="Same bonus as BiS, easier to get">=</i>';
-    if (!t) return '<i class="medal m0" title="Nobody in the group makes this yet">–</i>';
-    return '<i class="medal m' + t + '" title="' + (t === 1 ? "BiS" : t === 2 ? "Second best" : "Third best") + '">' + t + "</i>";
+    if (t === "opt") return '<i class="medal meq" title="Your call: taste or situation">?</i>';
+    return '<i class="medal m' + t + '" title="' + PLACE[t] + '">' + t + "</i>";
   }
-  function tierWord(t) { return t === 1 ? "BiS" : t === "same" ? "same as BiS" : t === "up" ? "better than BiS" : t === 2 ? "2nd best" : "3rd best"; }
   function matsTable(name) {
     var r = REC[name];
     return '<table class="mats">' + r.mats.map(function (m) {
@@ -843,26 +666,25 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function whereLine(r) { return r.prof + " " + r.skill + ". " + r.how; }
 
   // ==== View: BiS enchants ===========================================================
-  function needRow(n) {
-    var r = REC[n.key], cov = coverage(n), cs = classesOf(n.specs);
-    var covHTML = cov ? '<span class="cover">' + medal(cov.tier) + '<span class="who">' + crafterHTML(cov.who) + " " + esc(tierWord(cov.tier)) + "</span></span>"
-      : '<span class="cover none">' + medal(null) + '<span class="who">Not covered yet</span></span>';
-    var ladder = n.opts.map(function (o) {
-      var rr = REC[o.r], who = crafters(o.r);
-      return '<div class="opt">' + medal(o.tier) + '<div class="on"><b>' + esc(short(rr.name)) + '</b><span class="eff">' + esc(rr.eff) + "</span>" +
-        (o.tier === "up" ? '<span class="flag">stronger than the list’s pick</span>' : o.tier === "same" ? '<span class="flag">same bonus, easier to get</span>' : "") + "</div>" +
-        '<div class="who">' + (who.length ? crafterHTML(who) : "") + '</div><div class="cost">' + costHTML(o.r) + "</div>" +
-        '<div class="sub">' + esc(rr.mats.map(function (m) { return m[1] + " " + m[0]; }).join(", ")) + "<br>" + esc(whereLine(rr)) + "<br>" + addBtn(o.r) + "</div></div>";
-    }).join("") + (n.none ? '<p class="nothing">' + esc(n.none) + "</p>" : "");
-    var specs = n.specs.slice().sort(function (a, b) { return CLASS_ORDER.indexOf(clsOf(a)) - CLASS_ORDER.indexOf(clsOf(b)) || a.localeCompare(b); }).map(function (s) {
-      return '<span class="spec' + (/PvP/.test(s) ? " pvp" : "") + '" style="--c:' + CLASS_COLORS[clsOf(s)] + '">' + esc(s) + "</span>";
-    }).join("");
-    return '<details class="row g-bis" data-k="' + esc(n.key) + '" data-classes="' + cs.join(" ") + '"><summary>' +
-      '<span class="slot">' + esc(slotLabel(n.slot)) + "</span>" +
-      '<span class="what"><b>' + esc(short(r.name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + (r.prof !== "Enchanting" ? '<span class="eff">· ' + esc(r.prof) + "</span>" : "") + "</span>" +
-      covHTML + '<span class="dots" title="' + esc(cs.join(", ")) + '">' + cs.map(function (c) { return '<span class="dot" style="--c:' + CLASS_COLORS[c] + '"></span>'; }).join("") + "</span>" +
-      '<span class="cost">' + costHTML(n.key) + '</span><span class="chev" aria-hidden="true">›</span></summary>' +
-      '<div class="open"><div class="ladder">' + ladder + '</div><p class="for">Recommended for <span class="specs">' + specs + "</span></p></div></details>";
+  var SPEC_KEY = "wf-prof-spec";
+  var myClass = ""; try { myClass = String(localStorage.getItem("wf-my-class") || "").toLowerCase(); } catch (e) { /* blocked */ }
+  if (CLASS_ORDER.indexOf(cls) === -1) cls = CLASS_ORDER.filter(function (c) { return c.toLowerCase() === myClass; })[0] || CLASS_ORDER[0];
+  var specPick = lget(SPEC_KEY, {}) || {};
+  function specsOf(c) { return E60.specs.filter(function (s) { return s.cls === c; }); }
+  function currentSpec() { var l = specsOf(cls); return l.filter(function (s) { return s.spec === specPick[cls]; })[0] || l[0]; }
+  function optRow(name, tier, slot) {
+    var r = REC[name], who = crafters(name), flag = "";
+    if (tier === 1 && slot.ours) flag = "our pick: ForeverChanges lists none here";
+    else if (slot.stronger.indexOf(name) !== -1) flag = "bigger numbers than the first pick";
+    return '<details class="row g-bis" data-k="' + esc(slot.slot + "|" + name) + '"><summary>' + medal(tier) +
+      '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + (r.prof !== "Enchanting" ? '<span class="eff">· ' + esc(r.prof) + "</span>" : "") +
+      (flag ? '<span class="flag">' + esc(flag) + "</span>" : "") + "</span>" +
+      '<span class="cover">' + (who.length ? crafterHTML(who) : "") + '</span><span class="cost">' + costHTML(name) + '</span><span class="chev" aria-hidden="true">›</span></summary>' +
+      '<div class="open">' + matsTable(name) + cobLine(name) + '<p class="where">' + esc(whereLine(r)) + "</p>" + addBtn(name) + "</div></details>";
+  }
+  function slotBlock(slot) {
+    return slot.picks.map(function (n, i) { return optRow(n, i + 1, slot); }).join("") +
+      slot.optional.map(function (n) { return optRow(n, "opt", slot); }).join("");
   }
   // Group (Gear / Weapons / Shield) -> one block per piece. `jump` adds the piece links.
   function sectioned(items, slotOf, rowFn, jump) {
@@ -881,20 +703,27 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     return (jump ? '<nav class="jumps" aria-label="Jump to slot">' + nav.join("") + "</nav>" : "") + html;
   }
   function renderBis() {
-    var open = keepOpen("#bis-list");
-    $("bis-list").innerHTML = sectioned(NEEDS, function (n) { return n.slot; }, needRow, true);
-    restoreOpen("#bis-list", open);
-    applyFilter();
-  }
-  function applyFilter() {
+    var open = keepOpen("#bis-list"), spec = currentSpec(), nav = [];
     document.querySelectorAll("#classes .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.c === cls)); });
-    document.querySelectorAll("#bis-list .piece").forEach(function (pc) {
-      var shown = 0;
-      pc.querySelectorAll(".row").forEach(function (r) { var ok = !cls || r.dataset.classes.split(" ").indexOf(cls) !== -1; r.hidden = !ok; if (ok) shown++; });
-      pc.hidden = !shown;
-      var j = document.querySelector('#bis-list [data-jump="' + pc.id.replace("p-", "") + '"]'); if (j) j.hidden = !shown;
-    });
-    document.querySelectorAll("#bis-list .sec").forEach(function (sec) { sec.hidden = !sec.querySelector(".piece:not([hidden])"); });
+    var specs = specsOf(cls);
+    $("specs").hidden = specs.length < 2;
+    $("specs").innerHTML = specs.map(function (s) {
+      return '<button type="button" class="chip" data-s="' + esc(s.spec) + '" aria-pressed="' + (s === spec) + '">' + esc(s.spec) + "</button>";
+    }).join("");
+    var html = SECTIONS.map(function (sec) {
+      var pieces = sec.pieces.map(function (pc) {
+        var slots = spec.slots.filter(function (s) { return pc.slots.indexOf(s.slot) !== -1; });
+        if (!slots.length) return "";
+        // Armor kits go on hands or legs: show them once, under legs.
+        if (pc.id === "hands") slots = slots.filter(function (s) { return s.slot !== "Hands, Legs"; });
+        if (!slots.length) return "";
+        nav.push('<a class="jump" href="#" data-jump="' + pc.id + '">' + esc(pc.t) + "</a>");
+        return '<div class="piece" id="p-' + pc.id + '"><h3>' + esc(pc.id === "legs" ? "Legs or hands (armor kit)" : pc.t) + '</h3><div class="list">' + slots.map(slotBlock).join("") + "</div></div>";
+      }).join("");
+      return pieces ? '<section class="sec"><h2>' + esc(sec.t) + "</h2>" + pieces + "</section>" : "";
+    }).join("");
+    $("bis-list").innerHTML = '<nav class="jumps" aria-label="Jump to slot">' + nav.join("") + "</nav>" + html;
+    restoreOpen("#bis-list", open);
   }
   $("bis-list").addEventListener("click", function (e) {
     var j = e.target.closest("[data-jump]");
@@ -902,45 +731,52 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     e.preventDefault();
     var t = $("p-" + j.dataset.jump); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   });
-  $("classes").innerHTML = '<button type="button" class="chip" data-c="">All classes</button>' + CLASS_ORDER.map(function (c) {
+  $("classes").innerHTML = CLASS_ORDER.map(function (c) {
     return '<button type="button" class="chip" data-c="' + c + '" style="--c:' + CLASS_COLORS[c] + '">' + c + "</button>";
   }).join("");
   $("classes").addEventListener("click", function (e) {
     var b = e.target.closest("[data-c]");
     if (!b) return;
-    cls = b.dataset.c; lset(CLS_KEY, cls); applyFilter();
-    setHash("bis" + (cls ? "/" + cls.toLowerCase() : ""));
+    cls = b.dataset.c; lset(CLS_KEY, cls); renderBis();
+    setHash("bis/" + cls.toLowerCase());
+  });
+  $("specs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-s]");
+    if (!b) return;
+    specPick[cls] = b.dataset.s; lset(SPEC_KEY, specPick); renderBis();
   });
 
   // ==== View: our crafts =============================================================
   function usesOf(name) {
     var out = [];
-    NEEDS.forEach(function (n) { n.opts.forEach(function (o) { if (o.r === name) out.push({ n: n, tier: o.tier }); }); });
-    out.sort(function (a, b) { return rank(a.tier) - rank(b.tier); });
+    E60.specs.forEach(function (s) {
+      s.slots.forEach(function (sl) {
+        var i = sl.picks.indexOf(name), t = i !== -1 ? i + 1 : sl.optional.indexOf(name) !== -1 ? "opt" : null;
+        if (t) out.push({ tier: t, who: s.cls + (s.spec === "All specs" ? "" : " " + s.spec) });
+      });
+    });
+    out.sort(function (a, b) { return (a.tier === "opt" ? 9 : a.tier) - (b.tier === "opt" ? 9 : b.tier); });
     return out;
   }
   function renderOurs() {
     var items = [];
     CRAFTERS.forEach(function (c) { c.knows.forEach(function (name) { if (REC[name] && usesOf(name).length && items.indexOf(name) === -1) items.push(name); }); });
     var open = keepOpen("#ours-list");
-    $("ours-list").innerHTML = sectioned(items, function (name) { return REC[name].slot || slotOfAlt(name); }, function (name) {
+    $("ours-list").innerHTML = sectioned(items, function (name) { return REC[name].slot; }, function (name) {
       var r = REC[name], uses = usesOf(name), best = uses[0];
-      var useText = uses.map(function (u) { return tierWord(u.tier) + " for " + short(REC[u.n.key].name) + " (" + REC[u.n.key].eff + ")"; });
+      var useText = uses.map(function (u) { return PLACE[u.tier] + " for " + u.who; });
       return '<details class="row g-our" data-k="' + esc(name) + '"><summary><span class="slot">' + crafterHTML(crafters(name)) + "</span>" +
         '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + cobTag(name) + "</span>" +
-        '<span class="cover">' + medal(best.tier) + '<span class="who">' + esc(tierWord(best.tier)) + (uses.length > 1 ? " (+" + (uses.length - 1) + (uses.length > 2 ? " more uses)" : " more use)") : "") + "</span></span>" +
+        '<span class="cover">' + medal(best.tier) + '<span class="who">' + esc(PLACE[best.tier]) + (uses.length > 1 ? " (+" + (uses.length - 1) + " more)" : "") + "</span></span>" +
         '<span class="cost">' + costHTML(name) + '</span><span class="chev" aria-hidden="true">›</span></summary>' +
         '<div class="open">' + matsTable(name) + cobLine(name) + '<p class="where">Used as ' + esc(useText.join("; ")) + ".</p>" + addBtn(name) + "</div></details>";
     });
     restoreOpen("#ours-list", open);
   }
-  // Stand-ins have no slot of their own: take it from the BiS enchant they stand in for.
-  function slotOfAlt(name) { var u = usesOf(name)[0]; return u ? u.n.slot : ""; }
-
   // ==== Views: cost lists ============================================================
   var COST_VIEWS = {
     enchanting: { title: "Enchanting", list: function () { return DATA.filter(function (d) { return d.prof === "Enchanting"; }).map(function (d) { return d.name; }); } },
-    leatherworking: { title: "Leatherworking", list: function () { return ["Heavy Armor Kit", "Forceful Heavy Armor Kit", "Mystic Heavy Armor Kit", "Thick Armor Kit"]; } }
+    leatherworking: { title: "Leatherworking", list: function () { return DATA.filter(function (d) { return d.prof === "Leatherworking"; }).map(function (d) { return d.name; }); } }
   };
   function matsUsed(prof) {
     var names = {};
@@ -1020,8 +856,8 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     Object.keys(COST_VIEWS).forEach(function (prof) {
       var el = $("view-" + prof), wasOpen = el.querySelector("details.prices") ? el.querySelector("details.prices").open : false;
       var open = keepOpen("#view-" + prof + " .cl");
-      el.innerHTML = (prof === "enchanting" ? '<p class="intro">What each BiS enchant costs to make at the prices below. Open a row for the materials.</p>'
-        : '<p class="intro">Armor kits for hands and legs. Open a row for the materials.</p>') +
+      el.innerHTML = (prof === "enchanting" ? '<p class="intro">What every level 60 enchant on the BiS tab costs to make at the prices below. Open a row for the materials.</p>'
+        : '<p class="intro">Level 60 armor kits for hands and legs. Open a row for the materials.</p>') +
         priceEditor(prof, wasOpen) +
         '<div class="tools" style="margin:0 0 12px"><button type="button" class="btn" data-act="sort" aria-pressed="' + !!lget(SORT_KEY, false) + '">' + (lget(SORT_KEY, false) ? "Group by slot" : "Sort by cost") + "</button></div>" +
         '<div class="cl">' + costList(prof) + "</div>";
@@ -1672,14 +1508,14 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var v = VIEWS.indexOf(h[0]) !== -1 ? h[0] : "bis";
     if (v === "bis" && h[1]) {
       var c = CLASS_ORDER.filter(function (x) { return x.toLowerCase() === h[1]; })[0];
-      if (c) { cls = c; lset(CLS_KEY, cls); applyFilter(); }
+      if (c) { cls = c; lset(CLS_KEY, cls); renderBis(); }
     }
     showView(v);
   }
   document.querySelector(".pf-mode").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-view]");
     if (!b) return;
-    setHash(b.dataset.view + (b.dataset.view === "bis" && cls ? "/" + cls.toLowerCase() : ""));
+    setHash(b.dataset.view + (b.dataset.view === "bis" ? "/" + cls.toLowerCase() : ""));
     showView(b.dataset.view);
   });
   window.addEventListener("hashchange", fromHash);

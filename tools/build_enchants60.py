@@ -241,11 +241,16 @@ ORDER = ["Necklace", "Cloak", "Chest", "Bracer", "Gloves", "Hands, Legs", "Boots
 recipes, spec_rows, firsts = {}, [], {}
 for key, cls, spec, role, school in SPECS:
     first = {}
-    for _, name, _ in picks[key]:
-        first[group_of(name)] = name
+    for heading, name, _ in picks[key]:
+        # Weapons go by the page's heading, not the enchant's name: Crusader is an "Enchant Weapon" but also
+        # the two-hander pick for Retribution, Arms/Fury and Enhancement.
+        hands = [g for word, g in (("Two-hand", "2H Weapon"), ("Main hand", "Weapon")) if word in heading]
+        for group in hands or [group_of(name)]:
+            first[group] = name
     slots = []
     for group in ORDER:
-        if group not in first and group not in ALWAYS:
+        dual = group == "Weapon" and cls == "Warrior" and role == "str"  # Fury dual-wields; their page lists none
+        if group not in first and group not in ALWAYS and not dual:
             continue
         ranked = RANK[role].get(group, [])
         if group == "Gloves" and role == "spell":
@@ -260,7 +265,7 @@ for key, cls, spec, role, school in SPECS:
             recipes[n] = recipe(n)
         if group in first:
             firsts.setdefault(top, []).append(cls + " " + spec)
-        slots.append({"slot": recipes[top]["slot"], "picks": chosen, "optional": extra, "ours": group not in first,
+        slots.append({"slot": GROUP_SLOT.get(group, recipes[top]["slot"]), "picks": chosen, "optional": extra, "ours": group not in first,
                       "stronger": [n for n in chosen[1:] if stronger(recipes[n]["eff"], recipes[top]["eff"])]})
     spec_rows.append({"cls": cls, "spec": spec, "slots": slots})
 

@@ -1088,8 +1088,14 @@ specs.addEventListener("click", e=>{
 // Restore last-picked class from the URL (?class=) or default to none selected.
 try{
   const q = new URL(location.href).searchParams.get("class");
-  if(q && ROSTER.includes(q)) cls = q;
+  // ?class=Priest and the shorter #priest both open that class.
+  const want = (q || location.hash.slice(1)).toLowerCase();
+  cls = ROSTER.find(n => n.toLowerCase() === want) || cls;
 }catch(e){ /* ignore */ }
+addEventListener("hashchange", () => {
+  const hit = ROSTER.find(n => n.toLowerCase() === location.hash.slice(1).toLowerCase());
+  if(hit){ cls = hit; spec = "All"; render(); }
+});
 render();
 </script>
 <script src="footer.js" defer></script>

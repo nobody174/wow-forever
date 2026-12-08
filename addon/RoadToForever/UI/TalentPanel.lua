@@ -900,6 +900,13 @@ function TalentPanel.Step(d)
   TalentPanel.Refresh()
 end
 
+local function differs(plan)
+  for _, c in ipairs(plan and plan.conflicts or {}) do
+    if c.kind == "unused" then return true end
+  end
+  return false
+end
+
 -- "Next point in this build" for your own class: the first point of the build's order you have not taken yet.
 local function nextPointText(plan)
   if not (plan and state.full) then return "" end
@@ -991,7 +998,8 @@ function TalentPanel.Refresh()
   ui.stepNext:SetShown(ft > 1)
   ui.stepPrev:SetEnabled(total > 0)
   ui.stepNext:SetEnabled(total < ft)
-  ui.nextHint:SetText(own and ft > 0 and not (res and res.error) and nextPointText(plan) or "")
+  -- Points the build does not use: nothing to point at until a trainer reset (the red line says so).
+  ui.nextHint:SetText(own and ft > 0 and not (res and res.error) and not differs(plan) and nextPointText(plan) or "")
   markNext(plan)
 end
 

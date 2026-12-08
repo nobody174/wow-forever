@@ -9,12 +9,10 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 - Phase 10 leftovers: final screenshots of every window in Codex and Classic (owner), the in-game result of 5.151 to 5.155, then the release (version, tag) when the owner says so.
 - Macros: an entry for a spell you have not learned shows the macro's own icon or the question mark; the client cannot name an unlearned spell by name, so the real spell icon (review 7.5) needs the spell id from `TrainingData`. Parked, small.
 
-- Talents: the line "Next point in this build" still shows next to the red "reset your talents first" warning; Home refuses in that case. Hide it while the conflict shows (seen 2026-12-06, phase 7 or sooner).
-
 ## Site polish (browser reviews, 2026-12-07)
 - Done and moved to CHANGELOG: Hunter Hub emblems and buttons, Home phone picker, Addons bar, 44px phone controls, Library ticks, floating button clearance, top bar widths, Bound Builds drawer.
 - Decided: no "More" menu and no Hunter Hub in the top bar; Library Books and News show in the top bar only from 1600px, and are in the phone menu and on Home.
-- Still open, low: Home and Builds phone buttons' labels are not vertically centred beside two-line neighbours; Home has no current-page marker; macro panels without a description may show an empty band above the code (needs a screenshot); the Builds `#priest` link format does not open Priest (`?class=Priest` does).
+- Still open, low: Home and Builds phone buttons' labels are not vertically centred beside two-line neighbours; Home has no current-page marker; macro panels without a description may show an empty band above the code (needs a screenshot).
 
 ## Welcome on a fresh install (2026-12-07)
 - The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).

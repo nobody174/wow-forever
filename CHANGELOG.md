@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (two small bugs)
+- Builds: a link ending in `#priest` opens that class, like `?class=Priest`. Addon (unreleased): no "Next point" line while the talents need a reset (test 5.157).
+
 ## 2026-12-08 (site: link preview, sound buttons retired)
 - Link preview and page descriptions no longer mention the countdown and launch plan; the preview picture address is versioned so chat apps fetch it again. The Home sound buttons (horn and pink square) are removed at the owner's request.
 

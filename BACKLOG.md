@@ -14,7 +14,7 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 ## Site polish (browser reviews, 2026-12-07)
 - Done and moved to CHANGELOG: Hunter Hub emblems and buttons, Home phone picker, Addons bar, 44px phone controls, Library ticks, floating button clearance, top bar widths, Bound Builds drawer.
 - Decided: no "More" menu and no Hunter Hub in the top bar; Library Books and News show in the top bar only from 1600px, and are in the phone menu and on Home.
-- Still open, low: Home and Builds phone buttons' labels are not vertically centred beside two-line neighbours; Home has no current-page marker; Professions intro still says level 60 BiS lists are to come (check with ForeverChanges); macro panels without a description may show an empty band above the code (needs a screenshot); the Builds `#priest` link format does not open Priest (`?class=Priest` does).
+- Still open, low: Home and Builds phone buttons' labels are not vertically centred beside two-line neighbours; Home has no current-page marker; macro panels without a description may show an empty band above the code (needs a screenshot); the Builds `#priest` link format does not open Priest (`?class=Priest` does).
 
 ## Welcome on a fresh install (2026-12-07)
 - The automatic first-login welcome did not show on a brand-new profile (the flag was set, the window did not stay). A 3-second retry was added (0.93.0+, unreleased); check it the next time there is a fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).
@@ -69,7 +69,7 @@ None else open (talent-tree drift fixed 2026-11-07; before each release run `pyt
 1. `FlightData.lua` holds 72 Alliance routes (shipped 0.88.1). Horde routes and unflown ones are learned in game; when someone flies them, copy `R2FDB.flightTimes` from their account file and extend the table (see `docs/maintainers.md`).
 
 ## 5. Launch-day refresh (launch 2026-11-04)
-1. **Professions BiS**: re-scraped 2026-11-21 (ForeverChanges still has only level 30 lists, so nothing at 60 to scrape). Left: Wowhead Forever spell pages (blocked from the shell today) to double-check the changed Cloak Defense / Minor Stats values, and the faded PvP spec tags (FC dropped its PvP pages, cannot be re-verified).
+1. **Professions enchants** (level 60 since 2026-12-08): check the unconfirmed recipe sources again later (re-read ForeverChanges, run `tools/build_enchants60.py`); head and shoulder enchants are not covered.
 3. **Cheat sheets**: all level 30 and 60 sheets re-checked against Wowhead 2026-11-21. Left: level 30 stat orders (Icy Veins, October; Wowhead has no level 30 stat order and Icy Veins blocks the shell).
 
 5. **Talent audit in game (Track B)**: read-only C_Traits dump command first, then `/r2f talentcheck`; see `docs/claude-code-wclbox-handoff.md`.
@@ -78,7 +78,6 @@ None else open (talent-tree drift fixed 2026-11-07; before each release run `pyt
 1. **Run the GitHub "Rehearsal" workflow once** (never run) and put a `--only pages,a11y` subset on a weekly schedule.
 2. **In-game tests**: close the open `addon/dev/TESTING.md` items (16 at the review).
 3. **Macros marked "Test in beta"** (about 40): decide each in the live game; Paladin Blessing of Salvation / Light / Sanctuary are not in the current data and probably cannot work.
-4. **Professions enchant list**: still the ForeverChanges level 30 list. If ForeverChanges publishes level 60 BiS pages, re-scrape them (they render by script, a browser is needed).
 5. **Trainer list**: decide whether to include quest-given spells (Bear Form, Berserker Stance, Felhunter) as "quest" rows without a price.
 6. **Maintenance**: `R2F.Util` now has `isSecret` (done 2026-11-21); `safe` / throttle still duplicated and differ per file; split `addon/tests/run_tests.py`; a SavedVariables migration test with a frozen old `R2FDB`; `addon/ARCHITECTURE.md` (150 lines) and `docs/maintainers.md`.
 7. **TomTom stand-in** (`Nav.lua`): other addons may call methods it lacks; decide whether to add safe no-ops.

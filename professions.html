@@ -135,8 +135,7 @@ a{color:var(--gold)}
 .piece .g-bis > summary .what .flag{display:block;margin-left:0}
 .m0{--m:transparent;color:var(--vellum-dim);border:1px dashed #A8905F}
 .mup{--m:var(--ok)}
-.meq{--m:transparent;position:relative;color:#79B8D8}
-.meq::before{content:"";position:absolute;inset:3px;border:1px solid #79B8D8;transform:rotate(45deg)}
+.meq{--m:transparent;color:#79B8D8;font-size:17px;border:1px solid #79B8D8}
 /* The row we recommend in each slot. */
 .row.rec{background:rgba(var(--gold-rgb),.09);box-shadow:inset 3px 0 0 #F0C458}
 .rectag{display:inline-block;font:700 12px/1 var(--sans);color:#F0C458;border:1px solid #F0C458;border-radius:var(--radius);padding:3px 6px;margin-left:8px;white-space:nowrap}
@@ -428,11 +427,11 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   </div></div>
 
   <section class="view" id="view-bis">
-    <p class="intro">Pick your class, and your spec where there is more than one list. Each slot lists the best enchant first, then up to three fallbacks; <b>⇄</b> and <b>–</b> lines come on top of those. A slot with fewer lines simply has no other sensible choice. <b>Your call</b> marks enchants that are a matter of taste. <b>★ We recommend</b> marks the one we would put on: normally number 1. On boots we always recommend movement speed, even when another enchant is number 1 for stats.</p>
+    <p class="intro">Pick your class, and your spec where there is more than one list. Each slot lists the best enchant first, then up to three fallbacks; <b>☆</b> and <b>–</b> lines come on top of those. A slot with fewer lines simply has no other sensible choice. <b>Your call</b> marks enchants that are a matter of taste. <b>★ We recommend</b> marks the one we would put on: normally number 1. On boots we always recommend movement speed, even when another enchant is number 1 for stats.</p>
     <div class="toolbar">
       <div class="chips" id="classes" role="group" aria-label="Class"></div>
       <div class="chips" id="specs" role="group" aria-label="Spec"></div>
-      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">⇄</i>Your call</span><span><i class="medal m0">–</i>Not confirmed yet</span><span><b class="rectag">★ We recommend</b></span></div>
+      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">☆</i>Your call</span><span><i class="medal m0">–</i>Not confirmed yet</span><span><b class="rectag">★ We recommend</b></span></div>
     </div>
     <div id="bis-list"></div>
     <p class="note">The picks are from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). Where another enchant gives more of the same stat, we list it first and their pick second. All other places, the "your call" lines and the recommendation on boots are our own judgement. Enchants with no confirmed recipe source are listed last without a number and will be updated when the source is known, and raid-only formulas are labelled and never moved above their pick. Head and shoulder enchants are not covered.</p>
@@ -661,7 +660,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   var cls = lget(CLS_KEY, "") || "";
   var PLACE = { 1: "Best", 2: "2nd", 3: "3rd", 4: "4th", opt: "Your call", tbc: "Not confirmed" };
   function medal(t) {
-    if (t === "opt") return '<i class="medal meq" title="Your call: taste or situation">⇄</i>';
+    if (t === "opt") return '<i class="medal meq" title="Your call: taste or situation">☆</i>';
     if (t === "tbc") return '<i class="medal m0" title="Recipe source not confirmed yet">–</i>';
     return '<i class="medal m' + t + '" title="' + PLACE[t] + '">' + t + "</i>";
   }

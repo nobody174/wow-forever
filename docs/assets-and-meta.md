@@ -15,12 +15,12 @@ Images, link previews, installable-app meta. Moved out of CLAUDE.md 2026-10-16.
   directly in `template.html`'s `CLASS_ICONS` map.
 
 - `assets/og.jpg` (1200×630 link-preview image: `hero-src/4-arrival.jpg` with "Road to Forever" in Cinzel Decorative on the dark
-  right side, rendered with headless Chrome), `assets/favicon.png` + `assets/icon-180.png` (gold "R" tab icon). Every
+  right side, rendered with headless Chrome), `assets/favicon.png` + `assets/icon-180.png` (the road-to-infinity logo, from `addon/art/export_site_icons.py`; bump their `?v=` after a change). Every
   page's `<head>` has description, `og:*`/`twitter:card` tags and the icons — new pages
   need the same block (macros.html gets it from template.html).
 - `manifest.webmanifest` + the `manifest` / `apple-mobile-web-app-*` tags in every page's `<head>` (2026-10-12): makes the site an installable
   standalone app (iPhone: Safari > Share > Add to Home Screen; Edge on iOS may still open a normal tab). `assets/icon-192.png` / `icon-512.png`
-  come from `addon/art/logo.svg`; the apple-touch icon stays the gold R. New pages need the same four meta lines.
+  come from the same script and `addon/art/logo.svg`. New pages need the same four meta lines.
 - `assets/drafts/` — gitignored scratch folder for image-generation drafts/
   intermediates (hero and icon art both land here). Not part of the deployed site.
 

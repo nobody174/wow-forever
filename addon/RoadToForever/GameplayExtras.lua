@@ -124,7 +124,8 @@ function Gameplay.OtherCharacters()
     local name = c.name or key
     local isMe = (meFull and c.full) and c.full == meFull or (not (meFull and c.full) and name == me)
     if not isMe and not hidden[key] and (c.faction == faction or faction == "" or c.faction == "") then
-      out[#out + 1] = { key = key, name = name, full = c.full or (name .. "-" .. realmSuffix()), class = c.class, level = c.level or 0 }
+      out[#out + 1] = { key = key, name = name,
+        full = c.full or (name .. "-" .. realmSuffix()), class = c.class, level = c.level or 0 }
     end
   end
   table.sort(out, function(a, b) return (a.full or a.name) < (b.full or b.name) end)

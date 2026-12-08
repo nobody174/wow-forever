@@ -1,7 +1,7 @@
 {
   "name": "Road to Forever",
   "short_name": "Road to Forever",
-  "description": "Macros, builds, talents, gear, professions and the launch plan for WoW Forever.",
+  "description": "Builds, talents, enchants, auction prices, macros and our addon for WoW Forever.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

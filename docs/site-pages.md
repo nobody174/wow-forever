@@ -7,8 +7,7 @@ Per-page notes for the hand-written pages. Moved out of CLAUDE.md 2026-10-16.
   it. Heroes are lower-left in every painting; per-painting crop and copy position are CSS variables on
   `.hero[data-art=...]`. Countdown target: `2026-11-04T23:00:00Z`. Below (`.road`): portals, tool shelf, class crests
   (hunter links to the Hunter Hub, others to their talent calculator), four newest `news.json` entries, external links
-  (our own line icons, never favicons) and the Cozy Sleeping Bag note. The Unmute button and the pink square are
-  in-jokes: never remove them. `tools/rehearse.js` checks the layout.
+  (our own line icons, never favicons) and the Cozy Sleeping Bag note. `tools/rehearse.js` checks the layout.
 
 - `news.html` + `news.json` + `footer.js` — **What's new** page (latest changes, Coming
   next, Discord ideas button) rendered from `news.json` (`{discord, news: [{date, title,
@@ -141,7 +140,6 @@ first one in which the code is a legal build is the right one.
 ## Shared chrome
 - Top bar: CSS from `tools/sync_topbar.py`; markup (nav groups, menu button, shade) is in every page. `nav.js` runs the phone drawer, sets `--topbar-h` and adds `.scrolled` (homepage see-through). Bump its `?v=` when it changes.
 - Footer: injected by `footer.js` (stone plinth).
-- Homepage Unmute (horn) and pink square (gem): in-jokes, never remove them.
 - talents.html: the Talented switch lives in the "Rites" popover.
 - Spec sigils: `specs.css` (`<i class="sig" data-spec="class-spec">`); `TalentCalc.specOf(class, code)` picks the spec of a share code.
 - Content pages: their codex styles are in `pages.css` (linked after `theme.css`, body class `pg-<name>`; `macros.html` keeps its own in `template.html`). Bump `pages.css?v=` on every page and in the template together.

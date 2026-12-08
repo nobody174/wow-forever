@@ -64,7 +64,6 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 - Buttons are bronze (primary, secondary, danger): no pills, no flat yellow, no blue link-buttons.
 - Headings: Cinzel / Cinzel Decorative and Marcellus SC; body Alegreya Sans 16px.
 - Spec art and sigils come from `specs.css` (`data-spec="<class>-<spec>"`, `<i class="sig">`); our own drawings, no Blizzard art.
-- The homepage Unmute horn and pink square are in-jokes and permanent: never remove them, on any screen size.
 - New pages follow Part 7 of `docs/reviews/2026-12-visual-identity.md` (the design bible).
 
 ## Parked

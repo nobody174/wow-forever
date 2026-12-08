@@ -12,11 +12,6 @@ A private-ish site for a small WoW Forever group: macros, builds, addons, launch
 - Each class spec has its own identity: a unique title, a legendary symbol, a colour and an environment (for example Shadow is "The Everwatching Void", Fire is "The Worldforge").
 - The talent calculator uses tall, unique fantasy artwork per spec as background. Check that text and controls stay readable on top of it.
 
-## Intentional, never report these as defects
-- The homepage Unmute button (plays a rock song). It is a deliberate inside joke.
-- The pink square on the homepage (plays a meme sound). It is a deliberate inside joke.
-- You do not need to press either one. Only confirm they still exist and are visible.
-
 ## What good looks like
 - Same visual language on every page: header, fonts, colours, buttons, spacing.
 - Readable text everywhere, including over artwork.

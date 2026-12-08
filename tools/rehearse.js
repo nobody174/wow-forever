@@ -65,7 +65,6 @@ const PROBES = {
     var side = getComputedStyle(document.querySelector(".hero-art")).position === "absolute";
     return { ctas: ctas, ctaVisible: cta.height > 0, side: side, left: hc.left, right: hc.right, bottom: hc.bottom, ctaBottom: cta.bottom,
       artTop: art.top, heroBottom: box(".hero").bottom, portals: document.querySelectorAll(".portal").length, crests: document.querySelectorAll(".crests a").length,
-      sound: !!document.getElementById("mute-btn") && !!document.getElementById("pink-btn"),
       vw: innerWidth, hScroll: document.documentElement.scrollWidth > innerWidth + 1 };
   }`,
   a11y: `function () {
@@ -331,8 +330,7 @@ async function main() {
     noErrors(fresh, "home (fresh browser)");
     let p = fresh.probe || {};
     check(p.ctaVisible && p.ctas.join() === "builds.html,addons.html", "home: the two buttons show and point at builds and addons (" + (p.ctas || []).join() + ")");
-    check(p.portals === 4 && p.crests === 9, "home: four portals and nine class crests (" + p.portals + ", " + p.crests + ")");
-    check(p.sound, "home: the sound buttons are there");
+    check(p.portals === 3 && p.crests === 9, "home: three portals and nine class crests (" + p.portals + ", " + p.crests + ")");
     for (const w of [800, 1024, 1180, 1280, 1366, 1440, 1536, 1920]) {
       const r = await runPage(base, q, { width: w });
       noErrors(r, "home at " + w + "px");

@@ -14,6 +14,7 @@ Images, link previews, installable-app meta. Moved out of CLAUDE.md 2026-10-16.
   NOT local assets — they're hotlinked from Wowhead's icon CDN (`wow.zamimg.com`)
   directly in `template.html`'s `CLASS_ICONS` map.
 
+- Chat apps cache link previews: bump `og.jpg?v=` on every page after changing the picture.
 - `assets/og.jpg` (1200×630 link-preview image: `hero-src/4-arrival.jpg` with "Road to Forever" in Cinzel Decorative on the dark
   right side, rendered with headless Chrome), `assets/favicon.png` + `assets/icon-180.png` (the road-to-infinity logo, from `addon/art/export_site_icons.py`; bump their `?v=` after a change). Every
   page's `<head>` has description, `og:*`/`twitter:card` tags and the icons — new pages

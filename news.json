@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-08", "title": "The horn has sounded for the last time", "text": "The two sound buttons on the home page are retired, and shared links now get an up-to-date description.", "link": "index.html"},
     {"date": "2026-12-08", "title": "Level 60 enchants, spec by spec", "text": "Professions now covers level 60: pick your class and spec and each slot shows the best enchant, up to three fallbacks and the ones that are your call, such as movement speed. First picks are from ForeverChanges, the rest is our own ranking. Cost lists and the shopping list moved to level 60 too, and the site has the road-to-infinity icon.", "link": "professions.html"},
     {"date": "2026-12-07", "title": "The newest addon, right on the home page", "text": "The home page now shows the latest Road to Forever addon version, and a glowing New tag on Install the addon until you have looked at that version. The Hunter Hub got its full spec emblems and bronze buttons, and phone class pickers show names.", "link": "addons.html"},
     {"date": "2026-12-07", "title": "Road to Forever addon 0.94.1", "text": "Training has a Hide all button, and the window's top-left icon is always the Road to Forever logo. The website got a round of fixes too: the talent calculator no longer throws errors when you switch class, and Library Books and News are in the phone menu.", "link": "addons.html"},

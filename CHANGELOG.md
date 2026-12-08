@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (site: link preview, sound buttons retired)
+- Link preview and page descriptions no longer mention the countdown and launch plan; the preview picture address is versioned so chat apps fetch it again. The Home sound buttons (horn and pink square) are removed at the owner's request.
+
 ## 2026-12-08 (site: enchant badges and recommendation)
 - Professions badges are told apart by shape as well as colour: 1 to 3 solid, 4th outlined, "your call" a blue diamond, "not confirmed" dashed; the legend wraps on phones. Each slot highlights the row we recommend (number 1, except boots: always movement speed, currently Minor Speed because Speed has no known recipe source). Speed is now marked "not confirmed" instead of "your call". Effect text and notes a step larger (`enchants60.js?v=9`). After review: clearer intro, effect text stays together on phones, shorter and quieter "not confirmed" note, brighter outline badges. "Your call" is a hollow blue ☆ instead of "?", and a recommended "your call" row (boots) shows a gold ★.
 

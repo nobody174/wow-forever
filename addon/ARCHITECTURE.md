@@ -22,7 +22,7 @@ It sits outside `RoadToForever/`, so it never ships.
 5. **Observation**: `Diagnostics`, `Version` (addon-message version check).
 6. **UI**: `UI/Widgets`, one file per tab (`Home`, `TalentPanel`, `Training`, `MacroBook`, `Gameplay`), the blocks `Settings` (game and minimap switches) and `SetupTab` (alts, class setup), the two looks
    Codex and Classic (`Theme` colour and font roles, generated `Images`, `UI/Deco` the skin engine), then `Options` (the page
-   behind the cog) and `MainWindow` (680 x 560: title bar, tab strip, combat band, one page rectangle `UI.CONTENT`). Cut looks: `archive/themes/`.
+   behind the cog) and `MainWindow` (680 x 560: title bar, tab strip, combat band, one page rectangle `UI.CONTENT`). Cut looks: git tag `archive/themes`.
 
 ## Motion and sound
 `UI.Motion` (`UI/Widgets.lua`) runs our own short fades and pulses from one hidden frame that only updates while something moves: window

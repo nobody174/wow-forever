@@ -1,5 +1,5 @@
 """Build the 3D waypoint arrow: addon/RoadToForever/media/arrow3d_gilded.tga, a sprite sheet of 100 frames of the arrow seen in
-perspective. (The arrow looks that were cut live in archive/themes/.)
+perspective. (The arrow looks that were cut are in the git tag archive/themes.)
 
 Blender (headless) renders the picture from 100 turn angles (blender_arrow3d_picture.py), then this script downsamples each frame to 102 px
 and packs them 10 x 10 into one 1024 x 1024 run-length encoded 32-bit TGA with alpha (art/tga_rle.py) (a power of two, which the game needs). Frame k = the arrow

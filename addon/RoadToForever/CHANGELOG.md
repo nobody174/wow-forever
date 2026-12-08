@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## Unreleased
+- Recommended builds follow the guides after the balance patch (Rogue, Hunter, Shaman, Feral tank).
+
 ## 0.94.4 (2026-12-08)
 - Talent tooltips updated to the current numbers (Rogue, Hunter, Paladin, Druid, Shaman and Shadow Priest changes). No talent moved.
 - Training: spells a class quest gives (Bear Form, Berserker Stance, Felhunter and others) are listed, marked "quest". They do not count in the train-now number or its cost.

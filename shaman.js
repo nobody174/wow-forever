@@ -4,7 +4,7 @@
   "use strict";
   // spec, name, split (Ele/Enh/Resto), short line, why, warning, talent code, source keys, icon
   var SRC = {
-    "wE": ["Wowhead: Enhancement talent builds (Yebb, updated 19 Nov)","https://www.wowhead.com/forever/guide/classes/shaman/enhancement/talent-builds-pve-dps"],
+    "wE": ["Wowhead: Enhancement talent builds (Yebb, checked 8 Dec)","https://www.wowhead.com/forever/guide/classes/shaman/enhancement/talent-builds-pve-dps"],
     "wR": ["Wowhead: Restoration talent builds (Woah, updated 24 Nov)","https://www.wowhead.com/forever/guide/classes/shaman/restoration/talent-builds-pve-healer"],
     "wL": ["Wowhead: Enhancement leveling guide (Drakanthos, user guide, updated 20 Oct)","https://www.wowhead.com/forever/guide/enhancement-shaman-leveling-guide-for-wow-forever-35070"],
     "cc": ["ConquestCapped: Enhancement talents (Sibop, updated 21 Nov)","https://conquestcapped.com/guides/wow-forever/wow-forever-enhancement-shaman-talents/"],
@@ -16,7 +16,7 @@
     "wcf": ["WoW Classic Forever: Shaman macros","https://wowclassicforever.info/macros/shaman/"],
     "eg": ["Endgame Tools: 19 Shaman macros (14 Nov)","https://endgametools.com/en/wow-forever/news/wow-forever-shaman-macros"],
     "wb": ["WoW Builds Forever: Shaman macros","https://wowbuildsforever.com/macros/shaman"],
-    "wX": ["Wowhead: Elemental talent builds (checked 3 Dec)","https://www.wowhead.com/forever/guide/classes/shaman/elemental/talent-builds-pve-dps"],
+    "wX": ["Wowhead: Elemental talent builds (checked 8 Dec)","https://www.wowhead.com/forever/guide/classes/shaman/elemental/talent-builds-pve-dps"],
     "wXs": ["Wowhead: Elemental stat priority","https://www.wowhead.com/forever/guide/classes/shaman/elemental/stat-priority-pve-dps"],
     "wXr": ["Wowhead: Elemental rotation","https://www.wowhead.com/forever/guide/classes/shaman/elemental/rotation-cooldowns-pve-dps"]
   };
@@ -29,13 +29,13 @@
     ["Wowhead: Restoration healing guide","https://www.wowhead.com/forever/guide/restoration-shaman-healing-guide-for-wow-forever-35071"]
   ];
   var BUILDS = [
-    ["ele","Raid: Mana Tide","31 / 4 / 16","Deep Elemental with Mana Tide Totem for the casters.","Brings a group mana cooldown. Wowhead notes Water Shield is clunky because your own crits eat its charges.","","5500331013001351-04-053150001001",["wX"],"raid"],
-    ["ele","Raid and dungeon: Shamanistic Focus","32 / 11 / 8","More reliable mana and a bit more damage.","Takes the shock mana discount and a bigger mana pool. Wowhead's pick for dungeons too.","","5500331023001351-05500001-053",["wX"],"dungeon"],
-    ["ele","PvP: deep Elemental","33 / 17 / 1","Kiting and control with the full Elemental tree.","Lightning Mastery is the main cooldown, plus the root and range talents.","","5500331003121351-2502020130002-01",["wX"],"pvp"],
-    ["ele","PvP: Nature's Swiftness","30 / 0 / 21","Hybrid with much better healing.","Swaps the Elemental capstone for Nature's Swiftness and Restoration utility.","","350033101311135--05302233100101",["wX"],"pvp"],
+    ["ele","Raid and dungeon: Mana Tide","31 / 4 / 16","Deep Elemental with Mana Tide Totem for the casters.","Brings a group mana cooldown. Wowhead notes Water Shield is clunky because your own crits eat its charges.","","3500331023101351-04-053150001001",["wX"],"raid"],
+    ["ele","Raid: Shamanistic Focus","32 / 11 / 8","More reliable mana and a bit more damage.","Takes the shock mana discount and a bigger mana pool, with a little more crit.","","4500331023101351-05500001-053",["wX"],"dungeon"],
+    ["ele","PvP: deep Elemental","33 / 18 / 0","Kiting and control with the full Elemental tree.","Lightning Mastery for burst, then down Enhancement for mobility. Takes Reverberation and Elemental Warding.","","0505301303121351-2522000130012",["wX"],"pvp"],
+    ["ele","PvP: Nature's Swiftness","30 / 0 / 21","Hybrid with much better healing.","Takes Nature's Swiftness, Reverberation and Tidal Mastery.","","050530120312134--05300213140101",["wX"],"pvp"],
     ["enh","Raid","17 / 34 / 0","Full Enhancement plus a deep Elemental dip.","Little freedom in the Enhancement tree; the Elemental points add spell damage and ease mana. With more hit gear, Wowhead suggests moving 2-3 points into the hit talent.","","053303102-053030310051212251",["wE"],"raid"],
     ["enh","Raid (alternative)","17 / 32 / 2","Flurry 5/5, Maelstrom Weapon 1/5, 2 points in Tidal Focus.","Also takes Ancestral Knowledge 5/5, Rage of the Farseer, Stormstrike and Elemental Devastation. Below 6% hit, move a point from Ancestral Knowledge to Tidal Focus.","The source gives no full talent layout, so no talent tree is shown.","",["cc"],"raid"],
-    ["enh","Dungeon","17 / 26 / 8","Less drinking, strong AoE support.","Drops points that see little use in fast pulls and spends them on hit and mana talents. ConquestCapped also lands on 17/26/8, with Tidal Focus 5/5 and Mindfulness 3/3.","","053303102-05303031002121221-053",["wE","cc"],"dungeon"],
+    ["enh","Dungeon","17 / 31 / 3","Close to the raid build, with three flexible points.","Wowhead's example puts the three free points in Tidal Focus; move them where your group needs them.","","053303102-053030310031202251-03",["wE"],"dungeon"],
     ["enh","Leveling and solo","17 / 34 / 0","Mental Dexterity, Flurry, Maelstrom Weapon, Stormstrike.","Intellect turns into attack power, and swings turn into instant Lightning Bolts. Anticipation and Toughness keep you alive. The author's 8/33/10 branch is for grouping.","A user guide, checked against an October build. No talent tree is shown; follow the order in the guide.","",["wL"],"level"],
     ["enh","PvP: control","18 / 26 / 7","Deeper Elemental for spell damage and control.","Pick this if you want to burst and lock down rather than outlast.","","05350310001-2502300130212122-050002",["wE"],"pvp"],
     ["enh","PvP: sustain","0 / 19 / 32","Deep Restoration for outlasting and supporting.","Gives up damage and control to survive longer and heal the team.","","-0512300131012-0530523315003101",["wE"],"pvp"],
@@ -100,7 +100,7 @@
   var GROUPS = [["raid", "Raid"], ["dungeon", "Dungeon"], ["pvp", "PvP"], ["level", "Leveling"]];
   // Builds the source recommends for more than one use show up under each tab (by talent code).
   var ALSO = { "-2552000100002-5330003315013151": ["raid", "dungeon", "pvp"], "-0550302000002-5330003315013151": ["raid", "dungeon"],
-    "5500331023001351-05500001-053": ["raid", "dungeon"] };
+    "3500331023101351-04-053150001001": ["raid", "dungeon"] };
   // Talent-tree order.
   var SPECS = [["ele", "Elemental", "spell_nature_lightning"], ["enh", "Enhancement", "spell_nature_lightningshield"],
     ["res", "Restoration", "spell_nature_magicimmunity"], ["all", "General", "classicon_shaman"]];

@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-08", "title": "Builds updated after the balance patch", "text": "Subtlety Rogue, Marksmanship and Survival Hunter, Elemental and Enhancement Shaman and Feral tank builds now follow the newest Wowhead guides. There is a new cat first tank build.", "link": "builds.html"},
     {"date": "2026-12-08", "title": "Road to Forever addon 0.94.4", "text": "Training now lists the spells your class quests give, marked quest, and the Macro Book shows the real icon, greyed out, for spells you have not learned yet.", "link": "addons.html"},
     {"date": "2026-12-08", "title": "Road to Forever addon 0.94.3", "text": "In the mail list of your characters, each name now has an X to take it off, and Show removed brings them back. The macro notes lost their test labels.", "link": "addons.html"},
     {"date": "2026-12-08", "title": "Price trends", "text": "Open Material prices under Enchanting or Leatherworking costs: each material now has a small line for the last 7 days, marked cheap now or dear now. Click a line for the full chart on AHledger.", "link": "professions.html#enchanting"},

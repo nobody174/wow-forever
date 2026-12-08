@@ -688,7 +688,7 @@ window.CLASS_NOTES = {
     "Pet burst with a little disruption.",
     "The core damage talents are too good to drop. Summon Hawk works even in melee range."
    ],
-   "5-0053552511521051-5": [
+   "502-0053552501520051-5": [
     "Raid and dungeon: Marksmanship",
     "Ranged shots, tuned for mana.",
     "Marksmanship is mana-hungry, so it picks the cost and cooldown talents."
@@ -703,7 +703,7 @@ window.CLASS_NOTES = {
     "Full melee Hunter.",
     "Melee talents, with an extra button to press in the rotation."
    ],
-   "-00530501114-500230230050220151": [
+   "-00530501114-500230230050221051": [
     "Raid and dungeon: weaving Survival",
     "Mixes ranged shots into melee.",
     "Use a two-hander for bigger Mongoose Bites; Marksmanship points lift the shots."
@@ -996,7 +996,7 @@ window.CLASS_NOTES = {
     "Combat with Venom.",
     "More points in Assassination to reach Venom."
    ],
-   "00530301-320003-005233031321001151": [
+   "005320011-320003-035230031321001151": [
     "Raid and dungeon: deep Subtlety",
     "Death Mark burst windows.",
     "Goes to the bottom of Subtlety."
@@ -2274,20 +2274,25 @@ window.CLASS_NOTES = {
     "Burst with Swiftmend.",
     "Deep into Restoration for healing and mana, deep Feral for the kill."
    ],
-   "-55200002123112125011-05533001": [
+   "-55230002123110125011-05513001001": [
     "Leveling: bear, mana-efficient",
     "Open world tank.",
     "Less downtime between pulls."
    ],
-   "050012-53200002123112125011-05500001": [
+   "050012-53230002123110125011-055": [
     "Leveling: bear, offensive",
     "More range and damage.",
     "Easier tagging and pulling, hungrier on mana."
    ],
-   "050022-5023030212310112501-055": [
-    "Raid and dungeon: pure bear",
-    "Tank only.",
-    "A point more damage and better rage efficiency than the hybrid."
+   "-50230332123110125511-055": [
+    "Raid and dungeon: deep bear",
+    "All in Feral, nothing in Balance.",
+    "More dodge and durability, but well short of the hit cap: taunts can miss."
+   ],
+   "050022-05200332123110125001-055": [
+    "Raid and dungeon: cat first",
+    "A cat that can tank when needed.",
+    "Gives up Ferocity, Feral Instinct and Primal Bite, so much less threat as a bear."
    ],
    "053222011-052120001-555330010011": [
     "PvP: three-tree",

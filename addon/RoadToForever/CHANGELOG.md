@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New PvP tab: your Alterac Valley numbers (wins, losses, win rate, reputation, matches left to Exalted) and a list of your last matches.
 - Quiet in battlegrounds: upkeep reminders and rare alerts no longer show in battlegrounds and arenas. Tick "Also in battlegrounds" on the Reminders page to get them back.
 - Alterac Valley counter (Tweaks > Alerts, off until ticked): wins, losses, reputation per match and about how many matches are left to Exalted, per character. `/r2f av`.
 

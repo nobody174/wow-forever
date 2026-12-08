@@ -361,6 +361,7 @@ function Library.Init()
   for _, key in ipairs({ "wins", "losses", "winRep", "lossRep", "winRepN", "lossRepN" }) do
     if type(cdb.av[key]) ~= "number" then cdb.av[key] = 0 end
   end
+  if type(cdb.av.log) ~= "table" then cdb.av.log = {} end
   if type(cdb.av.current) ~= "table" then cdb.av.current = nil end
   if type(cdb.training) ~= "table" then cdb.training = {} end
   if type(cdb.training.spells) ~= "table" then cdb.training.spells = {} end

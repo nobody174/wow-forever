@@ -49,7 +49,7 @@ read_globals = {
   "C_AddOns", "GetAddOnMetadata",
   -- Talent import preview (read-only)
   "GetTalentTabInfo", "GetLocale", "GetBuildInfo",
-  "GetInstanceInfo", "GetBattlefieldWinner", "C_PvP", "C_Reputation", "GetFactionInfoByID",
+  "GetInstanceInfo", "GetBattlefieldWinner", "GetBattlefieldScore", "GetNumBattlefieldScores", "C_PvP", "C_Reputation", "GetFactionInfoByID",
   -- Dungeon entrances the game's world map knows (Waypoint.lua), read only
   "C_EncounterJournal", "C_DeathInfo",
   -- Talent learning (the one talent write: LearnTalent), preview-API detection, guided

@@ -4,6 +4,7 @@
 -- (UI.CONTENT, 656 x 480) that every page is built into:
 --   Home     -> UI/Home.lua          Macros  -> UI/MacroBook.lua
 --   Talents  -> UI/TalentPanel.lua   Tweaks  -> UI/Gameplay.lua
+--   PvP      -> UI/PvP.lua
 --   Training -> UI/Training.lua      the cog -> UI/Options.lua (with UI/Settings.lua and UI/SetupTab.lua)
 -- Both looks use this one layout.
 --
@@ -21,17 +22,17 @@ local UI = R2F.UI
 local MainWindow = {}
 R2F.MainWindow = MainWindow
 
-MainWindow.TABS = { "home", "talents", "training", "macros", "gameplay", "options" }
+MainWindow.TABS = { "home", "talents", "training", "pvp", "macros", "gameplay", "options" }
 local TAB_INDEX = {}  -- membership check
 for i, key in ipairs(MainWindow.TABS) do TAB_INDEX[key] = i end
 -- The tab strip, left to right; "options" opens from the cog.
-MainWindow.STRIP = { "home", "talents", "training", "macros", "gameplay" }
+MainWindow.STRIP = { "home", "talents", "training", "pvp", "macros", "gameplay" }
 -- Tabs that were folded into the settings page.
 local ALIAS = { settings = "options", setup = "options" }
 local TITLES = { home = "TITLE_HOME", macros = "TITLE_MACROS", talents = "TITLE_TALENTS",
-                 gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING", options = "TITLE_OPTIONS" }
+                 gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING", pvp = "TITLE_PVP", options = "TITLE_OPTIONS" }
 local LABELS = { home = "TAB_HOME", macros = "TAB_MACROS", talents = "TAB_TALENTS",
-                 gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING" }
+                 gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING", pvp = "TAB_PVP" }
 local LOGO = "Interface\\AddOns\\RoadToForever\\media\\logo128"
 
 local frame
@@ -52,6 +53,8 @@ local function refreshPage(key)
     R2F.GameplayTab.Refresh()
   elseif key == "training" then
     R2F.TrainingTab.Refresh()
+  elseif key == "pvp" then
+    R2F.PvPTab.Refresh()
   elseif key == "options" then
     R2F.Options.Refresh()
   end
@@ -194,12 +197,12 @@ local function build()
   local x = PAGE_X
   for _, key in ipairs(MainWindow.STRIP) do
     local b = UI.Button(f, "tab", L[LABELS[key]])
-    b:SetSize(124, TAB_H - 2)
+    b:SetSize(106, TAB_H - 2)
     b:SetPoint("TOPLEFT", f, "TOPLEFT", x, -(TOP_H + 2))
     b.r2fKey = key
     b:SetScript("OnClick", function() MainWindow.SelectTab(key) end)
     tabButtons[key] = b
-    x = x + 128
+    x = x + 110
   end
 
   -- "In combat": one fixed place under the tabs, on every page.
@@ -229,6 +232,7 @@ local function build()
   R2F.TalentPanel.Build(pages.talents)
   R2F.GameplayTab.Build(pages.gameplay)
   R2F.TrainingTab.Build(pages.training)
+  R2F.PvPTab.Build(pages.pvp)
   R2F.Options.Build(pages.options, f)
 
   f:SetScript("OnShow", function()

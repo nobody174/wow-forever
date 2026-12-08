@@ -5,7 +5,9 @@
 -- matches reach Exalted at your own average. Quest and Mark hand-ins outside the battleground are not part of the average.
 --
 -- Read-only: instance, battlefield and reputation getters. Saved in R2FCharDB.av:
---   wins, losses, winRep, lossRep, winRepN, lossRepN (matches whose reputation could be read), current = { start, won }.
+--   wins, losses, winRep, lossRep, winRepN, lossRepN (matches whose reputation could be read),
+--   log = { { when, won, rep, secs, kills, hks, deaths }, ... } newest first (the PvP tab, UI/PvP.lua),
+--   current = { start, won, began, ended, kills, hks, deaths }.
 
 local _, R2F = ...
 local L = R2F.L
@@ -17,6 +19,7 @@ local MAP_ID = 30                                    -- Alterac Valley
 local FACTION = { Alliance = 730, Horde = 729 }      -- Stormpike Guard, Frostwolf Clan
 local EXALTED = 42000                                -- reputation counted from 0 Neutral
 AV.EXALTED = EXALTED
+local KEEP = 50                                      -- matches kept in the list
 
 local function db()
   return R2F.Library.cdb.av
@@ -68,6 +71,48 @@ local function average(sum, n)
   return math.floor(sum / n + 0.5)
 end
 
+local function clock()
+  return time and time() or 0
+end
+
+-- Your own row of the end-of-match scoreboard: killing blows, honorable kills, deaths. Left empty when the game
+-- gives no scoreboard.
+local function readScore(c)
+  if not (GetNumBattlefieldScores and GetBattlefieldScore and UnitName) then return end
+  local me = UnitName("player")
+  local ok, n = pcall(GetNumBattlefieldScores)
+  if not ok or type(n) ~= "number" or R2F.Util.isSecret(n) then return end
+  for i = 1, n do
+    local ok2, name, kills, hks, deaths = pcall(GetBattlefieldScore, i)
+    if ok2 and type(name) == "string" and not R2F.Util.isSecret(name) and name == me then
+      local function number(v)
+        if type(v) == "number" and not R2F.Util.isSecret(v) then return v end
+      end
+      c.kills, c.hks, c.deaths = number(kills), number(hks), number(deaths)
+      return
+    end
+  end
+end
+
+-- Everything the PvP tab shows. A value the counter cannot know yet is nil.
+function AV.Stats()
+  local d = db()
+  local total = d.wins + d.losses
+  local s = { wins = d.wins, losses = d.losses, total = total, log = d.log,
+              winAvg = average(d.winRep, d.winRepN), lossAvg = average(d.lossRep, d.lossRepN),
+              gained = d.winRep + d.lossRep, per = average(d.winRep + d.lossRep, d.winRepN + d.lossRepN),
+              rate = total > 0 and math.floor(d.wins * 100 / total + 0.5) or nil, rep = AV.Reputation() }
+  if s.rep then
+    s.left = math.max(0, EXALTED - s.rep)
+    if s.per and s.per > 0 then s.matchesLeft = math.ceil(s.left / s.per) end
+  end
+  return s
+end
+
+local function redraw()
+  if R2F.PvPTab then R2F.PvPTab.Refresh() end
+end
+
 -- The lines /r2f av prints.
 function AV.Lines()
   local d = db()
@@ -100,6 +145,8 @@ end
 function AV.Reset()
   local d = db()
   d.wins, d.losses, d.winRep, d.lossRep, d.winRepN, d.lossRepN, d.current = 0, 0, 0, 0, 0, 0, nil
+  d.log = {}
+  redraw()
   R2F.Print(L.AV_RESET)
 end
 
@@ -119,6 +166,13 @@ local function finish()
       d.lossRep, d.lossRepN = d.lossRep + gained, d.lossRepN + 1
     end
   end
+  table.insert(d.log, 1, {
+    when = c.ended or clock(), won = c.won, rep = gained,
+    secs = c.began and c.ended and (c.ended - c.began) or nil,
+    kills = c.kills, hks = c.hks, deaths = c.deaths,
+  })
+  while #d.log > KEEP do table.remove(d.log) end
+  redraw()
   R2F.Print((c.won and L.AV_WON or L.AV_LOST):format(gained or 0))
   AV.Print()
 end
@@ -129,14 +183,16 @@ local function check()
     if d.current then finish() end
     return
   end
-  if not d.current then d.current = { start = AV.Reputation() } end
+  if not d.current then d.current = { start = AV.Reputation(), began = clock() } end
   if d.current.won == nil then
     local w = winner()
     if w == 0 or w == 1 then
       local side = UnitFactionGroup and (UnitFactionGroup("player"))
       d.current.won = (w == 1) == (side == "Alliance")
+      d.current.ended = clock()
     end
   end
+  if d.current.won ~= nil then readScore(d.current) end
 end
 AV.Check = check
 

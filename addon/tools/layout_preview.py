@@ -99,6 +99,7 @@ def pages(lua, cls, spec):
     for key in keys.split(","):
         out.append(("gameplay-" + key, "R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage(%r)" % key, "R2FMain"))
     out.append(("training", "R2F.MainWindow.Show('training')", "R2FMain"))
+    out.append(("pvp", "R2F.MainWindow.Show('pvp')", "R2FMain"))
     out.append(("options", "R2F.MainWindow.Show('options')", "R2FMain"))
     out += [
         ("dialog-import", "R2F.ImportFrame.Show()", "R2FImport"),

@@ -1792,8 +1792,8 @@ def test_reminders():
     # The HUD slot colours come from the look's roles (Theme hudMissing).
     RED = lua.eval("(function() local c = R2F.Reminders.StateColor(\"missing\") return table.concat({ c[1], c[2], c[3] }, \",\") end)()")
     MW = lua.eval("R2F.MainWindow")
-    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 7)]
-    check(keys == ["home", "talents", "training", "macros", "gameplay", "options"], "15.4/15.5/19 tab order: %s" % keys)
+    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 8)]
+    check(keys == ["home", "talents", "training", "pvp", "macros", "gameplay", "options"], "15.4/15.5/19 tab order: %s" % keys)
     lua.execute('SlashCmdList.R2F("reminders")')
     lua.execute('R2F.GameplayTab.ShowPage("icons")')
     check(MW.CurrentTab() == "gameplay", "15.4 /r2f reminders (the old name) opens the Gameplay tab")
@@ -2507,7 +2507,19 @@ def test_alterac_valley():
     lua.execute("MAP = 0")
     T.fire("PLAYER_ENTERING_WORLD")
     check(lua.eval("R2FCharDB.av.wins + R2FCharDB.av.losses") == 2, "av: leaving early is not counted")
+    # The PvP tab: the match list, with your own scoreboard row.
+    lua.execute("""UnitName = function() return 'Me' end
+      GetNumBattlefieldScores = function() return 2 end
+      GetBattlefieldScore = function(i) if i == 2 then return 'Me', 3, 17, 4 end return 'Other', 9, 9, 9 end""")
+    match(1, 500)
+    row = [lua.eval("R2FCharDB.av.log[1]." + k) for k in ("won", "rep", "kills", "hks", "deaths")]
+    check(row == [True, 500, 3, 17, 4] and lua.eval("#R2FCharDB.av.log") == 3, "av: the match is listed: %s" % row)
+    lua.execute("R2F.MainWindow.Show('pvp')")
+    check(lua.eval("R2F.MainWindow.Title()") == "Road to Forever: PvP", "av: the PvP tab opens")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.PVP_WON", "WONS")
+    check(lua.eval("#WONS") >= 2, "av: the tab lists the won matches")
     lua.execute('SlashCmdList.R2F("av reset")')
+    check(lua.eval("#R2FCharDB.av.log") == 0, "av: reset empties the list")
     check(lua.eval("R2FCharDB.av.wins + R2FCharDB.av.losses + R2FCharDB.av.winRep") == 0, "av: /r2f av reset")
 
 
@@ -3963,12 +3975,12 @@ def check_shell(lua):
     """Overhaul phase 4: 680 x 560, a tab strip, the cog page, one content rectangle, the size clamp, combat."""
     lua.execute("R2FDB.settings.menuScale = 1 R2F.MainWindow.Show('home')")
     check(lua.eval("R2FMain:GetWidth()") == 680 and lua.eval("R2FMain:GetHeight()") == 560, "the window is 680 x 560")
-    check(lua_table_to_list(lua.eval("R2F.MainWindow.STRIP")) == ["home", "talents", "training", "macros", "gameplay"],
+    check(lua_table_to_list(lua.eval("R2F.MainWindow.STRIP")) == ["home", "talents", "training", "pvp", "macros", "gameplay"],
           "the tab strip")
     check(lua.eval("""(function() for _, key in ipairs(R2F.MainWindow.TABS) do R2F.MainWindow.Show(key) end
       local n = 0 for _, f in ipairs(TEST.allFrames) do
         if f.__parent == R2FMain and f.__kind == 'Frame' and f.__w == R2F.UI.CONTENT.w and f.__h == R2F.UI.CONTENT.h then n = n + 1 end
-      end return n end)()""") == 6, "every page is the one content rectangle")
+      end return n end)()""") == 7, "every page is the one content rectangle")
     lua.execute("R2F.MainWindow.Show('home') R2FMain.r2fCog:Click()")
     check(lua.eval("R2F.MainWindow.CurrentTab()") == "options" and lua.eval("R2F.MainWindow.Title()") == "Road to Forever: Settings",
           "the cog opens the settings page")
@@ -4665,7 +4677,7 @@ def test_step6_ui(templates, fx):
 
     # ---- Main window tabs ----------------------------------------------------
     n = find_frames(lua, "f.r2fKey ~= nil", "MTABS")
-    check(n == 5, "five tabs on the strip")
+    check(n == 6, "six tabs on the strip")
     lua.execute("NAV = {} for _, f in ipairs(MTABS) do NAV[f.r2fKey] = f end "
                 "MTABS = {NAV.home, NAV.macros, NAV.talents, NAV.gameplay, NAV.training}")
     labels = [lua.eval("MTABS[%d]:GetText()" % i) for i in range(1, 6)]

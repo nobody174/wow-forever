@@ -1,6 +1,6 @@
 # Road to Forever changelog
 
-## Unreleased
+## 0.95.0 (2026-12-08)
 
 - New PvP tab: your Alterac Valley numbers (wins, losses, win rate, reputation, matches left to Exalted) and a list of your last matches.
 - Quiet in battlegrounds: upkeep reminders and rare alerts no longer show in battlegrounds and arenas. Tick "Also in battlegrounds" on the Reminders page to get them back.

@@ -201,17 +201,14 @@ label.toggle{min-height:24px}
 <script>
 (function () {
   "use strict";
-  var AHL = "https://api.ahledger.com/v1", MARKET_KEY = "wf-prof-market", DEFAULT_MARKET = "forever.normal.alliance.eu";
+  var AHL = "https://api.ahledger.com/v1", DEFAULT_MARKET = "forever.normal.alliance.eu";
   var MAX_MATCHES = 300, BATCH = 100, TTL = 5 * 60 * 1000, SHOW = 100;
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function lget(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
-  function lset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
 
   var INDEX = [];           // fallback only: [id, name, quality, lowercase name] from ah-items.json
   var cache = {};           // market -> { id: {at, item|null} }
-  var market = lget(MARKET_KEY, DEFAULT_MARKET);
-  if (!market || market === "site") market = DEFAULT_MARKET;
+  var market = DEFAULT_MARKET; // every visit starts here; the dropdown changes it for that visit only
   var seq = 0, timer = null;
   var LEDGER = $("res").innerHTML; // the page as it is before a search
 
@@ -375,7 +372,7 @@ label.toggle{min-height:24px}
   });
   $("sort").addEventListener("change", search);
   $("onlyAh").addEventListener("change", search);
-  $("market").addEventListener("change", function () { market = this.value; lset(MARKET_KEY, market); search(); });
+  $("market").addEventListener("change", function () { market = this.value; search(); });
 
   loadMarkets();
   var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ""; }

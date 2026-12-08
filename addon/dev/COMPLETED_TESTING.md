@@ -4,6 +4,9 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-08 (owner)
+- 5.163 Quiet in battlegrounds, 5.164 PvP tab: confirmed; released as 0.95.0.
+
 ## 2026-12-07 (owner)
 - 5.156 Macros and Home polish, Training Hide all, pinned heading: confirmed, no errors.
 - 5.155 New logo and minimap dot: confirmed (logo fine in game).

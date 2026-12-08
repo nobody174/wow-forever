@@ -4,7 +4,7 @@ Notes for professions.html (enchants, costs, live prices, Crafters). Moved out o
 
 - `professions.html` — hand-written page with a four-way switch (`.pf-mode`): **BiS enchants**
   (default), **Our crafts**, **Enchanting costs**, **Leatherworking costs**. Hash links:
-  `#bis`, `#bis/<class>` (class filter; builds.html links there), `#ours`, `#enchanting`,
+  `#bis`, `#bis/<class>[/<spec>]` (e.g. `#bis/druid/feral-tank`; builds.html links by class), `#ours`, `#enchanting`,
   `#leatherworking`. Layout everywhere: groups Gear / Weapons / Shield, each split into
   pieces (`SECTIONS[].pieces`: Neck, Back, Chest, Wrist, Hands, Legs, Feet; One-hand,
   Two-hand, Ranged; Shield) with the piece as heading (rows inside drop their slot column;

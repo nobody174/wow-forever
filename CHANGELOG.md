@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (addon 0.94.2)
+- Released: no "Next point" line on the Talents tab while a talent reset is needed.
+
 ## 2026-12-08 (repository cleanup)
 - Removed finished screenshots and old one-off documents (all still in git history); backlog rewritten to open work only. The cut themes (`archive/themes/`, recoverable from the git tag of the same name) and the November 2026 review files are removed too.
 

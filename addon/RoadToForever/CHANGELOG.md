@@ -1,7 +1,7 @@
 # Road to Forever changelog
 
-## Unreleased
-- Talents: "Next point in this build" is hidden while your talents differ from the build and need a reset first.
+## 0.94.2 (2026-12-08)
+- Talents: "Next point in this build" is hidden while your talents differ from the build and need a reset first. Nothing else changes.
 
 ## 0.94.1 (2026-12-07)
 - Training: a Hide all button hides every listed spell at once; Show hidden brings them back. The title bar always shows the Road to Forever logo.

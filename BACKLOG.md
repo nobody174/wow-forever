@@ -4,7 +4,7 @@ Open work only (Shape B: the active todo list). Done items live in [CHANGELOG.md
 locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [addon/dev/TESTING.md](addon/dev/TESTING.md).
 
 ## Addon
-- **Next release:** unreleased since 0.94.1: the "Next point" fix (confirmed in game). Open tests: `addon/dev/TESTING.md`.
+- Open in-game tests: `addon/dev/TESTING.md`.
 - **Welcome on a fresh install:** the first-login welcome did not show on a brand-new profile; a 3-second retry was added.
   Check it with the next fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).
 - Macros: a spell you have not learned shows the macro's own icon or the question mark; the real icon needs the spell id from

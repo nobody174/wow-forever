@@ -90,6 +90,10 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 html.menu-lock,html.menu-lock body{overflow:hidden}
 /* topbar:end */
 @media (prefers-reduced-motion:reduce){.topbar nav a{transition:none}}
+/* You are here: the title is the Home link, so it carries the marker the other pages put in the nav. */
+body.home .topbar .site-title{position:relative}
+body.home .topbar .site-title::after{content:"";position:absolute;left:50%;bottom:-6px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+
 /* the nav lies see-through on the painting and turns solid once the page scrolls */
 @media (min-width:1000px) and (min-aspect-ratio:5/4){
   body.home main{margin-top:calc(-1 * var(--topbar-h,62px))}
@@ -195,7 +199,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
   .crests{grid-template-columns:repeat(5,1fr);gap:8px 4px;padding:16px 8px 0}
   .crests a{font-size:12px;gap:4px;min-height:44px;letter-spacing:0}
   .cta{gap:8px;padding:0}
-  .cta a{min-width:0;flex:1 1 150px;padding:14px 8px;font-size:13px;letter-spacing:.03em}
+  .cta a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;flex:1 1 150px;padding:14px 8px;font-size:13px;letter-spacing:.03em}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -204,7 +208,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 </head>
 <body class="home">
 <div class="topbar">
-  <a class="site-title" href="index.html">Road to Forever</a>
+  <a class="site-title" href="index.html" aria-current="page">Road to Forever</a>
   <nav id="site-nav" aria-label="Site">
     <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
     <span class="nav-group">Character</span>

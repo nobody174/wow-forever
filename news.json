@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-08", "title": "Link your spec, and library books updated", "text": "A Professions link now keeps your class and spec. Ataeric has been found in The Sepulcher, so 39 of the 40 library books can be collected. All macros are confirmed and lost their test labels, and material lists read better on phones.", "link": "library-books.html"},
     {"date": "2026-12-08", "title": "Road to Forever addon 0.94.2", "text": "A small fix: the Talents tab no longer shows Next point in this build while your talents need a reset first.", "link": "addons.html"},
     {"date": "2026-12-08", "title": "Buttons out of the way on phones", "text": "The Shopping list and Bound Builds buttons now stay hidden while you read down a page and come back when you scroll up. Builds links ending in a class name, such as #priest, work too.", "link": "professions.html"},
     {"date": "2026-12-08", "title": "The horn has sounded for the last time", "text": "The two sound buttons on the home page are retired, and shared links now get an up-to-date description.", "link": "index.html"},

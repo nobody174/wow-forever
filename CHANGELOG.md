@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-08 (site polish and weekly check)
+- Professions: class and spec are in the address (`#bis/druid/feral-tank`); phone material rows put the unit price under the name. Home: the title carries the current-page marker, stacked phone buttons centre their labels. Hunter texts say enchants, not gear.
+- The Rehearsal workflow runs every Monday (pages and accessibility); `--only` takes a comma list and a run that checks nothing fails.
+
 ## 2026-12-08 (library books)
 - Ataeric has been found (The Sepulcher, 43.4, 41.2); The Liminal and the Arcane cannot be collected in Forever. 40 books listed, 39 obtainable.
 

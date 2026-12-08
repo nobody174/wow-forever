@@ -1,9 +1,11 @@
-# Launch-day rehearsal: real Chrome, faked clock (tools/rehearse.js). Run it by hand from the Actions tab before a big change or
-# on launch day; it is not part of the push checks, so a slow browser can never block a deploy.
+# Site rehearsal in a real Chrome (tools/rehearse.js). Every Monday it loads all pages and runs the accessibility audit; run it
+# by hand from the Actions tab for the full set. It is not part of the push checks, so a slow browser can never block a deploy.
 name: Rehearsal
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: read
@@ -17,4 +19,4 @@ jobs:
         with:
           node-version: "20"
       - name: Pages, countdown, home, accessibility
-        run: node tools/rehearse.js
+        run: node tools/rehearse.js ${{ github.event_name == 'schedule' && '--only pages,a11y' || '' }}

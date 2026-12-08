@@ -23,7 +23,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
   before each release run it with `--drift`.
 - Talent audit in game (Track B): read-only C_Traits dump command first, then `/r2f talentcheck`
   (`docs/claude-code-wclbox-handoff.md`).
-- Professions enchants (level 60): check the unconfirmed recipe sources again later (re-read ForeverChanges, run
+- Professions enchants (level 60): check the unconfirmed recipe sources again later (last read 2026-12-08, no change) (re-read ForeverChanges, run
   `tools/build_enchants60.py`); head and shoulder enchants are not covered.
 - Marksmanship tree: Mobalytics lists an Improved Serpent Sting that Wowhead's Forever data lacks; check share links if it is added.
 - Paladin "Crusade" talent is missing from Wowhead's Forever data; re-check the Retribution build when it appears.
@@ -33,17 +33,12 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Trainer list: decide whether quest-given spells (Bear Form, Berserker Stance, Felhunter) show as "quest" rows without a price.
 
 ## Site
-- Phone: Home and Builds button labels are not vertically centred beside two-line neighbours; some material names on
-  Professions wrap to three lines.
-- Home has no current-page marker.
 - Macro panels without a description may show an empty band above the code (needs a screenshot).
-- A Professions spec cannot be linked (the address stays on the class).
 - Builds: a second source for the three most played specs.
 - Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 - Extra animations (7.15 of the visual identity review): spec-switch flash, point-spent tick, title "ink in".
 
 ## Maintenance
-- Run the GitHub "Rehearsal" workflow once and put a `--only pages,a11y` subset on a weekly schedule.
 - `safe` / throttle helpers are duplicated and differ per file; split `addon/tests/run_tests.py`; add a SavedVariables
   migration test with a frozen old `R2FDB`.
 - TomTom stand-in (`Nav.lua`): decide whether to add safe no-ops for methods other addons may call.

@@ -3,7 +3,7 @@
 //
 //   node tools/rehearse.js              everything (about 3 minutes)
 //   node tools/rehearse.js --quick      pages and countdown only
-//   node tools/rehearse.js --only home (pages | countdown | home | a11y)
+//   node tools/rehearse.js --only home (pages | countdown | home | a11y, or several: pages,a11y)
 //   CHROME=/path/to/chrome node tools/rehearse.js     when Chrome is not found in the usual places
 //
 // How: a tiny local server serves this folder and, for HTML pages only, injects a script before the page's own scripts. The
@@ -254,7 +254,7 @@ async function pool(tasks) {
 let failures = 0, checks = 0;
 function check(ok, msg) { checks++; if (!ok) { failures++; console.log("FAIL  " + msg); } }
 function section(name) { console.log("\n== " + name); }
-function want(name) { return !ONLY || ONLY === name; }
+function want(name) { return !ONLY || ONLY.split(",").indexOf(name) !== -1; }
 function noErrors(r, label) {
   check(!r.empty, label + ": the page rendered");
   (r.errors || []).forEach((e) => check(false, label + ": " + e));
@@ -364,6 +364,7 @@ async function main() {
   }
 
   srv.close();
+  if (!checks) { failures++; console.log("FAIL  nothing was checked (is --only spelled right?)"); }
   console.log("\n" + (failures ? failures + " FAILED of " : "all passed: ") + checks + " checks");
   process.exit(failures ? 1 : 0);
 }

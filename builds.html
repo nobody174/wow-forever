@@ -1020,7 +1020,7 @@ function renderBanner(){
   b.dataset.cls = cls;
   b.style.setProperty("--c", CLASS_COLOR[cls]);
   const art = window.TalentCalc ? ["1","-1","--1"].map(code=>`<i data-spec="${TalentCalc.specOf(cls.toLowerCase(), code)}"></i>`).join("") : "";
-  b.innerHTML = `<div class="banner-art" aria-hidden="true">${art}</div><div class="banner-text"><img src="${CLASS_ICONS[cls]}" alt="" width="64" height="64"><div><h2>${cls}</h2><p>${CLASS_QUOTE[cls]}</p>${cls==="Hunter" ? '<a class="hub-link" href="hunter.html">Open the Hunter Hub: talents, gear, macros and pets &rarr;</a>' : ""}</div></div>`;
+  b.innerHTML = `<div class="banner-art" aria-hidden="true">${art}</div><div class="banner-text"><img src="${CLASS_ICONS[cls]}" alt="" width="64" height="64"><div><h2>${cls}</h2><p>${CLASS_QUOTE[cls]}</p>${cls==="Hunter" ? '<a class="hub-link" href="hunter.html">Open the Hunter Hub: talents, enchants, macros and pets &rarr;</a>' : ""}</div></div>`;
 }
 function render(){
   renderRoster();

@@ -210,6 +210,8 @@ a{color:var(--gold)}
 .mats .q{width:34px;color:var(--gold);font-weight:600}
 .mats .u,.mats .t{text-align:right;width:auto;white-space:nowrap;padding-left:14px}
 .mats .u{color:var(--muted)}
+/* Phones: the unit price goes under the name, so long material names keep their width. */
+@media (max-width:520px){.mats,.mats tbody{display:block}.mats tr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;border-top:1px dashed rgba(var(--bronze-rgb),.6)}.mats tr:first-child{border-top:0}.mats td{border-top:0}.mats .q{grid-area:1 / 1}.mats .n{grid-area:1 / 2}.mats .t{grid-area:1 / 3}.mats td.u{grid-area:2 / 2 / auto / 4;text-align:left;padding:0 0 4px}}
 .mats .unpriced{color:var(--warn);font-size:12.5px}
 .where{margin:10px 0 0;color:var(--muted);font-size:12.5px;max-width:75ch}
 
@@ -668,7 +670,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var r = REC[name];
     return '<table class="mats">' + r.mats.map(function (m) {
       var mat = MAT_BY_NAME[m[0]], p = mat ? priceOf(mat.id) : null;
-      return '<tr><td class="q">' + m[1] + "×</td><td>" + esc(m[0]) + '</td><td class="u">' + (p == null ? '<span class="unpriced">no price</span>' : coin(p) + " each") +
+      return '<tr><td class="q">' + m[1] + '×</td><td class="n">' + esc(m[0]) + '</td><td class="u">' + (p == null ? '<span class="unpriced">no price</span>' : coin(p) + " each") +
         '</td><td class="t">' + (p == null ? "" : coin(p * m[1])) + "</td></tr>";
     }).join("") + "</table>";
   }
@@ -681,6 +683,9 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   var specPick = lget(SPEC_KEY, {}) || {};
   function specsOf(c) { return E60.specs.filter(function (s) { return s.cls === c; }); }
   function currentSpec() { var l = specsOf(cls); return l.filter(function (s) { return s.spec === specPick[cls]; })[0] || l[0]; }
+  // The address names class and spec (#bis/druid/feral-tank), so a spec can be linked.
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function bisHash() { return "bis/" + cls.toLowerCase() + (specsOf(cls).length > 1 ? "/" + slug(currentSpec().spec) : ""); }
   function optRow(name, tier, slot) {
     var r = REC[name], who = crafters(name), flag = "";
     if (tier === 1 && slot.ours) flag = "our suggestion, no published pick for this slot";
@@ -752,12 +757,13 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var b = e.target.closest("[data-c]");
     if (!b) return;
     cls = b.dataset.c; lset(CLS_KEY, cls); renderBis();
-    setHash("bis/" + cls.toLowerCase());
+    setHash(bisHash());
   });
   $("specs").addEventListener("click", function (e) {
     var b = e.target.closest("[data-s]");
     if (!b) return;
     specPick[cls] = b.dataset.s; lset(SPEC_KEY, specPick); renderBis();
+    setHash(bisHash());
   });
 
   // ==== View: our crafts =============================================================
@@ -1523,14 +1529,19 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     var v = VIEWS.indexOf(h[0]) !== -1 ? h[0] : "bis";
     if (v === "bis" && h[1]) {
       var c = CLASS_ORDER.filter(function (x) { return x.toLowerCase() === h[1]; })[0];
-      if (c) { cls = c; lset(CLS_KEY, cls); renderBis(); }
+      if (c) {
+        cls = c; lset(CLS_KEY, cls);
+        var s = specsOf(c).filter(function (x) { return slug(x.spec) === h[2]; })[0];
+        if (s) { specPick[c] = s.spec; lset(SPEC_KEY, specPick); }
+        renderBis();
+      }
     }
     showView(v);
   }
   document.querySelector(".pf-mode").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-view]");
     if (!b) return;
-    setHash(b.dataset.view + (b.dataset.view === "bis" ? "/" + cls.toLowerCase() : ""));
+    setHash(b.dataset.view === "bis" ? bisHash() : b.dataset.view);
     showView(b.dataset.view);
   });
   window.addEventListener("hashchange", fromHash);

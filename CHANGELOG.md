@@ -12,7 +12,7 @@ user-facing release notes.
 - Shopping list and Bound Builds buttons no longer sit on the text while you read: on phones and tablets they stay hidden after scrolling down and return on scrolling up, at the end of the page or after adding to the list.
 
 ## 2026-12-08 (two small bugs)
-- Builds: a link ending in `#priest` opens that class, like `?class=Priest`. Addon (unreleased): no "Next point" line while the talents need a reset (test 5.157).
+- Builds: a link ending in `#priest` opens that class, like `?class=Priest`. Addon (unreleased): no "Next point" line while the talents need a reset (test 5.157, confirmed in game).
 
 ## 2026-12-08 (site: link preview, sound buttons retired)
 - Link preview and page descriptions no longer mention the countdown and launch plan; the preview picture address is versioned so chat apps fetch it again. The Home sound buttons (horn and pink square) are removed at the owner's request.

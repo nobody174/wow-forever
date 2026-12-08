@@ -144,5 +144,6 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 - *2026-10-15 evening:* the Druid tab icons in the Macro Book (4.17), the damage meter tick box in the minimap menu (4.18), the size sliders on every reminder icon, the repair reminder.
 - *2026-10-15 night:* the Tweaks split into Alerts / Waypoint arrow / Class icons (7.14), the Walk on Air countdown (7.15), Class icons in two columns (7.19).
 - *Other:* all of Bags (arrows, sort, movable), Plan weapon lines, Plan Waypoint buttons, `/bizway` with coordinates, Alt + right-click map arrow incl. Questie, 3D arrow, Home Training lines (Train now / Next), Interface number 16001, slot limits 120 + 30.
+- *2026-12-08:* 5.157, no "Next point in this build" line while a talent reset is needed; the line is back with a matching build.
 
 **Dropped by the owner:** combat drag steps of the old section 6, Questie Ctrl + click (TomTom stand-in code stays, harmless), TomTom waypoint tests, "Required level" slider (removed 0.50.0), the old Classic-API talent learning checks.

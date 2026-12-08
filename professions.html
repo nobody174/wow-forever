@@ -122,20 +122,25 @@ a{color:var(--gold)}
 .chip:hover{border-color:var(--c,var(--gold))}
 .chip[aria-pressed="true"]{color:var(--stone-900);background:var(--c,var(--btn-primary));border-color:var(--c,var(--gold))}
 .chip[aria-pressed="true"]:not([style]){color:var(--gold-300)}
-.legend{display:flex;gap:12px;color:var(--muted);font-size:13px;margin-left:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:13px;margin-left:auto}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 
 /* Medal: tier marker */
-.medal{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:var(--radius);font:700 11px/1 var(--sans);color:var(--stone-900);background:var(--m)}
-.m1{--m:var(--t1)} .m2{--m:var(--t2)} .m3{--m:var(--t3)} .m4{--m:var(--vellum-dim)}
+.medal{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:var(--radius);font:700 13px/1 var(--sans);color:var(--stone-900);background:var(--m)}
+.m1{--m:#F0C458;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)} .m2{--m:var(--t2)} .m3{--m:var(--t3)} .m4{--m:transparent;color:var(--vellum-dim);border:1px solid #8A7550}
 #specs{flex-basis:100%;order:1}
 .hand-note{margin:0 0 6px;font-size:13px;color:var(--muted)}
 .toolbar .legend{order:2}
 #specs[hidden]{display:none}
 .piece .g-bis > summary .what .flag{display:block;margin-left:0}
-.m0{--m:transparent;color:var(--muted);border:1px dashed var(--edge)}
+.m0{--m:transparent;color:var(--vellum-dim);border:1px dashed #8A7550}
 .mup{--m:var(--ok)}
-.meq{--m:var(--t1);opacity:.85}
+.meq{--m:transparent;position:relative;color:#79B8D8}
+.meq::before{content:"";position:absolute;inset:3px;border:1px solid #79B8D8;transform:rotate(45deg)}
+/* The row we recommend in each slot. */
+.row.rec{background:rgba(var(--gold-rgb),.09);box-shadow:inset 3px 0 0 #F0C458}
+.rectag{display:inline-block;font:700 12px/1 var(--sans);color:#F0C458;border:1px solid #F0C458;border-radius:var(--radius);padding:3px 6px;margin-left:8px;white-space:nowrap}
+.legend .rectag{margin-left:0}
 
 /* Sections and rows */
 .sec{margin:0 0 18px}
@@ -167,7 +172,7 @@ a{color:var(--gold)}
 .slot{color:var(--muted);font-size:13px}
 .what{min-width:0}
 .what b{font-weight:600}
-.what .eff{color:var(--muted);font-size:13px;margin-left:6px}
+.what .eff{color:var(--muted);font-size:14px;margin-left:6px}
 .cover{display:flex;align-items:center;gap:7px;font-size:13px;min-width:0}
 .cover .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cover.none{color:var(--muted)}
@@ -190,7 +195,7 @@ a{color:var(--gold)}
 .opt .who{font-size:13px;text-align:left}
 .opt .who .none{color:var(--muted)}
 .opt .cost{padding-top:2px}
-.flag{display:inline-block;font-size:12px;color:#9FD6A6;margin-left:6px}
+.flag{display:inline-block;font-size:13px;color:#9FD6A6;margin-left:6px}
 .nothing{color:var(--muted);font-size:13px;padding:6px 0}
 .for{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 .specs{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
@@ -421,14 +426,14 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   </div></div>
 
   <section class="view" id="view-bis">
-    <p class="intro">Pick your class, and your spec where there is more than one list. Each slot lists the best enchant first, then up to three fallbacks. A slot with fewer lines simply has no other sensible choice. <b>Your call</b> marks enchants that are a matter of taste, such as movement speed.</p>
+    <p class="intro">Pick your class, and your spec where there is more than one list. Each slot lists the best enchant first, then up to three fallbacks. A slot with fewer lines simply has no other sensible choice. <b>Your call</b> marks enchants that are a matter of taste. <b>★ We recommend</b> marks the one we would put on: normally number 1, but on boots always movement speed, even where another enchant is numbered higher.</p>
     <div class="toolbar">
       <div class="chips" id="classes" role="group" aria-label="Class"></div>
       <div class="chips" id="specs" role="group" aria-label="Spec"></div>
-      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">?</i>Your call</span><span><i class="medal m0">–</i>Not confirmed yet</span></div>
+      <div class="legend" aria-hidden="true"><span><i class="medal m1">1</i>Best</span><span><i class="medal m2">2</i>2nd</span><span><i class="medal m3">3</i>3rd</span><span><i class="medal m4">4</i>4th</span><span><i class="medal meq">?</i>Your call</span><span><i class="medal m0">–</i>Not confirmed yet</span><span><b class="rectag">★ We recommend</b></span></div>
     </div>
     <div id="bis-list"></div>
-    <p class="note">The picks are from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). Where another enchant gives more of the same stat, we list it first and their pick second. All other places and the "your call" lines are our own ranking. Enchants with no confirmed recipe source are listed last without a number and will be updated when the source is known, and raid-only formulas are labelled and never moved above their pick. Head and shoulder enchants are not covered.</p>
+    <p class="note">The picks are from <a href="https://foreverchanges.pro/bis/level-60" target="_blank" rel="noopener">ForeverChanges' level 60 BiS lists</a>, and enchant values, materials and recipe sources are from their profession pages (read 8 Dec 2026). Where another enchant gives more of the same stat, we list it first and their pick second. All other places, the "your call" lines and the recommendation on boots are our own judgement. Enchants with no confirmed recipe source are listed last without a number and will be updated when the source is known, and raid-only formulas are labelled and never moved above their pick. Head and shoulder enchants are not covered.</p>
   </section>
 
   <section class="view" id="view-ours" hidden>
@@ -471,7 +476,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   <p class="credit" id="ahl-credit" hidden>Material costs come from auction house prices. <a href="https://ahledger.com" target="_blank" rel="noopener">Prices from AHledger</a>.</p>
 </div>
 
-<script src="enchants60.js?v=8"></script>
+<script src="enchants60.js?v=9"></script>
 <script>
 (function () {
   "use strict";
@@ -682,8 +687,9 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     else if (slot.stronger.length && name === slot.published) flag = "ForeverChanges' pick";
     if (r.raid) flag += (flag ? " · " : "") + "formula only from " + r.raid;
     else if (r.src === "unknown") flag += (flag ? " · " : "") + "recipe source not confirmed yet, we will update when it is";
-    return '<details class="row g-bis" data-k="' + esc(slot.slot + "|" + name) + '"><summary>' + medal(tier) +
-      '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + (r.prof !== "Enchanting" ? '<span class="eff">· ' + esc(r.prof) + "</span>" : "") +
+    var rec = slot.recommend === name;
+    return '<details class="row g-bis' + (rec ? " rec" : "") + '" data-k="' + esc(slot.slot + "|" + name) + '"><summary>' + medal(tier) +
+      '<span class="what"><b>' + esc(short(name)) + '</b><span class="eff">' + esc(r.eff) + "</span>" + (r.prof !== "Enchanting" ? '<span class="eff">· ' + esc(r.prof) + "</span>" : "") + (rec ? '<span class="rectag">★ We recommend</span>' : "") +
       (flag ? '<span class="flag">' + esc(flag) + "</span>" : "") + "</span>" +
       '<span class="cover">' + (who.length ? crafterHTML(who) : "") + '</span><span class="cost">' + costHTML(name) + '</span><span class="chev" aria-hidden="true">›</span></summary>' +
       '<div class="open">' + matsTable(name) + cobLine(name) + '<p class="where">' + esc(whereLine(r)) + "</p>" + addBtn(name) + "</div></details>";

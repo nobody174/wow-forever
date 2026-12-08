@@ -20,6 +20,8 @@ Notes for professions.html (enchants, costs, live prices, Crafters). Moved out o
     ranking, the `RANK` and `optional()` lists in that script. `ours` = they list no pick for that slot; `stronger` =
     an alternative with bigger numbers in the same stats. Head and shoulder enchants are not covered. Bump `?v=` on
     `enchants60.js` after regenerating. `CRAFTERS` = who in the group makes what (live exports in crafters.json).
+    `recommend` = the highlighted row: place 1, except boots, where the owner wants movement speed (Speed once its
+    source is known, Minor Speed until then). An unobtainable "your call" enchant moves to "not confirmed".
   - Costs: one `MATS` list (`[id, name, prof, price]`, copper, `null` = no price yet);
     recipes reference materials by full name. Cost views list BiS enchants only
     (Enchanting) and the armor kits (Leatherworking). A recipe with an unpriced material

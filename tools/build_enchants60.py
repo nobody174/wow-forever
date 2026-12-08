@@ -159,6 +159,8 @@ def enchant(name):
     text = r.get("text") or ""
     if name.endswith("Boots - Speed"):
         text = "Faster movement"
+    if name.endswith("Boots - Minor Speed"):
+        text = "Slightly faster movement"
     return {"name": name, "prof": "Enchanting", "skill": r["learn"], "slot": GROUP_SLOT[r["group"]], "eff": text,
             "src": kind, "how": how, "raid": ", ".join(raid), "mats": [[ITEMS[str(x["id"])], x["count"]] for x in r["reagents"]]}
 
@@ -281,12 +283,21 @@ for key, cls, spec, role, school in SPECS:
         order = better[:1] + [top] + better[1:] + [n for n in known if n != top and n not in better]
         chosen = order[:4]
         extra = [n for n in optional(role, cls, group) if n in catalog and n not in chosen and n not in unconfirmed]
+        # An enchant nobody can learn yet is "not confirmed", even when it would otherwise be "your call".
+        unconfirmed += [n for n in extra if recipe(n)["src"] == "unknown"]
+        extra = [n for n in extra if n not in unconfirmed]
         for n in chosen + extra + unconfirmed:
             recipes[n] = recipe(n)
+        # The row we recommend: the first one, except on boots, where the owner always wants movement
+        # speed. The stronger Speed takes over by itself once its recipe source is known.
+        recommend = chosen[0]
+        if group == "Boots":
+            speed = [n for n in names("Boots", "Speed", "Minor Speed") if n in chosen + extra]
+            recommend = speed[0] if speed else recommend
         if group in first:
             firsts.setdefault(chosen[0], []).append(cls + " " + spec)
         slots.append({"slot": GROUP_SLOT.get(group, recipes[top]["slot"]), "picks": chosen, "optional": extra, "unconfirmed": unconfirmed, "ours": group not in first,
-                      "published": published, "stronger": [n for n in chosen if n in better]})
+                      "published": published, "recommend": recommend, "stronger": [n for n in chosen if n in better]})
     spec_rows.append({"cls": cls, "spec": spec, "slots": slots})
 
 for name, specs in firsts.items():

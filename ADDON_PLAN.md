@@ -3259,7 +3259,7 @@ Design history stops being kept section by section here; the per-version detail 
 - **Looks:** seven window looks and the "Choose a look" gallery (0.76.0, per-theme layouts); art pipeline in `addon/art/`.
 - **Planner removed (2026-11-17):** the Plan tab, Follow the plan, Duo progress, the route log and `PlanData.lua` are gone (section 15.5 is history only); BiZNav and the map lookup stay (`Waypoint.lua`).
 - **Mr.BiZ and BiZMe (0.88.0):** `BiZMe.lua` (worn vs best, Next upgrades, Viewing as with inspect, tooltip rank line, BiZ code `R2FB1`), `CharMarks.lua`, `CharPanel.lua`, `WishTracker.lua`; plans and research in `addon/BiZMe/`.
-- **Talent audit:** `/r2f debug talentdump` and `/r2f talentcheck` (0.87.1-0.87.3), notes in `docs/talent-audit-hunter-2026-11-13.md`.
+- **Talent audit:** `/r2f debug talentdump` and `/r2f talentcheck` (0.87.1-0.87.3), notes in `docs/talent-audit-hunter-2026-11-13.md` (removed 2026-12-08, in git history).
 - **Flight timer** (0.87.0): learns each route into `R2FDB.flightTimes`; `FlightData.lua` ships 72 known routes (0.88.1).
 - **Shared helpers:** `Util.lua` (`R2F.Util.isSecret`) replaced eight private copies.
 - **Macros:** the unused universal Smart target, Assist mouseover, Clear dead target and Focus group were removed (2026-11-21).

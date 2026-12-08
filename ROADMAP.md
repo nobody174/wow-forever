@@ -10,9 +10,11 @@ being worked on next.
   something we actually want covered. Deferred: the site is general-purpose / PvE-leaning; revisit only if PvP macro requests come in.
 - **Mr.BiZ comes back** (parked 2026-12-03: our item data was not good enough and other addons do this better): only with a much better data source. Code and research: `archive/mr-biz/`.
 - Group picks: shared list everyone can write to (needs a backend; today only the owner publishes, Saved builds are per browser).
-- Addons page: grow the list as we adopt more addons for launch.
+- Addons page: grow the list as we adopt more addons.
 
 ## Locked design decisions
+
+- **Top bar:** no "More" menu and no Hunter Hub link; Library Books and News show there only from 1600px wide, and are in the phone menu and on Home.
 
 - **Countdown target:** `2026-11-04T23:00:00Z`, fixed — confirmed correct as UTC,
   not a bug when it displays as Nov 5 in timezones ahead of UTC.

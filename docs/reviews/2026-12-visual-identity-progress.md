@@ -44,7 +44,7 @@ The overhaul is approved and closed. Open ideas are in `BACKLOG.md` under "Visua
 ### Phone menu
 | Closed | Open |
 |---|---|
-| ![Phone top bar, menu closed](2026-12-phase4/phone-nav-closed.webp) | ![Phone menu open](2026-12-phase4/phone-nav-open.webp) |
+| (screenshots removed 2026-12-08; in git history) | |
 
 ### What changed
 1. Phones (700px and below): wordmark, then the menu button (on the homepage also the two sound buttons). New `nav.js` opens a leather drawer with the six links in two groups; closes on X, outside tap, Esc and link tap; locks scrolling; moves focus in and back.

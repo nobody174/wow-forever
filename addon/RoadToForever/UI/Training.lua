@@ -71,6 +71,7 @@ local function showTip(self)
     if (e.cost or 0) > 0 then GameTooltip:AddLine(L.TRAIN_TIP_COST .. " " .. R2F.Gameplay.Money(e.cost), 1, 1, 1) end
   end
   if e.estimate and (e.cost or 0) > 0 then GameTooltip:AddLine(L.TRAIN_TIP_ESTIMATE, 0.7, 0.7, 0.7, true) end
+  if e.quest then GameTooltip:AddLine(L.TRAIN_TIP_QUEST, 0.7, 0.7, 0.7, true) end
   if (e.lvl or 0) > UnitLevel("player") then
     GameTooltip:AddLine(L.TRAIN_TIP_LEVEL:format(e.lvl), 1, 0.2, 0.2)
   end
@@ -190,7 +191,7 @@ local function layout(blocks, level)
         b.name:SetText(e.r ~= "" and (e.n .. " |cff9d9d9d(" .. e.r .. ")|r") or e.n)
         b.name:SetFontObject(trainable and "R2FHeading" or "R2FDim")
         b.level:SetText((e.lvl or 0) > level and L.TRAIN_PAGE_LEVEL:format(e.lvl or 0) or "")
-        b.cost:SetText((e.cost or 0) > 0 and ((e.estimate and "~" or "") .. coins(e.cost)) or "")
+        b.cost:SetText(e.quest and L.TRAIN_QUEST or (e.cost or 0) > 0 and ((e.estimate and "~" or "") .. coins(e.cost)) or "")
         b.icon:SetDesaturated(not trainable)
         b.hide:SetText(e.hidden and "+" or "x")
         b:Show()
@@ -210,7 +211,7 @@ local function updateHeader(now)
   now = now or {}
   local n, cost = 0, 0
   for _, e in ipairs(now) do
-    if not e.hidden then n = n + 1 cost = cost + (e.cost or 0) end
+    if not e.hidden and not e.quest then n = n + 1 cost = cost + (e.cost or 0) end
   end
   local have = (GetMoney and GetMoney()) or 0
   if n == 0 then

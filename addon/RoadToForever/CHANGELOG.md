@@ -1,5 +1,9 @@
 # Road to Forever changelog
 
+## Unreleased
+- Training: spells a class quest gives (Bear Form, Berserker Stance, Felhunter and others) are listed, marked "quest". They do not count in the train-now number or its cost.
+- Macro Book: a spell you have not learned shows its real icon, greyed out.
+
 ## 0.94.3 (2026-12-08)
 - Mail: each character in the list has an X to take it off; "Show removed" brings them back.
 - Macros: the "Test in beta" labels are gone from the notes.

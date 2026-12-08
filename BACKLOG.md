@@ -7,8 +7,6 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Open in-game tests: `addon/dev/TESTING.md`.
 - **Welcome on a fresh install:** the first-login welcome did not show on a brand-new profile; a 3-second retry was added.
   Check it with the next fresh profile (new PC, or move `SavedVariables\RoadToForever.lua` and its `.bak` out with the game closed).
-- Macros: a spell you have not learned shows the macro's own icon or the question mark; the real icon needs the spell id from
-  `TrainingData`. Parked, small.
 - Ground markers: add macros / coordinates for the Hunter trainer and general goods vendor in the Skyborne starting zone.
 - One-click "learn next point" (after TESTING 4.2 passes).
 - More countdowns on request (`Timers.TRACK`).
@@ -30,7 +28,6 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Three Shaman Elemental codes keep one point in the talent that replaced a removed one (Call of Thunder): confirm that is wanted.
 - `/console` combat lockdown: unconfirmed which CVars are blocked in combat (low).
 - Library books: check that The Apothecary's Metaphysical Primer really cannot be handed in by Alliance (our page says so; newer guides only rule out Ta'zo).
-- Trainer list: decide whether quest-given spells (Bear Form, Berserker Stance, Felhunter) show as "quest" rows without a price.
 
 ## Site
 - Macro panels without a description may show an empty band above the code (needs a screenshot).

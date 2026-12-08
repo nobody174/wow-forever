@@ -397,6 +397,11 @@ def test_macros(lua, fx):
     check(tex == "Interface\\Icons\\Ability_Rogue_Ambush" and later is False, "known spell -> spell icon")
     tex, later = M.DisplayIcon(lua.eval('R2F.Library.db.library["WARRIOR/Mock"]'))
     check(tex == "Interface\\Icons\\INV_MISC_QUESTIONMARK" and later is True, "unknown spell -> question mark + Learn later")
+    lua.execute("""OLDTEX = GetSpellTexture OLDCS = C_Spell C_Spell = nil
+      GetSpellTexture = function(x) if type(x) == 'number' then return 'icon-' .. x end return nil end""")
+    tex, later = M.DisplayIcon(lua.eval('R2F.Library.db.library["WARRIOR/Mock"]'))
+    check(str(tex).startswith("icon-") and later is True, "unknown spell in the trainer list -> its real icon, still Learn later: %s" % tex)
+    lua.execute("GetSpellTexture = OLDTEX C_Spell = OLDCS")
     tex, later = M.DisplayIcon(lua.eval('{ body = "/petattack", icon = "Ability_GhoulFrenzy" }'))
     check(tex == "Interface\\Icons\\Ability_GhoulFrenzy" and later is False, "icon macro -> its icon")
 
@@ -9677,6 +9682,17 @@ def test_training_shipped():
     # No shipped list for another class: only what the trainer showed.
     lua.execute("R2F.playerClass = 'MAGE'")
     check(lua.eval("#R2F.Training.All()") == 1, "shipped: a class with no list falls back to the trainer's data")
+    # Quest spells: on the tab, never in the train-now count; race-bound ones only for that race.
+    lua.execute("""R2F.playerClass = 'PRIEST' KNOWN = {} R2FCharDB.training.spells = {}
+      UnitRace = function() return 'Dwarf', 'Dwarf', 3 end
+      R2F.TrainingData = { PRIEST = { { 1, 10, 1, 100, 'Sold' }, { 13908, 10, 1, 0, 'Desperate Prayer', quest = true, races = { 3 } },
+        { 2652, 10, 1, 0, 'Touch of Weakness', quest = true, races = { 5 } } } }""")
+    check(lua.eval("#R2F.Training.All()") == 2, "quest: another race's spell is left out")
+    check(lua.eval("#({R2F.Training.Upcoming(20)})[1]") == 2, "quest: listed on the Training tab")
+    check(lua.eval("#R2F.Training.Status(20)") == 1 and lua.eval("#R2F.Training.NewAt(9, 10)") == 1,
+          "quest: not counted as something to train")
+    check(lua.eval("R2F.Training.All()[2].quest") is True and lua.eval("R2F.Training.All()[2].estimate") is False,
+          "quest: marked, with no estimated price")
 
 
 def install_item_stubs(lua):

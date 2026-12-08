@@ -154,6 +154,28 @@ end
 
 function Training.Icon(id) return spellIcon(id) end
 
+-- Race-bound quest spells (Priest racials, some Paladin ones). Unknown race: leave them out.
+local function forMyRace(row)
+  if not row.races then return true end
+  local race = UnitRace and select(3, UnitRace("player"))
+  for _, id in ipairs(row.races) do
+    if id == race then return true end
+  end
+  return false
+end
+
+-- A shipped spell's id by its English name, any class: the Macro Book's icon for a spell you have not learned.
+local idByName
+function Training.IdByName(name)
+  if not idByName then
+    idByName = {}
+    for _, rows in pairs(R2F.TrainingData or {}) do
+      for _, row in ipairs(rows) do idByName[row[5]] = idByName[row[5]] or row[1] end
+    end
+  end
+  return idByName[name]
+end
+
 local function hiddenKey(e) return e.n .. "|" .. rankNum(e.r) end
 
 -- Every spell the trainer lists, hidden ones included (the Training tab can show them again).
@@ -174,17 +196,20 @@ function Training.AllRaw()
   local out = {}
   for _, row in ipairs(shipped) do
     local id, lvl, rank, price, wname = row[1], row[2], row[3], row[4], row[5]
+    if forMyRace(row) then
     local name = spellName(id, wname)
     local key = name .. "|" .. rank
     local sv = byKey[key]
     used[key] = true
     local learned = isKnown(id) or (top[name] ~= nil and top[name] >= rank and rank > 0) or (sv ~= nil and sv.s == "used")
+    local quest = row.quest and not sv or nil   -- a trainer that sells it wins over the list
     out[#out + 1] = {
-      n = name, r = rank > 0 and ("Rank " .. rank) or "", lvl = lvl,
-      cost = (sv and (sv.cost or 0) > 0) and sv.cost or price, estimate = not (sv and (sv.cost or 0) > 0),
+      quest = quest, n = name, r = rank > 0 and ("Rank " .. rank) or "", lvl = lvl,
+      cost = (sv and (sv.cost or 0) > 0) and sv.cost or price, estimate = not quest and not (sv and (sv.cost or 0) > 0),
       s = learned and "used" or (lvl <= level and "available" or "unavailable"),
       id = id, ic = (sv and sv.ic) or spellIcon(id), tip = sv and sv.tip,
     }
+    end
   end
   for _, e in ipairs(saved) do          -- spells only your trainer showed (a Forever-only spell the list lacks)
     if not used[e.n .. "|" .. rankNum(e.r)] then out[#out + 1] = e end
@@ -242,11 +267,20 @@ local function sortSpells(a, b)
   return a.n < b.n
 end
 
+-- Without a `list` of its own it counts only what a trainer sells: quest spells show on the Training tab alone.
+local function trainerOnly(list)
+  local out = {}
+  for _, e in ipairs(list) do
+    if not e.quest then out[#out + 1] = e end
+  end
+  return out
+end
+
 -- now: trainable at `level` (not used); next: the spells of the next level above it that has any;
 -- nextLevel; known: whether anything has been read at all.
 function Training.Status(level, list)
   level = level or UnitLevel("player")
-  local spells = list or Training.All()      -- Upcoming passes the list it already built
+  local spells = list or trainerOnly(Training.All())      -- Upcoming passes the list it already built
   local now, later, nextLevel = {}, {}, nil
   -- A line without a rank next to one with a rank (same spell, same level) is an older copy: hide it.
   local ranked = {}
@@ -341,7 +375,7 @@ end
 -- Level-up: what reaching `level` made trainable (entries of levels in (old, level]).
 function Training.NewAt(old, level)
   local out = {}
-  for _, e in ipairs(Training.All()) do
+  for _, e in ipairs(trainerOnly(Training.All())) do
     if e.s ~= "used" and e.lvl > old and e.lvl <= level then out[#out + 1] = e end
   end
   table.sort(out, sortSpells)

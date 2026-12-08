@@ -90,8 +90,9 @@ end
 
 -- Icon to show in the Macro Book, and whether it's a spell not learned yet.
 -- #showtooltip macros: the spell's own icon (GetSpellTexture only knows
--- spells in your spellbook, so nil = "Learn later"); then the macro's icon
--- field; then the question mark.
+-- spells in your spellbook, so nil = "Learn later", drawn with the icon of
+-- the shipped trainer list's spell id); then the macro's icon field; then the
+-- question mark.
 function Macros.DisplayIcon(entry)
   local fallback = entry.icon and (ICON_PATH .. entry.icon) or (ICON_PATH .. QUESTION)
   local spell = Macros.TooltipSpell(entry.body)
@@ -100,7 +101,9 @@ function Macros.DisplayIcon(entry)
   if tex then return tex, false end
   -- Only a /cast macro can be "not learned yet"; an uncached item just
   -- shows the fallback.
-  return fallback, entry.body:find("\n/cast") ~= nil
+  if not entry.body:find("\n/cast") then return fallback, false end
+  local id = R2F.Training and R2F.Training.IdByName(spell)
+  return id and R2F.Training.Icon(id) or fallback, true
 end
 
 -- Icon passed to CreateMacro. #showtooltip macros get the question mark,

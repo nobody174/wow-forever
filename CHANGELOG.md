@@ -7,7 +7,7 @@ user-facing release notes.
 
 ## 2026-12-08 (addon 0.95.0: PvP tab; Auction House default)
 - New PvP tab with Alterac Valley numbers and a match list; Alterac Valley counter; upkeep reminders and rare alerts quiet in battlegrounds and arenas.
-- Auction House page always opens on Normal Alliance EU; the dropdown choice is no longer saved from that page.
+- Auction House and Professions pages always open on Normal Alliance EU; the dropdown choice is no longer saved.
 
 ## 2026-12-08 (builds after the balance patch)
 - Followed Wowhead's updated builds (read 8 Dec): Subtlety deep, Marksmanship and weaving Survival raid, both Elemental raid and PvP builds, Enhancement dungeon, Feral tank leveling; "pure bear" became "deep bear" and a "cat first" tank build is new. Other sources were not compared. Addon 0.94.5.

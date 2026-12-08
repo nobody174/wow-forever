@@ -584,14 +584,15 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   // Live AH prices from AHledger (https://ahledger.com). Attribution is required wherever
   // they show. One request for every material (tooltip endpoint, max 100 ids), cached in
   // the browser for LIVE_TTL so page loads are instant and we stay far below the rate limit.
-  var AHL = "https://api.ahledger.com/v1", MARKET_KEY = "wf-prof-market", LIVE_KEY = "wf-prof-live-v1", LIVE_TTL = 5 * 60 * 1000; // their max-age: never keep longer
+  var AHL = "https://api.ahledger.com/v1", LIVE_KEY = "wf-prof-live-v1", LIVE_TTL = 5 * 60 * 1000; // their max-age: never keep longer
   var DEFAULT_MARKET = "forever.normal.alliance.eu";
   var FEW_LISTED = 10; // fewer listed than this -> median instead of cheapest
   var MARKETS = [
+    { id: "forever.normal.alliance.eu", label: "Normal Alliance", region: "eu" },
     { id: "forever.normal.alliance.us", label: "Normal Alliance", region: "us" }, { id: "forever.normal.horde.us", label: "Normal Horde", region: "us" },
     { id: "forever.pvp.alliance.us", label: "PvP Alliance", region: "us" }, { id: "forever.pvp.horde.us", label: "PvP Horde", region: "us" }
   ];
-  var market = lget(MARKET_KEY, DEFAULT_MARKET) || DEFAULT_MARKET; // "site" = owner's prices only
+  var market = DEFAULT_MARKET; // every visit starts here, the dropdown is for that visit; "site" = owner's prices only
   var live = { market: null, at: null, fetched: 0, prices: {}, qty: {}, state: "idle" };
   (function () {
     var c = lget(LIVE_KEY, null);
@@ -983,7 +984,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     });
     el.addEventListener("change", function (e) {
       if (!e.target.matches('select[data-act="market"]')) return;
-      market = e.target.value; lset(MARKET_KEY, market);
+      market = e.target.value;
       if (liveOn() && live.market !== market) live = { market: null, at: null, fetched: 0, prices: {}, qty: {}, state: "idle" };
       renderAll(); if (liveOn()) loadLive(true);
     });

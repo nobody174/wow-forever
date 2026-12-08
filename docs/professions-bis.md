@@ -33,8 +33,8 @@ Notes for professions.html (enchants, costs, live prices, Crafters). Moved out o
     adds them). Price per material = visitor's typed price > for vendor items (`VENDOR_ITEM`, by item id,
     owner-checked vendor prices 2026-10-07) the cheaper of vendor and live AH > live min buyout (median if none or if fewer than `FEW_LISTED` = 10 are listed, since one odd cheap listing sells fast — seen with Greater Nether Essence 2026-10-07; quantity 0 = not on AH) >
     `prices.json`. `LIVE_OFF` lists materials whose AHledger price is known wrong (Sulfuric Acid: ~3s there vs 19s 90c each in game, owner-checked 2026-10-07); they always use the site price. Every `MATS` entry carries its WoW item id (5th field; Forever-only mats
-    have 2494xx ids, checked against AHledger names 2026-10-07). Market in localStorage
-    `wf-prof-market` (default `forever.normal.alliance.eu`, switched 2026-11-13, `"site"` = owner prices only),
+    have 2494xx ids, checked against AHledger names 2026-10-07). The market is not saved (2026-12-08): every visit starts on the default, here and on the Auction House page.
+    Default `forever.normal.alliance.eu`; `"site"` = owner prices only,
     last response cached in `wf-prof-live-v1` and dropped after 5 min.
   - AHledger's terms (ahledger.com/developers#terms, read 2026-12-08; the page blocks scripts, ask the owner to open it):
     link the words "Prices from AHledger" wherever their data shows, `rel="nofollow"`; one item = its item page

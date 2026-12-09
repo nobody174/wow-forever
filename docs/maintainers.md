@@ -28,6 +28,7 @@ A browser from a Claude session: a `claude -p --allowedTools "mcp__claude-in-chr
 - **Never hand-edit generated files** (`macros.html`, `wow-forever-macros.md`, `MacroData.lua`, `TalentData.lua`, `TrainingData.lua`).
 - A Python heredoc in the shell collapses double backslashes: put regexes with backslashes in a file, or use `chr(92)`.
 - Bump `?v=` on `talentcalc.js`, `talentcalc.css`, `talentsaved.js`, `legacycalc.js` **together**.
+- Quick-start pages are generated: edit `tools/quickstart/*.json` (or `quickstart.css`), run `python tools/gen_quickstart.py`, then `python tools/check_quickstart.py`. The `quickstart.css` `?v=` is `QS_VERSION` in `tools/gen_quickstart.py`; bump it there and regenerate, never in a page.
 - Top bar CSS: edit `tools/sync_topbar.py`, run it, then `python build.py`.
 - Git identity is the GitHub noreply address; no personal data in the repo or commits.
 - The release client keeps settings on the server: restoring WTF files does not work; in-game `SetBinding` / layout string import did (`docs/beta-backup.md`).

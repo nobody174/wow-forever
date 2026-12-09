@@ -1,0 +1,246 @@
+{
+ "class": "druid",
+ "spec": "feral-tank",
+ "spec_key": "feral-tank",
+ "title": "Feral Druid (Tank)",
+ "tagline": "Quick start: Primal Bite, Lacerate, Maul.",
+ "art": "druid-feral-combat",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Feral Druid (Tank) quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Stay in Bear Form. Rage is your fuel: you get it from being hit. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Primal Bite",
+       "i": "ability_racial_cannibalize",
+       "c": "whenever it is ready"
+      },
+      {
+       "n": "Lacerate",
+       "i": "ability_druid_lacerate",
+       "c": "keep 5 stacks on, never let it drop"
+      },
+      {
+       "n": "Maul",
+       "i": "ability_druid_maul",
+       "c": "dump Rage above 35"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Lacerate",
+       "i": "ability_druid_lacerate",
+       "c": "on the important ones"
+      },
+      {
+       "n": "Primal Bite",
+       "i": "ability_racial_cannibalize",
+       "c": "on the one that needs threat"
+      },
+      {
+       "n": "Swipe",
+       "i": "inv_misc_monsterclaw_03",
+       "c": "for area threat"
+      },
+      {
+       "n": "Maul",
+       "i": "ability_druid_maul",
+       "c": "dump Rage above 50"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is hitting someone else",
+     "seq": [
+      {
+       "n": "Growl",
+       "i": "ability_physical_taunt",
+       "c": "takes the enemy"
+      }
+     ]
+    }
+   ],
+   "after": "From Wowhead: if the enemy is immune to bleeds, use Swipe instead of Lacerate. Barkskin can be used in Bear Form now, which makes it a good everyday cooldown. Frenzied Regeneration can heal you for up to 100% of your health, if you have enough Rage."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Buffs",
+     "items": [
+      {
+       "n": "Mark of the Wild",
+       "i": "spell_nature_regeneration",
+       "c": "stats and armor, 30 min"
+      },
+      {
+       "n": "Thorns",
+       "i": "spell_nature_thorns",
+       "c": "damage to attackers"
+      }
+     ]
+    },
+    {
+     "tag": "Bear",
+     "items": [
+      {
+       "n": "Bear Form",
+       "i": "ability_racial_bearform",
+       "c": "your tank form"
+      },
+      {
+       "n": "Feral Charge",
+       "i": "ability_hunter_pet_bear",
+       "c": "talent: charge and stun"
+      }
+     ]
+    }
+   ],
+   "sub": "Bear Form, buff the group and charge in."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Barkskin: less physical damage, and it works in Bear Form. Frenzied Regeneration: a big heal if you have the Rage. Challenging Roar: a last resort when several enemies are off you.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Barkskin",
+       "i": "spell_nature_stoneclawtotem",
+       "c": "short cooldown"
+      },
+      {
+       "n": "Frenzied Regeneration",
+       "i": "ability_bullrush",
+       "c": "needs Rage"
+      },
+      {
+       "n": "Challenging Roar",
+       "i": "ability_druid_challangingroar",
+       "c": "long cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Growl",
+       "i": "ability_physical_taunt",
+       "c": "takes one enemy"
+      },
+      {
+       "n": "Challenging Roar",
+       "i": "ability_druid_challangingroar",
+       "c": "takes all nearby enemies"
+      },
+      {
+       "n": "Bash",
+       "i": "ability_druid_bash",
+       "c": "stun"
+      },
+      {
+       "n": "Demoralizing Roar",
+       "i": "ability_druid_demoralizingroar",
+       "c": "enemies hit softer"
+      },
+      {
+       "n": "Enrage",
+       "i": "ability_druid_enrage",
+       "c": "Rage, but less armor"
+      },
+      {
+       "n": "Innervate",
+       "i": "spell_nature_lightning",
+       "c": "mana"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "-50230332123110125511-055",
+   "split": [
+    0,
+    41,
+    10
+   ],
+   "sub": "The raid and dungeon build (0 / 41 / 10): deep Feral, in Bear Form.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Druid"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Primal Bite with auto attack",
+     "i": "ability_racial_cannibalize",
+     "when": "Main threat button."
+    },
+    {
+     "name": "Lacerate: mouseover",
+     "i": "ability_druid_lacerate",
+     "when": "Stack bleeds on others."
+    },
+    {
+     "name": "Growl: mouseover",
+     "i": "ability_physical_taunt",
+     "when": "Taunt what you hover."
+    },
+    {
+     "name": "Bear Form, then Maul or Swipe",
+     "i": "ability_druid_maul",
+     "when": "Shift into bear, then dump rage."
+    },
+    {
+     "name": "Swipe / Demoralizing Roar",
+     "i": "inv_misc_monsterclaw_03",
+     "when": "AoE threat and mitigation."
+    },
+    {
+     "name": "Feral Charge and swing",
+     "i": "ability_hunter_pet_bear",
+     "when": "Close and hit."
+    }
+   ],
+   "links": [
+    [
+     "All Druid macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

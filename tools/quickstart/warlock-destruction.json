@@ -1,0 +1,271 @@
+{
+ "class": "warlock",
+ "spec": "destruction",
+ "spec_key": "destruction",
+ "title": "Destruction Warlock",
+ "tagline": "Quick start: Immolate, Conflagrate, Shadowburn, Incinerate.",
+ "art": "warlock-destruction",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Destruction Warlock quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Put your dots on, fire Conflagrate and Shadowburn every time they are ready, and fill with Incinerate. Left to right: cast the first spell that is due.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Bane of Doom",
+       "i": "spell_shadow_auraofdarkness",
+       "c": "1 minute or more left, else Amplify Curse + Bane of Agony"
+      },
+      {
+       "n": "Curse of the Elements",
+       "i": "warlock_curse_shadow",
+       "c": "or the curse you are told to use"
+      },
+      {
+       "n": "Immolate",
+       "i": "spell_fire_immolation",
+       "c": "keep it on"
+      },
+      {
+       "n": "Corruption",
+       "i": "spell_shadow_abominationexplosion",
+       "c": "keep it on"
+      },
+      {
+       "n": "Conflagrate",
+       "i": "spell_fire_fireball",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Shadowburn",
+       "i": "spell_shadow_scourgebuild",
+       "c": "on cooldown, needs a Soul Shard"
+      },
+      {
+       "n": "Life Tap",
+       "i": "spell_shadow_burningspirit",
+       "c": "in a gap"
+      },
+      {
+       "n": "Incinerate",
+       "i": "spell_fire_burnout",
+       "c": "fill"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Rain of Fire",
+       "i": "spell_shadow_rainoffire",
+       "c": "on a pack"
+      },
+      {
+       "n": "Hellfire",
+       "i": "spell_fire_incinerate",
+       "c": "if you can take it"
+      }
+     ]
+    }
+   ],
+   "after": "From Wowhead&rsquo;s Destruction guide: with 5 points in Shadow and Flame, Conflagrate leaves your Immolate on the target and Shadowburn refunds its shard, so you can cast both on cooldown. Conflagrate raises your Shadow damage and Shadowburn your Fire damage, by 20% for 20 seconds. Skip Soul Fire in the fight."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Armor and pet",
+     "items": [
+      {
+       "n": "Demon Armor",
+       "i": "spell_shadow_ragingscream",
+       "c": "armor, 30 min"
+      },
+      {
+       "n": "Summon Imp",
+       "i": "spell_shadow_summonimp",
+       "c": "fire from range"
+      },
+      {
+       "n": "Summon Voidwalker",
+       "i": "spell_shadow_summonvoidwalker",
+       "c": "tank"
+      },
+      {
+       "n": "Summon Succubus",
+       "i": "spell_shadow_summonsuccubus",
+       "c": "Sayaad, melee and seduce"
+      },
+      {
+       "n": "Summon Felhunter",
+       "i": "spell_shadow_summonfelhunter",
+       "c": "interrupt: Spell Lock"
+      }
+     ]
+    },
+    {
+     "tag": "Utility",
+     "items": [
+      {
+       "n": "Create Healthstone",
+       "i": "inv_stone_04",
+       "c": "heal in a pinch"
+      },
+      {
+       "n": "Create Soulstone",
+       "i": "inv_misc_orb_04",
+       "c": "a second life for a friend"
+      }
+     ]
+    }
+   ],
+   "sub": "Pull with Soul Fire, then your dots. Send the Sayaad in."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Conflagrate and Shadowburn are your cooldowns: cast each one as soon as it is ready. Bane of Havoc (talent) copies your damage to a second enemy. Amplify Curse (talent) makes your Bane of Agony stronger.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Conflagrate",
+       "i": "spell_fire_fireball",
+       "c": "10 s cooldown"
+      },
+      {
+       "n": "Shadowburn",
+       "i": "spell_shadow_scourgebuild",
+       "c": "15 s cooldown"
+      },
+      {
+       "n": "Bane of Havoc",
+       "i": "ability_warlock_baneofhavoc",
+       "c": "talent"
+      },
+      {
+       "n": "Amplify Curse",
+       "i": "spell_shadow_contagion",
+       "c": "3 minute cooldown (talent)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Fear",
+       "i": "spell_shadow_possession",
+       "c": "20 s, may bring others"
+      },
+      {
+       "n": "Death Coil",
+       "i": "spell_shadow_deathcoil",
+       "c": "instant, horror and heal"
+      },
+      {
+       "n": "Howl of Terror",
+       "i": "spell_shadow_deathscream",
+       "c": "fear nearby"
+      },
+      {
+       "n": "Banish",
+       "i": "spell_shadow_cripple",
+       "c": "lock a demon or elemental"
+      },
+      {
+       "n": "Health Funnel",
+       "i": "spell_shadow_lifedrain",
+       "c": "heal your demon"
+      },
+      {
+       "n": "Ritual of Summoning",
+       "i": "spell_shadow_twilight",
+       "c": "bring the group to you"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "2530000013-0004-0050355103101351",
+   "split": [
+    14,
+    4,
+    33
+   ],
+   "sub": "The raid build (14 / 4 / 33), the Sayaad build: deep Destruction.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Warlock"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Immolate > Conflagrate",
+     "i": "spell_fire_immolation",
+     "when": "Press repeatedly: Immolate, Conflagrate."
+    },
+    {
+     "name": "Immolate, then Incinerates",
+     "i": "spell_fire_burnout",
+     "when": "The filler loop on one key."
+    },
+    {
+     "name": "Shadowburn right now",
+     "i": "spell_shadow_scourgebuild",
+     "when": "Cuts your cast to finish."
+    },
+    {
+     "name": "Nuke selector",
+     "i": "spell_shadow_shadowbolt",
+     "when": "Shadow Bolt, with the Fire nukes on modifiers."
+    },
+    {
+     "name": "Bane of Havoc: focus or mouseover",
+     "i": "ability_warlock_baneofhavoc",
+     "when": "Mark the second target."
+    },
+    {
+     "name": "Curse selector",
+     "i": "warlock_curse_shadow",
+     "when": "Elements, with other curses on modifiers."
+    }
+   ],
+   "links": [
+    [
+     "All Warlock macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "class": "druid",
+ "spec": "feral-dps",
+ "spec_key": "feral-dps",
+ "title": "Feral Druid (DPS)",
+ "tagline": "Quick start: Rake, Rip, Shred.",
+ "art": "druid-feral-combat",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Feral Druid (DPS) quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Stay in Cat Form. Energy and Combo Points are your fuel: builders add Combo Points, finishers spend them. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Rake",
+       "i": "ability_druid_disembowel",
+       "c": "keep it on if the fight lasts 6 s or more"
+      },
+      {
+       "n": "Rip",
+       "i": "ability_ghoulfrenzy",
+       "c": "at 5 Combo Points, keep it on"
+      },
+      {
+       "n": "Shred",
+       "i": "spell_shadow_vampiricaura",
+       "c": "if Clearcasting is up"
+      },
+      {
+       "n": "Shifting Power",
+       "i": "spell_druid_displacement",
+       "c": "if no Energy is wasted"
+      },
+      {
+       "n": "Shred",
+       "i": "spell_shadow_vampiricaura",
+       "c": "fill (Claw from the front)"
+      }
+     ]
+    },
+    {
+     "label": "The target is almost dead",
+     "seq": [
+      {
+       "n": "Ferocious Bite",
+       "i": "ability_druid_ferociousbite",
+       "c": "3 s or less left and more than 3 Combo Points"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Rake",
+       "i": "ability_druid_disembowel",
+       "c": "on as many as you can"
+      },
+      {
+       "n": "Rip",
+       "i": "ability_ghoulfrenzy",
+       "c": "5 Combo Points on a priority target"
+      },
+      {
+       "n": "Shred",
+       "i": "spell_shadow_vampiricaura",
+       "c": "fill"
+      },
+      {
+       "n": "Shifting Power",
+       "i": "spell_druid_displacement",
+       "c": "if below 50 Energy"
+      }
+     ]
+    }
+   ],
+   "after": "Wowhead says to pool Energy so Rake and Rip do not drop off. Shred needs you to be behind the target: use Claw from the front. Shifting Power is a talent that gives you Energy back."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Buffs",
+     "items": [
+      {
+       "n": "Mark of the Wild",
+       "i": "spell_nature_regeneration",
+       "c": "stats and armor, 30 min"
+      },
+      {
+       "n": "Thorns",
+       "i": "spell_nature_thorns",
+       "c": "damage to attackers"
+      }
+     ]
+    },
+    {
+     "tag": "Cat",
+     "items": [
+      {
+       "n": "Cat Form",
+       "i": "ability_druid_catform",
+       "c": "your DPS form"
+      },
+      {
+       "n": "Prowl",
+       "i": "ability_ambush",
+       "c": "sneak up"
+      },
+      {
+       "n": "Ravage",
+       "i": "ability_druid_ravage",
+       "c": "from Prowl, behind the target"
+      },
+      {
+       "n": "Pounce",
+       "i": "ability_druid_supriseattack",
+       "c": "from Prowl, stuns"
+      },
+      {
+       "n": "Dash",
+       "i": "ability_druid_dash",
+       "c": "run"
+      }
+     ]
+    }
+   ],
+   "sub": "Cat Form, buff the group, Prowl and open from behind."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Tiger&rsquo;s Fury gives you a burst of damage on a short cooldown. Shifting Power (talent) gives Energy back when you are low. Feral Charge (talent) closes a gap.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Tiger's Fury",
+       "i": "ability_mount_jungletiger",
+       "c": "short cooldown"
+      },
+      {
+       "n": "Shifting Power",
+       "i": "spell_druid_displacement",
+       "c": "talent"
+      },
+      {
+       "n": "Feral Charge",
+       "i": "ability_hunter_pet_bear",
+       "c": "talent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Entangling Roots",
+       "i": "spell_nature_stranglevines",
+       "c": "hold an enemy in place"
+      },
+      {
+       "n": "Hibernate",
+       "i": "spell_nature_sleep",
+       "c": "put a beast to sleep"
+      },
+      {
+       "n": "Faerie Fire",
+       "i": "spell_nature_faeriefire",
+       "c": "less armor, shows stealth"
+      },
+      {
+       "n": "Innervate",
+       "i": "spell_nature_lightning",
+       "c": "mana for a caster"
+      },
+      {
+       "n": "Rebirth",
+       "i": "spell_nature_reincarnation",
+       "c": "raise a friend in combat"
+      },
+      {
+       "n": "Remove Curse",
+       "i": "spell_holy_removecurse",
+       "c": "clean a curse"
+      },
+      {
+       "n": "Abolish Poison",
+       "i": "spell_nature_nullifypoison_02",
+       "c": "clean a poison"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "050022-53200032123012124001-055",
+   "split": [
+    9,
+    32,
+    10
+   ],
+   "sub": "The raid and dungeon build (9 / 32 / 10): deep Feral, in Cat Form.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Druid"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Shred",
+     "i": "spell_shadow_vampiricaura",
+     "when": "hit from behind in Cat Form"
+    },
+    {
+     "name": "Rake",
+     "i": "ability_druid_disembowel",
+     "when": "bleed, keep it on"
+    },
+    {
+     "name": "Rip",
+     "i": "ability_ghoulfrenzy",
+     "when": "your 5-point finisher"
+    },
+    {
+     "name": "Ferocious Bite / Rip",
+     "i": "ability_druid_ferociousbite",
+     "when": "Both finishers."
+    },
+    {
+     "name": "Prowl opener: Ravage or Pounce",
+     "i": "ability_druid_ravage",
+     "when": "Shift to stun."
+    },
+    {
+     "name": "Tiger's Fury",
+     "i": "ability_mount_jungletiger",
+     "when": "burst, back into Cat Form"
+    }
+   ],
+   "links": [
+    [
+     "All Druid macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

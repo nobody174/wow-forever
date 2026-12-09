@@ -1,0 +1,330 @@
+{
+ "class": "shaman",
+ "spec": "elemental",
+ "spec_key": "ele",
+ "title": "Elemental Shaman",
+ "tagline": "Quick start: totems, Flame Shock, lightning.",
+ "art": "shaman-elemental",
+ "patch": "1.60.1",
+ "checked": "2026-12-09",
+ "tested": "no",
+ "sections": [
+  {
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Totems and Flame Shock first, then bolts. Press the buttons left to right.",
+   "after": "Elemental is a caster: it hits hard on groups of enemies and bursts, but a single target is weaker. Your mana runs out fast, so carry mana potions.",
+   "type": "press",
+   "rows": [
+    {
+     "label": "Opening a fight",
+     "seq": [
+      {
+       "n": "Searing Totem",
+       "i": "spell_fire_searingtotem",
+       "c": "drop it first"
+      },
+      {
+       "n": "Flame Shock",
+       "i": "spell_fire_flameshock",
+       "c": "then burn it"
+      },
+      {
+       "n": "Lightning Mastery",
+       "i": "spell_nature_unrelentingstorm",
+       "c": "burst for 15 s"
+      },
+      {
+       "n": "Lightning Bolt",
+       "i": "spell_nature_lightning",
+       "c": "then bolt"
+      }
+     ]
+    },
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Flame Shock",
+       "i": "spell_fire_flameshock",
+       "c": "keep it on"
+      },
+      {
+       "n": "Lightning Mastery",
+       "i": "spell_nature_unrelentingstorm",
+       "c": "every 2 minutes"
+      },
+      {
+       "n": "Lightning Bolt",
+       "i": "spell_nature_lightning",
+       "c": "your main button"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Magma Totem",
+       "i": "spell_fire_selfdestruct",
+       "c": "keep it down"
+      },
+      {
+       "n": "Lightning Mastery",
+       "i": "spell_nature_unrelentingstorm",
+       "c": "with your burst"
+      },
+      {
+       "n": "Chain Lightning",
+       "i": "spell_nature_chainlightning",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Fire Nova",
+       "i": "spell_fire_sealoffire",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Flame Shock",
+       "i": "spell_fire_flameshock",
+       "c": "up to 3 enemies"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Earth Shock",
+       "i": "spell_nature_earthshock",
+       "c": "interrupts it"
+      }
+     ]
+    },
+    {
+     "label": "Enemy runs at you",
+     "seq": [
+      {
+       "n": "Earthbind Totem",
+       "i": "spell_nature_strengthofearthtotem02",
+       "c": "slows (roots with a talent)"
+      },
+      {
+       "n": "Frost Shock",
+       "i": "spell_frost_frostshock",
+       "c": "slows"
+      }
+     ]
+    },
+    {
+     "label": "Mana running low",
+     "seq": [
+      {
+       "n": "Mana Tide Totem",
+       "i": "spell_frost_summonwaterelemental",
+       "c": "group mana"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "title": "Before the pull",
+   "sub": "Drop your totems, then pull. Call of the Elements drops a saved set in one 3 second cast.",
+   "type": "icons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Call of the Elements",
+       "i": "spell_shaman_dropall_01",
+       "c": "drops all 4 totems"
+      },
+      {
+       "n": "Totemic Call",
+       "i": "spell_shaman_totemrecall",
+       "c": "brings your totems to you"
+      },
+      {
+       "n": "Water Shield",
+       "i": "ability_shaman_watershield",
+       "c": "small mana boost"
+      }
+     ]
+    },
+    {
+     "tag": "Default totems",
+     "items": [
+      {
+       "n": "Strength of Earth Totem",
+       "i": "spell_nature_earthbindtotem",
+       "c": "melee damage"
+      },
+      {
+       "n": "Windfury Totem",
+       "i": "spell_nature_windfury",
+       "c": "if melee in the group"
+      },
+      {
+       "n": "Searing Totem",
+       "i": "spell_fire_searingtotem",
+       "c": "steady damage"
+      },
+      {
+       "n": "Mana Spring Totem",
+       "i": "spell_nature_manaregentotem",
+       "c": "party mana"
+      }
+     ]
+    },
+    {
+     "tag": "Swap in when needed",
+     "items": [
+      {
+       "n": "Magma Totem",
+       "i": "spell_fire_selfdestruct",
+       "c": "big packs (costs a lot)"
+      },
+      {
+       "n": "Grace of Air Totem",
+       "i": "spell_nature_invisibilitytotem",
+       "c": "no melee? hunters, rogues"
+      },
+      {
+       "n": "Stoneskin Totem",
+       "i": "spell_nature_stoneskintotem",
+       "c": "if Strength of Earth is down"
+      },
+      {
+       "n": "Tremor Totem",
+       "i": "spell_nature_tremortotem",
+       "c": "fear coming"
+      },
+      {
+       "n": "Grounding Totem",
+       "i": "spell_nature_groundingtotem",
+       "c": "enemy caster"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cd",
+   "title": "Your big button",
+   "sub": "Lightning Mastery: for 15 seconds Lightning Bolt casts 0.5 s faster and Chain Lightning has no cooldown. Every 2 minutes. Use it after your totems and Flame Shock are up, with trinkets and your racial.",
+   "type": "big",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Lightning Mastery",
+       "i": "spell_nature_unrelentingstorm",
+       "c": "2 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "util",
+   "title": "Other buttons",
+   "type": "icons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Earth Shock",
+       "i": "spell_nature_earthshock",
+       "c": "interrupt a cast"
+      },
+      {
+       "n": "Frost Shock",
+       "i": "spell_frost_frostshock",
+       "c": "slow a runner"
+      },
+      {
+       "n": "Purge",
+       "i": "spell_nature_purge",
+       "c": "enemy buff"
+      },
+      {
+       "n": "Ghost Wolf",
+       "i": "spell_nature_spiritwolf",
+       "c": "run (no casting)"
+      },
+      {
+       "n": "Healing Wave",
+       "i": "spell_nature_magicimmunity",
+       "c": "backup heal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "talents",
+   "title": "Talents",
+   "sub": "The raid and dungeon build with Mana Tide Totem (31 / 4 / 16). Mostly Elemental, with a little Restoration for mana.",
+   "type": "talents",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Shaman"
+    ]
+   ],
+   "code": "3500331023101351-04-053150001001",
+   "split": [
+    31,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "type": "macros",
+   "items": [
+    {
+     "name": "Opener sequence",
+     "i": "spell_fire_searingtotem",
+     "when": "Press three times: Searing Totem, Flame Shock, Lightning Bolt."
+    },
+    {
+     "name": "Lightning Bolt, Shift Chain",
+     "i": "spell_nature_lightning",
+     "when": "Plain press: Lightning Bolt. Hold Shift: Chain Lightning."
+    },
+    {
+     "name": "Lightning Mastery + Lightning Bolt",
+     "i": "spell_nature_unrelentingstorm",
+     "when": "Starts your 15 second burst and casts a bolt in one press."
+    },
+    {
+     "name": "Trinkets, racial, Bolt",
+     "i": "spell_nature_lightning",
+     "when": "Trinkets, racial and a bolt on one press. Use it with Lightning Mastery."
+    },
+    {
+     "name": "Fire totems and Fire Nova",
+     "i": "spell_fire_sealoffire",
+     "when": "Plain press: Fire Nova. Shift: Searing Totem. Ctrl: Magma Totem."
+    },
+    {
+     "name": "Earth Shock (interrupt)",
+     "i": "spell_nature_earthshock",
+     "when": "Press when an enemy starts a bad cast."
+    }
+   ],
+   "links": [
+    [
+     "All Shaman macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ],
+ "description": "Elemental Shaman quick start for WoW Forever: what to press, your totems, talents and macros to copy."
+}

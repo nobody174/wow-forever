@@ -1,0 +1,295 @@
+{
+ "class": "hunter",
+ "spec": "survival",
+ "spec_key": "survival",
+ "title": "Survival Hunter",
+ "tagline": "Quick start: shoot, then bite and strike in melee.",
+ "art": "hunter-survival",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Survival Hunter quick start for WoW Forever: what to press, your pet, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Stand in melee range. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "keep it on"
+      },
+      {
+       "n": "Raptor Strike",
+       "i": "ability_meleedamage",
+       "c": "keep it queued"
+      },
+      {
+       "n": "Mongoose Bite",
+       "i": "ability_hunter_swiftstrike",
+       "c": "when it lights up"
+      },
+      {
+       "n": "Immolation Trap",
+       "i": "spell_fire_flameshock",
+       "c": "30 s cooldown"
+      },
+      {
+       "n": "Strider Kick",
+       "i": "ability_hunter_pet_tallstrider",
+       "c": "8 s cooldown"
+      },
+      {
+       "n": "Summon Hawk",
+       "i": "ability_hunter_animalhandler",
+       "c": "if you took it"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "priority target"
+      },
+      {
+       "n": "Multi-Shot",
+       "i": "ability_upgrademoonglaive",
+       "c": "4 or fewer enemies"
+      },
+      {
+       "n": "Explosive Trap",
+       "i": "spell_fire_selfdestruct",
+       "c": "run in, if mana allows"
+      },
+      {
+       "n": "Volley",
+       "i": "ability_marksmanship",
+       "c": "channel all 6 s"
+      }
+     ]
+    },
+    {
+     "label": "Enemy runs away",
+     "seq": [
+      {
+       "n": "Wing Clip",
+       "i": "ability_rogue_trip",
+       "c": "slows it in melee"
+      },
+      {
+       "n": "Concussive Shot",
+       "i": "spell_frost_stun",
+       "c": "slows it at range"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is enraged",
+     "seq": [
+      {
+       "n": "Tranquilizing Shot",
+       "i": "spell_nature_drowsy",
+       "c": "strips a frenzy effect"
+      }
+     ]
+    },
+    {
+     "label": "Enemy on you",
+     "seq": [
+      {
+       "n": "Freezing Trap",
+       "i": "spell_frost_chainsofice",
+       "c": "holds one, breaks on damage"
+      },
+      {
+       "n": "Feign Death",
+       "i": "ability_rogue_feigndeath",
+       "c": "enemies may ignore you"
+      }
+     ]
+    }
+   ],
+   "after": "Mongoose Bite works after you dodge, or when Expose Prey (in this build) lights it up on a target with your Hunter&rsquo;s Mark. Wowhead&rsquo;s full-melee list also refreshes Serpent Sting when you have the Strider Kick speed buff: run out, shoot it, run back in. Survival only starts to shine around level 32."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "sub": "Call your pet (you can also play without one), put on your Aspect and keep ammo in your quiver or ammo pouch.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Aspect of the Beast",
+       "i": "ability_mount_pinktiger",
+       "c": "+110 melee attack power"
+      },
+      {
+       "n": "Aspect of the Hawk",
+       "i": "spell_nature_ravenform",
+       "c": "+120 ranged attack power"
+      }
+     ]
+    },
+    {
+     "tag": "Your pet",
+     "items": [
+      {
+       "n": "Call Pet",
+       "i": "ability_hunter_beastcall",
+       "c": "brings it back"
+      },
+      {
+       "n": "Mend Pet",
+       "i": "ability_hunter_mendpet",
+       "c": "heals it, 5 s channel"
+      },
+      {
+       "n": "Revive Pet",
+       "i": "ability_hunter_beastsoothe",
+       "c": "when it died"
+      },
+      {
+       "n": "Feed Pet",
+       "i": "ability_hunter_beasttraining",
+       "c": "keep it happy"
+      },
+      {
+       "n": "Kill Command",
+       "i": "ability_hunter_killcommand",
+       "c": "pet bites +60%, 30 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big button",
+   "sub": "Rapid Fire: +40% ranged and melee attack speed for 15 s, every 5 minutes. Use it whenever it is ready, with your trinkets and racial.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Rapid Fire",
+       "i": "ability_hunter_runningshot",
+       "c": "5 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Concussive Shot",
+       "i": "spell_frost_stun",
+       "c": "slow a runner"
+      },
+      {
+       "n": "Tranquilizing Shot",
+       "i": "spell_nature_drowsy",
+       "c": "strip a frenzy"
+      },
+      {
+       "n": "Freezing Trap",
+       "i": "spell_frost_chainsofice",
+       "c": "hold one enemy"
+      },
+      {
+       "n": "Feign Death",
+       "i": "ability_rogue_feigndeath",
+       "c": "enemies may ignore you"
+      },
+      {
+       "n": "Aspect of the Cheetah",
+       "i": "ability_mount_jungletiger",
+       "c": "run faster, dazed if hit"
+      },
+      {
+       "n": "Aspect of the Viper",
+       "i": "ability_hunter_aspectoftheviper",
+       "c": "mana back, 50% less damage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "51202005001-005005-5002302300502201",
+   "split": [
+    16,
+    10,
+    25
+   ],
+   "sub": "The melee raid and dungeon build (16 / 10 / 25). Wowhead also lists a weaving build (0 / 20 / 31): see More builds.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Hunter"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Raptor Strike",
+     "i": "ability_meleedamage",
+     "when": "Starts your swings and queues Raptor Strike."
+    },
+    {
+     "name": "Mongoose Bite",
+     "i": "ability_hunter_swiftstrike",
+     "when": "Press when it lights up."
+    },
+    {
+     "name": "Strider Kick",
+     "i": "ability_hunter_pet_tallstrider",
+     "when": "Strider Kick with your swing running."
+    },
+    {
+     "name": "Immolation / Explosive Trap",
+     "i": "spell_fire_flameshock",
+     "when": "Immolation Trap; Shift for Explosive Trap."
+    },
+    {
+     "name": "Raptor Strike + Wing Clip",
+     "i": "ability_rogue_trip",
+     "when": "Strike and slow the enemy on one key."
+    },
+    {
+     "name": "Melee aspects on one key",
+     "i": "ability_mount_pinktiger",
+     "when": "Monkey, with Beast, Hawk and Cheetah on Shift, Ctrl and Alt."
+    }
+   ],
+   "links": [
+    [
+     "All Hunter macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

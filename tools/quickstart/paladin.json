@@ -1,0 +1,81 @@
+{
+ "kind": "hub",
+ "class": "paladin",
+ "title": "Paladin hub",
+ "tagline": "Stand in the light, and hold the line.",
+ "lede": "Pick your spec for a short quick start, or jump to talents, enchants and macros.",
+ "description": "Paladin hub for WoW Forever: quick starts for every spec, talents, enchants and macros.",
+ "portals": [
+  {
+   "spec": "paladin-holy",
+   "name": "Holy",
+   "small": "Healer: Flash of Light, Holy Shock",
+   "href": "paladin-holy.html"
+  },
+  {
+   "spec": "paladin-protection",
+   "name": "Protection",
+   "small": "Tank: Seal of Fury, Holy Shield",
+   "href": "paladin-protection.html"
+  },
+  {
+   "spec": "paladin-retribution",
+   "name": "Retribution",
+   "small": "Melee damage: seals and Holy Strike",
+   "href": "paladin-retribution.html"
+  }
+ ],
+ "cards": [
+  {
+   "id": "talents",
+   "title": "Talents",
+   "text": "Raid, dungeon and PvP talent builds, and the calculator.",
+   "links": [
+    {
+     "t": "Paladin builds",
+     "small": "Pick a spec, see the build",
+     "href": "builds.html?class=Paladin"
+    },
+    {
+     "t": "Talent calculator",
+     "href": "talents.html#paladin"
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Enchants",
+   "text": "The enchants your gear wants, and who can make them.",
+   "links": [
+    {
+     "t": "Professions and enchants",
+     "href": "professions.html#bis/paladin"
+    }
+   ]
+  },
+  {
+   "id": "macros",
+   "title": "Macros",
+   "text": "Ready to copy or install with the addon.",
+   "links": [
+    {
+     "t": "Macros",
+     "small": "Open the Paladin tab",
+     "href": "macros.html"
+    }
+   ]
+  },
+  {
+   "id": "addon",
+   "title": "In the addon",
+   "text": "Setup for your bars and layout, and reminders while you play.",
+   "links": [
+    {
+     "t": "Get the Road to Forever addon",
+     "href": "addons.html"
+    }
+   ]
+  }
+ ],
+ "note": "Paladin pages are linked from here, nothing is copied: each one stays the single place for its data."
+}

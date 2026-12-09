@@ -1,0 +1,295 @@
+{
+ "class": "warrior",
+ "spec": "arms",
+ "spec_key": "arms",
+ "title": "Arms Warrior",
+ "tagline": "Quick start: Mortal Strike, Overpower, Slam.",
+ "art": "warrior-arms",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Arms Warrior quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Rage is your fuel: a swing and your hits give it, abilities spend it. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Rend",
+       "i": "ability_gouge",
+       "c": "keep it on"
+      },
+      {
+       "n": "Mortal Strike",
+       "i": "ability_warrior_savageblow",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Overpower",
+       "i": "ability_meleedamage",
+       "c": "whenever it is ready"
+      },
+      {
+       "n": "Spearing Strike",
+       "i": "inv_spear_01",
+       "c": "20 s cooldown (talent)"
+      },
+      {
+       "n": "Slam",
+       "i": "ability_warrior_decisivestrike",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Heroic Strike",
+       "i": "ability_rogue_ambush",
+       "c": "above 40 Rage"
+      }
+     ]
+    },
+    {
+     "label": "Enemy below 20% health",
+     "seq": [
+      {
+       "n": "Execute",
+       "i": "inv_sword_48",
+       "c": "weave it into the cycle"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Sweeping Strikes",
+       "i": "ability_rogue_slicedice",
+       "c": "pair it with your biggest hits"
+      },
+      {
+       "n": "Mortal Strike",
+       "i": "ability_warrior_savageblow",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Overpower",
+       "i": "ability_meleedamage",
+       "c": "whenever it is ready"
+      },
+      {
+       "n": "Cleave",
+       "i": "ability_warrior_cleave",
+       "c": "above 45 Rage"
+      },
+      {
+       "n": "Whirlwind",
+       "i": "ability_whirlwind",
+       "c": "Berserker Stance"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Pummel",
+       "i": "inv_gauntlets_04",
+       "c": "Berserker Stance"
+      },
+      {
+       "n": "Shield Bash",
+       "i": "ability_warrior_shieldbash",
+       "c": "needs a shield"
+      }
+     ]
+    },
+    {
+     "label": "Enemy runs away",
+     "seq": [
+      {
+       "n": "Hamstring",
+       "i": "ability_shockwave",
+       "c": "slows it"
+      }
+     ]
+    }
+   ],
+   "after": "Arms has one long swing, so Rage comes in spikes: do not waste it. Stop Heroic Strike and Cleave before Sweeping Strikes is ready so you can use it with your hits. Overpower and Rend need Battle Stance. If you are the only Warrior, Sunder Armor, Thunder Clap and Demoralizing Shout are yours to keep up."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Battle Shout",
+       "i": "ability_warrior_battleshout",
+       "c": "+140 attack power for the group, 3 min"
+      },
+      {
+       "n": "Charge",
+       "i": "ability_warrior_charge",
+       "c": "8-25 yards, out of combat"
+      },
+      {
+       "n": "Bloodrage",
+       "i": "ability_racial_bloodrage",
+       "c": "Rage for health"
+      }
+     ]
+    },
+    {
+     "tag": "Stances",
+     "items": [
+      {
+       "n": "Battle Stance",
+       "i": "ability_warrior_offensivestance",
+       "c": "Charge, Rend, Overpower"
+      },
+      {
+       "n": "Defensive Stance",
+       "i": "ability_warrior_defensivestance",
+       "c": "tanking"
+      },
+      {
+       "n": "Berserker Stance",
+       "i": "ability_racial_avatar",
+       "c": "Whirlwind, Pummel"
+      }
+     ]
+    }
+   ],
+   "sub": "Pick Battle Stance, buff the group and charge in. Charge only works out of combat."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big button",
+   "sub": "Recklessness: +100% crit for 15 s, but you take 20% more damage. It has a 30 minute cooldown and needs Berserker Stance. Save it for when two good things overlap: a trinket proc, Sweeping Strikes or the Execute phase.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Recklessness",
+       "i": "ability_criticalstrike",
+       "c": "30 minute cooldown"
+      },
+      {
+       "n": "Sweeping Strikes",
+       "i": "ability_rogue_slicedice",
+       "c": "30 s cooldown (talent)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Hamstring",
+       "i": "ability_shockwave",
+       "c": "slow a runner"
+      },
+      {
+       "n": "Pummel",
+       "i": "inv_gauntlets_04",
+       "c": "interrupt (Berserker)"
+      },
+      {
+       "n": "Shield Bash",
+       "i": "ability_warrior_shieldbash",
+       "c": "interrupt (with a shield)"
+      },
+      {
+       "n": "Intimidating Shout",
+       "i": "ability_golemthunderclap",
+       "c": "fear enemies"
+      },
+      {
+       "n": "Berserker Rage",
+       "i": "spell_nature_ancestralguardian",
+       "c": "break fear, more Rage"
+      },
+      {
+       "n": "Victory Rush",
+       "i": "ability_warrior_devastate",
+       "c": "heal after a kill"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "30303213132215201-05500005002-2",
+   "split": [
+    32,
+    17,
+    2
+   ],
+   "sub": "The raid build (32 / 17 / 2): mostly Arms, with some Fury.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Warrior"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Mortal Strike",
+     "i": "ability_warrior_savageblow",
+     "when": "Starts your swings and casts Mortal Strike."
+    },
+    {
+     "name": "Sweeping Strikes (to Battle)",
+     "i": "ability_rogue_slicedice",
+     "when": "Sets up your AoE burst."
+    },
+    {
+     "name": "Rend: target or mouseover",
+     "i": "ability_gouge",
+     "when": "Rend; Shift for the hovered enemy."
+    },
+    {
+     "name": "Overpower (to Battle)",
+     "i": "ability_meleedamage",
+     "when": "Overpower from any stance."
+    },
+    {
+     "name": "Heroic Strike / Cleave (Shift)",
+     "i": "ability_rogue_ambush",
+     "when": "Rage dump; Shift for two targets."
+    },
+    {
+     "name": "Charge + Rend (opener)",
+     "i": "ability_warrior_charge",
+     "when": "Starts your swings and casts Battle Stance then Charge then Rend."
+    }
+   ],
+   "links": [
+    [
+     "All Warrior macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

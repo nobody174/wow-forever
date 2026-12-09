@@ -1,0 +1,296 @@
+{
+ "class": "paladin",
+ "spec": "protection",
+ "spec_key": "protection",
+ "title": "Protection Paladin",
+ "tagline": "Quick start: Seal of Fury, Judgement, Holy Shield.",
+ "art": "paladin-protection",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Protection Paladin quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "You are the tank: slow, steady and mana careful. Keep Righteous Fury on, hold the enemy and press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Seal of Fury",
+       "i": "spell_holy_retributionaura",
+       "c": "keep it on while you tank"
+      },
+      {
+       "n": "Judgement",
+       "i": "spell_holy_righteousfury",
+       "c": "off the global cooldown"
+      },
+      {
+       "n": "Consecration",
+       "i": "spell_holy_innerfire",
+       "c": "if you have the mana"
+      },
+      {
+       "n": "Holy Shield",
+       "i": "spell_holy_blessingofprotection",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Holy Strike",
+       "i": "classicon_paladin",
+       "c": "use it twice in a Holy Shield window"
+      },
+      {
+       "n": "Exorcism",
+       "i": "spell_holy_excorcism_02",
+       "c": "undead or demons only"
+      },
+      {
+       "n": "Hammer of Wrath",
+       "i": "ability_thunderclap",
+       "c": "when tanking one or none"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Seal of Fury",
+       "i": "spell_holy_retributionaura",
+       "c": "keep it on"
+      },
+      {
+       "n": "Consecration",
+       "i": "spell_holy_innerfire",
+       "c": "first"
+      },
+      {
+       "n": "Judgement",
+       "i": "spell_holy_righteousfury",
+       "c": "off the global cooldown"
+      },
+      {
+       "n": "Holy Shield",
+       "i": "spell_holy_blessingofprotection",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Holy Strike",
+       "i": "classicon_paladin",
+       "c": "fill"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is hitting someone else",
+     "seq": [
+      {
+       "n": "Judgement",
+       "i": "spell_holy_righteousfury",
+       "c": "taunts the target"
+      }
+     ]
+    }
+   ],
+   "after": "Wowhead says about 30% of your single-target damage comes from auto-attacking with Seal of Fury. Do not spam your spells: mana is the limit. Apply Righteous Fury and an aura before you pull. Use Holy Strike twice in one Holy Shield window if you can."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Aura",
+     "items": [
+      {
+       "n": "Righteous Fury",
+       "i": "spell_holy_sealoffury",
+       "c": "threat"
+      },
+      {
+       "n": "Devotion Aura",
+       "i": "spell_holy_devotionaura",
+       "c": "more armor"
+      },
+      {
+       "n": "Retribution Aura",
+       "i": "spell_holy_auraoflight",
+       "c": "damage to attackers"
+      }
+     ]
+    },
+    {
+     "tag": "Blessing",
+     "items": [
+      {
+       "n": "Blessing of Kings",
+       "i": "spell_magic_magearmor",
+       "c": "everyone, 1 hour"
+      },
+      {
+       "n": "Blessing of Might",
+       "i": "spell_holy_fistofjustice",
+       "c": "melee"
+      },
+      {
+       "n": "Blessing of Wisdom",
+       "i": "spell_holy_sealofwisdom",
+       "c": "casters and healers"
+      }
+     ]
+    },
+    {
+     "tag": "Seal",
+     "items": [
+      {
+       "n": "Seal of Fury",
+       "i": "spell_holy_retributionaura",
+       "c": "for tanking"
+      }
+     ]
+    }
+   ],
+   "sub": "Righteous Fury, an aura, your blessing and your seal, before any enemy sees you."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Templar&rsquo;s Bulwark (talent): a big absorb, kept for the moments of high damage. Divine Protection: less damage taken but you can&rsquo;t attack. Lay on Hands heals you or a friend fully.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Templar's Bulwark",
+       "i": "ability_paladin_shieldofthetemplar",
+       "c": "talent"
+      },
+      {
+       "n": "Divine Protection",
+       "i": "spell_holy_restoration",
+       "c": "5 minute cooldown"
+      },
+      {
+       "n": "Lay on Hands",
+       "i": "spell_holy_layonhands",
+       "c": "20 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Hammer of Justice",
+       "i": "spell_holy_sealofmight",
+       "c": "stun, 6 s"
+      },
+      {
+       "n": "Lay on Hands",
+       "i": "spell_holy_layonhands",
+       "c": "a full heal, on a long cooldown"
+      },
+      {
+       "n": "Divine Shield",
+       "i": "spell_holy_divineintervention",
+       "c": "bubble, you cannot be hurt"
+      },
+      {
+       "n": "Blessing of Protection",
+       "i": "spell_holy_sealofprotection",
+       "c": "protect a friend from melee"
+      },
+      {
+       "n": "Blessing of Freedom",
+       "i": "spell_holy_sealofvalor",
+       "c": "free a friend from a slow"
+      },
+      {
+       "n": "Cleanse",
+       "i": "spell_holy_renew",
+       "c": "remove poison, disease or magic"
+      },
+      {
+       "n": "Redemption",
+       "i": "spell_holy_resurrection",
+       "c": "raise a fallen friend"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "-05302102313501531-50233000201",
+   "split": [
+    0,
+    35,
+    16
+   ],
+   "sub": "The standard raid build (0 / 35 / 16): deep Protection, with some Retribution.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Paladin"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Judgement: mouseover",
+     "i": "spell_holy_righteousfury",
+     "when": "Judge or taunt what you hover."
+    },
+    {
+     "name": "Consecration with auto-attack",
+     "i": "spell_holy_innerfire",
+     "when": "Ground damage and swing together."
+    },
+    {
+     "name": "Righteous Fury on / off",
+     "i": "spell_holy_sealoffury",
+     "when": "Press to apply; Shift to cancel."
+    },
+    {
+     "name": "Seal that fits your gear",
+     "i": "spell_holy_retributionaura",
+     "when": "Fury with a shield, Righteousness without."
+    },
+    {
+     "name": "Templar's Bulwark / Divine Protection",
+     "i": "ability_paladin_shieldofthetemplar",
+     "when": "Big absorb; Shift for Divine Protection."
+    },
+    {
+     "name": "Judgement taunt (mouseover)",
+     "i": "spell_holy_righteousfury",
+     "when": "taunt the enemy you hover"
+    }
+   ],
+   "links": [
+    [
+     "All Paladin macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

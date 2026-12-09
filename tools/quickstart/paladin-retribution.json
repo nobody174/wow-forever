@@ -1,0 +1,256 @@
+{
+ "class": "paladin",
+ "spec": "retribution",
+ "spec_key": "retribution",
+ "title": "Retribution Paladin",
+ "tagline": "Quick start: Seals, Judgement, Holy Strike.",
+ "art": "paladin-retribution",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Retribution Paladin quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "You hit in melee with a two-hander and add holy damage. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Seal of the Crusader",
+       "i": "spell_holy_holysmite",
+       "c": "on a long fight, to open"
+      },
+      {
+       "n": "Seal of Command",
+       "i": "ability_warrior_innerrage",
+       "c": "then your main seal"
+      },
+      {
+       "n": "Judgement",
+       "i": "spell_holy_righteousfury",
+       "c": "keep it on"
+      },
+      {
+       "n": "Hammer of Wrath",
+       "i": "ability_thunderclap",
+       "c": "below 20% health"
+      },
+      {
+       "n": "Holy Strike",
+       "i": "classicon_paladin",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Exorcism",
+       "i": "spell_holy_excorcism_02",
+       "c": "undead or demons only"
+      },
+      {
+       "n": "Consecration",
+       "i": "spell_holy_innerfire",
+       "c": "if you have the mana"
+      }
+     ]
+    }
+   ],
+   "after": "Wowhead says there are two ways to build Retribution: Unsealed Wrath (this page) and Shockadin, which spends points in Holy for Holy Shock. Unsealed Wrath lets you store stacks of your current seal and spend them when you swap seals. Seal of Command is better with a slow weapon, Seal of Righteousness with a fast one. Mana is your limit."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Aura",
+     "items": [
+      {
+       "n": "Retribution Aura",
+       "i": "spell_holy_auraoflight",
+       "c": "damage to attackers"
+      },
+      {
+       "n": "Devotion Aura",
+       "i": "spell_holy_devotionaura",
+       "c": "more armor"
+      }
+     ]
+    },
+    {
+     "tag": "Blessing",
+     "items": [
+      {
+       "n": "Blessing of Kings",
+       "i": "spell_magic_magearmor",
+       "c": "everyone, 1 hour"
+      },
+      {
+       "n": "Blessing of Might",
+       "i": "spell_holy_fistofjustice",
+       "c": "melee"
+      },
+      {
+       "n": "Blessing of Wisdom",
+       "i": "spell_holy_sealofwisdom",
+       "c": "casters and healers"
+      }
+     ]
+    },
+    {
+     "tag": "Seal",
+     "items": [
+      {
+       "n": "Seal of the Crusader",
+       "i": "spell_holy_holysmite",
+       "c": "opens the fight"
+      },
+      {
+       "n": "Seal of Command",
+       "i": "ability_warrior_innerrage",
+       "c": "main seal"
+      },
+      {
+       "n": "Seal of Righteousness",
+       "i": "ability_thunderbolt",
+       "c": "fast weapons"
+      }
+     ]
+    }
+   ],
+   "sub": "Blessing, aura, then Seal of the Crusader if the fight is long."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Retribution has no big damage cooldown in this build. The cooldown you plan around is Unsealed Wrath (talent): hit with one seal, then swap to cash in the stored stacks. Repentance (talent) is your crowd control.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Unsealed Wrath",
+       "i": "spell_holy_blessedresillience",
+       "c": "talent"
+      },
+      {
+       "n": "Repentance",
+       "i": "spell_holy_prayerofhealing",
+       "c": "talent, 6 s incapacitate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Hammer of Justice",
+       "i": "spell_holy_sealofmight",
+       "c": "stun, 6 s"
+      },
+      {
+       "n": "Lay on Hands",
+       "i": "spell_holy_layonhands",
+       "c": "a full heal, on a long cooldown"
+      },
+      {
+       "n": "Divine Shield",
+       "i": "spell_holy_divineintervention",
+       "c": "bubble, you cannot be hurt"
+      },
+      {
+       "n": "Blessing of Protection",
+       "i": "spell_holy_sealofprotection",
+       "c": "protect a friend from melee"
+      },
+      {
+       "n": "Blessing of Freedom",
+       "i": "spell_holy_sealofvalor",
+       "c": "free a friend from a slow"
+      },
+      {
+       "n": "Cleanse",
+       "i": "spell_holy_renew",
+       "c": "remove poison, disease or magic"
+      },
+      {
+       "n": "Redemption",
+       "i": "spell_holy_resurrection",
+       "c": "raise a fallen friend"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "050050002-503-05233011201301351",
+   "split": [
+    12,
+    8,
+    31
+   ],
+   "sub": "The raid build (12 / 8 / 31): deep Retribution, the Unsealed Wrath build.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Paladin"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Crusader, Judgement, Command opener",
+     "i": "spell_holy_holysmite",
+     "when": "Three presses open the fight."
+    },
+    {
+     "name": "Holy Strike / Hammer of Wrath",
+     "i": "classicon_paladin",
+     "when": "Strike; Shift for the finisher."
+    },
+    {
+     "name": "Exorcism / Turn Undead",
+     "i": "spell_holy_excorcism_02",
+     "when": "Nuke; Shift to fear."
+    },
+    {
+     "name": "Seal swap: Command <> Righteousness",
+     "i": "ability_warrior_innerrage",
+     "when": "Alternates Command and Righteousness."
+    },
+    {
+     "name": "Judgement + Holy Strike",
+     "i": "spell_holy_righteousfury",
+     "when": "Starts your swings and casts Judgement then Holy Strike."
+    },
+    {
+     "name": "Holy Strike + auto-attack",
+     "i": "classicon_paladin",
+     "when": "hit and keep your auto-attack on"
+    }
+   ],
+   "links": [
+    [
+     "All Paladin macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "kind": "hub",
+ "class": "warlock",
+ "title": "Warlock hub",
+ "tagline": "Every bargain has a price. Try to let someone else pay it.",
+ "lede": "Pick your spec for a short quick start, or jump to talents, enchants and macros.",
+ "description": "Warlock hub for WoW Forever: quick starts for every spec, talents, enchants and macros.",
+ "portals": [
+  {
+   "spec": "warlock-affliction",
+   "name": "Affliction",
+   "small": "Damage over time: dots and Wrack",
+   "href": "warlock-affliction.html"
+  },
+  {
+   "spec": "warlock-demonology",
+   "name": "Demonology",
+   "small": "Demons: dots and Searing Pain",
+   "href": "warlock-demonology.html"
+  },
+  {
+   "spec": "warlock-destruction",
+   "name": "Destruction",
+   "small": "Fire: Conflagrate, Shadowburn, Incinerate",
+   "href": "warlock-destruction.html"
+  }
+ ],
+ "cards": [
+  {
+   "id": "talents",
+   "title": "Talents",
+   "text": "Raid, dungeon and PvP talent builds, and the calculator.",
+   "links": [
+    {
+     "t": "Warlock builds",
+     "small": "Pick a spec, see the build",
+     "href": "builds.html?class=Warlock"
+    },
+    {
+     "t": "Talent calculator",
+     "href": "talents.html#warlock"
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Enchants",
+   "text": "The enchants your gear wants, and who can make them.",
+   "links": [
+    {
+     "t": "Professions and enchants",
+     "href": "professions.html#bis/warlock"
+    }
+   ]
+  },
+  {
+   "id": "macros",
+   "title": "Macros",
+   "text": "Ready to copy or install with the addon.",
+   "links": [
+    {
+     "t": "Macros",
+     "small": "Open the Warlock tab",
+     "href": "macros.html"
+    }
+   ]
+  },
+  {
+   "id": "addon",
+   "title": "In the addon",
+   "text": "Setup for your bars and layout, and reminders while you play.",
+   "links": [
+    {
+     "t": "Get the Road to Forever addon",
+     "href": "addons.html"
+    }
+   ]
+  }
+ ],
+ "note": "Warlock pages are linked from here, nothing is copied: each one stays the single place for its data."
+}

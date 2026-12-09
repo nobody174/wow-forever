@@ -1,0 +1,256 @@
+{
+ "class": "priest",
+ "spec": "discipline",
+ "spec_key": "discipline",
+ "title": "Discipline Priest",
+ "tagline": "Quick start: shield, Penance, Heal.",
+ "art": "priest-discipline",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Discipline Priest quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Healing is about mana and timing, not a fixed order. Left to right: press the first button that is useful.",
+   "rows": [
+    {
+     "label": "One target (the tank)",
+     "seq": [
+      {
+       "n": "Power Word: Shield",
+       "i": "spell_holy_powerwordshield",
+       "c": "first, it also blocks a repeat for 15 s"
+      },
+      {
+       "n": "Penance",
+       "i": "spell_holy_penance",
+       "c": "when the target is hurt"
+      },
+      {
+       "n": "Renew",
+       "i": "spell_holy_renew",
+       "c": "keep it on"
+      },
+      {
+       "n": "Heal",
+       "i": "spell_holy_heal02",
+       "c": "if Penance is on cooldown"
+      },
+      {
+       "n": "Greater Heal",
+       "i": "spell_holy_greaterheal",
+       "c": "bigger and costs more mana"
+      }
+     ]
+    },
+    {
+     "label": "The group is hurt",
+     "seq": [
+      {
+       "n": "Prayer of Healing",
+       "i": "spell_holy_prayerofhealing02",
+       "c": "the main group heal"
+      },
+      {
+       "n": "Power Word: Shield",
+       "i": "spell_holy_powerwordshield",
+       "c": "anyone in danger"
+      }
+     ]
+    },
+    {
+     "label": "Spare time",
+     "seq": [
+      {
+       "n": "Smite",
+       "i": "spell_holy_holysmite",
+       "c": "a little damage"
+      },
+      {
+       "n": "Holy Fire",
+       "i": "spell_holy_searinglight",
+       "c": "a little damage"
+      }
+     ]
+    }
+   ],
+   "after": "Wowhead says higher ranks heal more but cost more mana, and an old rank may be the more efficient choice: use a lower rank when the damage is steady. You can cancel a heal if the target is full by the time it lands, to save mana."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Buffs",
+     "items": [
+      {
+       "n": "Power Word: Fortitude",
+       "i": "spell_holy_wordfortitude",
+       "c": "more stamina, 30 min"
+      },
+      {
+       "n": "Prayer of Fortitude",
+       "i": "spell_holy_prayeroffortitude",
+       "c": "the whole group, 60 min"
+      },
+      {
+       "n": "Divine Spirit",
+       "i": "spell_holy_divinespirit",
+       "c": "more spirit (Discipline talent)"
+      },
+      {
+       "n": "Inner Fire",
+       "i": "spell_holy_innerfire",
+       "c": "more armor, keep it on"
+      },
+      {
+       "n": "Fear Ward",
+       "i": "spell_holy_excorcism",
+       "c": "for fights with fear"
+      }
+     ]
+    }
+   ],
+   "sub": "Buff the group and the tank, then drink to full mana."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Inner Focus (talent) makes your next spell free, with extra crit: use it on a big Prayer of Healing or Greater Heal, not only in emergencies. Power Infusion (talent) gives a friend more damage and healing: give it to a good caster for a short burst.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Inner Focus",
+       "i": "spell_frost_windwalkon",
+       "c": "3 minute cooldown (talent)"
+      },
+      {
+       "n": "Power Infusion",
+       "i": "spell_holy_powerinfusion",
+       "c": "3 minute cooldown (talent)"
+      },
+      {
+       "n": "Fear Ward",
+       "i": "spell_holy_excorcism",
+       "c": "3 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Psychic Scream",
+       "i": "spell_shadow_psychicscream",
+       "c": "fear nearby enemies"
+      },
+      {
+       "n": "Fade",
+       "i": "spell_magic_lesserinvisibilty",
+       "c": "drop threat"
+      },
+      {
+       "n": "Dispel Magic",
+       "i": "spell_holy_dispelmagic",
+       "c": "remove a magic effect"
+      },
+      {
+       "n": "Fear Ward",
+       "i": "spell_holy_excorcism",
+       "c": "protects a friend from fear"
+      },
+      {
+       "n": "Shackle Undead",
+       "i": "spell_nature_slow",
+       "c": "hold an undead enemy"
+      },
+      {
+       "n": "Levitate",
+       "i": "spell_holy_layonhands",
+       "c": "float, no falling"
+      },
+      {
+       "n": "Mind Control",
+       "i": "spell_shadow_shadowworddominate",
+       "c": "take over an enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "005005031330011531-0350501303",
+   "split": [
+    31,
+    20,
+    0
+   ],
+   "sub": "The raid build (31 / 20 / 0): deep Discipline, with some Holy.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Priest"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Power Word: Shield",
+     "i": "spell_holy_powerwordshield",
+     "when": "Casts Power Word: Shield."
+    },
+    {
+     "name": "Penance (friend or foe)",
+     "i": "spell_holy_penance",
+     "when": "Casts Penance."
+    },
+    {
+     "name": "Power Infusion: mouseover",
+     "i": "spell_holy_powerinfusion",
+     "when": "Buff who you hover; Alt for yourself."
+    },
+    {
+     "name": "Flash Heal",
+     "i": "spell_holy_flashheal",
+     "when": "Casts Flash Heal."
+    },
+    {
+     "name": "Renew",
+     "i": "spell_holy_renew",
+     "when": "Instant heal over time."
+    },
+    {
+     "name": "Greater Heal",
+     "i": "spell_holy_greaterheal",
+     "when": "Casts Greater Heal."
+    }
+   ],
+   "links": [
+    [
+     "All Priest macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

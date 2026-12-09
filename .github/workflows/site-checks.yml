@@ -1,5 +1,6 @@
 # Site-only checks: the shared top bar CSS must be identical on every page (CLAUDE.md hard rule 3).
 # Fix a failure with: python tools/sync_topbar.py (and python build.py so macros.html follows template.html).
+# Quick starts: python tools/gen_quickstart.py regenerates the pages; python tools/check_quickstart.py names the problem.
 # Links: python tools/check_links.py names the broken link and the page it is on.
 name: Site checks
 
@@ -10,6 +11,10 @@ on:
       - "*.html"
       - "tools/sync_topbar.py"
       - "tools/check_links.py"
+      - "tools/gen_quickstart.py"
+      - "tools/check_quickstart.py"
+      - "tools/quickstart/*.json"
+      - "quickstart.css"
       - "*.json"
       - "*.js"
       - "data.py"
@@ -21,6 +26,10 @@ on:
       - "*.html"
       - "tools/sync_topbar.py"
       - "tools/check_links.py"
+      - "tools/gen_quickstart.py"
+      - "tools/check_quickstart.py"
+      - "tools/quickstart/*.json"
+      - "quickstart.css"
       - "*.json"
       - "*.js"
       - "data.py"
@@ -45,3 +54,5 @@ jobs:
         run: python build.py --check-data-version
       - name: Internal links and anchors resolve
         run: python tools/check_links.py
+      - name: Quick-start pages match their data, macros and talent codes check out
+        run: python tools/check_quickstart.py

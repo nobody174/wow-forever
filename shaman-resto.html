@@ -26,10 +26,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
-body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-a{color:var(--gold)}
 /* topbar:begin */
 .topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;
   background:var(--noise),linear-gradient(180deg,var(--leather-600) 0%,var(--leather-800) 100%);
@@ -90,48 +86,8 @@ a{color:var(--gold)}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
 html.menu-lock,html.menu-lock body{overflow:hidden}
 /* topbar:end */
-@media (prefers-reduced-motion:reduce){.topbar nav a{transition:none}}
-.wrap{max-width:900px;margin:0 auto;padding:40px 16px 70px;--c:#4C8BFF}
-body.pg-shq .banner{margin:0 0 14px}
-body.pg-shq .banner h1{margin:0;text-align:left;font:700 clamp(28px,5vw,52px)/1.05 var(--display)}
-body.pg-shq .banner p{margin:4px 0 0}
-.pn{margin:0 0 16px;padding:16px 18px 18px;background:var(--panel);border:1px solid var(--edge);border-top:3px solid var(--c);border-radius:var(--radius)}
-.pn h2{margin:0 0 4px;font:400 24px/1.2 var(--serif);color:var(--gold);letter-spacing:.02em}
-.pn .sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
-.ab{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:92px;text-align:center;vertical-align:top}
-.ab img{display:block;width:56px;height:56px;border:2px solid var(--bronze-500);border-radius:var(--radius);box-shadow:0 0 0 1px var(--abyss,#000),0 2px 6px rgba(0,0,0,.6);background:var(--stone-900)}
-.ab b{font:400 14px/1.2 var(--serif);letter-spacing:.02em;color:var(--gold-300);font-weight:400}
-.ab .cap{font-size:14px;line-height:1.25;color:var(--vellum-dim)}
-.ar{align-self:flex-start;margin:14px 2px 0;font-size:24px;line-height:1;color:var(--bronze-500)}
-.sit{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--edge)}
-.sit:first-of-type{border-top:0}
-.lab{flex:0 0 110px;font:400 16px/1.2 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:var(--vellum)}
-.seq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
-.seq .note{align-self:center;margin-left:8px;max-width:210px;font-size:13.5px;color:var(--muted)}
-.row{display:flex;flex-wrap:wrap;gap:8px 4px}
-.row+.row{margin-top:12px}
-.tag{display:block;margin:0 0 6px;font:400 13px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.macs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
-.mac{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px 14px;background:var(--stone-800);border:1px solid var(--edge);border-radius:var(--radius)}
-.mh{display:flex;gap:12px;align-items:center}
-.mh img{flex:none;border:2px solid var(--bronze-500);border-radius:var(--radius)}
-.mac h3{margin:0;font:400 18px/1.2 var(--serif);color:var(--gold-300)}
-.mac p{margin:2px 0 0;font-size:14px;color:var(--muted)}
-.mac pre{margin:0;padding:8px 10px;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius);font:12.5px/1.45 var(--mono,ui-monospace,Consolas,monospace);color:var(--vellum);white-space:pre-wrap;overflow-wrap:anywhere}
-.mac button{align-self:flex-start;min-height:44px;padding:8px 18px;cursor:pointer}
-.mac.miss{display:none}
-.calc{min-height:120px}
-.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.more a{display:inline-block;min-height:44px;padding:13px 18px;font:700 14px/1 var(--serif);letter-spacing:.08em;text-decoration:none;color:var(--vellum);border:1px solid var(--bronze-500);border-radius:var(--radius)}
-.more a:hover{color:var(--gold-300);border-color:var(--gold-400)}
-.foot{margin-top:18px;color:var(--muted);font-size:13.5px;text-align:center}
-@media (max-width:640px){
-  .sit{flex-direction:column;align-items:flex-start;gap:8px}
-  .lab{flex:none}
-  .ab{width:80px}
-  .seq .note{max-width:none;margin:0;flex-basis:100%}
-}
 </style>
+<link rel="stylesheet" href="quickstart.css?v=20261210b">
 <link rel="stylesheet" href="talentcalc.css?v=20261209b">
 <link rel="stylesheet" href="specs.css?v=2">
 <link rel="stylesheet" href="theme.css?v=4">
@@ -158,8 +114,8 @@ body.pg-shq .banner p{margin:4px 0 0}
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <div class="menu-shade"></div>
 </div>
-<script src="nav.js?v=9" defer></script>
-<main class="wrap">
+<script src="nav.js?v=11" defer></script>
+<main class="wrap" style="--c:#4C8BFF">
   <header class="banner" style="--c:#4C8BFF">
     <div class="banner-art" aria-hidden="true"><i data-spec="shaman-restoration"></i><i data-spec="shaman-restoration"></i><i data-spec="shaman-restoration"></i></div>
     <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg" alt="" width="64" height="64"><div><h1>Restoration Shaman</h1><p>Quick start: what to press, and when.</p></div></div>
@@ -196,7 +152,7 @@ body.pg-shq .banner p{margin:4px 0 0}
     <h2 id="h-talents">Talents</h2>
     <p class="sub">The beginner build (5 / 10 / 36). One point per level from level 10.</p>
     <div id="calc" class="calc">Loading talents&hellip;</div>
-    <div class="more"><a href="shaman-resto-guide.html#beginner-talent-builds">Level-by-level order</a><a href="builds.html?class=Shaman">More builds</a></div>
+    <div class="more"><a href="builds.html?class=Shaman">More builds</a></div>
   </section>
 
   <section class="pn" aria-labelledby="h-macros">
@@ -215,32 +171,8 @@ body.pg-shq .banner p{margin:4px 0 0}
 </main>
 <script src="talentcalc.js?v=20261209b"></script>
 <script src="class-macros.js?v=3"></script>
-<script>
-(function(){
-  "use strict";
-  var S=(window.CLASS_MACROS||{}).Shaman||[];
-  document.querySelectorAll(".mac").forEach(function(el){
-    var name=el.getAttribute("data-name"), m=null;
-    for(var i=0;i<S.length;i++){ if(S[i][2]===name&&(S[i][0]==="res"||S[i][0]==="all")){m=S[i];break;} }
-    if(!m){el.classList.add("miss");return;}
-    el.querySelector("code").textContent=m[6];
-    var b=el.querySelector("button");
-    function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1500);}
-    function fallback(){var t=document.createElement("textarea");t.value=m[6];t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(t);}
-    b.addEventListener("click",function(){
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m[6]).then(done,fallback);}else{fallback();}
-    });
-  });
-  var PRESET=[["Convection",5],["Thundering Strikes",5],["Ancestral Knowledge",5],["Improved Healing Wave",5],["Mindfulness",3],["Tidal Focus",5],["Healing Focus",1],["Water Shield",1],["Tidal Mastery",5],["Restorative Totems",5],["Mana Tide Totem",1],["Healing Way",3],["Nature's Swiftness",1],["Purification",5],["Riptide",1]];
-  var host=document.getElementById("calc");
-  if(window.TalentCalc){
-    window.TalentCalc.load().then(function(raw){
-      host.textContent="";
-      window.TalentCalc.mountSync(host,raw,{cls:"shaman",compact:true,preset:PRESET});
-    }).catch(function(){host.textContent="The talent view could not load. Open the Talent Calculator instead.";});
-  }
-})();
-</script>
+<script>window.QS={"cls":"shaman","clsName":"Shaman","key":"res","build":{"code":"5-055-5530000115513151","steps":[["Improved Healing Wave",5],["Mindfulness",3],["Tidal Focus",5],["Healing Focus",1],["Water Shield",1],["Tidal Mastery",5],["Restorative Totems",5],["Mana Tide Totem",1],["Healing Way",3],["Nature's Swiftness",1],["Purification",5],["Riptide",1],["Convection",5],["Thundering Strikes",5],["Ancestral Knowledge",5]],"order_from":"Order from our Restoration guide"}};</script>
+<script src="quickstart.js?v=20261210b"></script>
 <script src="footer.js" defer></script>
 <script src="provenance.js" defer></script>
 </body>

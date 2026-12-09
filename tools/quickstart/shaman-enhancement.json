@@ -1,0 +1,311 @@
+{
+ "class": "shaman",
+ "spec": "enhancement",
+ "spec_key": "enh",
+ "title": "Enhancement Shaman",
+ "tagline": "Quick start: swing, shock, Stormstrike.",
+ "art": "shaman-enhancement",
+ "patch": "1.60.1",
+ "checked": "2026-12-09",
+ "tested": "no",
+ "sections": [
+  {
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Stay in melee range. Left to right: press the first button that is ready.",
+   "after": "Under level 40 you have no Stormstrike yet: swing, Flame Shock and Earth Shock. Enhancement uses a two-handed weapon in Forever, so there is no dual wield.",
+   "type": "press",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Stormstrike",
+       "i": "ability_shaman_stormstrike",
+       "c": "1: on cooldown"
+      },
+      {
+       "n": "Lightning Bolt",
+       "i": "spell_nature_lightning",
+       "c": "2: at 5 stacks"
+      },
+      {
+       "n": "Earth Shock",
+       "i": "spell_nature_earthshock",
+       "c": "3: otherwise"
+      },
+      {
+       "n": "Flame Shock",
+       "i": "spell_fire_flameshock",
+       "c": "keep it on"
+      },
+      {
+       "n": "Fire Nova",
+       "i": "spell_fire_sealoffire",
+       "c": "filler, mana to spare"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Magma Totem",
+       "i": "spell_fire_selfdestruct",
+       "c": "keep it down"
+      },
+      {
+       "n": "Fire Nova",
+       "i": "spell_fire_sealoffire",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Flame Shock",
+       "i": "spell_fire_flameshock",
+       "c": "on each enemy"
+      },
+      {
+       "n": "Stormstrike",
+       "i": "ability_shaman_stormstrike",
+       "c": "on cooldown"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Earth Shock",
+       "i": "spell_nature_earthshock",
+       "c": "interrupts it"
+      }
+     ]
+    },
+    {
+     "label": "Enemy runs away",
+     "seq": [
+      {
+       "n": "Frost Shock",
+       "i": "spell_frost_frostshock",
+       "c": "slows it"
+      }
+     ]
+    },
+    {
+     "label": "Tough fight",
+     "seq": [
+      {
+       "n": "Rage of the Farseer",
+       "i": "spell_nature_bloodlust",
+       "c": "+30% attack speed, 25 s"
+      }
+     ]
+    },
+    {
+     "label": "You are hurt",
+     "seq": [
+      {
+       "n": "Healing Wave",
+       "i": "spell_nature_magicimmunity",
+       "c": "heal yourself"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "title": "Before the pull",
+   "sub": "Imbue your weapon (again after you die or log in), then drop your totems.",
+   "after": "Windfury Weapon and Windfury Totem stack in Forever, so use both. Every melee group wants a Windfury Totem.",
+   "type": "icons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Windfury Weapon",
+       "i": "spell_nature_cyclone",
+       "c": "on your weapon, level 30"
+      },
+      {
+       "n": "Flametongue Weapon",
+       "i": "spell_fire_flametounge",
+       "c": "before Windfury (level 10)"
+      },
+      {
+       "n": "Call of the Elements",
+       "i": "spell_shaman_dropall_01",
+       "c": "drops all 4 totems"
+      }
+     ]
+    },
+    {
+     "tag": "Default totems",
+     "items": [
+      {
+       "n": "Strength of Earth Totem",
+       "i": "spell_nature_earthbindtotem",
+       "c": "melee damage"
+      },
+      {
+       "n": "Windfury Totem",
+       "i": "spell_nature_windfury",
+       "c": "extra melee hits"
+      },
+      {
+       "n": "Mana Spring Totem",
+       "i": "spell_nature_manaregentotem",
+       "c": "party mana"
+      },
+      {
+       "n": "Magma Totem",
+       "i": "spell_fire_selfdestruct",
+       "c": "damage to a pack"
+      }
+     ]
+    },
+    {
+     "tag": "Swap in when needed",
+     "items": [
+      {
+       "n": "Grace of Air Totem",
+       "i": "spell_nature_invisibilitytotem",
+       "c": "if a Windfury Totem is down"
+      },
+      {
+       "n": "Stoneskin Totem",
+       "i": "spell_nature_stoneskintotem",
+       "c": "if Strength of Earth is down"
+      },
+      {
+       "n": "Tremor Totem",
+       "i": "spell_nature_tremortotem",
+       "c": "fear coming"
+      },
+      {
+       "n": "Grounding Totem",
+       "i": "spell_nature_groundingtotem",
+       "c": "enemy caster"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cd",
+   "title": "Your big button",
+   "sub": "Rage of the Farseer: +30% attack speed for 25 seconds, every 3 minutes. Use it on a tough fight, with your trinkets.",
+   "type": "big",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Rage of the Farseer",
+       "i": "spell_nature_bloodlust",
+       "c": "3 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "util",
+   "title": "Other buttons",
+   "type": "icons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Earth Shock",
+       "i": "spell_nature_earthshock",
+       "c": "interrupt a cast"
+      },
+      {
+       "n": "Frost Shock",
+       "i": "spell_frost_frostshock",
+       "c": "slow a runner"
+      },
+      {
+       "n": "Purge",
+       "i": "spell_nature_purge",
+       "c": "enemy buff"
+      },
+      {
+       "n": "Ghost Wolf",
+       "i": "spell_nature_spiritwolf",
+       "c": "run (no attacking)"
+      },
+      {
+       "n": "Chain Lightning",
+       "i": "spell_nature_chainlightning",
+       "c": "bolt a clump"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "talents",
+   "title": "Talents",
+   "sub": "The raid and dungeon build (17 / 34 / 0). Full Enhancement tree plus a deep Elemental dip.",
+   "type": "talents",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Shaman"
+    ]
+   ],
+   "code": "053303102-053030310051212251",
+   "split": [
+    17,
+    34,
+    0
+   ]
+  },
+  {
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "type": "macros",
+   "items": [
+    {
+     "name": "Stormstrike",
+     "i": "ability_shaman_stormstrike",
+     "when": "Starts your swings and strikes. Your most pressed key."
+    },
+    {
+     "name": "Stormstrike → Earth Shock",
+     "i": "ability_shaman_stormstrike",
+     "when": "Two presses, one key."
+    },
+    {
+     "name": "Burst opener",
+     "i": "spell_nature_bloodlust",
+     "when": "Trinkets, Rage, racial and Stormstrike on one key."
+    },
+    {
+     "name": "Weapon imbue selector",
+     "i": "spell_nature_cyclone",
+     "when": "Plain press: Windfury Weapon. Shift: Flametongue. Ctrl: Frostbrand. Alt: Rockbiter."
+    },
+    {
+     "name": "Melee totem sequence",
+     "i": "spell_nature_earthbindtotem",
+     "when": "Press three times: Strength of Earth, Windfury, Mana Spring."
+    },
+    {
+     "name": "Earth Shock (interrupt)",
+     "i": "spell_nature_earthshock",
+     "when": "Press when an enemy starts a bad cast."
+    }
+   ],
+   "links": [
+    [
+     "All Shaman macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ],
+ "description": "Enhancement Shaman quick start for WoW Forever: what to press, your totems, talents and macros to copy."
+}

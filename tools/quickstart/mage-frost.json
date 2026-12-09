@@ -1,0 +1,280 @@
+{
+ "class": "mage",
+ "spec": "frost",
+ "spec_key": "frost",
+ "title": "Frost Mage",
+ "tagline": "Quick start: Frostbolt, Fingers of Frost, Ice Lance.",
+ "art": "mage-frost",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Frost Mage quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Mana is your limit. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Ice Barrier",
+       "i": "spell_ice_lament",
+       "c": "keep it on"
+      },
+      {
+       "n": "Frostbolt",
+       "i": "spell_frost_frostbolt02",
+       "c": "your main button"
+      },
+      {
+       "n": "Ice Lance",
+       "i": "spell_frost_frostblast",
+       "c": "with a Fingers of Frost charge"
+      },
+      {
+       "n": "Cone of Cold",
+       "i": "spell_frost_glacier",
+       "c": "with a Fingers of Frost charge"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Blizzard",
+       "i": "spell_frost_icestorm",
+       "c": "3 or more enemies"
+      },
+      {
+       "n": "Cone of Cold",
+       "i": "spell_frost_glacier",
+       "c": "in front of you"
+      }
+     ]
+    },
+    {
+     "label": "Cone of Cold is on cooldown",
+     "seq": [
+      {
+       "n": "Cold Snap",
+       "i": "spell_frost_wizardmark",
+       "c": "with a Fingers of Frost charge"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Counterspell",
+       "i": "spell_frost_iceshock",
+       "c": "stops the cast"
+      }
+     ]
+    },
+    {
+     "label": "Enemy on you",
+     "seq": [
+      {
+       "n": "Frost Nova",
+       "i": "spell_frost_frostnova",
+       "c": "roots them"
+      },
+      {
+       "n": "Blink",
+       "i": "spell_arcane_blink",
+       "c": "then run away"
+      }
+     ]
+    },
+    {
+     "label": "Need a sheep",
+     "seq": [
+      {
+       "n": "Polymorph",
+       "i": "spell_nature_polymorph",
+       "c": "one enemy, 1.5 s cast"
+      }
+     ]
+    },
+    {
+     "label": "Low on mana",
+     "seq": [
+      {
+       "n": "Conjure Mana Ruby",
+       "i": "inv_misc_gem_ruby_01",
+       "c": "use the ruby"
+      },
+      {
+       "n": "Evocation",
+       "i": "spell_nature_purge",
+       "c": "or channel for mana"
+      }
+     ]
+    }
+   ],
+   "after": "From the Wowhead Frost guide: Frostbolt chills, Fingers of Frost treats your next two spells as if the target were frozen, and Ice Lance does 300% more to frozen targets (8 s cooldown). Cast Ice Barrier 4 s and Frostbolt 2.5 s before the pull. Do not use Evocation in a fight if you can help it."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Mage Armor",
+       "i": "spell_magearmor",
+       "c": "half your mana regen keeps going while you cast"
+      },
+      {
+       "n": "Arcane Intellect",
+       "i": "spell_holy_magicalsentry",
+       "c": "+Intellect for you or a friend"
+      },
+      {
+       "n": "Conjure Water",
+       "i": "inv_drink_waterskin_11",
+       "c": "drink between fights"
+      },
+      {
+       "n": "Conjure Mana Ruby",
+       "i": "inv_misc_gem_ruby_01",
+       "c": "instant mana in a fight"
+      }
+     ]
+    }
+   ],
+   "sub": "Put on your armor and buff, make water and a mana gem, then pull. Mana is your ammo: do not run dry."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big button",
+   "sub": "Cold Snap (talent) resets the cooldown on your Frost spells, mainly Cone of Cold. It has a 10 minute cooldown, so pick the moment: when you need the slow, or for the most area damage.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Cold Snap",
+       "i": "spell_frost_wizardmark",
+       "c": "10 minute cooldown"
+      },
+      {
+       "n": "Ice Barrier",
+       "i": "spell_ice_lament",
+       "c": "absorbs damage, +15% Frost damage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Counterspell",
+       "i": "spell_frost_iceshock",
+       "c": "interrupt a cast"
+      },
+      {
+       "n": "Polymorph",
+       "i": "spell_nature_polymorph",
+       "c": "sheep one enemy"
+      },
+      {
+       "n": "Frost Nova",
+       "i": "spell_frost_frostnova",
+       "c": "root enemies near you"
+      },
+      {
+       "n": "Blink",
+       "i": "spell_arcane_blink",
+       "c": "jump 20 yards, frees you from stuns"
+      },
+      {
+       "n": "Ice Block",
+       "i": "spell_frost_frost",
+       "c": "immune for 10 s"
+      },
+      {
+       "n": "Evocation",
+       "i": "spell_nature_purge",
+       "c": "get mana back, 8 min cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "2032250100003--053500020120331251",
+   "split": [
+    18,
+    0,
+    33
+   ],
+   "sub": "The raid build (18 / 0 / 33): deep Frost with a little Arcane.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Mage"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Ice Lance, Fire Blast, Cone of Cold",
+     "i": "spell_frost_frostblast",
+     "when": "Instants that interrupt your cast."
+    },
+    {
+     "name": "Frost Nova, then Ice Lance",
+     "i": "spell_frost_frostnova",
+     "when": "Root and shatter."
+    },
+    {
+     "name": "Ice Block toggle, Cold Snap on Shift",
+     "i": "spell_frost_frost",
+     "when": "Block, cancel, reset."
+    },
+    {
+     "name": "Counterspell (interrupt)",
+     "i": "spell_frost_iceshock",
+     "when": "Stops the cast, even mid-cast."
+    },
+    {
+     "name": "Polymorph: focus, mouseover or target",
+     "i": "spell_nature_polymorph",
+     "when": "Sheep without losing your target."
+    },
+    {
+     "name": "Shields and wards",
+     "i": "spell_ice_lament",
+     "when": "Mana Shield, with Barrier and Wards on modifiers."
+    }
+   ],
+   "links": [
+    [
+     "All Mage macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

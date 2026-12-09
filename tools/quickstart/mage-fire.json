@@ -1,0 +1,280 @@
+{
+ "class": "mage",
+ "spec": "fire",
+ "spec_key": "fire",
+ "title": "Fire Mage",
+ "tagline": "Quick start: Scorch, Fire Blast and Pyroblast.",
+ "art": "mage-fire",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Fire Mage quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Mana is your limit. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Pyroblast",
+       "i": "spell_fire_fireball02",
+       "c": "pre-cast it, then at 3 Heating Up"
+      },
+      {
+       "n": "Scorch",
+       "i": "spell_fire_soulburn",
+       "c": "keep 5 stacks on"
+      },
+      {
+       "n": "Fire Blast",
+       "i": "spell_fire_fireball",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Arcane Missiles",
+       "i": "spell_nature_starfall",
+       "c": "when Missile Barrage procs"
+      },
+      {
+       "n": "Fireball",
+       "i": "spell_fire_flamebolt",
+       "c": "otherwise"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Flamestrike",
+       "i": "spell_fire_selfdestruct",
+       "c": "pre-cast it"
+      },
+      {
+       "n": "Blast Wave",
+       "i": "spell_holy_excorcism_02",
+       "c": "if you have it"
+      },
+      {
+       "n": "Arcane Explosion",
+       "i": "spell_nature_wispsplode",
+       "c": "spam it"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Counterspell",
+       "i": "spell_frost_iceshock",
+       "c": "stops the cast"
+      }
+     ]
+    },
+    {
+     "label": "Enemy on you",
+     "seq": [
+      {
+       "n": "Frost Nova",
+       "i": "spell_frost_frostnova",
+       "c": "roots them"
+      },
+      {
+       "n": "Blink",
+       "i": "spell_arcane_blink",
+       "c": "then run away"
+      }
+     ]
+    },
+    {
+     "label": "Need a sheep",
+     "seq": [
+      {
+       "n": "Polymorph",
+       "i": "spell_nature_polymorph",
+       "c": "one enemy, 1.5 s cast"
+      }
+     ]
+    },
+    {
+     "label": "Low on mana",
+     "seq": [
+      {
+       "n": "Conjure Mana Ruby",
+       "i": "inv_misc_gem_ruby_01",
+       "c": "use the ruby"
+      },
+      {
+       "n": "Evocation",
+       "i": "spell_nature_purge",
+       "c": "or channel for mana"
+      }
+     ]
+    }
+   ],
+   "after": "From Wowhead&rsquo;s simple Deep Fire rotation. Heating Up stacks when your Fireball, Fire Blast and Scorch crit; at 3 stacks Pyroblast is cheaper to cast. The Frostfire build (0 / 29 / 22) plays differently: see More builds."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Mage Armor",
+       "i": "spell_magearmor",
+       "c": "half your mana regen keeps going while you cast"
+      },
+      {
+       "n": "Arcane Intellect",
+       "i": "spell_holy_magicalsentry",
+       "c": "+Intellect for you or a friend"
+      },
+      {
+       "n": "Conjure Water",
+       "i": "inv_drink_waterskin_11",
+       "c": "drink between fights"
+      },
+      {
+       "n": "Conjure Mana Ruby",
+       "i": "inv_misc_gem_ruby_01",
+       "c": "instant mana in a fight"
+      }
+     ]
+    }
+   ],
+   "sub": "Put on your armor and buff, make water and a mana gem, then pull. Mana is your ammo: do not run dry."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Combustion (talent): cast it when it is ready, with Scorch fully stacked and Heating Up pre-stacked, ideally with trinkets. Evocation: use it when you are close to running out of mana.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Combustion",
+       "i": "spell_fire_sealoffire",
+       "c": "3 minute cooldown"
+      },
+      {
+       "n": "Evocation",
+       "i": "spell_nature_purge",
+       "c": "8 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Counterspell",
+       "i": "spell_frost_iceshock",
+       "c": "interrupt a cast"
+      },
+      {
+       "n": "Polymorph",
+       "i": "spell_nature_polymorph",
+       "c": "sheep one enemy"
+      },
+      {
+       "n": "Frost Nova",
+       "i": "spell_frost_frostnova",
+       "c": "root enemies near you"
+      },
+      {
+       "n": "Blink",
+       "i": "spell_arcane_blink",
+       "c": "jump 20 yards, frees you from stuns"
+      },
+      {
+       "n": "Ice Block",
+       "i": "spell_frost_frost",
+       "c": "immune for 10 s"
+      },
+      {
+       "n": "Evocation",
+       "i": "spell_nature_purge",
+       "c": "get mana back, 8 min cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "0502052001001-55500001230133031-003",
+   "split": [
+    16,
+    32,
+    3
+   ],
+   "sub": "The Deep Fire raid and dungeon build (16 / 32 / 3): mostly Fire, with some Arcane.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Mage"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Fireball with Pyroblast and Fire Blast",
+     "i": "spell_fire_flamebolt",
+     "when": "All three main fire casts."
+    },
+    {
+     "name": "Combustion burst",
+     "i": "spell_fire_sealoffire",
+     "when": "Trinkets and Combustion."
+    },
+    {
+     "name": "Instant Fire Blast",
+     "i": "spell_fire_fireball",
+     "when": "Cuts your cast to fire it."
+    },
+    {
+     "name": "Counterspell (interrupt)",
+     "i": "spell_frost_iceshock",
+     "when": "Stops the cast, even mid-cast."
+    },
+    {
+     "name": "Polymorph: focus, mouseover or target",
+     "i": "spell_nature_polymorph",
+     "when": "Sheep without losing your target."
+    },
+    {
+     "name": "Use any mana gem",
+     "i": "inv_misc_gem_ruby_01",
+     "when": "Uses the best gem you carry."
+    }
+   ],
+   "links": [
+    [
+     "All Mage macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

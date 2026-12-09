@@ -1,0 +1,251 @@
+{
+ "class": "priest",
+ "spec": "shadow",
+ "spec_key": "shadow",
+ "title": "Shadow Priest",
+ "tagline": "Quick start: keep your dots up, Mind Blast, Mind Flay.",
+ "art": "priest-shadow",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Shadow Priest quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Stay in Shadowform. Keep your damage over time up, then spend your spare time on Mind Flay. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Shadow Word: Pain",
+       "i": "spell_shadow_shadowwordpain",
+       "c": "keep it on"
+      },
+      {
+       "n": "Devouring Plague",
+       "i": "spell_shadow_devouringplague",
+       "c": "keep it on"
+      },
+      {
+       "n": "Mind Blast",
+       "i": "spell_shadow_unholyfrenzy",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Shadow Word: Death",
+       "i": "spell_shadow_demonicfortitude",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Vampiric Embrace",
+       "i": "spell_shadow_unsummonbuilding",
+       "c": "keep it on"
+      },
+      {
+       "n": "Mind Flay",
+       "i": "spell_shadow_siphonmana",
+       "c": "fill, let it finish"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Shadow Word: Pain",
+       "i": "spell_shadow_shadowwordpain",
+       "c": "on each enemy"
+      },
+      {
+       "n": "Devouring Plague",
+       "i": "spell_shadow_devouringplague",
+       "c": "on each enemy"
+      },
+      {
+       "n": "Mind Blast",
+       "i": "spell_shadow_unholyfrenzy",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Mind Flay",
+       "i": "spell_shadow_siphonmana",
+       "c": "fill, let it finish"
+      }
+     ]
+    }
+   ],
+   "after": "Wowhead warns that Shadow Word: Death hurts you back, so do not use it in danger. Vampiric Embrace heals the group from your damage and is optional if nobody needs healing. Do not cut a Mind Flay short: it speeds up the longer it runs. Shadow has no area damage and no big damage cooldown."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Buffs",
+     "items": [
+      {
+       "n": "Power Word: Fortitude",
+       "i": "spell_holy_wordfortitude",
+       "c": "more stamina, 30 min"
+      },
+      {
+       "n": "Prayer of Fortitude",
+       "i": "spell_holy_prayeroffortitude",
+       "c": "the whole group, 60 min"
+      },
+      {
+       "n": "Divine Spirit",
+       "i": "spell_holy_divinespirit",
+       "c": "more spirit (Discipline talent)"
+      },
+      {
+       "n": "Inner Fire",
+       "i": "spell_holy_innerfire",
+       "c": "more armor, keep it on"
+      },
+      {
+       "n": "Shadowform",
+       "i": "spell_shadow_shadowform",
+       "c": "talent: +15% shadow damage"
+      }
+     ]
+    }
+   ],
+   "sub": "Buff the group, drop into Shadowform and cast Mind Blast as the pull."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Shadow has no damage cooldown. Its strength is the group: Vampiric Embrace heals them, and Dark Inspiration (talent) helps casters with mana. Fade lowers your threat before the pull.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Vampiric Embrace",
+       "i": "spell_shadow_unsummonbuilding",
+       "c": "talent"
+      },
+      {
+       "n": "Fade",
+       "i": "spell_magic_lesserinvisibilty",
+       "c": "30 s cooldown"
+      },
+      {
+       "n": "Shadowform",
+       "i": "spell_shadow_shadowform",
+       "c": "talent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Psychic Scream",
+       "i": "spell_shadow_psychicscream",
+       "c": "fear nearby enemies"
+      },
+      {
+       "n": "Fade",
+       "i": "spell_magic_lesserinvisibilty",
+       "c": "drop threat"
+      },
+      {
+       "n": "Dispel Magic",
+       "i": "spell_holy_dispelmagic",
+       "c": "remove a magic effect"
+      },
+      {
+       "n": "Shackle Undead",
+       "i": "spell_nature_slow",
+       "c": "hold an undead enemy"
+      },
+      {
+       "n": "Levitate",
+       "i": "spell_holy_layonhands",
+       "c": "float, no falling"
+      },
+      {
+       "n": "Mind Control",
+       "i": "spell_shadow_shadowworddominate",
+       "c": "take over an enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "00530400003-3-50042201251302051",
+   "split": [
+    15,
+    3,
+    33
+   ],
+   "sub": "The raid build (15 / 3 / 33): deep Shadow, with some Discipline.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Priest"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Mind Blast",
+     "i": "spell_shadow_unholyfrenzy",
+     "when": "Casts Mind Blast."
+    },
+    {
+     "name": "Mind Flay (spam-safe)",
+     "i": "spell_shadow_siphonmana",
+     "when": "Never cuts the channel."
+    },
+    {
+     "name": "Pain / Devouring Plague: mouseover",
+     "i": "spell_shadow_shadowwordpain",
+     "when": "Spread your dots."
+    },
+    {
+     "name": "Shadow Word: Death: mouseover",
+     "i": "spell_shadow_demonicfortitude",
+     "when": "Finish what you hover."
+    },
+    {
+     "name": "Shadowform toggle",
+     "i": "spell_shadow_shadowform",
+     "when": "On; Shift to leave."
+    },
+    {
+     "name": "Vampiric Embrace",
+     "i": "spell_shadow_unsummonbuilding",
+     "when": "Casts Vampiric Embrace."
+    }
+   ],
+   "links": [
+    [
+     "All Priest macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

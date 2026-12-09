@@ -1,0 +1,300 @@
+{
+ "class": "warrior",
+ "spec": "protection",
+ "spec_key": "protection",
+ "title": "Protection Warrior",
+ "tagline": "Quick start: hold the enemy and take the hits.",
+ "art": "warrior-protection",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Protection Warrior quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "You are the tank: stay in Defensive Stance with a shield, keep enemies on you. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Shield Block",
+       "i": "ability_defend",
+       "c": "not on the global cooldown"
+      },
+      {
+       "n": "Revenge",
+       "i": "ability_warrior_revenge",
+       "c": "when it is ready"
+      },
+      {
+       "n": "Shield Slam",
+       "i": "inv_shield_05",
+       "c": "talent"
+      },
+      {
+       "n": "Sunder Armor",
+       "i": "ability_warrior_sunder",
+       "c": "up to 5 stacks"
+      },
+      {
+       "n": "Thunder Clap",
+       "i": "spell_nature_thunderclap",
+       "c": "keep it on"
+      },
+      {
+       "n": "Heroic Strike",
+       "i": "ability_rogue_ambush",
+       "c": "above 30 Rage"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Thunder Clap",
+       "i": "spell_nature_thunderclap",
+       "c": "first"
+      },
+      {
+       "n": "Shield Block",
+       "i": "ability_defend",
+       "c": "not on the global cooldown"
+      },
+      {
+       "n": "Revenge",
+       "i": "ability_warrior_revenge",
+       "c": "when it is ready"
+      },
+      {
+       "n": "Shield Slam",
+       "i": "inv_shield_05",
+       "c": "talent"
+      },
+      {
+       "n": "Cleave",
+       "i": "ability_warrior_cleave",
+       "c": "above 30 Rage"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is hitting someone else",
+     "seq": [
+      {
+       "n": "Taunt",
+       "i": "spell_nature_reincarnation",
+       "c": "takes the enemy"
+      },
+      {
+       "n": "Mocking Blow",
+       "i": "ability_warrior_punishingblow",
+       "c": "backup, Battle Stance"
+      }
+     ]
+    },
+    {
+     "label": "Group is in trouble",
+     "seq": [
+      {
+       "n": "Challenging Shout",
+       "i": "ability_bullrush",
+       "c": "all nearby enemies hit you"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Shield Bash",
+       "i": "ability_warrior_shieldbash",
+       "c": "interrupts it"
+      }
+     ]
+    }
+   ],
+   "after": "From Wowhead&rsquo;s Protection priority: use it loosely, a tank reacts to what is happening. If you are the only Warrior in the group, also keep Battle Shout, Sunder Armor, Thunder Clap and Demoralizing Shout up. Sunder Armor is the biggest raid damage button you can press."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Defensive Stance",
+       "i": "ability_warrior_defensivestance",
+       "c": "10% less damage taken, +80% threat"
+      },
+      {
+       "n": "Battle Shout",
+       "i": "ability_warrior_battleshout",
+       "c": "+140 attack power for the group, 3 min"
+      },
+      {
+       "n": "Bloodrage",
+       "i": "ability_racial_bloodrage",
+       "c": "Rage for health"
+      }
+     ]
+    },
+    {
+     "tag": "Stances",
+     "items": [
+      {
+       "n": "Battle Stance",
+       "i": "ability_warrior_offensivestance",
+       "c": "Charge, Rend, Overpower"
+      },
+      {
+       "n": "Defensive Stance",
+       "i": "ability_warrior_defensivestance",
+       "c": "tanking"
+      },
+      {
+       "n": "Berserker Stance",
+       "i": "ability_racial_avatar",
+       "c": "Whirlwind, Pummel"
+      }
+     ]
+    }
+   ],
+   "sub": "Defensive Stance, shield on, buff the group. Open with Sunder Armor and Thunder Clap."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Shield Wall: 60% less damage for 12 s. Use it before a big hit, not after. Last Stand (talent): 30% more health for 20 s. Retaliation needs Battle Stance and is best against several enemies.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Shield Wall",
+       "i": "ability_warrior_shieldwall",
+       "c": "15 minute cooldown, 4 with the talent"
+      },
+      {
+       "n": "Last Stand",
+       "i": "spell_holy_ashestoashes",
+       "c": "3 minute cooldown (talent)"
+      },
+      {
+       "n": "Retaliation",
+       "i": "ability_warrior_challange",
+       "c": "15 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Taunt",
+       "i": "spell_nature_reincarnation",
+       "c": "pull one enemy back"
+      },
+      {
+       "n": "Mocking Blow",
+       "i": "ability_warrior_punishingblow",
+       "c": "backup taunt"
+      },
+      {
+       "n": "Challenging Shout",
+       "i": "ability_bullrush",
+       "c": "pull all nearby enemies"
+      },
+      {
+       "n": "Shield Bash",
+       "i": "ability_warrior_shieldbash",
+       "c": "interrupt"
+      },
+      {
+       "n": "Disarm",
+       "i": "ability_warrior_disarm",
+       "c": "enemy hits softer"
+      },
+      {
+       "n": "Concussion Blow",
+       "i": "ability_thunderbolt",
+       "c": "stun 5 s (talent)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "04-05050005-050530120301021351",
+   "split": [
+    4,
+    15,
+    32
+   ],
+   "sub": "The standard raid build (4 / 15 / 32): deep Protection, with a little Fury.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Warrior"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Shield Block + Revenge",
+     "i": "ability_defend",
+     "when": "Starts your swings and casts Shield Block then Revenge."
+    },
+    {
+     "name": "Shield Slam",
+     "i": "inv_shield_05",
+     "when": "Starts your swings and casts Shield Slam."
+    },
+    {
+     "name": "Sunder Armor: mouseover",
+     "i": "ability_warrior_sunder",
+     "when": "Tab-less threat on extra mobs."
+    },
+    {
+     "name": "Thunder Clap, stance-aware",
+     "i": "spell_nature_thunderclap",
+     "when": "Clap from any stance but Berserker."
+    },
+    {
+     "name": "Taunt (mouseover)",
+     "i": "spell_nature_reincarnation",
+     "when": "Taunt what you hover."
+    },
+    {
+     "name": "Shield Wall, Shift Last Stand",
+     "i": "ability_warrior_shieldwall",
+     "when": "Both panic buttons on one key."
+    }
+   ],
+   "links": [
+    [
+     "All Warrior macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

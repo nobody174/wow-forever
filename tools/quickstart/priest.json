@@ -1,0 +1,81 @@
+{
+ "kind": "hub",
+ "class": "priest",
+ "title": "Priest hub",
+ "tagline": "Light and shadow answer the same prayer.",
+ "lede": "Pick your spec for a short quick start, or jump to talents, enchants and macros.",
+ "description": "Priest hub for WoW Forever: quick starts for every spec, talents, enchants and macros.",
+ "portals": [
+  {
+   "spec": "priest-discipline",
+   "name": "Discipline",
+   "small": "Healer: shields and Penance",
+   "href": "priest-discipline.html"
+  },
+  {
+   "spec": "priest-holy",
+   "name": "Holy",
+   "small": "Healer: Renew, Greater Heal, Prayer of Mending",
+   "href": "priest-holy.html"
+  },
+  {
+   "spec": "priest-shadow",
+   "name": "Shadow",
+   "small": "Damage: Mind Blast, Mind Flay, dots",
+   "href": "priest-shadow.html"
+  }
+ ],
+ "cards": [
+  {
+   "id": "talents",
+   "title": "Talents",
+   "text": "Raid, dungeon and PvP talent builds, and the calculator.",
+   "links": [
+    {
+     "t": "Priest builds",
+     "small": "Pick a spec, see the build",
+     "href": "builds.html?class=Priest"
+    },
+    {
+     "t": "Talent calculator",
+     "href": "talents.html#priest"
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Enchants",
+   "text": "The enchants your gear wants, and who can make them.",
+   "links": [
+    {
+     "t": "Professions and enchants",
+     "href": "professions.html#bis/priest"
+    }
+   ]
+  },
+  {
+   "id": "macros",
+   "title": "Macros",
+   "text": "Ready to copy or install with the addon.",
+   "links": [
+    {
+     "t": "Macros",
+     "small": "Open the Priest tab",
+     "href": "macros.html"
+    }
+   ]
+  },
+  {
+   "id": "addon",
+   "title": "In the addon",
+   "text": "Setup for your bars and layout, and reminders while you play.",
+   "links": [
+    {
+     "t": "Get the Road to Forever addon",
+     "href": "addons.html"
+    }
+   ]
+  }
+ ],
+ "note": "Priest pages are linked from here, nothing is copied: each one stays the single place for its data."
+}

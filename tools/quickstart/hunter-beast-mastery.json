@@ -1,0 +1,315 @@
+{
+ "class": "hunter",
+ "spec": "beast-mastery",
+ "spec_key": "beast-mastery",
+ "title": "Beast Mastery Hunter",
+ "tagline": "Quick start: you shoot, your pet bites.",
+ "art": "hunter-beast-mastery",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Beast Mastery Hunter quick start for WoW Forever: what to press, your pet, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Stay at range and keep your pet attacking. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "Opening a fight",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "and send your pet"
+      },
+      {
+       "n": "Serpent Sting",
+       "i": "ability_hunter_quickshot",
+       "c": "keep it on"
+      },
+      {
+       "n": "Summon Hawk",
+       "i": "ability_hunter_animalhandler",
+       "c": "then shoot"
+      }
+     ]
+    },
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "keep it on"
+      },
+      {
+       "n": "Serpent Sting",
+       "i": "ability_hunter_quickshot",
+       "c": "keep it on"
+      },
+      {
+       "n": "Summon Hawk",
+       "i": "ability_hunter_animalhandler",
+       "c": "18 s, two at once"
+      },
+      {
+       "n": "Arcane Shot",
+       "i": "ability_impalingbolt",
+       "c": "every third time, instead of the hawk"
+      },
+      {
+       "n": "Aimed Shot",
+       "i": "inv_spear_07",
+       "c": "when ready"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "priority target"
+      },
+      {
+       "n": "Multi-Shot",
+       "i": "ability_upgrademoonglaive",
+       "c": "4 or fewer enemies"
+      },
+      {
+       "n": "Explosive Trap",
+       "i": "spell_fire_selfdestruct",
+       "c": "run in, if mana allows"
+      },
+      {
+       "n": "Volley",
+       "i": "ability_marksmanship",
+       "c": "channel all 6 s"
+      }
+     ]
+    },
+    {
+     "label": "Enemy runs away",
+     "seq": [
+      {
+       "n": "Concussive Shot",
+       "i": "spell_frost_stun",
+       "c": "slows it"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is enraged",
+     "seq": [
+      {
+       "n": "Tranquilizing Shot",
+       "i": "spell_nature_drowsy",
+       "c": "strips a frenzy effect"
+      }
+     ]
+    },
+    {
+     "label": "Enemy on you",
+     "seq": [
+      {
+       "n": "Freezing Trap",
+       "i": "spell_frost_chainsofice",
+       "c": "holds one, breaks on damage"
+      },
+      {
+       "n": "Feign Death",
+       "i": "ability_rogue_feigndeath",
+       "c": "enemies may ignore you"
+      }
+     ]
+    }
+   ],
+   "after": "Summon Hawk and Arcane Shot share a 6 second cooldown, Aimed Shot and Multi-Shot share another. Summon Hawk and Bestial Wrath are talents: until you have them, use Arcane Shot and Aimed Shot."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "sub": "Call your pet, put on your Aspect and keep ammo in your quiver or ammo pouch.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Aspect of the Hawk",
+       "i": "spell_nature_ravenform",
+       "c": "+120 ranged attack power"
+      },
+      {
+       "n": "Trueshot Aura",
+       "i": "ability_trueshot",
+       "c": "group ranged attack power (talent)"
+      }
+     ]
+    },
+    {
+     "tag": "Your pet",
+     "items": [
+      {
+       "n": "Call Pet",
+       "i": "ability_hunter_beastcall",
+       "c": "brings it back"
+      },
+      {
+       "n": "Mend Pet",
+       "i": "ability_hunter_mendpet",
+       "c": "heals it, 5 s channel"
+      },
+      {
+       "n": "Revive Pet",
+       "i": "ability_hunter_beastsoothe",
+       "c": "when it died"
+      },
+      {
+       "n": "Feed Pet",
+       "i": "ability_hunter_beasttraining",
+       "c": "keep it happy"
+      },
+      {
+       "n": "Kill Command",
+       "i": "ability_hunter_killcommand",
+       "c": "pet bites +60%, 30 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Rapid Fire: +40% attack speed for 15 s, every 5 minutes. Bestial Wrath (talent): your pet does 50% more damage for 18 s, every 2 minutes. Use both whenever they are ready, with your trinkets and racial.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Rapid Fire",
+       "i": "ability_hunter_runningshot",
+       "c": "5 minute cooldown"
+      },
+      {
+       "n": "Bestial Wrath",
+       "i": "ability_druid_ferociousbite",
+       "c": "2 minute cooldown"
+      },
+      {
+       "n": "Intimidation",
+       "i": "ability_devour",
+       "c": "your pet stuns, 3 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Concussive Shot",
+       "i": "spell_frost_stun",
+       "c": "slow a runner"
+      },
+      {
+       "n": "Tranquilizing Shot",
+       "i": "spell_nature_drowsy",
+       "c": "strip a frenzy"
+      },
+      {
+       "n": "Freezing Trap",
+       "i": "spell_frost_chainsofice",
+       "c": "hold one enemy"
+      },
+      {
+       "n": "Feign Death",
+       "i": "ability_rogue_feigndeath",
+       "c": "enemies may ignore you"
+      },
+      {
+       "n": "Aspect of the Cheetah",
+       "i": "ability_mount_jungletiger",
+       "c": "run faster, dazed if hit"
+      },
+      {
+       "n": "Aspect of the Viper",
+       "i": "ability_hunter_aspectoftheviper",
+       "c": "mana back, 50% less damage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "5320001505101251-00530520014",
+   "split": [
+    31,
+    20,
+    0
+   ],
+   "sub": "The raid and dungeon build (31 / 20 / 0): nearly all Beast Mastery, with some Marksmanship.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Hunter"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Hunter's Mark + send pet (opener)",
+     "i": "ability_hunter_snipershot",
+     "when": "Marks your target and sends your pet in."
+    },
+    {
+     "name": "Arcane Shot / Summon Hawk",
+     "i": "ability_hunter_animalhandler",
+     "when": "Plain press: Arcane Shot. Shift: Summon Hawk."
+    },
+    {
+     "name": "Bestial Wrath burst",
+     "i": "ability_druid_ferociousbite",
+     "when": "Pet in, trinket, Bestial Wrath. Hold Shift to add Rapid Fire."
+    },
+    {
+     "name": "One-key pet care",
+     "i": "ability_hunter_mendpet",
+     "when": "Calls your pet, revives it (or Shift), or mends it: whichever applies."
+    },
+    {
+     "name": "Aspect: Hawk in combat, Cheetah out",
+     "i": "spell_nature_ravenform",
+     "when": "Hawk in a fight, Cheetah out of one."
+    },
+    {
+     "name": "Freezing / Frost Trap",
+     "i": "spell_frost_chainsofice",
+     "when": "Freezing Trap; Shift for Frost Trap. Stops your attacks so the trap holds."
+    }
+   ],
+   "links": [
+    [
+     "All Hunter macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

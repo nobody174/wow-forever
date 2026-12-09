@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assassination Rogue quick start — WoW Forever</title>
+<meta name="description" content="Assassination Rogue quick start for WoW Forever: what to press, talents and macros to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Road to Forever">
+<meta property="og:title" content="Assassination Rogue quick start — Road to Forever">
+<meta property="og:description" content="Assassination Rogue quick start for WoW Forever: what to press, talents and macros to copy.">
+<meta property="og:url" content="https://nobody174.github.io/wow-forever/rogue-assassination.html">
+<meta property="og:image" content="https://nobody174.github.io/wow-forever/assets/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Road to Forever">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* topbar:begin */
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600) 0%,var(--leather-800) 100%);
+  border-bottom:2px solid var(--bronze-500);box-shadow:inset 0 -8px 12px -8px rgba(var(--abyss-rgb),.8),0 1px 0 rgba(var(--gold-rgb),.3),0 4px 14px rgba(var(--abyss-rgb),.6);
+  transition:background-color .25s ease,border-color .25s ease}
+.topbar .site-title{display:flex;align-items:center;min-height:44px;font:400 21px/1.1 var(--serif);color:var(--gold-300);text-decoration:none;letter-spacing:.04em;justify-self:start}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;justify-self:center}
+@media (max-width:1250px){
+  .topbar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px}
+  .topbar .site-title{justify-self:center;min-height:32px}
+}
+/* links: small capitals on the leather, no boxes; a glowing diamond marks the page, a gold line grows under the pointer */
+.topbar nav a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;
+  font:400 15px/1.1 var(--serif);letter-spacing:.12em;color:var(--vellum-dim);text-decoration:none;text-shadow:0 1px 2px var(--abyss);
+  background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
+.topbar nav a:hover{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
+.topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+/* the main tool carries a small gem */
+@media (min-width:701px){
+  .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
+}
+.topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+.topbar .nav-more,.topbar .nav-home{display:none}
+@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
+@media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
+/* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
+@media (max-width:700px){
+  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
+  .topbar.menu-open{z-index:100}
+  .topbar .site-title{flex:1 1 auto;min-width:0;min-height:44px;text-align:left;justify-self:start;font-size:16px;white-space:nowrap}
+  .topbar .menu-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;
+    background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .menu-btn span{display:block;width:20px;height:2px;background:var(--gold-300)}
+  .topbar nav{position:fixed;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;
+    width:min(320px,86vw);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
+    border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
+    transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
+  .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
+    font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .nav-group{display:block;flex:none;margin:12px 20px 4px;padding-bottom:6px;border-bottom:1px solid var(--bronze-500);
+    font:400 13px/1 var(--serif);letter-spacing:.16em;color:var(--vellum-dim)}
+  .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
+    flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
+  .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
+  .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
+  .topbar nav a[aria-current="page"]::after{display:none}
+  .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
+html.menu-lock,html.menu-lock body{overflow:hidden}
+/* topbar:end */
+</style>
+<link rel="stylesheet" href="quickstart.css?v=20261210b">
+<link rel="stylesheet" href="talentcalc.css?v=20261209b">
+<link rel="stylesheet" href="specs.css?v=2">
+<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="pages.css?v=22">
+</head>
+<body class="pg-shq">
+<div class="topbar">
+  <a class="site-title" href="index.html">Road to Forever</a>
+  <nav id="site-nav" aria-label="Site">
+    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <a class="nav-home" href="index.html">Home</a>
+    <span class="nav-group">Character</span>
+    <a href="builds.html">Builds</a>
+    <a href="talents.html">Talent / Legacy Calc</a>
+    <a href="professions.html">Professions</a>
+    <a href="auction-house.html">Auction House</a>
+    <span class="nav-group">Interface</span>
+    <a href="macros.html">Macros</a>
+    <a href="addons.html">Addons</a>
+    <span class="nav-group nav-more">More</span>
+    <a class="nav-more" href="library-books.html">Library Books</a>
+    <a class="nav-more" href="news.html">News</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="menu-shade"></div>
+</div>
+<script src="nav.js?v=11" defer></script>
+<main class="wrap" style="--c:#FFF569">
+  <header class="banner" style="--c:#FFF569">
+    <div class="banner-art" aria-hidden="true"><i data-spec="rogue-assassination"></i><i data-spec="rogue-assassination"></i><i data-spec="rogue-assassination"></i></div>
+    <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_rogue.jpg" alt="" width="64" height="64"><div><h1>Assassination Rogue</h1><p>Quick start: Mutilate, Slice and Dice, Eviscerate.</p></div></div>
+  </header>
+  <div id="provenance"></div>
+
+  <section class="pn" aria-labelledby="h-press">
+    <h2 id="h-press">What do I press?</h2>
+    <p class="sub">Energy is your fuel and Combo Points are your finisher fuel: a builder adds one Combo Point, a finisher spends them all. Left to right: press the first button that is ready.</p>
+    <div class="sit"><span class="lab">Open the fight</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_garrote.jpg" width="56" height="56" alt="" loading="lazy"><b>Garrote</b><span class="cap">from Stealth, behind the target</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_deadlybrew.jpg" width="56" height="56" alt="" loading="lazy"><b>Mutilate</b><span class="cap">first builder</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_slicedice.jpg" width="56" height="56" alt="" loading="lazy"><b>Slice and Dice</b><span class="cap">with as few Combo Points as you can</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_theblackarrow.jpg" width="56" height="56" alt="" loading="lazy"><b>Shank</b><span class="cap">on cooldown</span></span></div></div><div class="sit"><span class="lab">One enemy</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_slicedice.jpg" width="56" height="56" alt="" loading="lazy"><b>Slice and Dice</b><span class="cap">keep it on</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_theblackarrow.jpg" width="56" height="56" alt="" loading="lazy"><b>Shank</b><span class="cap">on cooldown</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_deadlybrew.jpg" width="56" height="56" alt="" loading="lazy"><b>Mutilate</b><span class="cap">builder</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_eviscerate.jpg" width="56" height="56" alt="" loading="lazy"><b>Eviscerate</b><span class="cap">at 3 or more Combo Points</span></span></div></div><div class="sit"><span class="lab">Burst</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_ice_lament.jpg" width="56" height="56" alt="" loading="lazy"><b>Cold Blood</b><span class="cap">then a 5-point finisher</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_eviscerate.jpg" width="56" height="56" alt="" loading="lazy"><b>Eviscerate</b><span class="cap">with Cold Blood</span></span></div></div><div class="sit"><span class="lab">Enemy is casting</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_kick.jpg" width="56" height="56" alt="" loading="lazy"><b>Kick</b><span class="cap">interrupt</span></span></div></div>
+    <p class="sub" style="margin:12px 0 0">Rogues have no real area damage: single target all the way. Keep Slice and Dice up at all times, then spend Combo Points on Eviscerate. Mutilate does 50% more damage on a poisoned target, so keep poison on both weapons.</p>
+  </section>
+
+  <section class="pn" aria-labelledby="h-pull">
+    <h2 id="h-pull">Before the pull</h2>
+    <p class="sub">Poison both weapons, sneak up and open from behind.</p>
+    <div class="row"><div><span class="tag">Poisons</span><div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_poisons.jpg" width="56" height="56" alt="" loading="lazy"><b>Instant Poison</b><span class="cap">main hand</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_dualweild.jpg" width="56" height="56" alt="" loading="lazy"><b>Deadly Poison</b><span class="cap">off hand</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_poisonsting.jpg" width="56" height="56" alt="" loading="lazy"><b>Crippling Poison</b><span class="cap">to slow runners</span></span></div></div></div>
+    <div class="row"><div><span class="tag">Stealth</span><div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_stealth.jpg" width="56" height="56" alt="" loading="lazy"><b>Stealth</b><span class="cap">sneak up on the target</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_possession.jpg" width="56" height="56" alt="" loading="lazy"><b>Premeditation</b><span class="cap">talent: 2 combo points (Subtlety)</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_distract.jpg" width="56" height="56" alt="" loading="lazy"><b>Distract</b><span class="cap">pull the enemy&#x27;s eyes away</span></span></div></div></div>
+    <p class="sub" style="margin:12px 0 0">[['Vanish', '10 s of stealth, a second opener']]</p>
+  </section>
+
+  <section class="pn" aria-labelledby="h-cd">
+    <h2 id="h-cd">Your big button</h2>
+    <p class="sub">Cold Blood (talent): your next Mutilate, Eviscerate or Ambush is a guaranteed critical hit. Use it with a 5-point Eviscerate when the enemy is at its weakest, every 3 minutes.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_ice_lament.jpg" width="56" height="56" alt="" loading="lazy"><b>Cold Blood</b><span class="cap">3 minute cooldown</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_vanish.jpg" width="56" height="56" alt="" loading="lazy"><b>Vanish</b><span class="cap">5 minute cooldown, a second Garrote or Ambush</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-util">
+    <h2 id="h-util">Other buttons</h2>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_kick.jpg" width="56" height="56" alt="" loading="lazy"><b>Kick</b><span class="cap">interrupt</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_kidneyshot.jpg" width="56" height="56" alt="" loading="lazy"><b>Kidney Shot</b><span class="cap">stun, longer with more Combo Points</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_gouge.jpg" width="56" height="56" alt="" loading="lazy"><b>Gouge</b><span class="cap">incapacitate, 4 s</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_mindsteal.jpg" width="56" height="56" alt="" loading="lazy"><b>Blind</b><span class="cap">10 s, needs a powder</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_sap.jpg" width="56" height="56" alt="" loading="lazy"><b>Sap</b><span class="cap">out of combat, humanoids</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shadow_shadowward.jpg" width="56" height="56" alt="" loading="lazy"><b>Evasion</b><span class="cap">+50% dodge, 15 s</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_sprint.jpg" width="56" height="56" alt="" loading="lazy"><b>Sprint</b><span class="cap">+70% speed</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_vanish.jpg" width="56" height="56" alt="" loading="lazy"><b>Vanish</b><span class="cap">drop out of combat</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_feint.jpg" width="56" height="56" alt="" loading="lazy"><b>Feint</b><span class="cap">less threat</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-talents">
+    <h2 id="h-talents">Talents</h2>
+    <p class="sub">The raid and dungeon build (31 / 19 / 1): deep Assassination.</p>
+    <div id="calc" class="calc">Loading talents&hellip;</div>
+    <div class="more"><a href="builds.html?class=Rogue">More builds</a></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-macros">
+    <h2 id="h-macros">Macros to copy</h2>
+    <p class="sub">Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.</p>
+    <div class="macs"><article class="mac" data-name="Mutilate"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_deadlybrew.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Mutilate</h3><p>Builder with auto-attack.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Cold Blood + Ambush"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_ice_lament.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Cold Blood + Ambush</h3><p>Casts Cold Blood then Ambush.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Cold Blood plus a finisher"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_ice_lament.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Cold Blood plus a finisher</h3><p>Guaranteed crit; Shift for Mutilate.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Mutilate, then Slice and Dice"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_slicedice.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Mutilate, then Slice and Dice</h3><p>Two presses start a long fight.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Slice and Dice, Venom with Shift"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_slicedice.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Slice and Dice, Venom with Shift</h3><p>Both upkeep buffs.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Kick (mouseover)"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_kick.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Kick (mouseover)</h3><p>Interrupt priority built in.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article></div>
+    <div class="more"><a href="macros.html">All Rogue macros</a></div>
+  </section>
+  <p class="foot">Numbers from Wowhead&rsquo;s WoW: Forever data (patch 1.60.1). Not all of it is tested in game yet: your tooltip wins.</p>
+</main>
+<script src="talentcalc.js?v=20261209b"></script>
+<script src="class-macros.js?v=3"></script>
+<script>window.QS={"cls":"rogue","clsName":"Rogue","key":"assassination","build":{"code":"00530311231251031-32030302020103-001"}};</script>
+<script src="quickstart.js?v=20261210b"></script>
+<script src="footer.js" defer></script>
+<script src="provenance.js" defer></script>
+</body>
+</html>

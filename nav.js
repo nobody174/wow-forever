@@ -20,8 +20,8 @@
     var name = id.charAt(0).toUpperCase() + id.slice(1);
     var a = document.createElement("a");
     a.className = "me-chip"; a.style.setProperty("--own", COL[id]);
-    a.href = id === "hunter" ? "hunter.html" : "builds.html?class=" + name;
-    a.title = "Your character: " + name + ". Opens your builds.";
+    a.href = id + ".html";
+    a.title = "Your character: " + name + ". Opens your class page.";
     a.innerHTML = '<img src="https://wow.zamimg.com/images/wow/icons/large/classicon_' + id + '.jpg" alt="" width="28" height="28"><span>' + name + "</span>";
     var menuBtn = bar.querySelector(".menu-btn");
     bar.insertBefore(a, menuBtn || null);

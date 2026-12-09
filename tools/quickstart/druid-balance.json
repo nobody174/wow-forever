@@ -1,0 +1,241 @@
+{
+ "class": "druid",
+ "spec": "balance",
+ "spec_key": "balance",
+ "title": "Balance Druid",
+ "tagline": "Quick start: Moonfire, Insect Swarm, Wrath and Starfire.",
+ "art": "druid-balance",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Balance Druid quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Weave your Wrath and Starfire, and keep two damage-over-time spells on the target. Left to right: cast the first spell that is due.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Faerie Fire",
+       "i": "spell_nature_faeriefire",
+       "c": "one druid keeps it on the boss"
+      },
+      {
+       "n": "Insect Swarm",
+       "i": "spell_nature_insectswarm",
+       "c": "keep it on"
+      },
+      {
+       "n": "Moonfire",
+       "i": "spell_nature_starfall",
+       "c": "keep it on"
+      },
+      {
+       "n": "Wrath",
+       "i": "spell_nature_lightning",
+       "c": "once, it banks Eclipse charges"
+      },
+      {
+       "n": "Starfire",
+       "i": "spell_arcane_starfire",
+       "c": "twice, it spends them"
+      }
+     ]
+    },
+    {
+     "label": "Mana is low",
+     "seq": [
+      {
+       "n": "Wrath",
+       "i": "spell_nature_lightning",
+       "c": "spam it"
+      },
+      {
+       "n": "Innervate",
+       "i": "spell_nature_lightning",
+       "c": "on yourself"
+      },
+      {
+       "n": "Omen of Clarity",
+       "i": "spell_nature_crystalball",
+       "c": "free cast: use it on Starfire"
+      }
+     ]
+    }
+   ],
+   "after": "From Wowhead: every Wrath that lands banks Eclipse charges, which make your next two Starfires faster, so the rhythm is one Wrath and two Starfires. A Wrath that misses banks nothing, so hit gear matters a lot for Balance. Moonfire is the most expensive spell you cast: drop it first when mana gets tight. Moonkin Form gives the raid +3% spell crit."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Buffs",
+     "items": [
+      {
+       "n": "Mark of the Wild",
+       "i": "spell_nature_regeneration",
+       "c": "stats and armor, 30 min"
+      },
+      {
+       "n": "Thorns",
+       "i": "spell_nature_thorns",
+       "c": "damage to attackers"
+      }
+     ]
+    },
+    {
+     "tag": "Form",
+     "items": [
+      {
+       "n": "Moonkin Form",
+       "i": "spell_nature_forceofnature",
+       "c": "talent: +3% spell crit for the raid"
+      }
+     ]
+    }
+   ],
+   "sub": "Shift into Moonkin Form, buff the group and pull with Wrath."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Balance has no big damage cooldown. The one that matters is mana: Innervate gives you (or a friend) a lot of mana in a long fight. Wowhead says spamming Wrath is a real answer to running dry.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Innervate",
+       "i": "spell_nature_lightning",
+       "c": "mana"
+      },
+      {
+       "n": "Moonkin Form",
+       "i": "spell_nature_forceofnature",
+       "c": "talent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Entangling Roots",
+       "i": "spell_nature_stranglevines",
+       "c": "hold an enemy in place"
+      },
+      {
+       "n": "Hibernate",
+       "i": "spell_nature_sleep",
+       "c": "put a beast to sleep"
+      },
+      {
+       "n": "Faerie Fire",
+       "i": "spell_nature_faeriefire",
+       "c": "less armor, shows stealth"
+      },
+      {
+       "n": "Innervate",
+       "i": "spell_nature_lightning",
+       "c": "mana for a caster"
+      },
+      {
+       "n": "Rebirth",
+       "i": "spell_nature_reincarnation",
+       "c": "raise a friend in combat"
+      },
+      {
+       "n": "Remove Curse",
+       "i": "spell_holy_removecurse",
+       "c": "clean a curse"
+      },
+      {
+       "n": "Abolish Poison",
+       "i": "spell_nature_nullifypoison_02",
+       "c": "clean a poison"
+      },
+      {
+       "n": "Hurricane",
+       "i": "spell_nature_cyclone",
+       "c": "channel, damages and slows a pack"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "5532220115001301--5053",
+   "split": [
+    31,
+    0,
+    13
+   ],
+   "sub": "The raid and dungeon build (31 / 0 / 13): deep Balance, with a little Restoration.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Druid"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Starfire / Wrath",
+     "i": "spell_arcane_starfire",
+     "when": "Both nukes on one key."
+    },
+    {
+     "name": "Eclipse cycle",
+     "i": "spell_nature_lightning",
+     "when": "One Wrath, two Starfire."
+    },
+    {
+     "name": "Moonfire, then Insect Swarm",
+     "i": "spell_nature_starfall",
+     "when": "Two presses, both dots."
+    },
+    {
+     "name": "Moonfire: mouseover",
+     "i": "spell_nature_starfall",
+     "when": "Spread dots."
+    },
+    {
+     "name": "Insect Swarm: mouseover",
+     "i": "spell_nature_insectswarm",
+     "when": "Spread dots."
+    },
+    {
+     "name": "Starfire (back into Moonkin, Ctrl = Wrath)",
+     "i": "spell_nature_forceofnature",
+     "when": "Casts Moonkin Form then Starfire. Hold Ctrl: Wrath."
+    }
+   ],
+   "links": [
+    [
+     "All Druid macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

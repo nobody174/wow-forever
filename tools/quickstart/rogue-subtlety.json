@@ -1,0 +1,302 @@
+{
+ "class": "rogue",
+ "spec": "subtlety",
+ "spec_key": "subtlety",
+ "title": "Subtlety Rogue",
+ "tagline": "Quick start: Hemorrhage, Rupture, Death Mark.",
+ "art": "rogue-subtlety",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Subtlety Rogue quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Energy is your fuel and Combo Points are your finisher fuel: a builder adds one Combo Point, a finisher spends them all. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "Open the fight",
+     "seq": [
+      {
+       "n": "Premeditation",
+       "i": "spell_shadow_possession",
+       "c": "before the pull"
+      },
+      {
+       "n": "Garrote",
+       "i": "ability_rogue_garrote",
+       "c": "from Stealth, behind the target"
+      },
+      {
+       "n": "Hemorrhage",
+       "i": "spell_shadow_lifedrain",
+       "c": "builder"
+      },
+      {
+       "n": "Death Mark",
+       "i": "ability_creature_cursed_02",
+       "c": "at 4 or more Combo Points"
+      }
+     ]
+    },
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Death Mark",
+       "i": "ability_creature_cursed_02",
+       "c": "at 4 or more Combo Points"
+      },
+      {
+       "n": "Rupture",
+       "i": "ability_rogue_rupture",
+       "c": "keep it on, 4 or more Combo Points"
+      },
+      {
+       "n": "Shank",
+       "i": "ability_theblackarrow",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Ghostly Strike",
+       "i": "spell_shadow_curse",
+       "c": "talent, reapplies Garrote"
+      },
+      {
+       "n": "Hemorrhage",
+       "i": "spell_shadow_lifedrain",
+       "c": "builder"
+      }
+     ]
+    },
+    {
+     "label": "Burst",
+     "seq": [
+      {
+       "n": "Preparation",
+       "i": "spell_shadow_antishadow",
+       "c": "resets your cooldowns"
+      },
+      {
+       "n": "Vanish",
+       "i": "ability_vanish",
+       "c": "then reopen"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Kick",
+       "i": "ability_kick",
+       "c": "interrupt"
+      }
+     ]
+    }
+   ],
+   "after": "Death Mark goes before Rupture: use both at 4 or more Combo Points. Wowhead says to reapply Garrote with Ghostly Strike, and Vanish is the backup. Slice and Dice is not part of Deep Sub."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Poisons",
+     "items": [
+      {
+       "n": "Instant Poison",
+       "i": "ability_poisons",
+       "c": "main hand"
+      },
+      {
+       "n": "Deadly Poison",
+       "i": "ability_rogue_dualweild",
+       "c": "off hand"
+      },
+      {
+       "n": "Crippling Poison",
+       "i": "ability_poisonsting",
+       "c": "to slow runners"
+      }
+     ]
+    },
+    {
+     "tag": "Stealth",
+     "items": [
+      {
+       "n": "Stealth",
+       "i": "ability_stealth",
+       "c": "sneak up on the target"
+      },
+      {
+       "n": "Premeditation",
+       "i": "spell_shadow_possession",
+       "c": "talent: 2 combo points (Subtlety)"
+      },
+      {
+       "n": "Distract",
+       "i": "ability_rogue_distract",
+       "c": "pull the enemy's eyes away"
+      }
+     ]
+    }
+   ],
+   "sub": "Poison both weapons, use Premeditation and open from Stealth.",
+   "after": [
+    [
+     "Preparation",
+     "resets your cooldowns after Vanish"
+    ]
+   ]
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Premeditation (talent): 2 Combo Points before the pull, every 2 minutes. Preparation (talent): resets Vanish, Premeditation and other cooldowns, every 10 minutes. Use it right after Vanish for a second opener.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Premeditation",
+       "i": "spell_shadow_possession",
+       "c": "2 minute cooldown"
+      },
+      {
+       "n": "Preparation",
+       "i": "spell_shadow_antishadow",
+       "c": "10 minute cooldown"
+      },
+      {
+       "n": "Vanish",
+       "i": "ability_vanish",
+       "c": "5 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Kick",
+       "i": "ability_kick",
+       "c": "interrupt"
+      },
+      {
+       "n": "Kidney Shot",
+       "i": "ability_rogue_kidneyshot",
+       "c": "stun, longer with more Combo Points"
+      },
+      {
+       "n": "Gouge",
+       "i": "ability_gouge",
+       "c": "incapacitate, 4 s"
+      },
+      {
+       "n": "Blind",
+       "i": "spell_shadow_mindsteal",
+       "c": "10 s, needs a powder"
+      },
+      {
+       "n": "Sap",
+       "i": "ability_sap",
+       "c": "out of combat, humanoids"
+      },
+      {
+       "n": "Evasion",
+       "i": "spell_shadow_shadowward",
+       "c": "+50% dodge, 15 s"
+      },
+      {
+       "n": "Sprint",
+       "i": "ability_rogue_sprint",
+       "c": "+70% speed"
+      },
+      {
+       "n": "Vanish",
+       "i": "ability_vanish",
+       "c": "drop out of combat"
+      },
+      {
+       "n": "Feint",
+       "i": "ability_rogue_feint",
+       "c": "less threat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "005320011-320003-035230031321001151",
+   "split": [
+    12,
+    8,
+    31
+   ],
+   "sub": "The Deep Sub raid build (12 / 8 / 31): mostly Subtlety.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Rogue"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Hemorrhage",
+     "i": "spell_shadow_lifedrain",
+     "when": "Builder with auto-attack."
+    },
+    {
+     "name": "Premeditation, then open",
+     "i": "spell_shadow_possession",
+     "when": "Combo points before the first hit."
+    },
+    {
+     "name": "Finisher selector",
+     "i": "ability_rogue_rupture",
+     "when": "Eviscerate, with Rupture and Expose Armor on modifiers."
+    },
+    {
+     "name": "Stealth opener by modifier",
+     "i": "ability_rogue_ambush",
+     "when": "Ambush or Cheap Shot out of Stealth, Sinister Strike otherwise."
+    },
+    {
+     "name": "Stealth or Vanish by combat",
+     "i": "ability_vanish",
+     "when": "One stealth key."
+    },
+    {
+     "name": "Kick (mouseover)",
+     "i": "ability_kick",
+     "when": "Interrupt priority built in."
+    }
+   ],
+   "links": [
+    [
+     "All Rogue macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

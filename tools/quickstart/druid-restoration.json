@@ -1,0 +1,246 @@
+{
+ "class": "druid",
+ "spec": "restoration",
+ "spec_key": "restoration",
+ "title": "Restoration Druid",
+ "tagline": "Quick start: Rejuvenation, Regrowth, Swiftmend.",
+ "art": "druid-restoration",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Restoration Druid quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Healing is about being ready before the damage. Put a heal over time on someone who is about to be hurt. Left to right: press the first button that is useful.",
+   "rows": [
+    {
+     "label": "Light damage",
+     "seq": [
+      {
+       "n": "Rejuvenation",
+       "i": "spell_nature_rejuvenation",
+       "c": "efficient heal over time"
+      },
+      {
+       "n": "Regrowth",
+       "i": "spell_nature_resistnature",
+       "c": "adds a second heal over time"
+      }
+     ]
+    },
+    {
+     "label": "Heavy damage",
+     "seq": [
+      {
+       "n": "Regrowth",
+       "i": "spell_nature_resistnature",
+       "c": "for the spike"
+      },
+      {
+       "n": "Swiftmend",
+       "i": "inv_relics_idolofrejuvenation",
+       "c": "if it may get lethal"
+      }
+     ]
+    },
+    {
+     "label": "Lethal damage",
+     "seq": [
+      {
+       "n": "Swiftmend",
+       "i": "inv_relics_idolofrejuvenation",
+       "c": "if a heal over time is already on"
+      },
+      {
+       "n": "Nature's Swiftness",
+       "i": "spell_nature_ravenform",
+       "c": "then Healing Touch, instant"
+      }
+     ]
+    },
+    {
+     "label": "Several are hurt",
+     "seq": [
+      {
+       "n": "Wild Growth",
+       "i": "ability_druid_flourish",
+       "c": "3 or more hurt in the same party"
+      },
+      {
+       "n": "Rejuvenation",
+       "i": "spell_nature_rejuvenation",
+       "c": "on the rest"
+      }
+     ]
+    }
+   ],
+   "after": "Wowhead says to skip Tranquility for now, because it is weak in Forever. Wild Growth has a 3 second cast, so use it with foresight. If there is no heal over time on a dying friend, Rejuvenation then Swiftmend saves them a second later."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Buffs",
+     "items": [
+      {
+       "n": "Mark of the Wild",
+       "i": "spell_nature_regeneration",
+       "c": "stats and armor, 30 min"
+      },
+      {
+       "n": "Thorns",
+       "i": "spell_nature_thorns",
+       "c": "damage to attackers"
+      }
+     ]
+    },
+    {
+     "tag": "Mana",
+     "items": [
+      {
+       "n": "Innervate",
+       "i": "spell_nature_lightning",
+       "c": "mana for yourself or a friend"
+      }
+     ]
+    }
+   ],
+   "sub": "Buff the group, drink to full mana and Innervate yourself if you can."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Swiftmend (talent) heals at once if there is a heal over time on the target. Nature&rsquo;s Swiftness (talent) makes your next nature spell instant: pair it with Healing Touch. Use both when someone may not live through the cast of Regrowth.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Swiftmend",
+       "i": "inv_relics_idolofrejuvenation",
+       "c": "talent"
+      },
+      {
+       "n": "Nature's Swiftness",
+       "i": "spell_nature_ravenform",
+       "c": "talent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Entangling Roots",
+       "i": "spell_nature_stranglevines",
+       "c": "hold an enemy in place"
+      },
+      {
+       "n": "Hibernate",
+       "i": "spell_nature_sleep",
+       "c": "put a beast to sleep"
+      },
+      {
+       "n": "Faerie Fire",
+       "i": "spell_nature_faeriefire",
+       "c": "less armor, shows stealth"
+      },
+      {
+       "n": "Innervate",
+       "i": "spell_nature_lightning",
+       "c": "mana for a caster"
+      },
+      {
+       "n": "Rebirth",
+       "i": "spell_nature_reincarnation",
+       "c": "raise a friend in combat"
+      },
+      {
+       "n": "Remove Curse",
+       "i": "spell_holy_removecurse",
+       "c": "clean a curse"
+      },
+      {
+       "n": "Abolish Poison",
+       "i": "spell_nature_nullifypoison_02",
+       "c": "clean a poison"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "552022011--0553005103113051",
+   "split": [
+    18,
+    0,
+    33
+   ],
+   "sub": "The raid build (18 / 0 / 33): deep Restoration, with some Balance.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Druid"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Rejuvenation",
+     "i": "spell_nature_rejuvenation",
+     "when": "Casts Rejuvenation."
+    },
+    {
+     "name": "Regrowth",
+     "i": "spell_nature_resistnature",
+     "when": "Casts Regrowth."
+    },
+    {
+     "name": "Wild Growth",
+     "i": "ability_druid_flourish",
+     "when": "Group HoT where you hover."
+    },
+    {
+     "name": "Rejuvenation / Regrowth: mouseover",
+     "i": "spell_nature_rejuvenation",
+     "when": "Both HoTs."
+    },
+    {
+     "name": "Nature's Swiftness into a heal",
+     "i": "spell_nature_ravenform",
+     "when": "Instant emergency heal."
+    },
+    {
+     "name": "Rejuvenation, then Swiftmend",
+     "i": "inv_relics_idolofrejuvenation",
+     "when": "Two presses, burst heal."
+    }
+   ],
+   "links": [
+    [
+     "All Druid macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

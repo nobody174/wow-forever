@@ -1,0 +1,275 @@
+{
+ "class": "warrior",
+ "spec": "fury",
+ "spec_key": "fury",
+ "title": "Fury Warrior",
+ "tagline": "Quick start: Bloodthirst, Whirlwind, Heroic Strike.",
+ "art": "warrior-fury",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Fury Warrior quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Rage is your fuel. Stay in Berserker Stance. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Battle Shout",
+       "i": "ability_warrior_battleshout",
+       "c": "keep it on"
+      },
+      {
+       "n": "Execute",
+       "i": "inv_sword_48",
+       "c": "below 20% health"
+      },
+      {
+       "n": "Whirlwind",
+       "i": "ability_whirlwind",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Bloodthirst",
+       "i": "spell_nature_bloodlust",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Overpower",
+       "i": "ability_meleedamage",
+       "c": "below 40 Rage (Battle Stance)"
+      },
+      {
+       "n": "Heroic Strike",
+       "i": "ability_rogue_ambush",
+       "c": "above 65 Rage"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Battle Shout",
+       "i": "ability_warrior_battleshout",
+       "c": "keep it on"
+      },
+      {
+       "n": "Whirlwind",
+       "i": "ability_whirlwind",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Bloodthirst",
+       "i": "spell_nature_bloodlust",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Cleave",
+       "i": "ability_warrior_cleave",
+       "c": "above 60 Rage"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is casting",
+     "seq": [
+      {
+       "n": "Pummel",
+       "i": "inv_gauntlets_04",
+       "c": "Berserker Stance"
+      }
+     ]
+    },
+    {
+     "label": "Enemy runs away",
+     "seq": [
+      {
+       "n": "Hamstring",
+       "i": "ability_shockwave",
+       "c": "slows it"
+      }
+     ]
+    }
+   ],
+   "after": "Wowhead says swapping to Battle Stance for Overpower and Rend is only about a 5% gain and costs you if you do it badly, so skip it until you are comfortable. If your group uses Sunder Armor, keep it on the main target."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Battle Shout",
+       "i": "ability_warrior_battleshout",
+       "c": "+140 attack power for the group, 3 min"
+      },
+      {
+       "n": "Berserker Stance",
+       "i": "ability_racial_avatar",
+       "c": "Whirlwind, Pummel, Execute"
+      },
+      {
+       "n": "Bloodrage",
+       "i": "ability_racial_bloodrage",
+       "c": "Rage for health"
+      }
+     ]
+    },
+    {
+     "tag": "Stances",
+     "items": [
+      {
+       "n": "Battle Stance",
+       "i": "ability_warrior_offensivestance",
+       "c": "Charge, Rend, Overpower"
+      },
+      {
+       "n": "Defensive Stance",
+       "i": "ability_warrior_defensivestance",
+       "c": "tanking"
+      },
+      {
+       "n": "Berserker Stance",
+       "i": "ability_racial_avatar",
+       "c": "Whirlwind, Pummel"
+      }
+     ]
+    }
+   ],
+   "sub": "Buff the group and start in Berserker Stance. Charge works out of combat from Battle Stance."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Death Wish (talent): +20% damage for 30 s, every 3 minutes: best in the Execute phase or on several enemies. Recklessness: +100% crit for 15 s, every 30 minutes: combine it with Death Wish when a fight needs a burst.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Death Wish",
+       "i": "spell_shadow_deathpact",
+       "c": "3 minute cooldown"
+      },
+      {
+       "n": "Recklessness",
+       "i": "ability_criticalstrike",
+       "c": "30 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Hamstring",
+       "i": "ability_shockwave",
+       "c": "slow a runner"
+      },
+      {
+       "n": "Pummel",
+       "i": "inv_gauntlets_04",
+       "c": "interrupt"
+      },
+      {
+       "n": "Intercept",
+       "i": "ability_rogue_sprint",
+       "c": "charge in combat, stuns 3 s"
+      },
+      {
+       "n": "Intimidating Shout",
+       "i": "ability_golemthunderclap",
+       "c": "fear enemies"
+      },
+      {
+       "n": "Berserker Rage",
+       "i": "spell_nature_ancestralguardian",
+       "c": "break fear, more Rage"
+      },
+      {
+       "n": "Victory Rush",
+       "i": "ability_warrior_devastate",
+       "c": "heal after a kill"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "30303213002-050530045122100231",
+   "split": [
+    17,
+    34,
+    0
+   ],
+   "sub": "The raid build (17 / 34 / 0): mostly Fury, with some Arms.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Warrior"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Bloodthirst",
+     "i": "spell_nature_bloodlust",
+     "when": "Starts your swings and casts Bloodthirst."
+    },
+    {
+     "name": "Whirlwind (to Berserker)",
+     "i": "ability_whirlwind",
+     "when": "Whirlwind from any stance."
+    },
+    {
+     "name": "Execute: target or mouseover",
+     "i": "inv_sword_48",
+     "when": "Execute; Shift for the hovered enemy."
+    },
+    {
+     "name": "Death Wish, then Recklessness",
+     "i": "spell_shadow_deathpact",
+     "when": "Burst cooldowns plus trinkets."
+    },
+    {
+     "name": "Heroic Strike / Cleave (Shift)",
+     "i": "ability_rogue_ambush",
+     "when": "Rage dump; Shift for two targets."
+    },
+    {
+     "name": "Stance-aware interrupt",
+     "i": "inv_gauntlets_04",
+     "when": "Shield Bash or Pummel, whichever fits."
+    }
+   ],
+   "links": [
+    [
+     "All Warrior macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

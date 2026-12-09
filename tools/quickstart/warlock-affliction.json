@@ -1,0 +1,272 @@
+{
+ "class": "warlock",
+ "spec": "affliction",
+ "spec_key": "affliction",
+ "title": "Affliction Warlock",
+ "tagline": "Quick start: dots, Wrack, and a Life Tap when needed.",
+ "art": "warlock-affliction",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Affliction Warlock quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Your damage comes from damage over time. Put the dots up, then fill every gap with Wrack. Left to right: cast the first spell that is due.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Bane of Agony",
+       "i": "spell_shadow_curseofsargeras",
+       "c": "use Amplify Curse first"
+      },
+      {
+       "n": "Curse of the Elements",
+       "i": "warlock_curse_shadow",
+       "c": "or the curse you are told to use"
+      },
+      {
+       "n": "Corruption",
+       "i": "spell_shadow_abominationexplosion",
+       "c": "keep it on"
+      },
+      {
+       "n": "Siphon Life",
+       "i": "spell_shadow_requiem",
+       "c": "keep it on"
+      },
+      {
+       "n": "Shadow Bolt",
+       "i": "spell_shadow_shadowbolt",
+       "c": "only on a Shadow Trance proc (instant)"
+      },
+      {
+       "n": "Life Tap",
+       "i": "spell_shadow_burningspirit",
+       "c": "after a full Wrack, if mana is low"
+      },
+      {
+       "n": "Wrack",
+       "i": "ability_deathknight_hemorrhagicfever",
+       "c": "fill, let it channel"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Corruption",
+       "i": "spell_shadow_abominationexplosion",
+       "c": "on each"
+      },
+      {
+       "n": "Bane of Agony",
+       "i": "spell_shadow_curseofsargeras",
+       "c": "on each"
+      },
+      {
+       "n": "Rain of Fire",
+       "i": "spell_shadow_rainoffire",
+       "c": "on a pack"
+      }
+     ]
+    }
+   ],
+   "after": "This is the Wrack build from Wowhead: you sacrifice your Imp with Demonic Sacrifice and play without a demon. Wrack makes your dots tick twice as fast while you channel it, so stay in it. Use Bane of Agony on every fight, not Bane of Doom: Wrack does not speed Doom up. On trash that dies in a few seconds, skip Siphon Life and the Bane."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Armor and pet",
+     "items": [
+      {
+       "n": "Demon Armor",
+       "i": "spell_shadow_ragingscream",
+       "c": "armor, 30 min"
+      },
+      {
+       "n": "Summon Imp",
+       "i": "spell_shadow_summonimp",
+       "c": "fire from range"
+      },
+      {
+       "n": "Summon Voidwalker",
+       "i": "spell_shadow_summonvoidwalker",
+       "c": "tank"
+      },
+      {
+       "n": "Summon Succubus",
+       "i": "spell_shadow_summonsuccubus",
+       "c": "Sayaad, melee and seduce"
+      },
+      {
+       "n": "Summon Felhunter",
+       "i": "spell_shadow_summonfelhunter",
+       "c": "interrupt: Spell Lock"
+      }
+     ]
+    },
+    {
+     "tag": "Utility",
+     "items": [
+      {
+       "n": "Create Healthstone",
+       "i": "inv_stone_04",
+       "c": "heal in a pinch"
+      },
+      {
+       "n": "Create Soulstone",
+       "i": "inv_misc_orb_04",
+       "c": "a second life for a friend"
+      }
+     ]
+    }
+   ],
+   "sub": "Cast Shadow Bolt before the pull, then your dots.",
+   "after": [
+    [
+     "Demonic Sacrifice",
+     "talent: sacrifice the Imp"
+    ]
+   ]
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Amplify Curse (talent): your next Bane of Agony is stronger. Life Tap turns health into mana: use it right after a full Wrack, not in the middle of a channel. Demonic Sacrifice (talent) trades your Imp for a shadow damage bonus.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Amplify Curse",
+       "i": "spell_shadow_contagion",
+       "c": "3 minute cooldown (talent)"
+      },
+      {
+       "n": "Life Tap",
+       "i": "spell_shadow_burningspirit",
+       "c": "health to mana"
+      },
+      {
+       "n": "Demonic Sacrifice",
+       "i": "spell_shadow_psychicscream",
+       "c": "talent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Fear",
+       "i": "spell_shadow_possession",
+       "c": "20 s, may bring others"
+      },
+      {
+       "n": "Death Coil",
+       "i": "spell_shadow_deathcoil",
+       "c": "instant, horror and heal"
+      },
+      {
+       "n": "Howl of Terror",
+       "i": "spell_shadow_deathscream",
+       "c": "fear nearby"
+      },
+      {
+       "n": "Banish",
+       "i": "spell_shadow_cripple",
+       "c": "lock a demon or elemental"
+      },
+      {
+       "n": "Health Funnel",
+       "i": "spell_shadow_lifedrain",
+       "c": "heal your demon"
+      },
+      {
+       "n": "Ritual of Summoning",
+       "i": "spell_shadow_twilight",
+       "c": "bring the group to you"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "25500020135201351-0050203001-05",
+   "split": [
+    35,
+    11,
+    5
+   ],
+   "sub": "The raid build (35 / 11 / 5): deep Affliction, the Wrack build.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Warlock"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Wrack (spam-safe)",
+     "i": "ability_deathknight_hemorrhagicfever",
+     "when": "Casts Wrack."
+    },
+    {
+     "name": "Amplify Curse + Bane of Agony",
+     "i": "spell_shadow_contagion",
+     "when": "Casts Amplify Curse then Bane of Agony."
+    },
+    {
+     "name": "Dot spreader",
+     "i": "spell_shadow_abominationexplosion",
+     "when": "Corruption, with Agony and Siphon Life on modifiers."
+    },
+    {
+     "name": "Full dot chain into Wrack",
+     "i": "spell_shadow_abominationexplosion",
+     "when": "Your opener in order."
+    },
+    {
+     "name": "Curse selector",
+     "i": "warlock_curse_shadow",
+     "when": "Elements, with other curses on modifiers."
+    },
+    {
+     "name": "Channel selector",
+     "i": "spell_shadow_burningspirit",
+     "when": "Drain Life, with modifiers for the rest."
+    }
+   ],
+   "links": [
+    [
+     "All Warlock macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

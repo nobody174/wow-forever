@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcane Mage quick start — WoW Forever</title>
+<meta name="description" content="Arcane Mage quick start for WoW Forever: what to press, talents and macros to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Road to Forever">
+<meta property="og:title" content="Arcane Mage quick start — Road to Forever">
+<meta property="og:description" content="Arcane Mage quick start for WoW Forever: what to press, talents and macros to copy.">
+<meta property="og:url" content="https://nobody174.github.io/wow-forever/mage-arcane.html">
+<meta property="og:image" content="https://nobody174.github.io/wow-forever/assets/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Road to Forever">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* topbar:begin */
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600) 0%,var(--leather-800) 100%);
+  border-bottom:2px solid var(--bronze-500);box-shadow:inset 0 -8px 12px -8px rgba(var(--abyss-rgb),.8),0 1px 0 rgba(var(--gold-rgb),.3),0 4px 14px rgba(var(--abyss-rgb),.6);
+  transition:background-color .25s ease,border-color .25s ease}
+.topbar .site-title{display:flex;align-items:center;min-height:44px;font:400 21px/1.1 var(--serif);color:var(--gold-300);text-decoration:none;letter-spacing:.04em;justify-self:start}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;justify-self:center}
+@media (max-width:1250px){
+  .topbar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px}
+  .topbar .site-title{justify-self:center;min-height:32px}
+}
+/* links: small capitals on the leather, no boxes; a glowing diamond marks the page, a gold line grows under the pointer */
+.topbar nav a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;
+  font:400 15px/1.1 var(--serif);letter-spacing:.12em;color:var(--vellum-dim);text-decoration:none;text-shadow:0 1px 2px var(--abyss);
+  background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
+.topbar nav a:hover{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
+.topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+/* the main tool carries a small gem */
+@media (min-width:701px){
+  .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
+}
+.topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+.topbar .nav-more,.topbar .nav-home{display:none}
+@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
+@media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
+/* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
+@media (max-width:700px){
+  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
+  .topbar.menu-open{z-index:100}
+  .topbar .site-title{flex:1 1 auto;min-width:0;min-height:44px;text-align:left;justify-self:start;font-size:16px;white-space:nowrap}
+  .topbar .menu-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;
+    background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .menu-btn span{display:block;width:20px;height:2px;background:var(--gold-300)}
+  .topbar nav{position:fixed;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;
+    width:min(320px,86vw);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
+    border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
+    transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
+  .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
+    font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .nav-group{display:block;flex:none;margin:12px 20px 4px;padding-bottom:6px;border-bottom:1px solid var(--bronze-500);
+    font:400 13px/1 var(--serif);letter-spacing:.16em;color:var(--vellum-dim)}
+  .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
+    flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
+  .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
+  .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
+  .topbar nav a[aria-current="page"]::after{display:none}
+  .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
+html.menu-lock,html.menu-lock body{overflow:hidden}
+/* topbar:end */
+</style>
+<link rel="stylesheet" href="quickstart.css?v=20261210b">
+<link rel="stylesheet" href="talentcalc.css?v=20261209b">
+<link rel="stylesheet" href="specs.css?v=2">
+<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="pages.css?v=22">
+</head>
+<body class="pg-shq">
+<div class="topbar">
+  <a class="site-title" href="index.html">Road to Forever</a>
+  <nav id="site-nav" aria-label="Site">
+    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <a class="nav-home" href="index.html">Home</a>
+    <span class="nav-group">Character</span>
+    <a href="builds.html">Builds</a>
+    <a href="talents.html">Talent / Legacy Calc</a>
+    <a href="professions.html">Professions</a>
+    <a href="auction-house.html">Auction House</a>
+    <span class="nav-group">Interface</span>
+    <a href="macros.html">Macros</a>
+    <a href="addons.html">Addons</a>
+    <span class="nav-group nav-more">More</span>
+    <a class="nav-more" href="library-books.html">Library Books</a>
+    <a class="nav-more" href="news.html">News</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="menu-shade"></div>
+</div>
+<script src="nav.js?v=11" defer></script>
+<main class="wrap" style="--c:#69CCF0">
+  <header class="banner" style="--c:#69CCF0">
+    <div class="banner-art" aria-hidden="true"><i data-spec="mage-arcane"></i><i data-spec="mage-arcane"></i><i data-spec="mage-arcane"></i></div>
+    <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_mage.jpg" alt="" width="64" height="64"><div><h1>Arcane Mage</h1><p>Quick start: Arcane Blast and fire proc.</p></div></div>
+  </header>
+  <div id="provenance"></div>
+
+  <section class="pn" aria-labelledby="h-press">
+    <h2 id="h-press">What do I press?</h2>
+    <p class="sub">Mana is your limit. Left to right: press the first button that is ready.</p>
+    <div class="sit"><span class="lab">One enemy</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fireball02.jpg" width="56" height="56" alt="" loading="lazy"><b>Pyroblast</b><span class="cap">at 3 Heating Up</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_fireball.jpg" width="56" height="56" alt="" loading="lazy"><b>Fire Blast</b><span class="cap">on cooldown</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_starfall.jpg" width="56" height="56" alt="" loading="lazy"><b>Arcane Missiles</b><span class="cap">when Missile Barrage procs</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_arcane_blast.jpg" width="56" height="56" alt="" loading="lazy"><b>Arcane Blast</b><span class="cap">up to 4 stacks</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_mage_netherwindpresence.jpg" width="56" height="56" alt="" loading="lazy"><b>Arcane Wrath</b><span class="cap">when ready</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_flamebolt.jpg" width="56" height="56" alt="" loading="lazy"><b>Fireball</b><span class="cap">last resort</span></span></div></div><div class="sit"><span class="lab">Several enemies</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_selfdestruct.jpg" width="56" height="56" alt="" loading="lazy"><b>Flamestrike</b><span class="cap">pre-cast it</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_wispsplode.jpg" width="56" height="56" alt="" loading="lazy"><b>Arcane Explosion</b><span class="cap">spam it</span></span></div></div><div class="sit"><span class="lab">Enemy is casting</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_iceshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Counterspell</b><span class="cap">stops the cast</span></span></div></div><div class="sit"><span class="lab">Enemy on you</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_frostnova.jpg" width="56" height="56" alt="" loading="lazy"><b>Frost Nova</b><span class="cap">roots them</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_arcane_blink.jpg" width="56" height="56" alt="" loading="lazy"><b>Blink</b><span class="cap">then run away</span></span></div></div><div class="sit"><span class="lab">Need a sheep</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_polymorph.jpg" width="56" height="56" alt="" loading="lazy"><b>Polymorph</b><span class="cap">one enemy, 1.5 s cast</span></span></div></div><div class="sit"><span class="lab">Low on mana</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_ruby_01.jpg" width="56" height="56" alt="" loading="lazy"><b>Conjure Mana Ruby</b><span class="cap">use the ruby</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_purge.jpg" width="56" height="56" alt="" loading="lazy"><b>Evocation</b><span class="cap">or channel for mana</span></span></div></div>
+    <p class="sub" style="margin:12px 0 0">From Wowhead&rsquo;s Arcane Fire rotation: Arcane Blast stacks a spell power buff that cannot be removed, it only runs out. Fireball is a downranked filler that helps on long fights. The full Arcane build is different: see More builds.</p>
+  </section>
+
+  <section class="pn" aria-labelledby="h-pull">
+    <h2 id="h-pull">Before the pull</h2>
+    <p class="sub">Put on your armor and buff, make water and a mana gem, then pull. Mana is your ammo: do not run dry.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_magearmor.jpg" width="56" height="56" alt="" loading="lazy"><b>Mage Armor</b><span class="cap">half your mana regen keeps going while you cast</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_magicalsentry.jpg" width="56" height="56" alt="" loading="lazy"><b>Arcane Intellect</b><span class="cap">+Intellect for you or a friend</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_drink_waterskin_11.jpg" width="56" height="56" alt="" loading="lazy"><b>Conjure Water</b><span class="cap">drink between fights</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_ruby_01.jpg" width="56" height="56" alt="" loading="lazy"><b>Conjure Mana Ruby</b><span class="cap">instant mana in a fight</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-cd">
+    <h2 id="h-cd">Your big buttons</h2>
+    <p class="sub">Arcane Power (talent): spells do 30% more damage but cost 30% more mana for 15 s, every 3 minutes. Presence of Mind (talent): your next spell with a cast time becomes instant, every 3 minutes. Use them on a big fight with your trinkets.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_lightning.jpg" width="56" height="56" alt="" loading="lazy"><b>Arcane Power</b><span class="cap">3 minute cooldown</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_enchantarmor.jpg" width="56" height="56" alt="" loading="lazy"><b>Presence of Mind</b><span class="cap">3 minute cooldown</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-util">
+    <h2 id="h-util">Other buttons</h2>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_iceshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Counterspell</b><span class="cap">interrupt a cast</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_polymorph.jpg" width="56" height="56" alt="" loading="lazy"><b>Polymorph</b><span class="cap">sheep one enemy</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_frostnova.jpg" width="56" height="56" alt="" loading="lazy"><b>Frost Nova</b><span class="cap">root enemies near you</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_arcane_blink.jpg" width="56" height="56" alt="" loading="lazy"><b>Blink</b><span class="cap">jump 20 yards, frees you from stuns</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_frost.jpg" width="56" height="56" alt="" loading="lazy"><b>Ice Block</b><span class="cap">immune for 10 s</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_purge.jpg" width="56" height="56" alt="" loading="lazy"><b>Evocation</b><span class="cap">get mana back, 8 min cooldown</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-talents">
+    <h2 id="h-talents">Talents</h2>
+    <p class="sub">The Arcane Fire raid and dungeon build (32 / 16 / 3): mostly Arcane, with Fire for Pyroblast and Fire Blast.</p>
+    <div id="calc" class="calc">Loading talents&hellip;</div>
+    <div class="more"><a href="builds.html?class=Mage">More builds</a></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-macros">
+    <h2 id="h-macros">Macros to copy</h2>
+    <p class="sub">Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.</p>
+    <div class="macs"><article class="mac" data-name="Arcane Blast key"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_arcane_blast.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Arcane Blast key</h3><p>Blast, with Missiles and Frostbolt on modifiers.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Arcane Power burst"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_lightning.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Arcane Power burst</h3><p>Trinkets, Arcane Power, then Blast.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Presence of Mind instant cast"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_enchantarmor.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Presence of Mind instant cast</h3><p>Instant big spell; pick it with a modifier.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Counterspell (interrupt)"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_iceshock.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Counterspell (interrupt)</h3><p>Stops the cast, even mid-cast.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Polymorph: focus, mouseover or target"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_polymorph.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Polymorph: focus, mouseover or target</h3><p>Sheep without losing your target.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Use any mana gem"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gem_ruby_01.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Use any mana gem</h3><p>Uses the best gem you carry.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article></div>
+    <div class="more"><a href="macros.html">All Mage macros</a></div>
+  </section>
+  <p class="foot">Numbers from Wowhead&rsquo;s WoW: Forever data (patch 1.60.1). Not all of it is tested in game yet: your tooltip wins.</p>
+</main>
+<script src="talentcalc.js?v=20261209b"></script>
+<script src="class-macros.js?v=3"></script>
+<script>window.QS={"cls":"mage","clsName":"Mage","key":"arcane","build":{"code":"050205203100311531-525000012001-003","order":"2c2c2c1b1b1a1a1a1a1a1c1c1c1c1c1h1j1j1n0b0b0b0b0b0d0d0f0f0f0f0f0g0g0j0j0j0k0q0p0p0p0r0s0s0s0s0s0t0t0t0v","order_url":"https://www.wowhead.com/forever/guide/classes/mage/arcane/talent-builds-pve-dps"}};</script>
+<script src="quickstart.js?v=20261210b"></script>
+<script src="footer.js" defer></script>
+<script src="provenance.js" defer></script>
+</body>
+</html>

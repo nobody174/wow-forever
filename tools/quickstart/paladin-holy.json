@@ -1,0 +1,291 @@
+{
+ "class": "paladin",
+ "spec": "holy",
+ "spec_key": "holy",
+ "title": "Holy Paladin",
+ "tagline": "Quick start: Flash of Light, Holy Shock, and Light's Vigil.",
+ "art": "paladin-holy",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Holy Paladin quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "You heal as needed, and you bring the group buffs. Left to right: cast the first spell that is useful.",
+   "rows": [
+    {
+     "label": "One target (the tank)",
+     "seq": [
+      {
+       "n": "Judgement",
+       "i": "spell_holy_righteousfury",
+       "c": "keep your assigned judgement on the enemy"
+      },
+      {
+       "n": "Holy Shock",
+       "i": "spell_holy_searinglight",
+       "c": "instant, for a quick heal"
+      },
+      {
+       "n": "Flash of Light",
+       "i": "spell_holy_flashheal",
+       "c": "quick and cheap, your main heal"
+      },
+      {
+       "n": "Holy Light",
+       "i": "spell_holy_holybolt",
+       "c": "slow, big"
+      },
+      {
+       "n": "Infusion of Light",
+       "i": "ability_paladin_infusionoflight",
+       "c": "proc: a short Holy Light"
+      }
+     ]
+    },
+    {
+     "label": "The group is hurt",
+     "seq": [
+      {
+       "n": "Light's Vigil",
+       "i": "ability_paladin_judgementofthepure",
+       "c": "place it first on one member"
+      },
+      {
+       "n": "Holy Shock",
+       "i": "spell_holy_searinglight",
+       "c": "then Holy Shock on the same target"
+      }
+     ]
+    },
+    {
+     "label": "Spare time",
+     "seq": [
+      {
+       "n": "Holy Shock",
+       "i": "spell_holy_searinglight",
+       "c": "a little damage"
+      },
+      {
+       "n": "Judgement",
+       "i": "spell_holy_righteousfury",
+       "c": "keep it on"
+      },
+      {
+       "n": "Exorcism",
+       "i": "spell_holy_excorcism_02",
+       "c": "undead or demons only"
+      },
+      {
+       "n": "Holy Strike",
+       "i": "classicon_paladin",
+       "c": "melee"
+      },
+      {
+       "n": "Consecration",
+       "i": "spell_holy_innerfire",
+       "c": "ground damage"
+      }
+     ]
+    }
+   ],
+   "after": "Flash of Light and Holy Shock crits give you Infusion of Light, which makes your next Holy Light much shorter. Wowhead says to use Holy Light for a big, slow heal and Flash of Light the rest of the time. In a raid, each Paladin is given a judgement to keep up. In a dungeon, use Seal of Wisdom."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Aura",
+     "items": [
+      {
+       "n": "Concentration Aura",
+       "i": "spell_holy_mindsooth",
+       "c": "casters are hit less often by interrupts"
+      },
+      {
+       "n": "Devotion Aura",
+       "i": "spell_holy_devotionaura",
+       "c": "more armor"
+      }
+     ]
+    },
+    {
+     "tag": "Blessing",
+     "items": [
+      {
+       "n": "Blessing of Kings",
+       "i": "spell_magic_magearmor",
+       "c": "everyone, 1 hour"
+      },
+      {
+       "n": "Blessing of Might",
+       "i": "spell_holy_fistofjustice",
+       "c": "melee"
+      },
+      {
+       "n": "Blessing of Wisdom",
+       "i": "spell_holy_sealofwisdom",
+       "c": "casters and healers"
+      }
+     ]
+    },
+    {
+     "tag": "Seal",
+     "items": [
+      {
+       "n": "Seal of Wisdom",
+       "i": "spell_holy_righteousnessaura",
+       "c": "judge it to give the group mana"
+      },
+      {
+       "n": "Seal of Righteousness",
+       "i": "ability_thunderbolt",
+       "c": "for damage"
+      }
+     ]
+    }
+   ],
+   "sub": "Give your blessing, put up your aura and keep your seal on."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Divine Favor (talent): your next heal is a guaranteed crit. Lay on Hands: a full heal, once in a long while. Light&rsquo;s Vigil is how you heal the whole group.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Divine Favor",
+       "i": "spell_holy_heal",
+       "c": "2 minute cooldown (talent)"
+      },
+      {
+       "n": "Lay on Hands",
+       "i": "spell_holy_layonhands",
+       "c": "20 minute cooldown"
+      },
+      {
+       "n": "Light's Vigil",
+       "i": "ability_paladin_judgementofthepure",
+       "c": "place it, then Holy Shock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Hammer of Justice",
+       "i": "spell_holy_sealofmight",
+       "c": "stun, 6 s"
+      },
+      {
+       "n": "Lay on Hands",
+       "i": "spell_holy_layonhands",
+       "c": "a full heal, on a long cooldown"
+      },
+      {
+       "n": "Divine Shield",
+       "i": "spell_holy_divineintervention",
+       "c": "bubble, you cannot be hurt"
+      },
+      {
+       "n": "Blessing of Protection",
+       "i": "spell_holy_sealofprotection",
+       "c": "protect a friend from melee"
+      },
+      {
+       "n": "Blessing of Freedom",
+       "i": "spell_holy_sealofvalor",
+       "c": "free a friend from a slow"
+      },
+      {
+       "n": "Cleanse",
+       "i": "spell_holy_renew",
+       "c": "remove poison, disease or magic"
+      },
+      {
+       "n": "Redemption",
+       "i": "spell_holy_resurrection",
+       "c": "raise a fallen friend"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "50320115022101251-50002-050330002",
+   "split": [
+    31,
+    7,
+    13
+   ],
+   "sub": "The raid build (31 / 7 / 13): deep Holy, with some Retribution.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Paladin"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Holy Shock (friend or foe)",
+     "i": "spell_holy_searinglight",
+     "when": "Casts Holy Shock."
+    },
+    {
+     "name": "Holy Light / Flash of Light: mouseover",
+     "i": "spell_holy_flashheal",
+     "when": "Big heal; Shift for the quick one."
+    },
+    {
+     "name": "Light's Vigil, then Holy Shock",
+     "i": "ability_paladin_judgementofthepure",
+     "when": "Place the Vigil; Shift to set it off."
+    },
+    {
+     "name": "Divine Favor heal",
+     "i": "spell_holy_heal",
+     "when": "Guaranteed-crit heal; Shift for Flash of Light."
+    },
+    {
+     "name": "Flash of Light",
+     "i": "spell_holy_flashheal",
+     "when": "Casts Flash of Light."
+    },
+    {
+     "name": "Holy Light",
+     "i": "spell_holy_holybolt",
+     "when": "Casts Holy Light."
+    }
+   ],
+   "links": [
+    [
+     "All Paladin macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

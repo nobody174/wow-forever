@@ -1,0 +1,355 @@
+{
+ "class": "shaman",
+ "spec": "resto",
+ "spec_key": "res",
+ "title": "Restoration Shaman",
+ "tagline": "Quick start: what to press, and when.",
+ "art": "shaman-restoration",
+ "patch": "1.60.1",
+ "checked": "2026-12-09",
+ "tested": "yes",
+ "sections": [
+  {
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Find what is happening. Press the buttons left to right.",
+   "after": "Not sure? Riptide whoever is hurt and stay calm.",
+   "type": "press",
+   "rows": [
+    {
+     "label": "One hurt",
+     "seq": [
+      {
+       "n": "Healing Wave",
+       "i": "spell_nature_magicimmunity"
+      }
+     ]
+    },
+    {
+     "label": "Falling fast",
+     "seq": [
+      {
+       "n": "Riptide",
+       "i": "spell_nature_riptide"
+      },
+      {
+       "n": "Lesser Healing Wave",
+       "i": "spell_nature_healingwavelesser"
+      }
+     ]
+    },
+    {
+     "label": "Several hurt",
+     "seq": [
+      {
+       "n": "Riptide",
+       "i": "spell_nature_riptide"
+      },
+      {
+       "n": "Chain Heal",
+       "i": "spell_nature_healingwavegreater"
+      }
+     ],
+     "note": "Chain Heal the Riptide target: +25% on that heal"
+    },
+    {
+     "label": "Whole group",
+     "seq": [
+      {
+       "n": "Chain Heal",
+       "i": "spell_nature_healingwavegreater",
+       "c": "again and again"
+      }
+     ]
+    },
+    {
+     "label": "Tank dying",
+     "seq": [
+      {
+       "n": "Nature's Swiftness",
+       "i": "spell_nature_ravenform"
+      },
+      {
+       "n": "Healing Wave",
+       "i": "spell_nature_magicimmunity",
+       "c": "now instant"
+      }
+     ]
+    },
+    {
+     "label": "Moving",
+     "seq": [
+      {
+       "n": "Riptide",
+       "i": "spell_nature_riptide",
+       "c": "works while you run"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "title": "Before the pull",
+   "sub": "Put Water Shield on yourself, then drop your totems.",
+   "type": "icons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Water Shield",
+       "i": "ability_shaman_watershield",
+       "c": "on you, always"
+      },
+      {
+       "n": "Call of the Elements",
+       "i": "spell_shaman_dropall_01",
+       "c": "drops all 4 totems"
+      }
+     ]
+    },
+    {
+     "tag": "Default totems",
+     "items": [
+      {
+       "n": "Strength of Earth Totem",
+       "i": "spell_nature_earthbindtotem",
+       "c": "melee damage"
+      },
+      {
+       "n": "Windfury Totem",
+       "i": "spell_nature_windfury",
+       "c": "extra melee hits"
+      },
+      {
+       "n": "Mana Spring Totem",
+       "i": "spell_nature_manaregentotem",
+       "c": "party mana"
+      },
+      {
+       "n": "Searing Totem",
+       "i": "spell_fire_searingtotem",
+       "c": "small damage"
+      }
+     ]
+    },
+    {
+     "tag": "Swap in when needed",
+     "items": [
+      {
+       "n": "Tremor Totem",
+       "i": "spell_nature_tremortotem",
+       "c": "fear coming"
+      },
+      {
+       "n": "Grounding Totem",
+       "i": "spell_nature_groundingtotem",
+       "c": "enemy caster"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mana",
+   "title": "Keep your mana up",
+   "sub": "Out of mana means nobody gets healed.",
+   "type": "icons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Water Shield",
+       "i": "ability_shaman_watershield",
+       "c": "mana when hit or crit"
+      },
+      {
+       "n": "Mana Spring Totem",
+       "i": "spell_nature_manaregentotem",
+       "c": "party mana, always"
+      },
+      {
+       "n": "Mana Tide Totem",
+       "i": "spell_frost_summonwaterelemental",
+       "c": "use at about 80% mana"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "util",
+   "title": "Other buttons",
+   "type": "icons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Earth Shock",
+       "i": "spell_nature_earthshock",
+       "c": "interrupt a cast"
+      },
+      {
+       "n": "Purge",
+       "i": "spell_nature_purge",
+       "c": "enemy buff"
+      },
+      {
+       "n": "Cure Poison",
+       "i": "spell_nature_nullifypoison",
+       "c": "green debuff"
+      },
+      {
+       "n": "Cure Disease",
+       "i": "spell_nature_removedisease",
+       "c": "brown debuff"
+      },
+      {
+       "n": "Ghost Wolf",
+       "i": "spell_nature_spiritwolf",
+       "c": "run (no healing)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "talents",
+   "title": "Talents",
+   "sub": "The beginner build (5 / 10 / 36). One point per level from level 10.",
+   "type": "talents",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Shaman"
+    ]
+   ],
+   "code": "5-055-5530000115513151",
+   "split": [
+    5,
+    10,
+    36
+   ],
+   "steps": [
+    [
+     "Improved Healing Wave",
+     5
+    ],
+    [
+     "Mindfulness",
+     3
+    ],
+    [
+     "Tidal Focus",
+     5
+    ],
+    [
+     "Healing Focus",
+     1
+    ],
+    [
+     "Water Shield",
+     1
+    ],
+    [
+     "Tidal Mastery",
+     5
+    ],
+    [
+     "Restorative Totems",
+     5
+    ],
+    [
+     "Mana Tide Totem",
+     1
+    ],
+    [
+     "Healing Way",
+     3
+    ],
+    [
+     "Nature's Swiftness",
+     1
+    ],
+    [
+     "Purification",
+     5
+    ],
+    [
+     "Riptide",
+     1
+    ],
+    [
+     "Convection",
+     5
+    ],
+    [
+     "Thundering Strikes",
+     5
+    ],
+    [
+     "Ancestral Knowledge",
+     5
+    ]
+   ],
+   "order_from": "Order from our Restoration guide"
+  },
+  {
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar. Each one heals whoever your mouse is over.",
+   "type": "macros",
+   "items": [
+    {
+     "name": "Healing Wave",
+     "i": "spell_nature_magicimmunity",
+     "when": "Hover a friend, press. No target swap."
+    },
+    {
+     "name": "Riptide",
+     "i": "spell_nature_riptide",
+     "when": "Hover a hurt friend, press."
+    },
+    {
+     "name": "Chain Heal",
+     "i": "spell_nature_healingwavegreater",
+     "when": "Hover the Riptide carrier, press."
+    },
+    {
+     "name": "Nature's Swiftness heal",
+     "i": "spell_nature_ravenform",
+     "when": "Tank about to die. Hold Shift for Chain Heal."
+    },
+    {
+     "name": "Cure Poison / Disease",
+     "i": "spell_nature_nullifypoison",
+     "when": "Green: press. Brown: Shift and press."
+    },
+    {
+     "name": "Totem sets and recall",
+     "i": "spell_shaman_dropall_01",
+     "when": "Drops your saved totem set before a pull."
+    }
+   ],
+   "links": [
+    [
+     "All Shaman macros",
+     "macros.html"
+    ]
+   ]
+  },
+  {
+   "id": "more",
+   "title": "Want the details?",
+   "sub": "The full guide explains every spell, totem numbers, scenarios and common mistakes.",
+   "type": "links",
+   "links": [
+    [
+     "Open the full guide",
+     "shaman-resto-guide.html"
+    ]
+   ]
+  }
+ ],
+ "description": "Restoration Shaman quick start for WoW Forever: what to press, your totems, talents and macros to copy."
+}

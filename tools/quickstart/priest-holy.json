@@ -1,0 +1,256 @@
+{
+ "class": "priest",
+ "spec": "holy",
+ "spec_key": "holy",
+ "title": "Holy Priest",
+ "tagline": "Quick start: Renew, Greater Heal, Prayer of Mending.",
+ "art": "priest-holy",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Holy Priest quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "You are a pure healer: keep the tank alive, and the group when it gets hurt. Left to right: press the first button that is useful.",
+   "rows": [
+    {
+     "label": "One target (the tank)",
+     "seq": [
+      {
+       "n": "Renew",
+       "i": "spell_holy_renew",
+       "c": "keep it on"
+      },
+      {
+       "n": "Prayer of Mending",
+       "i": "spell_holy_prayerofmendingtga",
+       "c": "whenever it is ready"
+      },
+      {
+       "n": "Greater Heal",
+       "i": "spell_holy_greaterheal",
+       "c": "your main heal at 60"
+      },
+      {
+       "n": "Binding Heal",
+       "i": "spell_holy_blindingheal",
+       "c": "you and the tank are both hurt"
+      },
+      {
+       "n": "Flash Heal",
+       "i": "spell_holy_flashheal",
+       "c": "in an emergency"
+      },
+      {
+       "n": "Power Word: Shield",
+       "i": "spell_holy_powerwordshield",
+       "c": "if you have mana to spare"
+      }
+     ]
+    },
+    {
+     "label": "The group is hurt",
+     "seq": [
+      {
+       "n": "Renew",
+       "i": "spell_holy_renew",
+       "c": "on the tank"
+      },
+      {
+       "n": "Prayer of Mending",
+       "i": "spell_holy_prayerofmendingtga",
+       "c": "let it jump"
+      },
+      {
+       "n": "Prayer of Healing",
+       "i": "spell_holy_prayerofhealing02",
+       "c": "cast it on a member of the party that is hurt"
+      },
+      {
+       "n": "Holy Nova",
+       "i": "spell_holy_holynova",
+       "c": "heals nearby, no threat"
+      }
+     ]
+    }
+   ],
+   "after": "Prayer of Healing heals the party of the target you cast it on, not your own, so aim it at the group that needs it. Downrank Greater Heal when the damage is steady: Wowhead says ranks learned recently keep the full healing power bonus."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Buffs",
+     "items": [
+      {
+       "n": "Power Word: Fortitude",
+       "i": "spell_holy_wordfortitude",
+       "c": "more stamina, 30 min"
+      },
+      {
+       "n": "Prayer of Fortitude",
+       "i": "spell_holy_prayeroffortitude",
+       "c": "the whole group, 60 min"
+      },
+      {
+       "n": "Divine Spirit",
+       "i": "spell_holy_divinespirit",
+       "c": "more spirit (Discipline talent)"
+      },
+      {
+       "n": "Inner Fire",
+       "i": "spell_holy_innerfire",
+       "c": "more armor, keep it on"
+      },
+      {
+       "n": "Fear Ward",
+       "i": "spell_holy_excorcism",
+       "c": "for fights with fear"
+      }
+     ]
+    }
+   ],
+   "sub": "Buff the group and the tank, then drink to full mana."
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Inner Focus makes your next spell free and gives it 25% more crit: pair it with the best Greater Heal or Prayer of Healing when damage is heavy. Fade drops threat. Spirit of Redemption (talent) lets you heal for a few seconds after you die.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Inner Focus",
+       "i": "spell_frost_windwalkon",
+       "c": "3 minute cooldown"
+      },
+      {
+       "n": "Fade",
+       "i": "spell_magic_lesserinvisibilty",
+       "c": "30 s cooldown"
+      },
+      {
+       "n": "Spirit of Redemption",
+       "i": "inv_enchant_essenceeternallarge",
+       "c": "talent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Psychic Scream",
+       "i": "spell_shadow_psychicscream",
+       "c": "fear nearby enemies"
+      },
+      {
+       "n": "Fade",
+       "i": "spell_magic_lesserinvisibilty",
+       "c": "drop threat"
+      },
+      {
+       "n": "Dispel Magic",
+       "i": "spell_holy_dispelmagic",
+       "c": "remove a magic effect"
+      },
+      {
+       "n": "Fear Ward",
+       "i": "spell_holy_excorcism",
+       "c": "protects a friend from fear"
+      },
+      {
+       "n": "Shackle Undead",
+       "i": "spell_nature_slow",
+       "c": "hold an undead enemy"
+      },
+      {
+       "n": "Levitate",
+       "i": "spell_holy_layonhands",
+       "c": "float, no falling"
+      },
+      {
+       "n": "Mind Control",
+       "i": "spell_shadow_shadowworddominate",
+       "c": "take over an enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "00500503103-23505003030121531",
+   "split": [
+    17,
+    34,
+    0
+   ],
+   "sub": "The raid build (17 / 34 / 0): deep Holy, with a little Discipline.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Priest"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Greater Heal",
+     "i": "spell_holy_greaterheal",
+     "when": "Casts Greater Heal."
+    },
+    {
+     "name": "Heal / Flash Heal: mouseover",
+     "i": "spell_holy_heal02",
+     "when": "Steady heal; Shift for the fast one."
+    },
+    {
+     "name": "Prayer of Mending",
+     "i": "spell_holy_prayerofmendingtga",
+     "when": "Start the bounce."
+    },
+    {
+     "name": "Prayer of Healing: mouseover's party",
+     "i": "spell_holy_prayerofhealing02",
+     "when": "Heal the group you hover."
+    },
+    {
+     "name": "Binding Heal: mouseover",
+     "i": "spell_holy_blindingheal",
+     "when": "Heals them and you."
+    },
+    {
+     "name": "Inner Focus + Greater Heal",
+     "i": "spell_frost_windwalkon",
+     "when": "Inner Focus, then the big one."
+    }
+   ],
+   "links": [
+    [
+     "All Priest macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

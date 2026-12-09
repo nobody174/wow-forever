@@ -1,0 +1,305 @@
+{
+ "class": "hunter",
+ "spec": "marksmanship",
+ "spec_key": "marksmanship",
+ "title": "Marksmanship Hunter",
+ "tagline": "Quick start: aim, then fire.",
+ "art": "hunter-marksmanship",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Marksmanship Hunter quick start for WoW Forever: what to press, your pet, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Stay at range. Left to right: press the first button that is ready.",
+   "rows": [
+    {
+     "label": "Opening a fight",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "on the target"
+      },
+      {
+       "n": "Serpent Sting",
+       "i": "ability_hunter_quickshot",
+       "c": "keep it on"
+      },
+      {
+       "n": "Arcane Shot",
+       "i": "ability_impalingbolt",
+       "c": "then Aimed Shot"
+      }
+     ]
+    },
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "keep it on"
+      },
+      {
+       "n": "Serpent Sting",
+       "i": "ability_hunter_quickshot",
+       "c": "keep it on"
+      },
+      {
+       "n": "Arcane Shot",
+       "i": "ability_impalingbolt",
+       "c": "on cooldown"
+      },
+      {
+       "n": "Aimed Shot",
+       "i": "inv_spear_07",
+       "c": "2 s cast, when ready"
+      },
+      {
+       "n": "Sniper Shot",
+       "i": "hunter_pvp_snipershot",
+       "c": "4 s cast, 15 s cooldown"
+      }
+     ]
+    },
+    {
+     "label": "Several enemies",
+     "seq": [
+      {
+       "n": "Hunter's Mark",
+       "i": "ability_hunter_snipershot",
+       "c": "priority target"
+      },
+      {
+       "n": "Multi-Shot",
+       "i": "ability_upgrademoonglaive",
+       "c": "4 or fewer enemies"
+      },
+      {
+       "n": "Explosive Trap",
+       "i": "spell_fire_selfdestruct",
+       "c": "run in, if mana allows"
+      },
+      {
+       "n": "Volley",
+       "i": "ability_marksmanship",
+       "c": "channel all 6 s"
+      }
+     ]
+    },
+    {
+     "label": "Enemy runs away",
+     "seq": [
+      {
+       "n": "Concussive Shot",
+       "i": "spell_frost_stun",
+       "c": "slows it"
+      }
+     ]
+    },
+    {
+     "label": "Enemy is enraged",
+     "seq": [
+      {
+       "n": "Tranquilizing Shot",
+       "i": "spell_nature_drowsy",
+       "c": "strips a frenzy effect"
+      }
+     ]
+    },
+    {
+     "label": "Enemy on you",
+     "seq": [
+      {
+       "n": "Freezing Trap",
+       "i": "spell_frost_chainsofice",
+       "c": "holds one, breaks on damage"
+      },
+      {
+       "n": "Feign Death",
+       "i": "ability_rogue_feigndeath",
+       "c": "enemies may ignore you"
+      }
+     ]
+    }
+   ],
+   "after": "Aimed Shot and Multi-Shot share a 6 second cooldown. Sniper Shot is the last talent in the Marksmanship tree. Wowhead rates Marksmanship the hardest of the three Hunter specs to play, in group content too."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "sub": "Call your pet, put on your Aspect and keep ammo in your quiver or ammo pouch. This build takes Trueshot Aura.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Aspect of the Hawk",
+       "i": "spell_nature_ravenform",
+       "c": "+120 ranged attack power"
+      },
+      {
+       "n": "Trueshot Aura",
+       "i": "ability_trueshot",
+       "c": "group ranged attack power"
+      }
+     ]
+    },
+    {
+     "tag": "Your pet",
+     "items": [
+      {
+       "n": "Call Pet",
+       "i": "ability_hunter_beastcall",
+       "c": "brings it back"
+      },
+      {
+       "n": "Mend Pet",
+       "i": "ability_hunter_mendpet",
+       "c": "heals it, 5 s channel"
+      },
+      {
+       "n": "Revive Pet",
+       "i": "ability_hunter_beastsoothe",
+       "c": "when it died"
+      },
+      {
+       "n": "Feed Pet",
+       "i": "ability_hunter_beasttraining",
+       "c": "keep it happy"
+      },
+      {
+       "n": "Kill Command",
+       "i": "ability_hunter_killcommand",
+       "c": "pet bites +60%, 30 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big button",
+   "sub": "Rapid Fire: +40% ranged and melee attack speed for 15 s, every 5 minutes. Use it whenever it is ready, with your trinkets and racial.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Rapid Fire",
+       "i": "ability_hunter_runningshot",
+       "c": "5 minute cooldown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Concussive Shot",
+       "i": "spell_frost_stun",
+       "c": "slow a runner"
+      },
+      {
+       "n": "Tranquilizing Shot",
+       "i": "spell_nature_drowsy",
+       "c": "strip a frenzy"
+      },
+      {
+       "n": "Freezing Trap",
+       "i": "spell_frost_chainsofice",
+       "c": "hold one enemy"
+      },
+      {
+       "n": "Feign Death",
+       "i": "ability_rogue_feigndeath",
+       "c": "enemies may ignore you"
+      },
+      {
+       "n": "Aspect of the Cheetah",
+       "i": "ability_mount_jungletiger",
+       "c": "run faster, dazed if hit"
+      },
+      {
+       "n": "Aspect of the Viper",
+       "i": "ability_hunter_aspectoftheviper",
+       "c": "mana back, 50% less damage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "502-0053552501520051-5",
+   "split": [
+    7,
+    39,
+    5
+   ],
+   "sub": "The raid and dungeon build (7 / 39 / 5): nearly all Marksmanship, with a few points either side.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Hunter"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Mark, Serpent Sting, Arcane Shot",
+     "i": "ability_hunter_snipershot",
+     "when": "Press three times: your opener."
+    },
+    {
+     "name": "Aimed Shot / Multi-Shot",
+     "i": "inv_spear_07",
+     "when": "Plain press: Aimed Shot. Shift: Multi-Shot."
+    },
+    {
+     "name": "Sniper Shot with Auto Shot",
+     "i": "hunter_pvp_snipershot",
+     "when": "Sniper Shot, mouseover with Shift."
+    },
+    {
+     "name": "Rapid Fire burst",
+     "i": "ability_hunter_runningshot",
+     "when": "Both trinkets and Rapid Fire on one key."
+    },
+    {
+     "name": "Aspect: Hawk in combat, Cheetah out",
+     "i": "spell_nature_ravenform",
+     "when": "Hawk in a fight, Cheetah out of one."
+    },
+    {
+     "name": "Call / Revive / Mend (one button)",
+     "i": "ability_hunter_mendpet",
+     "when": "Calls, revives or mends your pet: whichever applies."
+    }
+   ],
+   "links": [
+    [
+     "All Hunter macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

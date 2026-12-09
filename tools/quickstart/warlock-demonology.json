@@ -1,0 +1,265 @@
+{
+ "class": "warlock",
+ "spec": "demonology",
+ "spec_key": "demonology",
+ "title": "Demonology Warlock",
+ "tagline": "Quick start: Searing Pain, dots, and a demon at your side.",
+ "art": "warlock-demonology",
+ "patch": "1.60.1",
+ "checked": "2026-12-10",
+ "tested": "no",
+ "description": "Demonology Warlock quick start for WoW Forever: what to press, talents and macros to copy.",
+ "sections": [
+  {
+   "type": "press",
+   "id": "press",
+   "title": "What do I press?",
+   "sub": "Keep your dots and Demonic Brand up, and fill with Searing Pain. Left to right: cast the first spell that is due.",
+   "rows": [
+    {
+     "label": "One enemy",
+     "seq": [
+      {
+       "n": "Searing Pain",
+       "i": "spell_fire_soulburn",
+       "c": "if Demonic Brand is not on the target"
+      },
+      {
+       "n": "Bane of Doom",
+       "i": "spell_shadow_auraofdarkness",
+       "c": "1 minute or more left, else Bane of Agony"
+      },
+      {
+       "n": "Curse of the Elements",
+       "i": "warlock_curse_shadow",
+       "c": "or the curse you are told to use"
+      },
+      {
+       "n": "Immolate",
+       "i": "spell_fire_immolation",
+       "c": "keep it on"
+      },
+      {
+       "n": "Soul Fire",
+       "i": "spell_fire_fireball02",
+       "c": "only while Decimation is up"
+      },
+      {
+       "n": "Corruption",
+       "i": "spell_shadow_abominationexplosion",
+       "c": "keep it on"
+      },
+      {
+       "n": "Life Tap",
+       "i": "spell_shadow_burningspirit",
+       "c": "between refreshes"
+      },
+      {
+       "n": "Searing Pain",
+       "i": "spell_fire_soulburn",
+       "c": "fill"
+      }
+     ]
+    }
+   ],
+   "after": "Demonology works by teaming up with your demon. Searing Pain puts Demonic Brand on the boss, and your demon's next hits do extra damage to it. Both raid builds sacrifice one demon with Demonic Sacrifice and keep the other out with Soul Link. The Fire build sacrifices the Sayaad and keeps the Imp. The Imp stops casting if it has no mana, and Life Tap refills it. Wowhead says Soul Fire is for before the pull and then only with Decimation."
+  },
+  {
+   "type": "icons",
+   "id": "pull",
+   "title": "Before the pull",
+   "groups": [
+    {
+     "tag": "Armor and pet",
+     "items": [
+      {
+       "n": "Demon Armor",
+       "i": "spell_shadow_ragingscream",
+       "c": "armor, 30 min"
+      },
+      {
+       "n": "Summon Imp",
+       "i": "spell_shadow_summonimp",
+       "c": "fire from range"
+      },
+      {
+       "n": "Summon Voidwalker",
+       "i": "spell_shadow_summonvoidwalker",
+       "c": "tank"
+      },
+      {
+       "n": "Summon Succubus",
+       "i": "spell_shadow_summonsuccubus",
+       "c": "Sayaad, melee and seduce"
+      },
+      {
+       "n": "Summon Felhunter",
+       "i": "spell_shadow_summonfelhunter",
+       "c": "interrupt: Spell Lock"
+      }
+     ]
+    },
+    {
+     "tag": "Utility",
+     "items": [
+      {
+       "n": "Create Healthstone",
+       "i": "inv_stone_04",
+       "c": "heal in a pinch"
+      },
+      {
+       "n": "Create Soulstone",
+       "i": "inv_misc_orb_04",
+       "c": "a second life for a friend"
+      }
+     ]
+    }
+   ],
+   "sub": "Pull with Soul Fire, then your dots.",
+   "after": [
+    [
+     "Soul Link",
+     "talent, 20% of damage goes to your demon"
+    ],
+    [
+     "Demonic Sacrifice",
+     "talent: sacrifice the Sayaad"
+    ],
+    [
+     "Fel Domination",
+     "talent: a demon in a flash"
+    ]
+   ]
+  },
+  {
+   "type": "big",
+   "id": "cd",
+   "title": "Your big buttons",
+   "sub": "Fel Domination (talent): summon a demon right away, even in a fight. Demonic Sacrifice (talent): trade your demon for a damage bonus. Life Tap fills your mana, and your Imp&rsquo;s too.",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Fel Domination",
+       "i": "spell_nature_removecurse",
+       "c": "5 minute cooldown (talent)"
+      },
+      {
+       "n": "Demonic Sacrifice",
+       "i": "spell_shadow_psychicscream",
+       "c": "talent"
+      },
+      {
+       "n": "Life Tap",
+       "i": "spell_shadow_burningspirit",
+       "c": "health to mana"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "icons",
+   "id": "util",
+   "title": "Other buttons",
+   "groups": [
+    {
+     "items": [
+      {
+       "n": "Fear",
+       "i": "spell_shadow_possession",
+       "c": "20 s, may bring others"
+      },
+      {
+       "n": "Death Coil",
+       "i": "spell_shadow_deathcoil",
+       "c": "instant, horror and heal"
+      },
+      {
+       "n": "Howl of Terror",
+       "i": "spell_shadow_deathscream",
+       "c": "fear nearby"
+      },
+      {
+       "n": "Banish",
+       "i": "spell_shadow_cripple",
+       "c": "lock a demon or elemental"
+      },
+      {
+       "n": "Health Funnel",
+       "i": "spell_shadow_lifedrain",
+       "c": "heal your demon"
+      },
+      {
+       "n": "Ritual of Summoning",
+       "i": "spell_shadow_twilight",
+       "c": "bring the group to you"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talents",
+   "id": "talents",
+   "title": "Talents",
+   "code": "011-0305003201220301351-0050055003",
+   "split": [
+    2,
+    31,
+    18
+   ],
+   "sub": "The raid Fire build (2 / 31 / 18): deep Demonology, with Destruction for the Fire spells.",
+   "links": [
+    [
+     "More builds",
+     "builds.html?class=Warlock"
+    ]
+   ]
+  },
+  {
+   "type": "macros",
+   "id": "macros",
+   "title": "Macros to copy",
+   "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
+   "items": [
+    {
+     "name": "Fel Domination summoner",
+     "i": "spell_nature_removecurse",
+     "when": "Fast resummon; pick with modifiers."
+    },
+    {
+     "name": "Sacrifice and re-summon",
+     "i": "spell_shadow_psychicscream",
+     "when": "Sacrifice, then pick the next demon."
+    },
+    {
+     "name": "Corruption mouseover",
+     "i": "spell_shadow_abominationexplosion",
+     "when": "Casts Corruption."
+    },
+    {
+     "name": "Bane of Agony mouseover",
+     "i": "spell_shadow_curseofsargeras",
+     "when": "Casts Bane of Agony."
+    },
+    {
+     "name": "Curse selector",
+     "i": "warlock_curse_shadow",
+     "when": "Elements, with other curses on modifiers."
+    },
+    {
+     "name": "Pet attack TT / target",
+     "i": "spell_shadow_summonimp",
+     "when": "send your demon at the target"
+    }
+   ],
+   "links": [
+    [
+     "All Warlock macros",
+     "macros.html"
+    ]
+   ]
+  }
+ ]
+}

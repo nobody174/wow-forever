@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Auto turn-in no longer completes a quest that takes gold or items (repeatable reputation hand-ins such as Runecloth). The window stays open for you to click Complete.
+- Auto turn-in no longer completes a quest that costs gold; the window stays open for you to click Complete. Item hand-ins and ordinary quests are completed by themselves as before.
 - The "newer version" notice is gone. The addon can no longer tell you that a newer version exists, because nothing inside the game can check that, and it no longer sends your version to your guild or group. Check the releases page for updates. `/r2f update` is removed.
 - Arrow to corpse when you die is off until you tick it (Tweaks > Arrow). If you already had it on, it stays on.
 - New switch, Tweaks > Arrow: "Let other addons use this arrow" (off). Tick it if you want Questie and Books-on-map to send their waypoints to our arrow when TomTom is not installed.

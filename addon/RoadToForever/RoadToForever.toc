@@ -57,6 +57,7 @@ GameplayQuests.lua
 FlightData.lua
 GameplayTravel.lua
 GameplayChat.lua
+Version.lua
 Bags.lua
 Waypoint.lua
 Nav.lua

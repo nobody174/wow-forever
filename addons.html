@@ -126,13 +126,12 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
 .checked{color:var(--muted);font-size:13px;margin:-20px 0 30px}
 .checked b{color:var(--text);font-weight:600}
 .card .note code{overflow-wrap:anywhere}
-.dl-card{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:stretch;padding:10px 14px 10px 0}
-.pick{display:flex;align-items:center;justify-content:center;padding:0 2px 0 14px;margin:-10px 0;cursor:pointer;border-right:1px solid var(--edge)}
+.dl-card{padding:10px 14px}
 .card-main{min-width:0}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card-head .addon-btn{min-width:0;line-height:1.25}
 .card-head .ver-tag{margin-right:auto;margin-left:-2px;font-size:11px;line-height:1;color:var(--muted);border:1px solid var(--edge);border-radius:var(--radius);padding:3px 7px;white-space:nowrap}
-@media (max-width:480px){.dl-card{gap:0 10px}.pick{padding-left:10px}.dl-card .addon-btn{padding:7px 10px;font-size:12px}.card-head .dl-btn{padding:8px 10px;font-size:12px}}
+@media (max-width:480px){.dl-card .addon-btn{padding:7px 10px;font-size:12px}.card-head .dl-btn{padding:8px 10px;font-size:12px}}
 .dl-card .addon-btn{padding:8px 14px;font-size:13px}
 .dl-card .ver{margin-top:6px}
 .more{margin-top:4px}
@@ -143,9 +142,6 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
 .more summary:hover{color:var(--gold)}
 .more summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .more .note:first-of-type{margin-top:6px}
-.pick input{width:18px;height:18px;margin:0;accent-color:var(--gold);cursor:pointer}
-.dl-card.selected{border-color:var(--gold)}
-.dl-card.selected .pick{background:rgba(var(--gold-rgb),.08)}
 .dl-btn{
   flex:none;
   display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;
@@ -155,32 +151,19 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
 }
 .dl-btn::before{content:"\2193";font-size:14px}
 .dl-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 10px rgba(var(--gold-rgb),.5)}
-.dl-btn:focus-visible,.tray button:focus-visible,.pick input:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--gold);
-  padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(0,0,0,.45)}
-.tray-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.tray .count{font:400 18px/1.2 var(--serif);color:var(--gold)}
-.tray .spacer{flex:1}
-.tray button{font:600 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-radius:var(--radius);cursor:pointer;
-  color:var(--gold);background:var(--btn-face);border:1px solid var(--edge)}
-.tray button.primary{color:var(--gold-300);background:var(--btn-primary);border-color:var(--gold-400)}
-.tray button:disabled{opacity:.45;cursor:not-allowed}
-.tray .cf-list{flex-basis:100%;margin:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:var(--muted);font-size:13px}
-.cf-chip{color:var(--gold);text-decoration:none;border:1px solid var(--edge);border-radius:var(--radius);padding:4px 10px;font-size:13px}
-.cf-chip:hover{border-color:var(--gold)}
+.dl-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .dl-btn.ext::after{content:"\2197";font-size:13px}
 .dl-tag{font-size:12.5px;color:var(--muted)}
 .dl-tag.cf{color:var(--warn)}
 .dl-btn.cf{color:var(--gold);background:var(--btn-face);border-color:var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 4px rgba(0,0,0,.35)}
 .dl-btn.cf::before{content:""}
 .dl-btn.cf::after{content:"\2197";font-size:13px}
-.tray .status{flex-basis:100%;color:var(--muted);font-size:13px;margin:0}
-.wrap{padding-bottom:150px}
+.card .what{font-size:14px;margin-top:6px}
+.card .what + .ver a{display:inline-block;padding:5px 0}
 .addon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;align-items:start}
 .addon-grid .card{margin-bottom:0}
 @media (min-width:1100px){.addon-grid{grid-template-columns:repeat(3,1fr)}}
-.dl-card{padding:8px 12px 8px 0}
-.pick{margin:-8px 0;padding:0 2px 0 12px}
+.dl-card{padding:8px 12px}
 .dl-card .addon-btn{min-width:0;overflow:hidden;text-overflow:ellipsis;display:block;padding:6px 10px;font-size:11.5px;letter-spacing:.01em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.35)}
 .card-head .dl-btn{padding:7px 10px;font-size:11.5px;letter-spacing:.02em}
 .dl-card .ver{margin-top:5px;font-size:12px}
@@ -194,7 +177,7 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
 .ver a{color:var(--gold)}
 </style>
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=21">
+<link rel="stylesheet" href="pages.css?v=22">
 </head>
 <body class="pg-addons">
 <div class="topbar">
@@ -224,12 +207,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
   <h2>Our own addon</h2>
   <div class="addon-grid">
   <div class="card dl-card frame-relic" data-slug="roadtoforever">
-    <label class="pick"><input aria-label="Select Road to Forever" type="checkbox" class="pick-box" id="pick-roadtoforever" value="roadtoforever"></label>
     <div class="card-main">
       <div class="card-head">
         <a class="addon-btn" href="https://github.com/nobody174/wow-forever/releases/tag/r2f-v0.95.0" target="_blank" rel="noopener">Road to Forever</a>
         <span class="ver-tag" data-ver="roadtoforever" title="Latest Road to Forever addon version">v0.95.0</span>
-        <a class="dl-btn" href="#" data-dl="roadtoforever">Download</a>
+        <a class="dl-btn" href="https://github.com/nobody174/wow-forever/releases/download/r2f-v0.95.0/RoadToForever-0.95.0.zip">Download</a>
       </div>
       <div class="ver" data-addon="roadtoforever">Latest version <b>0.95.0</b> · Dec 8, 2026 · pre-release</div>
       <details class="more">
@@ -260,10 +242,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/leatrix-maps" target="_blank" rel="noopener">Leatrix Maps</a>
       </div>
+      <div class="what">Reveals the world map and adds coordinates and dungeon icons.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/leatrix-maps" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">World map quality-of-life — reveals the map, shows dungeon icons and coordinates, lets you scale/reposition the map, removes the border, and stops zoom from resetting. Configurable via <code>/ltm</code>.</div>
+        <div class="note">Lets you scale and move the map, removes the border and stops zoom from resetting. Configurable via <code>/ltm</code>.</div>
       </details>
     </div>
   </div>
@@ -272,10 +255,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/questie" target="_blank" rel="noopener">Questie</a>
       </div>
+      <div class="what">Shows quest givers, objectives and turn-ins on your map and minimap.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/questie" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">Shows quest givers, objectives and turn-ins on your map and minimap, with quest tooltips on mobs and items. One download covers every Classic flavor and WoW Forever. Known issue: Forever's brand-new quests may be missing from its database, and party quest progress has not shown reliably in testing; we keep watching new versions.</div>
+        <div class="note">Quest tooltips on mobs and items too. One download covers every Classic flavor and WoW Forever. Known issue: Forever&rsquo;s brand-new quests may be missing from its database, and party quest progress has not shown reliably in testing; we keep watching new versions.</div>
       </details>
     </div>
   </div>
@@ -284,10 +268,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/questiedb" target="_blank" rel="noopener">QuestieDB</a>
       </div>
+      <div class="what">The quest database Questie reads: install it alongside Questie.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/questiedb" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">The database companion for <strong>Questie</strong>: quest, NPC, item and object data, translations and game-version corrections, shipped ready built so Questie does not have to compile it in game. It shows no markers of its own and needs no setup. Install it alongside Questie; it does not replace it.</div>
+        <div class="note">Quest, NPC, item and object data, translations and game-version corrections, shipped ready built so Questie does not have to compile it in game. It shows no markers of its own and needs no setup; it does not replace Questie.</div>
       </details>
     </div>
   </div>
@@ -299,10 +284,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/atlasloot-continued" target="_blank" rel="noopener" title="AtlasLootClassic Continued">AtlasLoot Continued</a>
       </div>
+      <div class="what">Loot tables for every boss, dungeon and raid, in game.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/atlasloot-continued" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">In-game loot tables for every boss, dungeon and raid. One download covers Classic, TBC and WoW Forever; the CurseForge app picks the right files for you.</div>
+        <div class="note">One download covers Classic, TBC and WoW Forever; the CurseForge app picks the right files for you.</div>
       </details>
     </div>
   </div>
@@ -311,11 +297,8 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/dungeonjournal" target="_blank" rel="noopener">DungeonJournal</a>
       </div>
+      <div class="what">Boss loot, quests and rewards, with quest locations on the map.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/dungeonjournal" target="_blank" rel="noopener">CurseForge</a>. The page also has TBC Anniversary files: pick the Forever one.</div>
-      <details class="more">
-        <summary>Details</summary>
-        <div class="note">In-game boss loot, quests and rewards, with quest locations on the map.</div>
-      </details>
     </div>
   </div>
   <div class="card" data-slug="threatmaster">
@@ -323,10 +306,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/threatmaster" target="_blank" rel="noopener">ThreatMaster</a>
       </div>
+      <div class="what">A threat meter that warns when aggro is about to switch.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/threatmaster" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">A threat meter styled after the game's built-in Damage Meter. Shows threat standing against the current target and warns both DPS and tanks when aggro is about to switch. <strong class="warn">Slash command conflict:</strong> claims <code>/tm</code> for itself, which is also the shorthand for WoW's built-in <code>/targetmarker</code> command — if you have a raid-mark macro using <code>/tm</code> (like our own mark macros used to), it'll silently call ThreatMaster instead of marking your target. Fixed on our macros page by switching to the full <code>/targetmarker</code> name — do the same for any of your own macros using <code>/tm</code>.</div>
+        <div class="note">Styled after the game's built-in Damage Meter; shows your standing against the current target, for DPS and tanks. <strong class="warn">Slash command conflict:</strong> claims <code>/tm</code> for itself, which is also the shorthand for WoW's built-in <code>/targetmarker</code> command — if you have a raid-mark macro using <code>/tm</code> (like our own mark macros used to), it'll silently call ThreatMaster instead of marking your target. Fixed on our macros page by switching to the full <code>/targetmarker</code> name — do the same for any of your own macros using <code>/tm</code>.</div>
       </details>
     </div>
   </div>
@@ -338,10 +322,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/cratescope" target="_blank" rel="noopener">CrateScope</a>
       </div>
+      <div class="what">Finds the cheapest Auction House route to fill Waylaid Crates.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/cratescope" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">Finds the cheapest Auction House route to fill Waylaid Crates, automates turning in sealed crates, and sorts the vendor window for Merchant&rsquo;s Favor purchases.</div>
+        <div class="note">Also automates turning in sealed crates and sorts the vendor window for Merchant&rsquo;s Favor purchases.</div>
       </details>
     </div>
   </div>
@@ -350,10 +335,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/forever-fishing" target="_blank" rel="noopener">Forever Fishing</a>
       </div>
+      <div class="what">One-button fishing with automatic gear and lure handling.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/forever-fishing" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">One-button fishing, automatic gear and lure handling, catch stats, cooking tools and a fishing guide.</div>
+        <div class="note">Also catch stats, cooking tools and a fishing guide.</div>
       </details>
     </div>
   </div>
@@ -365,10 +351,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/books-on-map-forever" target="_blank" rel="noopener">Books on Map Forever</a>
       </div>
+      <div class="what">Shows the library books on your map and removes each one you loot.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/books-on-map-forever" target="_blank" rel="noopener">CurseForge</a>.</div>
       <details class="more">
         <summary>Details</summary>
-        <div class="note">Shows the WoW Forever library books on your world map and minimap and removes each one once you loot it. Our <a href="library-books.html">Library Books</a> page has the route and checklist.</div>
+        <div class="note">Our <a href="library-books.html">Library Books</a> page has the route and checklist.</div>
       </details>
     </div>
   </div>
@@ -377,11 +364,8 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       <div class="card-head">
         <a class="addon-btn" href="https://www.curseforge.com/wow/addons/forever-bestiary-pet-hunter" target="_blank" rel="noopener">Forever Bestiary</a>
       </div>
+      <div class="what">Every tameable beast with its model and abilities, for Hunters.</div>
       <div class="ver">Download the WoW Forever (1.60.x) file on <a href="https://www.curseforge.com/wow/addons/forever-bestiary-pet-hunter" target="_blank" rel="noopener">CurseForge</a>.</div>
-      <details class="more">
-        <summary>Details</summary>
-        <div class="note">Hunter pet bestiary: every tameable beast with its 3D model, family and abilities, so you can plan which pet to tame before you head out.</div>
-      </details>
     </div>
   </div>
   </div>
@@ -391,16 +375,6 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
   <div class="card">
     <a class="addon-btn" href="https://wow4ever.quest/en/addons" target="_blank" rel="noopener">wow4ever.quest — Addon Compatibility</a>
     <div class="note">Tracks which addons have been ported to Forever, what's built into the game now (no addon needed), and which popular Classic addons aren't available yet and why — including the Midnight-era rule that addons can no longer make combat decisions for you.</div>
-  </div>
-</div>
-<div class="tray" role="region" aria-label="Download selected addons">
-  <div class="tray-inner">
-    <span class="count" id="sel-count">0 selected</span>
-    <span class="spacer"></span>
-    <button type="button" id="sel-all">Select all</button>
-    <button type="button" id="sel-none">Clear</button>
-    <button type="button" class="primary" id="sel-dl" disabled>Download selected</button>
-    <p class="status" id="dl-status">Each press downloads the next ticked addon.</p>
   </div>
 </div>
 <script>
@@ -427,6 +401,7 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
     if (!m) return;
     const v = m[1] + "." + m[2] + "." + m[3];
     card.querySelector(".addon-btn").setAttribute("href", "https://github.com/" + REPO + "/releases/tag/" + r.tag);
+    card.querySelector(".dl-btn").setAttribute("href", "https://github.com/" + REPO + "/releases/download/" + r.tag + "/RoadToForever-" + v + ".zip");
     const tag = card.querySelector(".ver-tag"); if (tag) tag.textContent = "v" + v;
     const zip = card.querySelector("code[data-zip]"); if (zip) zip.textContent = "RoadToForever-" + v + ".zip";
     const ver = card.querySelector(".ver"), d = new Date(r.date);
@@ -448,142 +423,6 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
       try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), r })); } catch (e) { /* ignore */ }
     })
     .catch(() => { /* keep the written-in values */ });
-})();
-</script>
-<script>
-(function () {
-  // How each card downloads (only the Road to Forever card is a download now; CurseForge
-  // addons are plain links, see docs/addons-page.md):
-  //  - CurseForge addon -> CurseForge's download page for that exact Forever file,
-  //    opened in a small pop-up that starts the file after ~5 seconds and is closed
-  //    again by this page (a page may close windows it opened). CurseForge doesn't
-  //    let other sites start its files directly (tested 2026-10-05: forgecdn links,
-  //    the /api download address and a hidden iframe never produced a file).
-  //  - Road to Forever -> the zip on our own GitHub release, downloaded right here.
-  const KEY = "wf-addons-selected-v1";
-  const cards = [...document.querySelectorAll(".dl-card")];
-
-  function info(card) {
-    const href = card.querySelector(".addon-btn").getAttribute("href");
-    const name = card.querySelector(".addon-btn").textContent.trim();
-    const cf = href.match(/curseforge\.com\/wow\/addons\/([^/]+)\/files\/(\d+)/);
-    if (cf) return { name, direct: false, url: "https://www.curseforge.com/wow/addons/" + cf[1] + "/download/" + cf[2] };
-    const gh = href.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+)\/releases\/tag\/r2f-v(.+)$/);
-    if (gh) return { name, direct: true, url: gh[1] + "/releases/download/r2f-v" + gh[2] + "/RoadToForever-" + gh[2] + ".zip" };
-    return { name, direct: false, url: href };
-  }
-
-  function startDownload(url) {
-    const a = document.createElement("a");
-    a.href = url;
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
-
-  // Open CurseForge's download page in a small pop-up and close it once the file
-  // has started. Returns false when the browser blocked the pop-up.
-  const POPUP_CLOSE_MS = 9000;
-  let popupCount = 0;
-  function curseforgeDownload(url) {
-    const w = 440, h = 340;
-    const left = Math.max(0, (screen.availWidth || 1200) - w - 20);
-    const top = Math.max(0, (screen.availHeight || 800) - h - 40);
-    const win = window.open(url, "cfdl" + (++popupCount), "popup=yes,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top);
-    if (!win) return false;
-    setTimeout(() => { try { win.close(); } catch (e) {} }, POPUP_CLOSE_MS);
-    return true;
-  }
-
-  function loadSel() { try { return new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { return new Set(); } }
-  function saveSel(set) { try { localStorage.setItem(KEY, JSON.stringify([...set])); } catch (e) {} }
-
-  const sel = loadSel();
-  const countEl = document.getElementById("sel-count");
-  const dlBtn = document.getElementById("sel-dl");
-  const statusEl = document.getElementById("dl-status");
-  // Browsers only let one click open one new tab, so "Download selected" walks the
-  // list: each press opens the next addon's download (the label says which).
-  let queue = null, pos = 0;
-
-  function selectedInfos() { return cards.filter(c => sel.has(c.dataset.slug)).map(info); }
-
-  function render() {
-    cards.forEach(card => {
-      const on = sel.has(card.dataset.slug);
-      card.querySelector(".pick-box").checked = on;
-      card.classList.toggle("selected", on);
-    });
-    const n = sel.size && cards.filter(c => sel.has(c.dataset.slug)).length;
-    countEl.textContent = (n || 0) + " selected";
-    if (queue && pos < queue.length) {
-      dlBtn.disabled = false;
-      dlBtn.textContent = "Next: " + queue[pos].name + " (" + (pos + 1) + " of " + queue.length + ")";
-    } else {
-      queue = null; pos = 0;
-      dlBtn.disabled = !n;
-      dlBtn.textContent = n ? "Download " + n + (n === 1 ? " addon" : " addons") : "Download selected";
-    }
-  }
-
-  cards.forEach(card => {
-    const i = info(card);
-    card.querySelector(".pick-box").addEventListener("change", e => {
-      e.target.checked ? sel.add(card.dataset.slug) : sel.delete(card.dataset.slug);
-      queue = null; saveSel(sel); render();
-    });
-    const one = card.querySelector(".dl-btn");
-    one.href = i.url;
-    if (i.direct) {
-      one.addEventListener("click", e => {
-        e.preventDefault();
-        startDownload(i.url);
-        statusEl.textContent = "Downloading " + i.name + "…";
-      });
-    } else {
-      // Fallback when pop-ups are blocked: the link itself opens a normal new tab.
-      one.target = "_blank";
-      one.rel = "noopener";
-      one.addEventListener("click", e => {
-        if (curseforgeDownload(i.url)) {
-          e.preventDefault();
-          statusEl.textContent = "Downloading " + i.name + " (a small CurseForge window opens and closes by itself)\u2026";
-        } else {
-          statusEl.textContent = i.name + " opened on CurseForge in a new tab (pop-ups are blocked); the download starts there in about 5 seconds.";
-        }
-      });
-    }
-  });
-
-  document.getElementById("sel-all").addEventListener("click", () => {
-    cards.forEach(c => sel.add(c.dataset.slug)); queue = null; saveSel(sel); render();
-  });
-  document.getElementById("sel-none").addEventListener("click", () => {
-    sel.clear(); queue = null; saveSel(sel); render();
-  });
-
-  dlBtn.addEventListener("click", () => {
-    if (!queue) { queue = selectedInfos(); pos = 0; }
-    if (!queue.length) { queue = null; render(); return; }
-    const i = queue[pos++];
-    if (i.direct) {
-      startDownload(i.url);
-      statusEl.textContent = "Downloading " + i.name + "…";
-    } else if (curseforgeDownload(i.url)) {
-      statusEl.textContent = "Downloading " + i.name + " (a small CurseForge window opens and closes by itself)\u2026";
-    } else {
-      window.open(i.url, "_blank", "noopener");
-      statusEl.textContent = i.name + " opened on CurseForge in a new tab (pop-ups are blocked); the download starts there in about 5 seconds.";
-    }
-    if (pos >= queue.length) {
-      statusEl.textContent += " That was the last one. Unzip each file into Interface/AddOns/.";
-      queue = null;
-    }
-    render();
-  });
-
-  render();
 })();
 </script>
 <script src="footer.js" defer></script>

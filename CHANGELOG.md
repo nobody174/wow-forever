@@ -5,6 +5,15 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-09 (site: fixes from an outside review)
+- Professions, Crafters: a lookup that fails or never answers now gives up after 6 seconds per request, says some items could not be sorted, and logs why in the console. Failed lookups are no longer saved in the browser (new cache key).
+- Builds and Macros "updated" date follows a hash of the content files; site checks fail when `build.py` was not run.
+- Auction House: a new search clears the old rows at once.
+- Addons: the download tray and checkbox are gone; every addon shows one line about what it does. The Download button now follows the newest release found on GitHub (it kept the written-in version before).
+- Macros: no empty band above a macro without a description, a check mark after copying, class row inside the page column.
+- Talent Calculator: a first visit asks for a class instead of opening Hunter. Builds puts the chosen class in the address.
+- Builds cheat sheets: the second stat list is labelled as an alternative, with a line saying which to follow (own wording for Fury and Warlock).
+
 ## 2026-12-08 (addon 0.95.0: PvP tab; Auction House default)
 - New PvP tab with Alterac Valley numbers and a match list; Alterac Valley counter; upkeep reminders and rare alerts quiet in battlegrounds and arenas.
 - Auction House and Professions pages always open on Normal Alliance EU; the dropdown choice is no longer saved.

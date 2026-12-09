@@ -146,6 +146,7 @@ window.CLASS_NOTES = {
     "foot": "As the only Warrior in the group, also keep Thunder Clap and Demoralizing Shout up."
    },
    "fury": {
+    "alt": "Method disagrees: it stops Hit at 8% instead of 9%, puts Haste above Strength and has no weapon skill target. Our builds follow Wowhead.",
     "rot": [
      [
       "Single target",
@@ -1661,6 +1662,7 @@ window.CLASS_NOTES = {
   },
   "sheets": {
    "affliction": {
+    "alt": "Wowhead's 12% hit is what you need from gear with 5/5 Suppression; the talent gives the other 5% of Method's 17%. The rest of the order differs: our builds follow Wowhead.",
     "rot": [
      [
       "Wrack build",
@@ -1849,6 +1851,7 @@ window.CLASS_NOTES = {
     "foot": "Hellfire hurts you and can pull from the tank."
    },
    "destruction": {
+    "alt": "Wowhead's 12% hit is what you need from gear with 5/5 Suppression; the talent gives the other 5% of Method's 17%. The rest of the order differs: our builds follow Wowhead.",
     "rot": [
      [
       "Single target",

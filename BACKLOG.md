@@ -30,7 +30,6 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Library books: check that The Apothecary's Metaphysical Primer really cannot be handed in by Alliance (our page says so; newer guides only rule out Ta'zo).
 
 ## Site
-- Macro panels without a description may show an empty band above the code (needs a screenshot).
 - Builds: a second source for the three most played specs.
 - Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 - Extra animations (7.15 of the visual identity review): spec-switch flash, point-spent tick, title "ink in".

@@ -126,6 +126,23 @@ if "--check-macro-data" in sys.argv:
         stale = True
     sys.exit(1 if stale else 0)
 
+# data-version.json "updated" follows the content the Builds and Macros pages show: a hash of these files.
+# Edit one of them, run `python build.py`; `--check-data-version` (CI) fails when that was forgotten.
+CONTENT_FILES = ["data.py", "class-guides.js", "class-notes.js", "shaman.js", "talent-orders.js"]
+
+def content_hash():
+    h = hashlib.sha1()
+    for path in CONTENT_FILES:
+        with open(path, "rb") as f:
+            h.update(f.read().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:12]
+
+if "--check-data-version" in sys.argv:
+    with open("data-version.json", encoding="utf-8") as f:
+        if json.load(f).get("content") != content_hash():
+            sys.exit("data-version.json is stale: run `python build.py` and commit it")
+    sys.exit(0)
+
 # Example patterns shown at the top of the markdown cheatsheet, one per macro style.
 INTRO_RULES = [
     ("Damage (Priest — target-of-target aware)", dps("SPELL")),
@@ -270,7 +287,7 @@ import json
 CLIENT_VERSION = "1.60.x"
 DATA_STATE = "live client"   # a page can override the label with data-state="..." on its #provenance div
 
-_version = {"client": CLIENT_VERSION, "state": DATA_STATE, "updated": datetime.date.today().isoformat()}
+_version = {"client": CLIENT_VERSION, "state": DATA_STATE, "content": content_hash(), "updated": datetime.date.today().isoformat()}
 # "updated" moves only when something else in the file changed, so a build on a new day leaves git clean.
 try:
     with open("data-version.json", encoding="utf-8") as f:

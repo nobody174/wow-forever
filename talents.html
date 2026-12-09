@@ -130,6 +130,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
 .rites[hidden],.rites-btn[hidden],.rites-on[hidden]{display:none}
 .rites .tc-perk{margin:0;border-color:var(--gold-400);box-shadow:0 14px 34px rgba(var(--abyss-rgb),.85)}
 .status{color:var(--muted);margin:40px 0}
+#pick{text-align:center}
 .status.err{color:var(--warn)}
 .credit{color:var(--muted);font-size:12.5px;margin-top:36px}
 .credit a{color:var(--muted)}
@@ -138,7 +139,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
 <link rel="stylesheet" href="talentcalc.css?v=20261207p">
 <link rel="stylesheet" href="specs.css?v=2">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=21">
+<link rel="stylesheet" href="pages.css?v=22">
 </head>
 <body class="pg-talents">
 <div class="topbar">
@@ -178,6 +179,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
   <div id="talent-view">
     <h2 class="sr-only">Talent trees</h2>
     <nav class="roster" id="roster" aria-label="Class"></nav>
+    <p class="status" id="pick" hidden>Pick a class to open its trees.</p>
     <div id="calc" hidden></div>
     <p class="status" id="status">Loading the Forever talent data…</p>
     <p class="credit">Talent data: <a href="https://www.wowhead.com/forever/talent-calc" target="_blank" rel="noopener">Wowhead's Forever talent calculator</a>, loaded live, so it updates when they do. Icons © Blizzard Entertainment.</p>
@@ -260,8 +262,9 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
     setMode("talents");
     if (!raw) return;
     var id = slash === -1 ? h : h.slice(0, slash), code = slash === -1 ? "" : TC.cleanCode(h.slice(slash + 1));
-    if (!TC.classById(id)) { var mine = null; try { mine = localStorage.getItem("wf-my-class"); } catch (err) { /* private mode */ } id = calc ? calc.cls.id : (mine && TC.classById(mine) ? mine : "hunter"); code = ""; }
-    show(id, code);
+    if (!TC.classById(id)) { var mine = null; try { mine = localStorage.getItem("wf-my-class"); } catch (err) { /* private mode */ } id = calc ? calc.cls.id : (mine && TC.classById(mine) ? mine : ""); code = ""; }
+    $("pick").hidden = !!id;
+    if (id) show(id, code); else renderRoster(null);   // first visit: nobody has chosen a class yet
   }
 
   // The Rites popover: the Talented switch, tucked away.
@@ -276,6 +279,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
   $("roster").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-c]");
     if (!b || !raw) return;
+    $("pick").hidden = true;
     show(b.dataset.c, "");
     try { localStorage.setItem("wf-my-class", b.dataset.c); window.dispatchEvent(new Event("wf-my-class")); } catch (err) { /* private mode */ }
     try { history.replaceState(null, "", "#" + b.dataset.c); } catch (err) { location.hash = b.dataset.c; }
@@ -289,7 +293,7 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
       setHash(lcalc ? lcalc.link() : "legacy");
       if (lcalc) setMode("legacy"); else showLegacy("");
     } else {
-      setHash(lastTalentHash || (calc ? calc.link() : "hunter"));
+      setHash(lastTalentHash || (calc ? calc.link() : ""));
       fromHash();
     }
   });

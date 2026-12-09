@@ -28,4 +28,4 @@ Images, link previews, installable-app meta. Moved out of CLAUDE.md 2026-10-16.
 ## Provenance strip
 `provenance.js` fills `<div id="provenance"></div>` on Builds and Macros (`template.html`)
 with "Client, updated date, beta data" from `data-version.json`. `build.py` writes that file: `CLIENT_VERSION` / `DATA_STATE` are the
-two constants to edit when the release client number is known; the date is the build day. A new page gets the strip by adding the div and `<script src="provenance.js" defer></script>`.
+two constants to edit when the release client number is known; the date is the day the content last changed: a hash of `CONTENT_FILES` is stored as `content`, and `python build.py --check-data-version` (CI) fails when it is stale. A new page gets the strip by adding the div and `<script src="provenance.js" defer></script>`.

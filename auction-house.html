@@ -149,7 +149,7 @@ p.lede{color:var(--muted);max-width:62ch;margin:0 auto;text-align:center}
 label.toggle{min-height:24px}
 </style>
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=21">
+<link rel="stylesheet" href="pages.css?v=22">
 </head>
 <body class="pg-ah">
 <div class="topbar">
@@ -342,7 +342,7 @@ label.toggle{min-height:24px}
     try { history.replaceState(null, "", query.trim() ? "#" + encodeURIComponent(query.trim()) : location.pathname + location.search); } catch (e) { /* ignore */ }
     if (query.trim().length < 2) { $("status").textContent = ""; $("res").innerHTML = LEDGER; return; }
     $("status").textContent = "Searching…";
-    if ($("res").querySelector(".ledger")) $("res").innerHTML = '<div class="empty">Searching the ledger…</div>';   // never leave the start page up while it works
+    $("res").innerHTML = '<div class="empty">Searching the ledger…</div>';   // old rows would read as the new search's prices
     searchNames(query).then(function (m) {
       if (token !== seq) return;
       if (!m.list || !m.list.length) { render(query, { total: 0, list: [] }, cache[market] || {}, token); return; }

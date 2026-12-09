@@ -396,7 +396,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
 }
 </style>
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=21">
+<link rel="stylesheet" href="pages.css?v=22">
 </head>
 <body class="pg-professions">
 <div class="topbar">
@@ -1318,7 +1318,9 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   var crSort = lget("wf-prof-crafter-sort", "slot") === "az" ? "az" : "slot";
   var crOpen = lget("wf-prof-crafter-open", {}) || {};
   var WCL_API = "https://wowforever.wclbox.com/api/open/v1";
-  var META_KEY = "wf-item-meta-v4", itemMeta = lget(META_KEY, {}) || {}, metaQueue = [], metaBusy = 0, metaTimer = null, metaFlush = null;
+  // v5: v4 also stored failed lookups as real answers, so a bad moment stayed in the browser for good.
+  var metaFailed = {}, metaAsked = {}, META_TIMEOUT = 6000;
+  var META_KEY = "wf-item-meta-v5", itemMeta = lget(META_KEY, {}) || {}, metaQueue = [], metaBusy = 0, metaTimer = null, metaFlush = null;
   var SLOT_ORDER = ["Head", "Neck", "Shoulders", "Cloak", "Chest", "Shirt", "Bracers", "Hands", "Belt", "Legs", "Boots", "Rings", "Trinkets",
     "Weapons", "Shields & off-hands", "Ranged", "Bags & quivers", "Armor kits", "Consumables", "Materials & other"];
   var SLOT_MAP = { Head: "Head", Neck: "Neck", Shoulder: "Shoulders", Back: "Cloak", Chest: "Chest", Robe: "Chest", Shirt: "Shirt", Tabard: "Shirt",
@@ -1334,20 +1336,21 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     }
     if (/Armor Kit$/.test(r.n)) return "Armor kits";
     var m = itemMeta[r.id];
-    if (!m) return null;
+    if (!m) return r.id && !metaFailed[r.id] ? null : "Materials & other";
     if (m.b) return "Bags & quivers";
     if (m.s && SLOT_MAP[m.s]) return SLOT_MAP[m.s];
     return m.u ? "Consumables" : "Materials & other";
   }
   function reqLevel(e) { var m = e.r.k === "i" && itemMeta[e.r.id]; return m ? (m.r || m.i || 0) : 0; }
   function slotSections(owner, prof, entries, multi) {
-    var groups = {}, waiting = 0;
+    var groups = {}, waiting = 0, failed = 0;
     entries.forEach(function (e) {
+      if (e.r.k === "i" && metaFailed[e.r.id]) failed++;
       var sl = slotOf(e.r);
       if (sl == null) { waiting++; queueMeta(e.r.id); sl = "Materials & other"; }
       (groups[sl] = groups[sl] || []).push(e);
     });
-    return (waiting ? '<p class="cr-wait">Sorting by slot… (' + waiting + " items to look up)</p>" : "") + SLOT_ORDER.filter(function (sl) { return groups[sl]; }).map(function (sl) {
+    return (waiting ? '<p class="cr-wait">Sorting by slot… (' + waiting + " items to look up)</p>" : failed ? '<p class="cr-wait">Some items could not be sorted. Reload to try again.</p>' : "") + SLOT_ORDER.filter(function (sl) { return groups[sl]; }).map(function (sl) {
       // Highest required level first; enchants (no level) keep the game's order, which is
       // already strongest first within a slot.
       var list = groups[sl].sort(function (a, b) { return reqLevel(b) - reqLevel(a) || a.idx - b.idx; });
@@ -1357,7 +1360,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     }).join("");
   }
   function queueMeta(id) {
-    if (!id || itemMeta[id] || metaQueue.indexOf(id) !== -1) return;
+    if (!id || itemMeta[id] || metaFailed[id] || metaAsked[id] || metaQueue.indexOf(id) !== -1) return;
     metaQueue.push(id);
     clearTimeout(metaFlush); metaFlush = setTimeout(pumpMeta, 150);
   }
@@ -1366,7 +1369,14 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function pumpMeta() {
     if (metaBusy || !metaQueue.length) return;
     var batch = metaQueue.splice(0, 100); metaBusy = 1;
-    fetch(WCL_API + "/items?limit=100&ids=" + batch.join(",")).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    batch.forEach(function (id) { metaAsked[id] = 1; });
+    // A request that never answers would leave the queue stuck and the page on "Sorting by slot" for good.
+    var abort = window.AbortController ? new AbortController() : null;
+    var limit = setTimeout(function () { if (abort) abort.abort(); }, META_TIMEOUT);
+    fetch(WCL_API + "/items?limit=100&ids=" + batch.join(","), abort ? { signal: abort.signal } : {}).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
       var got = {};
       ((j && j.items) || []).forEach(function (x) {
         got[x.id] = 1;
@@ -1374,9 +1384,11 @@ body.list-open .list-drawer{transform:none;visibility:visible}
           u: x.classId === 0 ? 1 : 0, i: x.itemLevel || 0, r: x.requiredLevel || 0, w: x.classId === 2 ? 1 : 0 };
       });
       batch.forEach(function (id) { if (!got[id]) itemMeta[id] = { s: "", b: 0, u: 0, i: 0, r: 0, x: 1 }; });
-    }).catch(function () {
-      batch.forEach(function (id) { itemMeta[id] = { s: "", b: 0, u: 0, i: 0, r: 0, x: 1 }; });
+    }).catch(function (err) {
+      console.warn("WCLBox item lookup failed for " + batch.length + " items: " + (err && err.message || err));
+      batch.forEach(function (id) { metaFailed[id] = 1; });   // this visit only, never saved
     }).then(function () {
+      clearTimeout(limit);
       metaBusy = 0;
       if (!metaQueue.length) { lset(META_KEY, itemMeta); }
       clearTimeout(metaTimer); metaTimer = setTimeout(function () { if (!$("view-crafters").hidden) renderCrafters(); }, 250);

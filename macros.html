@@ -268,14 +268,18 @@ body .picker .pill button .spell-ic{margin-left:-8px}
 .macro .nm{gap:0}
 body pre{margin-top:10px;padding:14px 16px;color:var(--ice);text-shadow:0 0 8px rgba(127,178,255,.35);
   background:linear-gradient(180deg,#141A22,#0C1016);border:1px solid #3A4A5E;outline:1px dashed rgba(127,178,255,.28);outline-offset:-5px;box-shadow:inset 0 2px 12px rgba(0,0,0,.75)}
-body .copy{flex:none;width:52px;height:52px;padding:0;font:700 12px/1 var(--serif);letter-spacing:.02em;color:#FFE9D6;border-radius:50%;
+body .copy{flex:none;width:52px;height:52px;padding:0;font:700 12px/1 var(--serif);letter-spacing:.02em;color:var(--vellum);border-radius:50%;
   border:2px solid #7C1F18;background:radial-gradient(circle at 36% 30%,#B5473A,#8A241C 55%,#571009);
   box-shadow:inset 0 0 0 3px rgba(255,200,170,.18),inset 0 -3px 6px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.55)}
 body .copy:hover{border-color:var(--gold-300)}
-body .copy.done{color:var(--gold-300);background:radial-gradient(circle at 36% 30%,#6B4E2A,#3E2C17);border-color:var(--gold-300);font-size:11px}
+body .copy.done{color:var(--gold-300);background:radial-gradient(circle at 36% 30%,#6B4E2A,#3E2C17);border-color:var(--gold-300);font-size:22px}
+/* No description: the seal sits on the panel's corner instead of taking a row of its own. */
+.tabgroup .panel{position:relative}
+.tabgroup .panel .top.bare{position:absolute;top:-14px;right:10px}
+.tabgroup .panel .top.bare + pre::before{content:"";float:right;width:36px;height:18px}
 </style>
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=21">
+<link rel="stylesheet" href="pages.css?v=22">
 </head>
 <body class="pg-macros">
 <div class="topbar">
@@ -396,7 +400,7 @@ function tabGroupHTML(g, gi){
   </div>`;
 }
 function tabPanelInner(m){
-  return `<div class="top"><div>${m.note?`<div class="note">${esc(m.note)}</div>`:""}</div>
+  return `<div class="top${m.note?"":" bare"}"><div>${m.note?`<div class="note">${esc(m.note)}</div>`:""}</div>
   <button class="copy" data-code="${esc(m.code)}">Copy</button></div><pre>${esc(m.code)}</pre>`;
 }
 
@@ -477,7 +481,7 @@ out.addEventListener("click",async e=>{
   }
   const b=e.target.closest(".copy"); if(!b) return;
   await copyText(b.dataset.code);
-  b.textContent="Copied";b.classList.add("done");setTimeout(()=>{b.textContent="Copy";b.classList.remove("done")},1200);
+  b.textContent="\u2713";b.setAttribute("aria-label","Copied");b.classList.add("done");setTimeout(()=>{b.textContent="Copy";b.removeAttribute("aria-label");b.classList.remove("done")},1200);
 });
 async function copyText(text){
   try{await navigator.clipboard.writeText(text);}

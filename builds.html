@@ -255,7 +255,7 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
 <link rel="stylesheet" href="talentcalc.css?v=20261207p">
 <link rel="stylesheet" href="specs.css?v=2">
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=21">
+<link rel="stylesheet" href="pages.css?v=22">
 </head>
 <body class="pg-builds">
 <div class="topbar">
@@ -292,10 +292,10 @@ h2{font:400 21px/1.2 var(--serif);color:var(--accent);margin:0 0 4px;letter-spac
 <script src="talentcalc.js?v=20261207p"></script>
 <script src="talentsaved.js?v=20261207p"></script>
 <script src="class-guides.js?v=3"></script>
-<script src="class-notes.js?v=3"></script>
+<script src="class-notes.js?v=4"></script>
 <script src="class-macros.js?v=3"></script>
 <script src="talent-orders.js?v=2"></script>
-<script src="shaman.js?v=10"></script>
+<script src="shaman.js?v=11"></script>
 <script>
 const CLASS_ICONS = {
   Priest: "https://wow.zamimg.com/images/wow/icons/large/classicon_priest.jpg",
@@ -1059,6 +1059,10 @@ function render(){
   }).join("");
   mountCalcs(shown);
 }
+// The address carries the class, so a copied link opens it. The old spec hash belongs to the old class.
+function setClassUrl(){
+  try{ history.replaceState(null, "", location.pathname + (cls ? "?class=" + cls : "")); }catch(e){ /* file:// */ }
+}
 document.getElementById("calling-grid").innerHTML = ROSTER.map(name=>
   `<button type="button" style="--c:${CLASS_COLOR[name]}" data-pick="${name}"><img src="${CLASS_ICONS[name]}" alt="" width="56" height="56" loading="lazy">${name}</button>`).join("");
 document.getElementById("calling-grid").addEventListener("click", e=>{
@@ -1067,6 +1071,7 @@ document.getElementById("calling-grid").addEventListener("click", e=>{
   cls = b.dataset.pick;
   try { localStorage.setItem("wf-my-class", cls.toLowerCase()); window.dispatchEvent(new Event("wf-my-class")); } catch (e) { /* private mode */ }
   spec = "All";
+  setClassUrl();
   render();
   roster.scrollIntoView({block:"start"});
 });
@@ -1076,6 +1081,7 @@ roster.addEventListener("click", e=>{
   cls = b.dataset.c === cls ? null : b.dataset.c;
   spec = "All";
   if(cls) try { localStorage.setItem("wf-my-class", cls.toLowerCase()); window.dispatchEvent(new Event("wf-my-class")); } catch (e) { /* private mode */ }
+  setClassUrl();
   render();
 });
 specs.addEventListener("click", e=>{

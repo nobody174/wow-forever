@@ -161,7 +161,8 @@
       c.append(el("p", "sg-label", label), st);
     }
     (own ? [["Stat order", d.stats]] : d.stats).forEach(function (x) { statList(x[0] + (own ? "" : " (Wowhead)"), x[1]); });
-    (d.others || []).forEach(function (x) { statList(x[0] + " says", x[1]); });
+    (d.others || []).forEach(function (x) { statList("Alternative (" + x[0] + ")", x[1]); });
+    if ((d.others || []).length) c.append(el("p", "sg-why", d.alt || "A second opinion. Our builds follow Wowhead, so where the two disagree, use the Wowhead order."));
     if (d.tip) c.append(el("p", "sg-why", d.tip));
     d.rot.forEach(function (r) {
       var steps = r[1].map(function (s) { return typeof s === "string" ? [s, ""] : s; }), icons = [];

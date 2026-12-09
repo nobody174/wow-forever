@@ -12,6 +12,8 @@ on:
       - "tools/check_links.py"
       - "*.json"
       - "*.js"
+      - "data.py"
+      - "build.py"
       - "manifest.webmanifest"
       - ".github/workflows/site-checks.yml"
   pull_request:
@@ -21,6 +23,8 @@ on:
       - "tools/check_links.py"
       - "*.json"
       - "*.js"
+      - "data.py"
+      - "build.py"
       - "manifest.webmanifest"
       - ".github/workflows/site-checks.yml"
 
@@ -37,5 +41,7 @@ jobs:
           python-version: "3.12"
       - name: Top bar identical on every page
         run: python tools/sync_topbar.py --check
+      - name: Data date matches the content
+        run: python build.py --check-data-version
       - name: Internal links and anchors resolve
         run: python tools/check_links.py

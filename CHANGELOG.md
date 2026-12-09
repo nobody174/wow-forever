@@ -5,6 +5,16 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-09 (site: leftovers from the independent browser review)
+- Phone menu has a Home link (class `nav-home`, hidden on wide screens; in every page's top bar, CSS in `tools/sync_topbar.py`).
+- Builds and Macros open on the class you picked last (the top bar's crest) when the address names none; a `?class=` link still wins.
+- Addons page: addon names are plain links, not button lookalikes; the duplicate `v0.95.0` tag is gone (the "Latest version" line stays).
+- Tank stat lists read "Stat order, survival first" and "Stat order, threat first" instead of "list 1 / list 2" (labels in `class-guides.js` and `tools/class_guides/gen.py`).
+
+## 2026-12-09 (site: Elemental Shaman quick start)
+- New `shaman-elemental.html`: icon rows for what to press (opening, one enemy, several enemies, interrupt, runner, low mana), totem rows with Call of the Elements and Totemic Call, Lightning Mastery as the big button, the Mana Tide 31/4/16 raid and dungeon tree, six macros read from `class-macros.js`. Facts from Wowhead Forever's Elemental guides and tooltip data; not yet tested in game. In `tools/sync_topbar.py`'s page list; linked from the Home page's Tools list.
+- Quick start pages (Resto, Enhancement, Elemental): icon captions are larger and lighter.
+
 ## 2026-12-09 (site: Enhancement Shaman quick start)
 - New `shaman-enhancement.html`: icon rows for what to press (one enemy, several enemies, interrupt, runner, tough fight), imbue and totem rows, Rage of the Farseer, the 17/34/0 raid and dungeon talent tree, a collapsed level-by-level table, six macros read from `class-macros.js`. Facts from Wowhead Forever's Enhancement guides and tooltip data (Stormstrike 8 s cooldown, level 40; Rage of the Farseer 3 min; Windfury Weapon and Totem stack; two-handed only). Not yet tested in game. In `tools/sync_topbar.py`'s page list; linked from the Home page's Tools list.
 

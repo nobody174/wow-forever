@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["addons", "builds", "hunter", "shaman-resto-guide", "shaman-resto", "shaman-enhancement", "index", "library-books", "news", "professions", "auction-house", "talents",
+PAGES = ["addons", "builds", "hunter", "shaman-resto-guide", "shaman-resto", "shaman-enhancement", "shaman-elemental", "index", "library-books", "news", "professions", "auction-house", "talents",
          "template", "macros"]  # macros.html is generated from template.html; kept in step here so a stale build shows up
 BEGIN, END = "/* topbar:begin */", "/* topbar:end */"
 
@@ -43,7 +43,7 @@ CSS = BEGIN + r"""
   .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
 }
 .topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
-.topbar .nav-more{display:none}
+.topbar .nav-more,.topbar .nav-home{display:none}
 @media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
 @media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
 @media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
@@ -69,7 +69,7 @@ CSS = BEGIN + r"""
   .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
     flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
     color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
-  .topbar nav a.nav-more{display:flex}
+  .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
   .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
   .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
   .topbar nav a[aria-current="page"]::after{display:none}

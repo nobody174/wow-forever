@@ -52,7 +52,7 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
   .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
 }
 .topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
-.topbar .nav-more{display:none}
+.topbar .nav-more,.topbar .nav-home{display:none}
 @media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
 @media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
 @media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
@@ -78,7 +78,7 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
   .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
     flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
     color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
-  .topbar nav a.nav-more{display:flex}
+  .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
   .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
   .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
   .topbar nav a[aria-current="page"]::after{display:none}
@@ -101,26 +101,15 @@ h2:first-of-type{margin-top:0}
 h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-dim);margin:18px 0 8px}
 .card{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
 .card .addon-btn{
-  display:inline-flex;align-items:center;font:600 14px/1 var(--sans);
-  text-transform:uppercase;letter-spacing:.03em;color:var(--gold);text-decoration:none;
-  background:var(--btn-face);
-  border:1px solid var(--edge);border-top-color:var(--bronze-500);border-radius:var(--radius);
-  padding:10px 16px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 2px 4px rgba(0,0,0,.35);
-  transition:transform .08s ease, box-shadow .08s ease, border-color .08s ease;
+  display:inline-flex;align-items:center;font:600 15px/1.25 var(--sans);
+  color:var(--gold);text-decoration:underline;text-decoration-color:rgba(var(--gold-rgb),.35);text-underline-offset:3px;
 }
-.card .addon-btn:hover{
-  border-color:var(--gold);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(var(--gold-rgb),.35), 0 2px 4px rgba(0,0,0,.35);
-  transform:translateY(-1px);
-}
-.card .addon-btn:active{transform:translateY(0);box-shadow:inset 0 1px 4px rgba(0,0,0,.5)}
+.card .addon-btn:hover{text-decoration-color:var(--gold)}
 .card .note{color:var(--muted);font-size:14px;margin-top:10px}
 .card .note ol,.card .note ul{margin:6px 0 0;padding-left:20px}
 .card .note li{margin:2px 0}
 .card .note a{color:var(--text)}
 .card .note strong.warn{color:var(--warn)}
-@media (prefers-reduced-motion:reduce){.card .addon-btn{transition:none}}
 .card .ver{color:var(--muted);font-size:13px;margin-top:8px}
 .card .ver b{color:var(--text);font-weight:600;font-family:"IBM Plex Mono",Consolas,monospace;font-size:12.5px}
 .checked{color:var(--muted);font-size:13px;margin:-20px 0 30px}
@@ -130,9 +119,9 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
 .card-main{min-width:0}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card-head .addon-btn{min-width:0;line-height:1.25}
-.card-head .ver-tag{margin-right:auto;margin-left:-2px;font-size:11px;line-height:1;color:var(--muted);border:1px solid var(--edge);border-radius:var(--radius);padding:3px 7px;white-space:nowrap}
-@media (max-width:480px){.dl-card .addon-btn{padding:7px 10px;font-size:12px}.card-head .dl-btn{padding:8px 10px;font-size:12px}}
-.dl-card .addon-btn{padding:8px 14px;font-size:13px}
+.card-head .addon-btn{margin-right:auto}
+@media (max-width:480px){.dl-card .addon-btn{font-size:13px}.card-head .dl-btn{padding:8px 10px;font-size:12px}}
+.dl-card .addon-btn{font-size:14px}
 .dl-card .ver{margin-top:6px}
 .more{margin-top:4px}
 .more summary{display:inline-flex;align-items:center;min-height:24px;cursor:pointer;color:var(--muted);font-size:12.5px;list-style:none;user-select:none;padding:2px 0}
@@ -164,7 +153,7 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
 .addon-grid .card{margin-bottom:0}
 @media (min-width:1100px){.addon-grid{grid-template-columns:repeat(3,1fr)}}
 .dl-card{padding:8px 12px}
-.dl-card .addon-btn{min-width:0;overflow:hidden;text-overflow:ellipsis;display:block;padding:6px 10px;font-size:11.5px;letter-spacing:.01em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.35)}
+.dl-card .addon-btn{min-width:0;overflow:hidden;text-overflow:ellipsis;display:block;font-size:13.5px;white-space:nowrap}
 .card-head .dl-btn{padding:7px 10px;font-size:11.5px;letter-spacing:.02em}
 .dl-card .ver{margin-top:5px;font-size:12px}
 .dl-card .ver b{font-size:11.5px}
@@ -184,6 +173,7 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
   <a class="site-title" href="index.html">Road to Forever</a>
   <nav id="site-nav" aria-label="Site">
     <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <a class="nav-home" href="index.html">Home</a>
     <span class="nav-group">Character</span>
     <a href="builds.html">Builds</a>
     <a href="talents.html">Talent / Legacy Calc</a>
@@ -210,7 +200,6 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
     <div class="card-main">
       <div class="card-head">
         <a class="addon-btn" href="https://github.com/nobody174/wow-forever/releases/tag/r2f-v0.95.0" target="_blank" rel="noopener">Road to Forever</a>
-        <span class="ver-tag" data-ver="roadtoforever" title="Latest Road to Forever addon version">v0.95.0</span>
         <a class="dl-btn" href="https://github.com/nobody174/wow-forever/releases/download/r2f-v0.95.0/RoadToForever-0.95.0.zip">Download</a>
       </div>
       <div class="ver" data-addon="roadtoforever">Latest version <b>0.95.0</b> · Dec 8, 2026 · pre-release</div>

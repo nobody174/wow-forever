@@ -117,7 +117,7 @@ def wowhead_stats(text, role):
     if not out:
         return []
     if role == "tank" and len(out) > 1:
-        return [["Stat order (list 1)", out[0]], ["Stat order (list 2)", out[1]]]
+        return [["Stat order, survival first", out[0]], ["Stat order, threat first", out[1]]]
     return [["Stat order", out[0]]]
 
 

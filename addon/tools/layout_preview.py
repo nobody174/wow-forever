@@ -77,7 +77,10 @@ def start(skin, scale, cls):
 def pages(lua, cls, spec):
     """(page id, Lua that opens it, global name of the window to capture)."""
     out = [("home", "R2F.MainWindow.Show('home')", "R2FMain"),
-           ("home-welcome", "R2F.MainWindow.Show('home') R2F.Home.Welcome()", "R2FMain")]
+           ("home-welcome", # a real new install has no saved file (0 reminders on), not the used profile the other pages start from
+            "PREVIEW_SAVED_DB = R2FDB R2FDB = nil R2F.Library.Init() "
+            "PREVIEW_AFTER = function() R2FDB = PREVIEW_SAVED_DB R2F.Library.Init() end "
+            "R2F.MainWindow.Show('home') R2F.Home.Welcome()", "R2FMain")]
     show_talents = """
       R2F.MainWindow.Show('talents') R2F.TalentPanel.SelectClass(%(c)r)
       local best, points
@@ -124,6 +127,7 @@ def capture(lua, open_code, window):
     if not lua.eval("_G.%s ~= nil" % window):
         return None
     snap = lua.eval("TEST.layout.snapshot(_G.%s)" % window)
+    lua.execute("if PREVIEW_AFTER then PREVIEW_AFTER() PREVIEW_AFTER = nil end")
     nodes = [to_py(snap[i]) for i in range(1, len(snap) + 1)]
     root = lua.eval("_G.%s.__seq" % window)
     if window != "R2FMain":

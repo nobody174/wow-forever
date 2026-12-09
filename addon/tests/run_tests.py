@@ -248,7 +248,7 @@ def test_diff_and_library(lua, fx):
 
     # Init keeps existing data and fills gaps.
     lua.execute('R2FDB = { library = { x = { class = "ANY" } }, settings = { slotsFirst = "bogus" } } R2FCharDB = nil R2F.Library.Init()')
-    check(lua.eval('R2FDB.library.x ~= nil and R2FDB.version == 1 and R2FDB.settings.slotsFirst == "character" and type(R2FCharDB.created) == "table" and type(R2FDB.createdAccount) == "table"'),
+    check(lua.eval('R2FDB.library.x ~= nil and R2FDB.version == 2 and R2FDB.settings.slotsFirst == "character" and type(R2FCharDB.created) == "table" and type(R2FDB.createdAccount) == "table"'),
           "Init migrates/fills without wiping")
 
 
@@ -8784,6 +8784,7 @@ def main():
     test_talent_game_art()
     test_hunter_aspect()
     test_audit_fixes()
+    test_start_states()
     test_shaman_maelstrom()
     test_combat_banner_pet()
     test_class_timers()
@@ -9463,7 +9464,43 @@ OLD_PROFILE_0_90 = """{
   gameplay = { questturnin = true },
   recorder = { loot = { { 1, 2 } } }, bizQuality = {}, bizProbe = {},
 }"""
+R2F_DB_VERSION = 2   # the saved-file version Library.lua writes
 CLASSES = ("PRIEST", "WARLOCK", "MAGE", "ROGUE", "DRUID", "SHAMAN", "HUNTER", "PALADIN", "WARRIOR")
+
+
+def test_start_states():
+    """Review 2026-12-09, finding 10: the three profiles a player can really start from, not just the used one the other
+    tests use. A new install (no saved file), a frozen 0.90 file and an install that has been used since."""
+    states = (("new install", "nil", {"WARRIOR": 0, "MAGE": 0, "HUNTER": 0}),
+              ("0.90 profile", OLD_PROFILE_0_90, {"WARRIOR": 1, "MAGE": 0, "HUNTER": 0}),
+              ("used install", USED_DB.replace("R2FDB = ", "", 1), None))
+    for name, preset, reminders in states:
+        for cls in ("WARRIOR", "MAGE", "HUNTER"):
+            lua, T = reminder_runtime(cls, preset)
+            tag = "start states: %s as %s" % (name, cls)
+            check(lua.eval("type(R2FDB) == 'table' and type(R2FDB.settings) == 'table' and type(R2FDB.library) == 'table'"), tag + ": a saved table with settings and library")
+            check(lua.eval("R2FDB.version") == R2F_DB_VERSION, tag + ": saved version is current")
+            check(lua.eval("R2FDB.nav ~= nil and R2FDB.nav.x ~= nil"), tag + ": the minimap/nav place is set")
+            lua.execute("R2F.MainWindow.Show('home') R2F.Home.Refresh()")
+            on = lua.eval("R2F.Home.RemindersOn()")
+            if reminders is not None:
+                check(on == reminders[cls], tag + ": %d reminders on (got %s)" % (reminders[cls], on))
+            check(lua.eval("R2FDB.gameplay.corpsearrow == false and R2FDB.gameplay.tomtomshim == false"), tag + ": corpse arrow and stand-in off")
+    # --- finding 4: the first real migration. The retired recorder and Mr.BiZ data go, everything else stays. ---------------
+    lua, T = reminder_runtime("MAGE", OLD_PROFILE_0_90)
+    check(lua.eval("R2FDB.recorder == nil and R2FDB.bizQuality == nil and R2FDB.bizProbe == nil"), "migration 2: recorder and Mr.BiZ data are gone")
+    check(lua.eval("R2FDB.version") == 2, "migration 2: the file is marked version 2")
+    check(lua.eval("R2FDB.settings.theme == 'codex' and R2FDB.settings.menuScale == 1.1 and R2FDB.settings.lastTab == 'pvp' and R2FDB.stance.x == 10 "
+                   "and R2FDB.nav.size == 'large' and R2FDB.gameplay.questturnin == true and type(R2FDB.library) == 'table'"),
+          "migration 2: every setting and place is kept")
+    lua.execute("R2FDB.recorder = { 1 } R2F.Library.Init()")
+    check(lua.eval("R2FDB.recorder ~= nil"), "migration 2: runs once; a version-2 file is not touched again")
+    # the one-shot talent dump: kept for a week, then dropped, per class
+    lua, T = reminder_runtime("MAGE", OLD_PROFILE_0_90.replace("recorder =", "talentDump = { MAGE = { time = os.time() - 3600 }, OLD = { time = os.time() - 8 * 86400 }, NOTIME = {} }, recorder ="))
+    check(lua.eval("R2FDB.talentDump ~= nil and R2FDB.talentDump.MAGE ~= nil and R2FDB.talentDump.OLD == nil and R2FDB.talentDump.NOTIME == nil"),
+          "talent dump: a fresh one is kept, one older than a week and one without a time are dropped")
+    lua.execute("R2FDB.talentDump.MAGE.time = os.time() - 8 * 86400 R2F.Library.Init()")
+    check(lua.eval("R2FDB.talentDump") is None, "talent dump: nothing left, the key is gone")
 
 
 def test_audit_fixes():

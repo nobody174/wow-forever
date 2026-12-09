@@ -37,7 +37,6 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 
 ## Maintenance
 - Outside addon review, finding 1 (auto-accept part): repeatable quests are still auto-accepted; `C_GossipInfo.GetAvailableQuests()` returned an empty list at the quest giver tested, so a `repeatable` field is unconfirmed. Re-dump at a giver that offers a quest. Findings 4, 6, 9, 10 and the rest of 7 (tab only from level 51) are parked in `docs/reviews/opus-addon-review.md`.
-- `safe` / throttle helpers are duplicated and differ per file; split `addon/tests/run_tests.py`; add a SavedVariables
-  migration test with a frozen old `R2FDB`.
+- `safe` / throttle helpers are duplicated and differ per file; split `addon/tests/run_tests.py`.
 - TomTom stand-in (`Nav.lua`): decide whether to add safe no-ops for methods other addons may call.
 - The build writer scripts `addon/tools/builds_*from_*.py` may be obsolete; check before removing.

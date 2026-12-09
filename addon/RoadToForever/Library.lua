@@ -35,7 +35,9 @@ function R2F.Error(msg)
   end
 end
 
-local DB_VERSION = 1
+local DB_VERSION = 2
+
+local DAY = 86400
 
 -- Section order per class, mirroring data.py. The import string only
 -- carries section names, not their order, so the tabs are sorted by
@@ -124,8 +126,20 @@ function Library.Init()
   local db = _G.R2FDB
   if type(db) ~= "table" then db = {} end
   if fresh then seedHud(db) end
-  db.version = db.version or DB_VERSION
-  -- Future migrations go here: if db.version < 2 then ... db.version = 2 end
+  -- Migrations. 2: the loot/vendor recorder (0.67 to 0.90) and the Mr.BiZ probes were retired and nothing reads them; the
+  -- parked code is in git tag archive/mr-biz. Everything else in the file is kept.
+  if (tonumber(db.version) or 1) < 2 then
+    db.recorder, db.bizQuality, db.bizProbe = nil, nil, nil
+  end
+  db.version = DB_VERSION
+  -- /r2f debug talentdump output is meant to be sent once: a week after it was taken it is dropped.
+  if type(db.talentDump) == "table" then
+    local now = time and time() or 0
+    for class, dump in pairs(db.talentDump) do
+      if type(dump) ~= "table" or type(dump.time) ~= "number" or now - dump.time > 7 * DAY then db.talentDump[class] = nil end
+    end
+    if next(db.talentDump) == nil then db.talentDump = nil end
+  end
   if type(db.library) ~= "table" then db.library = {} end
   if type(db.settings) ~= "table" then db.settings = {} end
   if type(db.createdAccount) ~= "table" then db.createdAccount = {} end

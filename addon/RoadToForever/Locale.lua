@@ -969,7 +969,7 @@ R2F.L = {
   DIAG_TD_EMPTY = "talent dump: the config has no readable talents.",
   DIAG_TD_DONE = "talent dump saved for %s: %d nodes in %d tree(s), %d edges, %d conditions.",
   DIAG_TD_FIELDS = "  %s fields: %s",
-  DIAG_TD_SAVE ="It is written to the file at /reload or logout (SavedVariables, RoadToForever.lua, key talentDump). Send that file.",
+  DIAG_TD_SAVE ="It is written to the file at /reload or logout (SavedVariables, RoadToForever.lua, key talentDump). Send that file. It is removed by itself a week later.",
 
   TC_NOREAD = "talent check: can't read your talents yet (try a few seconds after login).",
   TC_NODATA = "talent check: no talent data of ours for class %s.",

@@ -5,6 +5,10 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-09 (addon: review findings 4 and 10)
+- Finding 4: `DB_VERSION` is 2 and `Library.Init` has its first migration: `recorder`, `bizQuality` and `bizProbe` are dropped from a version-1 file (parked code is in tag `archive/mr-biz`). `talentDump` entries older than 7 days, or without a time, are dropped per class; `DIAG_TD_SAVE` says so. Not shipped yet (unreleased).
+- Finding 10: tests start from the three real states (new install, frozen 0.90 file, used install): `test_start_states` in `run_tests.py`, including the migration and the talent-dump expiry. The layout preview's `home-welcome` picture now starts from a new install (it showed "Reminders: 3 on"; a real new install shows 0).
+
 ## 2026-12-09 (site: leftovers from the independent browser review)
 - Phone menu has a Home link (class `nav-home`, hidden on wide screens; in every page's top bar, CSS in `tools/sync_topbar.py`).
 - Builds and Macros open on the class you picked last (the top bar's crest) when the address names none; a `?class=` link still wins.

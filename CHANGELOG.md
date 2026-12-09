@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-10 (addon 0.96.1)
+- Version bump only, no change in game: released together with the class quick starts.
+
 ## 2026-12-10 (site: quick starts for every class)
 - Every class has a hub (`mage.html`, `warrior.html`, `rogue.html`, `priest.html`, `warlock.html`, `paladin.html`, `druid.html`, with `shaman.html` and `hunter.html` before) and a quick start per spec (`<class>-<spec>.html`, 25 new pages; Druid has Balance, Feral DPS, Feral Tank, Restoration). All are generated from `tools/quickstart/*.json` by `tools/gen_quickstart.py`, with shared `quickstart.css` and `quickstart.js`, a level stepper on the talent tree (Wowhead's order, checked legal by `tools/check_quickstart.py --talents`) and macros read by name from `class-macros.js`.
 - The class crests (`nav.js` v11, Home) open the class hub. CI runs the offline quick-start check. Facts come from Wowhead Forever's guides and tooltips; nothing is tested in game yet.

@@ -61,7 +61,7 @@ def builds_link_ok(query, frag):
     line = next(l for l in read("class-guides.js").splitlines() if l.startswith("window.CLASS_GUIDES = "))
     cls = json.loads(line.split("=", 1)[1].strip().rstrip(";")).get(m.group(1))
     if cls is None:
-        return False
+        return m.group(1) == "Shaman"  # Shaman has its own layout (shaman.js), no class-guides entry
     if not frag:
         return True
     parts = frag.split("/")

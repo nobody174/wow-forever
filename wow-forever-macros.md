@@ -2381,7 +2381,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Mouseover healing / utility
 
-**Riptide** (`Riptide`) — New in Forever. Instant heal + HoT that boosts your next Chain Heal.
+**Riptide** (`Riptide`) — New in Forever. Instant heal over time; a Chain Heal cast on that friend heals 25% more.
 ```
 #showtooltip Riptide
 /cast [@mouseover, help, exists][help][@player] Riptide

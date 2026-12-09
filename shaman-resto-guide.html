@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restoration Shaman full guide — WoW Forever</title>
+<meta name="description" content="A beginner guide to healing as a Restoration Shaman in WoW Forever: what to press, when, and why.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Road to Forever">
+<meta property="og:title" content="Restoration Shaman guide — Road to Forever">
+<meta property="og:description" content="A beginner guide to healing as a Restoration Shaman in WoW Forever: what to press, when, and why.">
+<meta property="og:url" content="https://nobody174.github.io/wow-forever/shaman-resto-guide.html">
+<meta property="og:image" content="https://nobody174.github.io/wow-forever/assets/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Road to Forever">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
+body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:var(--gold)}
+/* topbar:begin */
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600) 0%,var(--leather-800) 100%);
+  border-bottom:2px solid var(--bronze-500);box-shadow:inset 0 -8px 12px -8px rgba(var(--abyss-rgb),.8),0 1px 0 rgba(var(--gold-rgb),.3),0 4px 14px rgba(var(--abyss-rgb),.6);
+  transition:background-color .25s ease,border-color .25s ease}
+.topbar .site-title{display:flex;align-items:center;min-height:44px;font:400 21px/1.1 var(--serif);color:var(--gold-300);text-decoration:none;letter-spacing:.04em;justify-self:start}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;justify-self:center}
+@media (max-width:1250px){
+  .topbar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px}
+  .topbar .site-title{justify-self:center;min-height:32px}
+}
+/* links: small capitals on the leather, no boxes; a glowing diamond marks the page, a gold line grows under the pointer */
+.topbar nav a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;
+  font:400 15px/1.1 var(--serif);letter-spacing:.12em;color:var(--vellum-dim);text-decoration:none;text-shadow:0 1px 2px var(--abyss);
+  background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
+.topbar nav a:hover{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
+.topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+/* the main tool carries a small gem */
+@media (min-width:701px){
+  .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
+}
+.topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+.topbar .nav-more{display:none}
+@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
+@media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
+/* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
+@media (max-width:700px){
+  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
+  .topbar.menu-open{z-index:100}
+  .topbar .site-title{flex:1 1 auto;min-width:0;min-height:44px;text-align:left;justify-self:start;font-size:16px;white-space:nowrap}
+  .topbar .menu-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;
+    background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .menu-btn span{display:block;width:20px;height:2px;background:var(--gold-300)}
+  .topbar nav{position:fixed;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;
+    width:min(320px,86vw);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
+    border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
+    transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
+  .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
+    font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .nav-group{display:block;flex:none;margin:12px 20px 4px;padding-bottom:6px;border-bottom:1px solid var(--bronze-500);
+    font:400 13px/1 var(--serif);letter-spacing:.16em;color:var(--vellum-dim)}
+  .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
+    flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a.nav-more{display:flex}
+  .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
+  .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
+  .topbar nav a[aria-current="page"]::after{display:none}
+  .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
+html.menu-lock,html.menu-lock body{overflow:hidden}
+/* topbar:end */
+@media (prefers-reduced-motion:reduce){.topbar nav a{transition:none}}
+.wrap{max-width:860px;margin:0 auto;padding:40px 16px 70px;--c:#4C8BFF}
+body.pg-shg .banner{margin:0 0 14px}
+body.pg-shg .banner h1{margin:0;text-align:left;font:700 clamp(28px,5vw,52px)/1.05 var(--display)}
+body.pg-shg .banner p{margin:4px 0 0}
+.start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 14px}
+.start div{padding:12px 12px 10px;background:var(--panel);border:1px solid var(--edge);border-top:3px solid var(--c);border-radius:var(--radius)}
+.start small{display:block;margin-bottom:4px;font:400 12.5px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.start b{display:block;font:400 18px/1.25 var(--serif);color:var(--gold-300);letter-spacing:.02em}
+@media (max-width:700px){.start{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.back{margin:0 0 6px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.bar p{flex:1 1 240px;margin:0;color:var(--muted);font-size:14.5px}
+.bar button{min-height:44px;padding:8px 16px;cursor:pointer}
+/* collapsible section cards */
+details.sec{margin:0 0 10px;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--c);border-radius:var(--radius);scroll-margin-top:76px}
+details.sec[open]{border-color:var(--bronze-500);border-left-color:var(--c)}
+details.sec>summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-height:56px;padding:14px 48px 14px 16px;cursor:pointer;list-style:none;position:relative}
+details>summary::-webkit-details-marker{display:none}
+details.sec>summary::after,details.card>summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--gold-300);border-bottom:2px solid var(--gold-300);transform:rotate(45deg);transition:transform .18s ease}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+details.sec>summary:hover .tt{color:var(--gold)}
+.sec .n{flex:none;min-width:1.6em;font:400 15px/1 var(--serif);letter-spacing:.1em;color:var(--c)}
+.sec .tt{font:400 22px/1.2 var(--serif);color:var(--gold-300);letter-spacing:.02em}
+.sec .hint{flex:1 1 100%;margin:0 0 0 calc(1.6em + 12px);font-size:14.5px;color:var(--muted)}
+.sec .in{padding:4px 18px 14px;border-top:1px solid var(--edge)}
+.sec .in>p,.sec .in>ul,.sec .in>ol{margin:12px 0}
+.sec ul,.sec ol{padding-left:22px}
+.sec li{margin:0 0 6px}
+.sec li.press{padding:5px 10px;margin-left:-10px;list-style-position:inside;background:rgba(var(--gold-rgb),.08);border-left:3px solid var(--gold-400)}
+.sec li.rule{padding:5px 10px;margin-left:-10px;list-style-position:inside;border-left:3px solid var(--c)}
+.sec li.mist{padding:5px 10px;margin-left:-10px;list-style-position:inside;border-left:3px solid var(--bad,#b5483a)}
+.sec li.not{padding:5px 10px;margin-left:-10px;list-style-position:inside;color:var(--muted);border-left:3px solid var(--bronze-500)}
+details>summary:focus-visible{outline:2px solid var(--arcane);outline-offset:-3px}
+/* nested spell / scenario cards */
+details.card{margin:10px 0 0;background:var(--stone-800);border:1px solid var(--edge);border-radius:var(--radius)}
+details.card[open]{border-color:var(--bronze-500)}
+details.card>summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;min-height:48px;padding:11px 44px 11px 14px;cursor:pointer;list-style:none;position:relative}
+.card .ct{display:inline-flex;align-items:center;gap:10px;font:400 18px/1.25 var(--serif);color:var(--gold-300);letter-spacing:.02em}
+.card .ct img{flex:none;width:28px;height:28px;border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.card .tag{font-size:14.5px;color:var(--muted)}
+.card .in2{padding:2px 14px 12px}
+.card .in2 ul,.card .in2 ol{margin:8px 0 0}
+.sec code{font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:.92em;padding:1px 5px;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--edge);border-radius:var(--radius);background:linear-gradient(90deg,var(--panel) 30%,transparent),linear-gradient(90deg,transparent,var(--panel) 70%) 100% 0,linear-gradient(90deg,rgba(0,0,0,.5),transparent) 0 0/14px 100%,linear-gradient(270deg,rgba(0,0,0,.5),transparent) 100% 0/14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
+.sec table{width:100%;border-collapse:collapse;font-size:15px}
+.sec th{padding:8px 10px;text-align:left;font:400 13.5px/1.2 var(--serif);letter-spacing:.08em;color:var(--gold-300);background:var(--stone-800);border-bottom:1px solid var(--bronze-500);white-space:nowrap}
+.sec td{padding:8px 10px;vertical-align:top;border-bottom:1px solid var(--edge)}
+.sec tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:2px 8px;font:400 12px/1.3 var(--serif);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:1px solid;border-radius:var(--radius)}
+.badge.must{color:var(--gold-300);border-color:var(--gold-400);background:rgba(var(--gold-rgb),.12)}
+.badge.useful{color:var(--c);border-color:var(--c)}
+.badge.situ{color:var(--muted);border-color:var(--edge)}
+.macs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;margin-top:12px}
+.mac{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 14px;background:var(--stone-800);border:1px solid var(--edge);border-radius:var(--radius)}
+.mac h3{margin:0;font:400 18px/1.25 var(--serif);color:var(--gold-300)}
+.mac p{margin:0;font-size:14.5px;color:var(--muted)}
+.mac pre{margin:0;padding:8px 10px;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius);font:13px/1.45 var(--mono,ui-monospace,Consolas,monospace);color:var(--vellum);white-space:pre-wrap;overflow-wrap:anywhere}
+.mac button{align-self:flex-start;min-height:44px;padding:8px 18px;cursor:pointer}
+.mac.miss{display:none}
+.foot{margin-top:22px;color:var(--muted);font-size:13.5px;text-align:center}
+@media (prefers-reduced-motion:reduce){details>summary::after{transition:none}}
+@media print{.topbar,.bar{display:none}details>*{display:block!important}}
+</style>
+<link rel="stylesheet" href="specs.css?v=2">
+<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="pages.css?v=22">
+</head>
+<body class="pg-shg">
+<div class="topbar">
+  <a class="site-title" href="index.html">Road to Forever</a>
+  <nav id="site-nav" aria-label="Site">
+    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <span class="nav-group">Character</span>
+    <a href="builds.html">Builds</a>
+    <a href="talents.html">Talent / Legacy Calc</a>
+    <a href="professions.html">Professions</a>
+    <a href="auction-house.html">Auction House</a>
+    <span class="nav-group">Interface</span>
+    <a href="macros.html">Macros</a>
+    <a href="addons.html">Addons</a>
+    <span class="nav-group nav-more">More</span>
+    <a class="nav-more" href="library-books.html">Library Books</a>
+    <a class="nav-more" href="news.html">News</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="menu-shade"></div>
+</div>
+<script src="nav.js?v=9" defer></script>
+<main class="wrap">
+  <header class="banner" style="--c:#4C8BFF">
+    <div class="banner-art" aria-hidden="true"><i data-spec="shaman-restoration"></i><i data-spec="shaman-restoration"></i><i data-spec="shaman-restoration"></i></div>
+    <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg" alt="" width="64" height="64"><div><h1>Restoration Shaman: full guide</h1><p>Every spell, totem and situation, explained.</p></div></div>
+  </header>
+  <div id="provenance"></div>
+  <p class="back"><a href="shaman-resto.html">&larr; Back to the quick start</a></p>
+  <div class="start" aria-label="The four basics">
+    <div><small>One hurt</small><b>Healing Wave</b></div>
+    <div><small>Several hurt</small><b>Chain Heal</b></div>
+    <div><small>Tank dying</small><b>Nature&rsquo;s Swiftness + Healing Wave</b></div>
+    <div><small>Moving</small><b>Riptide</b></div>
+  </div>
+  <div class="bar">
+    <p>Tap a card to open it. Open only what you need.</p>
+    <button type="button" id="open-all" class="btn-secondary">Open all</button>
+    <button type="button" id="close-all" class="btn-secondary">Close all</button>
+  </div>
+<details class="sec" id="what-is-restoration-shaman"><summary><span class="n">1</span><span class="tt">What is Restoration Shaman?</span><span class="hint">Big heals, one group heal, and four totems</span></summary><div class="in">
+<p>You heal with slow, efficient heals, one smart group heal (<strong>Chain Heal</strong>), a heal over time (<strong>Riptide</strong>) and four totems that help everyone near you.</p>
+<p>Your whole job, over and over:</p>
+<ol><li>Look: who is hurt?</li><li>Press: the right heal for how many are hurt.</li><li>Keep your mana up.</li></ol>
+</div></details>
+<details class="sec" id="strengths-and-weaknesses"><summary><span class="n">2</span><span class="tt">Strengths and weaknesses</span><span class="hint">What you are good at, and what to watch</span></summary><div class="in">
+<div class="tw"><table><thead><tr><th>Good at</th><th>Watch out for</th></tr></thead><tbody><tr><td><strong>Chain Heal</strong> heals three people at once</td><td>Big heals are slow. Use Nature's Swiftness for emergencies</td></tr><tr><td><strong>Riptide</strong> works while you move</td><td>Totems stay where you drop them</td></tr><tr><td>Mana tools: Water Shield, Mana Tide</td><td>You cure poison and disease only, not magic or curses</td></tr><tr><td>Totems buff the whole party</td><td>No bubble, no big defensive. Stay near your group</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="core-healing-philosophy"><summary><span class="n">3</span><span class="tt">Core healing philosophy</span><span class="hint">Five habits that cover most of the job</span></summary><div class="in">
+<ol><li><strong>Look at every bar</strong> before you cast.</li><li><strong>Big and slow beats small and fast.</strong> Healing Wave is cheap for what it heals.</li><li><strong>One hurt: one heal. Three hurt: Chain Heal.</strong></li><li><strong>Mana is a health bar.</strong> Empty mana means the group dies too.</li><li><strong>Stay calm.</strong> Pick a button and press it.</li></ol>
+</div></details>
+<details class="sec" id="healing-priorities"><summary><span class="n">4</span><span class="tt">Healing priorities</span><span class="hint">What do I press right now?</span></summary><div class="in">
+<div class="tw"><table><thead><tr><th>Situation</th><th>Press</th></tr></thead><tbody><tr><td><strong>One hurt, time to cast</strong></td><td>Healing Wave</td></tr><tr><td><strong>One dropping fast</strong></td><td>Riptide, then Lesser Healing Wave</td></tr><tr><td><strong>Several hurt, standing close</strong></td><td>Chain Heal</td></tr><tr><td><strong>Whole group hurt</strong></td><td>Chain Heal again and again, aim at the lowest</td></tr><tr><td><strong>Tank about to die</strong></td><td>Nature's Swiftness + Healing Wave (one macro)</td></tr><tr><td><strong>You have to move</strong></td><td>Riptide, drop a totem or shock something</td></tr></tbody></table></div>
+<p><strong>Not sure?</strong> Riptide whoever is hurt and stay calm.</p>
+</div></details>
+<details class="sec" id="spellbook-guide"><summary><span class="n">5</span><span class="tt">Spellbook guide</span><span class="hint">Every button, and the moment you press it</span></summary><div class="in">
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_magicimmunity.jpg" width="28" height="28" alt="" loading="lazy">Healing Wave</span><span class="tag">your default heal (level 1)</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> someone is missing a real chunk and you have 2 to 3 seconds to stand still.</li><li class="not"><strong>Not when:</strong> they are almost dead (too slow), several are hurt, or you are moving.</li><li class="rule"><strong>Tip:</strong> the tank heal in dungeons. Takes 0.5 s less with Improved Healing Wave.</li><li class="mist"><strong>Mistake:</strong> casting it on someone at 95%.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_healingwavelesser.jpg" width="28" height="28" alt="" loading="lazy">Lesser Healing Wave</span><span class="tag">the spike heal (level 20)</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> a bar suddenly drops and Healing Wave would arrive too late.</li><li class="not"><strong>Not when:</strong> damage is steady. It costs a lot more mana per heal.</li><li class="mist"><strong>Mistake:</strong> using it for everything because it is fast.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_healingwavegreater.jpg" width="28" height="28" alt="" loading="lazy">Chain Heal</span><span class="tag">the group heal (level 40)</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> three or more are hurt and standing close together.</li><li class="not"><strong>Not when:</strong> only one is hurt, or they are spread out.</li><li class="rule"><strong>Tip:</strong> stand in the middle of the group. The jumps are short.</li><li class="mist"><strong>Mistake:</strong> Chain Healing one hurt person.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_riptide.jpg" width="28" height="28" alt="" loading="lazy">Riptide</span><span class="tag">heal over time, talent</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> someone is hurt and will keep taking damage, or you are moving.</li><li class="not"><strong>Not when:</strong> they are full health, or about to die this second (it is a heal over time).</li><li class="rule"><strong>Tip:</strong> see the Riptide section below.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_shaman_watershield.jpg" width="28" height="28" alt="" loading="lazy">Water Shield</span><span class="tag">your mana battery, talent</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> you log in, enter a dungeon, resurrect, or it fades. Lasts 10 minutes.</li><li class="rule"><strong>What it does:</strong> 3 globes. When you are hit or your heal crits, a globe gives 2% of your max mana.</li><li class="mist"><strong>Mistake:</strong> forgetting it after a death, then running out of mana.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ravenform.jpg" width="28" height="28" alt="" loading="lazy">Nature's Swiftness</span><span class="tag">the panic button, talent</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> someone will die before a normal cast finishes. Your next heal is instant.</li><li class="not"><strong>Not when:</strong> the target is at 80%, or the fight is almost over.</li><li class="rule"><strong>Cooldown:</strong> 3 minutes.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_earthshock.jpg" width="28" height="28" alt="" loading="lazy">Earth Shock</span><span class="tag">the interrupt</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> an enemy's cast bar is filling and the spell is bad (heal, fear, big hit).</li><li class="not"><strong>Not when:</strong> nothing is casting. Keep it for the cast that matters.</li><li class="mist"><strong>Mistake:</strong> using it for damage, then having nothing ready.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_purge.jpg" width="28" height="28" alt="" loading="lazy">Purge</span><span class="tag">strip enemy buffs</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> an enemy has a magic buff that makes the fight harder. Removes up to 2. Enemies only.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_nullifypoison.jpg" width="28" height="28" alt="" loading="lazy">Cure Poison / Cure Disease</span><span class="tag">cleanses (levels 16 / 22)</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> an ally has a green (poison) or brown (disease) debuff.</li><li class="rule"><strong>Tip:</strong> three or more people hit? Drop the matching cleansing totem instead.</li><li class="not"><strong>Not for:</strong> magic or curses. Other classes do those.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_spiritwolf.jpg" width="28" height="28" alt="" loading="lazy">Ghost Wolf</span><span class="tag">run faster</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> you need to travel or escape. You cannot heal in wolf form.</li><li class="rule"><strong>Tip:</strong> normally outdoors only. The Improved Ghost Wolf talent makes it instant and works indoors.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_regenerate.jpg" width="28" height="28" alt="" loading="lazy">Ancestral Spirit</span><span class="tag">resurrect a friend</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> someone is dead and combat is over. It does not work in combat.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_reincarnation.jpg" width="28" height="28" alt="" loading="lazy">Reincarnation</span><span class="tag">resurrect yourself (level 30)</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> you died, the fight is still winnable, and your group needs you.</li><li class="rule"><strong>You need:</strong> an <strong>Ankh</strong> in your bags. 1 hour cooldown (40 minutes with Improved Reincarnation).</li><li class="not"><strong>Not when:</strong> the whole group is wiping.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shaman_dropall_01.jpg" width="28" height="28" alt="" loading="lazy">Call of the Elements</span><span class="tag">drop your totem set (level 20)</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> at the start of a pull. Places up to 4 totems from your totem bar in one 3 second cast.</li><li class="rule"><strong>Tip:</strong> cast it before the pull, not in the middle of one.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct">Totemic Call</span><span class="tag">bring your totems with you (level 22)</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> the group moved and your totems were left behind. Stand with the group, then press.</li><li class="rule"><strong>Cost:</strong> 30 second cooldown, 25% of base mana.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shaman_totemrecall.jpg" width="28" height="28" alt="" loading="lazy">Totemic Recall</span><span class="tag">pick up your totems</span></summary><div class="in2">
+<ul><li class="press"><strong>Press when:</strong> the fight is over and your totems are still down. You get some mana back.</li></ul>
+</div></details>
+<details class="card"><summary><span class="ct">Skip these for now</span><span class="tag"></span></summary><div class="in2">
+<p>Lightning Shield, Flame Shock, Lightning Bolt, Fire Nova, weapon imbues, Water Walking, Water Breathing and Astral Recall are not healing buttons. Use them when you are soloing or travelling.</p>
+</div></details>
+</div></details>
+<details class="sec" id="riptide-deep-dive"><summary><span class="n">6</span><span class="tt">Riptide deep dive</span><span class="hint">Your signature spell in six lines</span></summary><div class="in">
+<ul><li><strong>What it is:</strong> instant, 150 mana, 12 second cooldown. A heal over time: 445 over 15 seconds. It is not an up-front heal.</li><li><strong>The trick:</strong> a <strong>Chain Heal cast directly on a Riptide target heals that target 25% more.</strong> Tested in game: the bounces get no bonus, and Riptide is <strong>not used up</strong>, so you can keep chaining the same friend while it ticks.</li><li><strong>Press it on:</strong> the most damaged friend, usually the tank. Only a few per fight, so make each one count.</li><li class="not"><strong>Not on:</strong> a full-health friend, or someone about to die.</li><li><strong>You get it:</strong> it is the deep Restoration talent (level 40 at the earliest).</li></ul>
+</div></details>
+<details class="sec" id="chain-heal-deep-dive"><summary><span class="n">7</span><span class="tt">Chain Heal deep dive</span><span class="hint">Group healing without wasting mana</span></summary><div class="in">
+<ul><li><strong>Use it for:</strong> three or more hurt, close together.</li><li><strong>Aim it at:</strong> the Riptide carrier if they are hurt (their heal is 25% bigger). Otherwise the lowest person in the middle of the hurt group.</li><li class="not"><strong>Do not use it for:</strong> one hurt friend. Use Healing Wave.</li><li><strong>Position:</strong> stand where the group is, so the jumps reach everyone.</li><li><strong>Mana:</strong> it is expensive. Drop Mana Tide before you run dry.</li></ul>
+</div></details>
+<details class="sec" id="nature-s-swiftness-deep-dive"><summary><span class="n">8</span><span class="tt">Nature's Swiftness deep dive</span><span class="hint">The button that saves the tank</span></summary><div class="in">
+<ul><li class="rule"><strong>What it does:</strong> your next Nature spell under 10 seconds is instant.</li><li><strong>Best use:</strong> Nature's Swiftness + Healing Wave on the tank when they drop low.</li><li><strong>Also good:</strong> + Chain Heal when three or four people drop at once.</li><li class="not"><strong>Do not:</strong> hold it for a "perfect" moment. Use it a little early rather than lose someone. 3 minute cooldown.</li></ul>
+</div></details>
+<details class="sec" id="totem-cheat-sheet"><summary><span class="n">9</span><span class="tt">Totem cheat sheet</span><span class="hint">Real numbers from the game data, at the top rank. Pick one per element.</span></summary><div class="in">
+<p>Totems cost real mana (about 800 for a full set at top rank), so drop what you need, not all four every time. <strong>Most last 5 minutes.</strong></p>
+<div class="tw"><table><thead><tr><th>Totem</th><th>Level</th><th>Label</th><th>What it does</th><th>Press when</th></tr></thead><tbody><tr><td><strong>Strength of Earth</strong></td><td>10</td><td><span class="badge must">Must Know</span></td><td>+53 Strength to the party. 275 mana</td><td>Default Earth totem with melee</td></tr><tr><td><strong>Tremor</strong></td><td>18</td><td><span class="badge must">Must Know</span></td><td>Removes Fear, Charm and Sleep. 60 mana</td><td>Before a fight with fear</td></tr><tr><td><strong>Windfury</strong></td><td>32</td><td><span class="badge must">Must Know</span></td><td>20% chance of an extra melee attack (246 attack power). 250 mana</td><td>Warriors, paladins, rogues in the group</td></tr><tr><td><strong>Mana Spring</strong></td><td>26</td><td><span class="badge must">Must Know</span></td><td>10 mana every 2 s to the party. 100 mana</td><td>Default Water totem</td></tr><tr><td><strong>Mana Tide</strong></td><td>talent</td><td><span class="badge must">Must Know</span></td><td>88 mana every 3 s for 12 s. 5 minute cooldown</td><td>Mana around 80% on a long fight</td></tr><tr><td><strong>Searing</strong></td><td>10</td><td><span class="badge useful">Useful</span></td><td>Attacks an enemy for 40 to 54 fire damage. 55 s. 170 mana</td><td>Long pulls only</td></tr><tr><td><strong>Grace of Air</strong></td><td>42</td><td><span class="badge useful">Useful</span></td><td>+89 Agility. 310 mana</td><td>Hunters, rogues, ferals</td></tr><tr><td><strong>Grounding</strong></td><td>30</td><td><span class="badge useful">Useful</span></td><td>Redirects 1 harmful spell every 10 s to itself. 45 s, 15 s cooldown. Not area spells</td><td>A caster is about to hit your party</td></tr><tr><td><strong>Poison / Disease Cleansing</strong></td><td>22 / 38</td><td><span class="badge useful">Useful</span></td><td>Cures 1 poison or disease every 5 s</td><td>Three or more people poisoned or diseased</td></tr><tr><td><strong>Healing Stream</strong></td><td>20</td><td><span class="badge situ">Situational</span></td><td>Heals 11 every 2 s (+50% with Restorative Totems)</td><td>Solo, or mana to spare</td></tr><tr><td><strong>Earthbind</strong></td><td>6</td><td><span class="badge situ">Situational</span></td><td>Slows enemies within 10 yards. 45 s, 15 s cooldown</td><td>Runners, PvP</td></tr><tr><td><strong>Stoneclaw</strong></td><td>8</td><td><span class="badge situ">Situational</span></td><td>Enemies attack it for 15 s (480 health). 30 s cooldown</td><td>Accidental extra pull</td></tr><tr><td><strong>Stoneskin</strong></td><td>4</td><td><span class="badge situ">Situational</span></td><td>-30 physical damage per hit. 210 mana</td><td>Many small melee hits on the tank</td></tr><tr><td><strong>Resistance totems</strong></td><td>24 to 30</td><td><span class="badge situ">Situational</span></td><td>+60 resistance (fire, frost or nature). 180 mana</td><td>A boss with that damage type</td></tr><tr><td><strong>Magma</strong></td><td>26</td><td><span class="badge situ">Situational</span></td><td>73 fire damage every 2 s for 20 s. 650 mana</td><td>Too costly for a healer. Solo only</td></tr></tbody></table></div>
+<p><strong>Dungeon:</strong> Strength of Earth, Windfury, Mana Spring, Searing. Swap in Tremor if enemies fear. <strong>Raid:</strong> the same, but pick Windfury or Grace of Air for the group you stand with. Coordinate with other shamans so you do not overlap. <strong>PvP:</strong> Tremor, Grounding, Earthbind, Poison Cleansing. Skip the rest.</p>
+</div></details>
+<details class="sec" id="cooldown-guide"><summary><span class="n">10</span><span class="tt">Cooldown guide</span><span class="hint">The big buttons, and when to hold them</span></summary><div class="in">
+<div class="tw"><table><thead><tr><th>Button</th><th>Press when</th><th>Do not</th></tr></thead><tbody><tr><td><strong>Nature's Swiftness</strong> (3 min)</td><td>Tank or friend about to die</td><td>Waste it at 80% health</td></tr><tr><td><strong>Mana Tide Totem</strong> (5 min)</td><td>Around 80% mana, before anyone overcaps</td><td>At full mana</td></tr><tr><td><strong>Riptide</strong> (12 s)</td><td>Someone hurt and taking damage</td><td>On full health</td></tr><tr><td><strong>Reincarnation</strong> (1 hour)</td><td>You died, the fight is winnable, you have an Ankh</td><td>On a wipe</td></tr><tr><td><strong>Totemic Call</strong> (30 s)</td><td>Group moved, totems did not</td><td>When totems are about to expire</td></tr><tr><td><strong>Racials</strong></td><td>Orc Blood Fury, Troll Berserking in a hard moment. Tauren War Stomp if melee is on you</td><td>Just because they are ready</td></tr></tbody></table></div>
+</div></details>
+<details class="sec" id="beginner-talent-builds"><summary><span class="n">11</span><span class="tt">Beginner talent builds</span><span class="hint">One build, level by level. You get one point per level from level 10.</span></summary><div class="in">
+<p>Same build for dungeons and raids. PvP and mobility swap a few points (see below the table).</p>
+<div class="tw"><table><thead><tr><th>Levels</th><th>Talent</th><th>Why</th></tr></thead><tbody><tr><td>10-14</td><td><strong>Improved Healing Wave</strong> 5/5</td><td>Healing Wave casts 0.5 s faster</td></tr><tr><td>15-17</td><td><strong>Mindfulness</strong> 3/3</td><td>Half your mana regen keeps working while you cast</td></tr><tr><td>18-22</td><td><strong>Tidal Focus</strong> 5/5</td><td>Heals cost 5% less</td></tr><tr><td>23</td><td><strong>Healing Focus</strong> 1/3</td><td>Sometimes you are not interrupted by damage</td></tr><tr><td>24</td><td><strong>Water Shield</strong></td><td>Mana when you are hit or crit</td></tr><tr><td>25-29</td><td><strong>Tidal Mastery</strong> 5/5</td><td>+5% heal crit</td></tr><tr><td>30-34</td><td><strong>Restorative Totems</strong> 5/5</td><td>Stronger Mana Spring and Healing Stream</td></tr><tr><td>35</td><td><strong>Mana Tide Totem</strong></td><td>Mana for the whole group</td></tr><tr><td>36-38</td><td><strong>Healing Way</strong> 3/3</td><td>Healing Wave heals 25% more</td></tr><tr><td>39</td><td><strong>Nature's Swiftness</strong></td><td>The tank-save button</td></tr><tr><td>40-44</td><td><strong>Purification</strong> 5/5</td><td>+10% healing</td></tr><tr><td>45</td><td><strong>Riptide</strong></td><td>The spec-defining heal over time</td></tr><tr><td>46-50</td><td><strong>Convection</strong> 5/5</td><td>Shocks cost less</td></tr><tr><td>51-60</td><td><strong>Thundering Strikes</strong>, <strong>Ancestral Knowledge</strong></td><td>+5% crit, +10% Intellect</td></tr></tbody></table></div>
+<p><strong>Want to move faster (PvP, travel)?</strong> Take Improved Ghost Wolf (instant, works indoors) and give up some Restorative Totems and Convection points. Check the <a href="builds.html?class=Shaman">Builds page</a> for the other popular builds.</p>
+</div></details>
+<details class="sec" id="real-gameplay-scenarios"><summary><span class="n">12</span><span class="tt">Real gameplay scenarios</span><span class="hint">Step by step, when things go wrong</span></summary><div class="in">
+<details class="card"><summary><span class="ct">Tank drops low</span><span class="tag">the panic</span></summary><div class="in2">
+<ol><li>Nature's Swiftness + Healing Wave on the tank.</li><li>Riptide the tank.</li><li>Lesser Healing Wave until they are stable.</li><li>Ask for tank cooldowns.</li></ol>
+</div></details>
+<details class="card"><summary><span class="ct">The group takes damage</span><span class="tag">moderate</span></summary><div class="in2">
+<ol><li>Riptide the lowest friend.</li><li>Chain Heal them.</li><li>Repeat on the next lowest. Check Water Shield and Mana Spring.</li></ol>
+</div></details>
+<details class="card"><summary><span class="ct">Heavy raid damage</span><span class="tag">Chain Heal time</span></summary><div class="in2">
+<ol><li>Stand near the middle of the hurt people.</li><li>Riptide, then Chain Heal.</li><li>Keep chaining. Drop Mana Tide when mana drops.</li><li>Keep Nature's Swiftness for one person about to die.</li></ol>
+</div></details>
+<details class="card"><summary><span class="ct">PvP: melee on you</span><span class="tag"></span></summary><div class="in2">
+<ol><li>Earthbind Totem, Frost Shock.</li><li>Ghost Wolf away toward your team or out of line of sight.</li><li>Riptide yourself while moving.</li><li>Grounding Totem if a caster targets you. Then heal.</li></ol>
+</div></details>
+<details class="card"><summary><span class="ct">Accidental extra pull</span><span class="tag"></span></summary><div class="in2">
+<ol><li>Stay calm. Heal the tank.</li><li>Riptide the tank. Tremor if they fear.</li><li>Stoneclaw Totem for a moment of breathing room.</li><li>Nature's Swiftness only if the tank goes below 30%.</li></ol>
+</div></details>
+<details class="card"><summary><span class="ct">The tank dies</span><span class="tag"></span></summary><div class="in2">
+<ol><li>Heal whoever is holding enemies now.</li><li>Lost fight? Stop and let it wipe cleanly.</li><li>After combat: Ancestral Spirit on the tank first.</li></ol>
+</div></details>
+<details class="card"><summary><span class="ct">You die</span><span class="tag"></span></summary><div class="in2">
+<ol><li>Is the fight still winnable? Then Reincarnate.</li><li>Water Shield first, then back to healing.</li></ol>
+</div></details>
+</div></details>
+<details class="sec" id="useful-macros"><summary><span class="n">13</span><span class="tt">Useful macros</span><span class="hint">Copy, paste in game, drag to your bar</span></summary><div class="in">
+<div id="macs" class="macs">
+<article class="mac" data-name="Riptide"><h3>Riptide on mouseover</h3><p>Someone is hurt: hover them and press.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Riptide → Chain Heal"><h3>Riptide, then Chain Heal</h3><p>Press twice on one friend. Second press is the Chain Heal that heals them 25% more.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Nature's Swiftness heal"><h3>Nature's Swiftness + heal</h3><p>Tank about to die: one press. Hold Shift for an instant Chain Heal.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Healing Wave"><h3>Healing Wave on mouseover</h3><p>Your everyday heal. Hover, press.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Lesser Healing Wave"><h3>Lesser Healing Wave on mouseover</h3><p>A bar drops suddenly and Healing Wave is too slow.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Chain Heal"><h3>Chain Heal on mouseover</h3><p>Hover the Riptide carrier or the middle of the hurt group.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Cure Poison / Disease"><h3>Cure Poison / Disease</h3><p>Green debuff: press. Brown debuff: Shift and press.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Totem sets and recall"><h3>Totem sets and recall</h3><p>Drop your saved totem set before a pull. The same key holds the other sets and Totemic Recall.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Defensive totem key"><h3>Defensive totems on one key</h3><p>Tremor, Earthbind, Stoneclaw or Grounding when something goes wrong.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+<article class="mac" data-name="Earth Shock interrupt on focus"><h3>Earth Shock on your focus</h3><p>Set an enemy caster as focus, then interrupt it while healing your own target.</p><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article>
+</div>
+</div></details>
+<details class="sec" id="common-beginner-mistakes"><summary><span class="n">14</span><span class="tt">Common beginner mistakes</span><span class="hint">Check yourself against this list</span></summary><div class="in">
+<ol><li>Forgetting Water Shield.</li><li>Spamming Lesser Healing Wave.</li><li>Chain Heal on one person, or on spread-out people.</li><li>Riptide on a full-health friend.</li><li>Never Chain Healing the Riptide carrier.</li><li>Hoarding Nature's Swiftness.</li><li>Using Nature's Swiftness at 80% health.</li><li>Dropping Mana Tide at full mana, or when already empty.</li><li>Dropping all four totems every pull.</li><li>Forgetting Tremor on a fear fight.</li><li>Dropping Grounding with nothing to catch.</li><li>Leaving your totems behind when the group moves.</li><li>Standing away from the group.</li><li>Burning Earth Shock as damage.</li><li>Trying to cure magic or curses.</li><li>Casting Ancestral Spirit in combat.</li><li>Reincarnating on a lost fight, or without an Ankh.</li><li>Ghost Wolf when you needed to heal.</li><li>Casting Lightning Bolt while someone is hurt.</li><li>Not setting up mouseover macros.</li></ol>
+</div></details>
+<details class="sec" id="if-you-only-learn-10-things"><summary><span class="n">15</span><span class="tt">If you only learn 10 things</span><span class="hint">If you read nothing else</span></summary><div class="in">
+<ol><li>Keep <strong>Water Shield</strong> on.</li><li><strong>Healing Wave</strong> is your default heal.</li><li><strong>Riptide</strong> whoever is hurt, especially while moving.</li><li><strong>Chain Heal</strong> when three or more are hurt and close.</li><li><strong>Chain Heal the Riptide carrier</strong> for 25% more on that heal.</li><li><strong>Lesser Healing Wave</strong> is for emergencies, not filler.</li><li><strong>Nature's Swiftness + Healing Wave</strong> saves the tank. Use it early.</li><li>Default totems: <strong>Strength of Earth, Windfury, Mana Spring</strong>. Add <strong>Tremor</strong> if fear is coming.</li><li><strong>Earth Shock</strong> is for interrupts.</li><li>Use <strong>Mana Tide</strong> around 80% mana, not when empty.</li></ol>
+</div></details>
+<details class="sec" id="one-page-cheat-sheet"><summary><span class="n">16</span><span class="tt">One-page cheat sheet</span><span class="hint">Keep this one in your head</span></summary><div class="in">
+<div class="tw"><table><thead><tr><th>Situation</th><th>Press</th></tr></thead><tbody><tr><td><strong>One hurt</strong></td><td>Healing Wave</td></tr><tr><td><strong>Falling fast</strong></td><td>Riptide, then Lesser Healing Wave</td></tr><tr><td><strong>Several hurt</strong></td><td>Chain Heal (aim at the Riptide carrier)</td></tr><tr><td><strong>Many hurt</strong></td><td>Chain Heal, Chain Heal, Chain Heal. Stand in the middle</td></tr><tr><td><strong>Tank dying</strong></td><td>Nature's Swiftness + Healing Wave</td></tr><tr><td><strong>Moving</strong></td><td>Riptide, drop a totem, or shock</td></tr><tr><td><strong>Mana low</strong></td><td>Water Shield, Mana Spring, Mana Tide at about 80%</td></tr><tr><td><strong>Default totems</strong></td><td>Strength of Earth, Windfury, Mana Spring, Searing</td></tr><tr><td><strong>Fear coming</strong></td><td>Tremor Totem</td></tr><tr><td><strong>Big enemy spell</strong></td><td>Grounding Totem</td></tr><tr><td><strong>Poison or disease on 3+</strong></td><td>Cleansing Totem</td></tr><tr><td><strong>PvP chased</strong></td><td>Earthbind, Frost Shock, Ghost Wolf, Riptide yourself</td></tr><tr><td><strong>Not sure?</strong></td><td>Riptide whoever is hurt, stay calm</td></tr></tbody></table></div>
+</div></details>
+  <p class="foot">Numbers come from Wowhead&rsquo;s WoW: Forever data (patch 1.60.1) and in-game tests. Patches change them: your tooltip wins.
+  More builds on the <a href="builds.html?class=Shaman">Shaman builds</a> page and the <a href="talents.html#shaman">talent calculator</a>.</p>
+</main>
+<script src="class-macros.js?v=3"></script>
+<script>
+(function(){
+  "use strict";
+  var secs=[].slice.call(document.querySelectorAll("details.sec")), all=[].slice.call(document.querySelectorAll("details"));
+  function openHash(){
+    var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    var d=el.closest("details"); if(d){ d.open=true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange",openHash); openHash();
+  document.getElementById("open-all").addEventListener("click",function(){ all.forEach(function(d){d.open=true;}); });
+  document.getElementById("close-all").addEventListener("click",function(){ all.forEach(function(d){d.open=false;}); window.scrollTo(0,0); });
+  var S=(window.CLASS_MACROS||{}).Shaman||[];
+  document.querySelectorAll(".mac").forEach(function(el){
+    var name=el.getAttribute("data-name"), m=null;
+    for(var i=0;i<S.length;i++){ if(S[i][2]===name&&(S[i][0]==="res"||S[i][0]==="all")){m=S[i];break;} }
+    if(!m){el.classList.add("miss");return;}
+    el.querySelector("code").textContent=m[6];
+    var b=el.querySelector("button");
+    function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1500);}
+    function fallback(){var t=document.createElement("textarea");t.value=m[6];t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(t);}
+    b.addEventListener("click",function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m[6]).then(done,fallback);}else{fallback();}
+    });
+  });
+})();
+</script>
+<script src="footer.js" defer></script>
+<script src="provenance.js" defer></script>
+</body>
+</html>

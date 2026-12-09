@@ -4452,7 +4452,7 @@ window.CLASS_MACROS = {
    "Riptide",
    "Hover a raid frame and press.",
    "Heals mouseover, else friendly target, else you, without losing your target.",
-   "New in Forever. Instant heal + HoT that boosts your next Chain Heal.",
+   "New in Forever. Instant heal over time; a Chain Heal cast on that friend heals 25% more.",
    "#showtooltip Riptide\n/cast [@mouseover, help, exists][help][@player] Riptide",
    [],
    [
@@ -4464,7 +4464,7 @@ window.CLASS_MACROS = {
    "Mouseover healing / utility",
    "Riptide → Chain Heal",
    "Set up the stronger Chain Heal.",
-   "Chain Heal is 25% stronger on a Riptide target. Stay on the same friend for both presses.",
+   "A Chain Heal cast on a Riptide target heals that target 25% more; the bounces get no bonus. Riptide is not used up, so keep chaining the same friend while it ticks.",
    "",
    "#showtooltip\n/castsequence [@mouseover,help,nodead][help,nodead] reset=10 Riptide, Chain Heal",
    [

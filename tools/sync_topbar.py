@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["addons", "builds", "hunter", "index", "library-books", "news", "professions", "auction-house", "talents",
+PAGES = ["addons", "builds", "hunter", "shaman-resto-guide", "shaman-resto", "index", "library-books", "news", "professions", "auction-house", "talents",
          "template", "macros"]  # macros.html is generated from template.html; kept in step here so a stale build shows up
 BEGIN, END = "/* topbar:begin */", "/* topbar:end */"
 

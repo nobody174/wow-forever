@@ -33,6 +33,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Builds: a second source for the three most played specs.
 - Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 - Extra animations (7.15 of the visual identity review): spec-switch flash, point-spent tick, title "ink in".
+- Shaman guides: same pattern (quick start + library) for Elemental and Enhancement, maybe a Shaman hub linking all three. Check Copy button feedback on a real phone.
 
 ## Maintenance
 - Outside addon review, finding 1 (auto-accept part): repeatable quests are still auto-accepted; `C_GossipInfo.GetAvailableQuests()` returned an empty list at the quest giver tested, so a `repeatable` field is unconfirmed. Re-dump at a giver that offers a quest. Findings 4, 6, 9, 10 and the rest of 7 (tab only from level 51) are parked in `docs/reviews/opus-addon-review.md`.

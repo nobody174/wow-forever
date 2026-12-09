@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-09 (site: Restoration Shaman guides)
+- New `shaman-resto.html`, a quick start for new healers: spell-icon rows for what to press in each situation, the before-the-pull totem row, mana row, the beginner 5/10/36 talent tree (compact Talent Calc), six macros with Copy buttons read from `class-macros.js`. New `shaman-resto-guide.html`, the full guide as collapsible cards (all start closed) with real totem numbers from Wowhead Forever's tooltip data. Both are in `tools/sync_topbar.py`'s page list and linked from the Home page's Tools list (quick start). Facts checked on Wowhead and tested in game (Riptide not consumed, +25% only on the first Chain Heal target, Call of the Elements 3 s cast, Nature's Swiftness 3 min, Reincarnation 1 h).
+- `data.py`: the Riptide description and the "Riptide to Chain Heal" macro note no longer say "your next Chain Heal" (the Riptide is not used up and the bounces get no bonus); macros page, `wow-forever-macros.md`, `class-macros.js` and `MacroData.lua` rebuilt.
+- `tools/check_links.py` accepts `builds.html?class=Shaman` (the Shaman layout has no `class-guides.js` entry).
+
 ## 2026-12-09 (addon, unreleased: fixes from an outside review, findings 1, 2, 3, 5, 6, 7, 8, 9)
 - Auto turn-in (finding 1): a quest that takes gold or items (repeatable reputation hand-ins) is no longer completed by itself; the window stays open for you to confirm. Uses `GetQuestMoneyToGet` and `GetNumQuestItems`, both confirmed on the client by `/dump`. Without them nothing is handed in. Auto-accept is unchanged: the client's gossip quest entries showed no `repeatable` field to use. Test: stubbed gold and item costs.
 - Reminders (finding 2): every reminder and its sound now defaults to off, so a reminder added in a later version no longer switches itself on (with a raid-warning sound for Clearcasting) for players who already have a profile. Saved values are never touched, so nobody's current setup changes. Test: a frozen 0.90 profile logged in as all nine classes.

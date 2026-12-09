@@ -66,7 +66,7 @@ Per-page notes for the hand-written pages. Moved out of CLAUDE.md 2026-10-16.
   Only the owner changes Group picks, from the site: "Owner login" (bottom of the
   Group picks tab) takes a GitHub fine-grained token (this repo only, Contents read
   and write), checks it via `GET /user` + repo permissions, and stores it in
-  sessionStorage, or localStorage with "Remember on this device" (key `wf-owner-gh`).
+  sessionStorage only (key `wf-owner-gh`; no "remember on this device" since 2026-12-09, an old saved copy is deleted on load).
   Signed in, "Publish to group" on a saved build and Edit/Remove on picks read the
   latest file + sha and `PUT` it through the GitHub contents API (one retry on a sha
   conflict), so each change is a normal commit on `main` and Pages redeploys it for

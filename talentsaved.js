@@ -49,7 +49,7 @@
   // --- Owner session (GitHub token kept in this browser only) -------------------------
   function readOwner() {
     var raw = sGet(OWNER_KEY);
-    if (!raw) try { raw = localStorage.getItem(OWNER_KEY); } catch (e) { raw = null; }
+    try { localStorage.removeItem(OWNER_KEY); } catch (e) { /* blocked */ }   // an older "remember" copy is dropped
     try { var o = JSON.parse(raw); return o && o.token && o.login ? o : null; } catch (e) { return null; }
   }
   var owner = readOwner();
@@ -57,8 +57,7 @@
     try { localStorage.removeItem(OWNER_KEY); } catch (e) { /* blocked */ }
     sSet(OWNER_KEY, "");
     if (!o) return;
-    if (remember) { try { localStorage.setItem(OWNER_KEY, JSON.stringify(o)); } catch (e) { sSet(OWNER_KEY, JSON.stringify(o)); } }
-    else sSet(OWNER_KEY, JSON.stringify(o));
+    sSet(OWNER_KEY, JSON.stringify(o));   // this tab only: never kept on the device
   }
   function gh(path, opts, token) {
     opts = opts || {};
@@ -226,11 +225,10 @@
     }
     if (!loginOpen) return '<p class="ts-foot">Group picks are published by the site owner. <button type="button" class="ts-link" data-act="login-open">Owner login</button></p>';
     return '<form class="ts-login"><div class="ts-save-h">Owner login</div>' +
-      '<p class="ts-meta">Paste a GitHub fine-grained token. It stays in this browser only and is checked with GitHub. ' +
+      '<p class="ts-meta">Paste a GitHub fine-grained token. It stays in this tab until you close it and is checked with GitHub. ' +
       '<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create one</a>: ' +
       'Repository access → Only select repositories → <b>' + esc(REPO.split("/")[1]) + '</b>; Permissions → Contents → <b>Read and write</b>; pick an expiry.</p>' +
       '<label class="ts-lbl">Token<input type="password" name="token" autocomplete="off" spellcheck="false" required placeholder="github_pat_…"></label>' +
-      '<label class="ts-check"><input type="checkbox" name="remember"> Remember on this device</label>' +
       '<div class="ts-acts"><button type="submit" class="ts-btn ts-primary"' + (busy ? " disabled" : "") + '>Sign in</button>' +
       '<button type="button" class="ts-btn" data-act="login-cancel">Cancel</button></div></form>';
   }
@@ -296,7 +294,7 @@
   }
 
   function signIn(f) {
-    var token = f.token.value.trim(), remember = f.remember.checked;
+    var token = f.token.value.trim(), remember = false;
     if (!token) return;
     busy = true; notice = { kind: "info", text: "Checking the token with GitHub…" }; render();
     var login;

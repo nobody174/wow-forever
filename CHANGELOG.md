@@ -15,6 +15,9 @@ user-facing release notes.
 - Talent Calculator: a first visit asks for a class instead of opening Hunter. Builds puts the chosen class in the address.
 - Builds cheat sheets: the second stat list is labelled as an alternative, with a line saying which to follow (own wording for Fury and Warlock).
 
+## 2026-12-09 (release approval and owner token)
+- Releasing the addon now needs the owner's approval in GitHub (environment `release`), so a pushed tag alone cannot publish a zip. The owner login no longer offers "Remember on this device"; the token lives in the tab only and an old saved copy is deleted. Not changed on purpose: the full git history still holds two old personal commit addresses (owner decided to leave it).
+
 ## 2026-12-08 (addon 0.95.0: PvP tab; Auction House default)
 - New PvP tab with Alterac Valley numbers and a match list; Alterac Valley counter; upkeep reminders and rare alerts quiet in battlegrounds and arenas.
 - Auction House and Professions pages always open on Normal Alliance EU; the dropdown choice is no longer saved.

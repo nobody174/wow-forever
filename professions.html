@@ -1517,13 +1517,13 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   function readOwner() {
     var raw = null;
     try { raw = sessionStorage.getItem(OWNER_KEY); } catch (e) { /* blocked */ }
-    if (!raw) try { raw = localStorage.getItem(OWNER_KEY); } catch (e) { raw = null; }
+    try { localStorage.removeItem(OWNER_KEY); } catch (e) { /* blocked */ }   // an older "remember" copy is dropped
     try { var o = JSON.parse(raw); return o && o.token && o.login ? o : null; } catch (e) { return null; }
   }
   function storeOwner(o, remember) {
     try { localStorage.removeItem(OWNER_KEY); sessionStorage.removeItem(OWNER_KEY); } catch (e) { /* blocked */ }
     if (!o) return;
-    try { (remember ? localStorage : sessionStorage).setItem(OWNER_KEY, JSON.stringify(o)); } catch (e) { /* blocked */ }
+    try { sessionStorage.setItem(OWNER_KEY, JSON.stringify(o)); } catch (e) { /* blocked */ }
   }
   function gh(path, opts, token) {
     opts = opts || {};
@@ -1539,10 +1539,9 @@ body.list-open .list-drawer{transform:none;visibility:visible}
     if (owner) return '<div class="ownerbar">Signed in as <b>' + esc(owner.login) + "</b>. <b>Save as site prices</b> stores the prices shown now (live AH plus anything you typed) as the fallback everyone sees when live prices can't load. On Crafters, paste an addon string to add or update someone. " +
       '<button type="button" class="link" data-act="logout">Sign out</button></div>' + m;
     if (!loginOpen) return "<p>Site prices are set by the site owner. <button type=\"button\" class=\"link\" data-act=\"login-open\">Owner login</button></p>" + m;
-    return '<form class="login"><h3>Owner login</h3><p>Paste your GitHub fine-grained token (the same one as for Group picks on the Talent page). It stays in this browser only. ' +
+    return '<form class="login"><h3>Owner login</h3><p>Paste your GitHub fine-grained token (the same one as for Group picks on the Talent page). It stays in this tab until you close it. ' +
       '<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create one</a>: Only select repositories → <b>wow-forever</b>; Contents → <b>Read and write</b>.</p>' +
       '<label>Token<input type="password" name="token" autocomplete="off" spellcheck="false" required placeholder="github_pat_…"></label>' +
-      '<label class="chk"><input type="checkbox" name="remember"> Remember on this device</label>' +
       '<div class="tools"><button type="submit" class="btn primary"' + (busy ? " disabled" : "") + '>Sign in</button><button type="button" class="btn" data-act="login-cancel">Cancel</button></div></form>' + m;
   }
   function renderOwner() { $("ownerbox").innerHTML = ownerHTML(); }
@@ -1555,7 +1554,7 @@ body.list-open .list-drawer{transform:none;visibility:visible}
   });
   $("ownerbox").addEventListener("submit", function (e) {
     e.preventDefault();
-    var f = e.target, token = f.token.value.trim(), remember = f.remember.checked, login;
+    var f = e.target, token = f.token.value.trim(), remember = false, login;
     if (!token) return;
     busy = true; msg = { kind: "ok", text: "Checking the token with GitHub…" }; renderOwner();
     gh("/user", {}, token).then(function (u) { login = u.login; return gh("/repos/" + REPO, {}, token); }).then(function (repo) {

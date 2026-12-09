@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-09", "title": "Talent Calculator fits laptops", "text": "On laptops and tablets all three talent trees now sit side by side, and they start higher on the page so you see more of each tree without scrolling.", "link": "talents.html"},
     {"date": "2026-12-09", "title": "Site fixes", "text": "The Talent Calculator now asks for your class on a first visit, and a Builds link opens the class you picked. Auction House searches no longer show old prices, Crafters no longer gets stuck sorting, Addons says what each addon does, and Macros has less empty space.", "link": "news.html"},
     {"date": "2026-12-08", "title": "Road to Forever addon 0.95.0", "text": "New PvP tab with your Alterac Valley wins, losses, reputation and matches left to Exalted. Upkeep reminders now stay quiet in battlegrounds. The Auction House and Professions pages open on Normal Alliance EU.", "link": "addons.html"},
     {"date": "2026-12-08", "title": "Road to Forever addon 0.94.5", "text": "The addon's recommended builds now match the updated ones on the Builds page.", "link": "addons.html"},

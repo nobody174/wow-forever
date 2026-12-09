@@ -6,6 +6,7 @@ history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
 ## 2026-12-09 (site: fixes from an outside review)
+- Talent calculator (outside review finding 1): from 701 to 1140 px the three trees stay in one row (cell and gap scale with the screen); with a class chosen the title, Talents/Legacy switch and Rites share a row, the intro is hidden and the click hint moved into the points bar, so trees start at y≈190 and show to row 5 at 1024×768, 1280×720 and 1366×768. `?v=` bumped to `20261209a`.
 - Professions, Crafters: a lookup that fails or never answers now gives up after 6 seconds per request, says some items could not be sorted, and logs why in the console. Failed lookups are no longer saved in the browser (new cache key).
 - Builds and Macros "updated" date follows a hash of the content files; site checks fail when `build.py` was not run.
 - Auction House: a new search clears the old rows at once.

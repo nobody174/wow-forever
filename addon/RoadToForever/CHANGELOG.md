@@ -1,7 +1,6 @@
 # Road to Forever changelog
 
-## Unreleased
-
+## 0.96.0 (2026-12-09)
 - Smaller saved file: the first time you log in, the loot/vendor recorder data from 0.67 to 0.90 and the old Mr.BiZ leftovers are removed from the saved file (about 240 KB for anyone who ran those versions). Your settings, places and macros are not touched. The talent dump from `/r2f debug talentdump` is now removed a week after it was taken.
 - Auto turn-in no longer completes a quest that costs gold; the window stays open for you to click Complete. Item hand-ins and ordinary quests are completed by themselves as before.
 - The "newer version" notice is gone. The addon can no longer tell you that a newer version exists, because nothing inside the game can check that, and it no longer sends your version to your guild or group. Check the releases page for updates. `/r2f update` is removed.

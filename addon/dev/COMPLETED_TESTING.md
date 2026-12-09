@@ -5,6 +5,8 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 `section.item` numbers of TESTING.md at the time.
 
 ## 2026-12-09 (owner)
+
+- *5.167 (0.96.0):* auto turn-in stops only for quests that cost gold; item hand-ins and ordinary quests complete by themselves.
 - 5.162 Alterac Valley counter: confirmed (a loss counted with the right reputation).
 - 5.165 Review fixes (profession filters kept, old profiles quiet, procs idle when off, PvP tab remembered, Cheetah warning in battlegrounds): confirmed good.
 - 5.166 Version check removed, corpse arrow and TomTom stand-in off by default: confirmed, all parts.

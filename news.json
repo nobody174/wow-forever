@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-09", "title": "Road to Forever 0.96.0", "text": "Auto turn-in now stops only for quests that cost gold, the saved file is cleaned of old leftover data, and the arrow to your corpse and the TomTom stand-in are off until you tick them. The in-game newer-version notice is gone.", "link": "addons.html"},
     {"date": "2026-12-09", "title": "Elemental Shaman quick start", "text": "A short visual page for caster Shamans: what to press for one enemy or a pack, your totems, Lightning Mastery, the Mana Tide talent build and macros to copy.", "link": "shaman-elemental.html"},
     {"date": "2026-12-09", "title": "Enhancement Shaman quick start", "text": "A short visual page for melee Shamans: what to press for one enemy or a pack, your weapon imbues and totems, the raid and dungeon talent tree and macros to copy.", "link": "shaman-enhancement.html"},
     {"date": "2026-12-09", "title": "Restoration Shaman quick start", "text": "New for healers: a short visual page with the spells to press in each situation, your totems, the beginner talent tree and macros to copy. A longer guide explains every spell and totem with real numbers.", "link": "shaman-resto.html"},

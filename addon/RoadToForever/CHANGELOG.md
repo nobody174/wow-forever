@@ -1,5 +1,11 @@
 # Road to Forever changelog
 
+## Unreleased
+
+- The "newer version" notice is gone. The addon can no longer tell you that a newer version exists, because nothing inside the game can check that, and it no longer sends your version to your guild or group. Check the releases page for updates. `/r2f update` is removed.
+- Arrow to corpse when you die is off until you tick it (Tweaks > Arrow). If you already had it on, it stays on.
+- New switch, Tweaks > Arrow: "Let other addons use this arrow" (off). Tick it if you want Questie and Books-on-map to send their waypoints to our arrow when TomTom is not installed.
+
 ## 0.95.0 (2026-12-08)
 
 - New PvP tab: your Alterac Valley numbers (wins, losses, win rate, reputation, matches left to Exalted) and a list of your last matches.

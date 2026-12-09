@@ -10,6 +10,7 @@ _G.TEST = T
 
 T.combat = false
 T.timers = {}
+T.tickers = {}
 T.errors = {}         -- UIErrorsFrame messages
 T.chat = {}           -- DEFAULT_CHAT_FRAME messages
 T.cursor = nil        -- name of the macro on the cursor
@@ -655,6 +656,13 @@ T.shortTimer = {}
 C_Timer = { After = function(delay, fn)
   if type(delay) == "number" and delay < 1 then T.shortTimer[fn] = true end
   table.insert(T.timers, fn)
+end,
+-- Tickers are only recorded (a test calls t.fn itself); Cancel marks them.
+NewTicker = function(interval, fn)
+  local t = { interval = interval, fn = fn, cancelled = false }
+  function t:Cancel() self.cancelled = true end
+  T.tickers[#T.tickers + 1] = t
+  return t
 end }
 -- Fire only the timers asked for with a delay under 1 s (polls, commit retries), keep the long ones
 -- (a point's timeout) waiting: what a short stretch of game time does.

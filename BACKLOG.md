@@ -35,6 +35,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Extra animations (7.15 of the visual identity review): spec-switch flash, point-spent tick, title "ink in".
 
 ## Maintenance
+- Outside addon review, finding 1: auto turn-in hands in items and gold without asking (repeatable quests). Waiting for the owner's `/dump GetQuestMoneyToGet`, `/dump GetNumQuestItems` and `/dump C_GossipInfo.GetAvailableQuests()` output at a quest giver before building on those functions. Findings 4, 6, 9, 10 and the rest of 7 (tab only from level 51) are parked in `docs/reviews/opus-addon-review.md`.
 - `safe` / throttle helpers are duplicated and differ per file; split `addon/tests/run_tests.py`; add a SavedVariables
   migration test with a frozen old `R2FDB`.
 - TomTom stand-in (`Nav.lua`): decide whether to add safe no-ops for methods other addons may call.

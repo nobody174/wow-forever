@@ -46,7 +46,7 @@ Done in the second session (all committed, 17887 tests passing, luacheck 0 warni
       - Bags: the `frame.r2fDragging` field written onto Blizzard's bag frames is now a
         local `dragging[frame]` table.
       - Professions `prepare()`: C-API only, low taint risk, but it changes the player's
-        filter UI state. Needs in-game QA.
+        filter UI state. Needs in-game QA. (Since 2026-12-09 it runs only when the player presses Export, not on every open.)
       - GameplayQuests: our check boxes are parented to Blizzard's header buttons, no field
         writes, low risk.
 - [x] M7 LICENSE, .toc fields, version 1.0.0
@@ -146,6 +146,7 @@ verified point by point, 17,873 passing tests). What stands between it and a pub
 - Fixed: Buffs `UNIT_AURA` bursts are merged into one refresh per 0.2 s (it walked the whole group on every aura change). Quest-zone boxes `QUEST_LOG_UPDATE` / `QUEST_WATCH_LIST_CHANGED` merged into one redraw per 0.1 s.
 - Accepted: reactive-alert `SPELL_UPDATE_USABLE` makes 6 `C_Spell.IsSpellUsable` calls per event, only while that alert is on. Cheap; a known-spell filter needs an API not verified on this client.
 - Professions export/reading is already debounced (`schedule`).
+- Fixed 2026-12-09: Clearcasting / Maelstrom run their 0.25 s backstop only while switched on; Timers listens to the player's `UNIT_AURA` only. Still open: `Gameplay.Init` registers every feature's events even when the feature is off.
 - Not measured in game: needs the owner's in-game check (use the built-in addon CPU profiler: `/console scriptProfile 1`, then reload).
 
 ## Release plan (2026-10-12, owner's decision)

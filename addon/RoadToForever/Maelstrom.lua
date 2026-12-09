@@ -20,6 +20,7 @@ Maelstrom.STACKS = 5
 Maelstrom.MIN_SCALE, Maelstrom.MAX_SCALE = R2F.Reminders.MIN_SCALE, R2F.Reminders.MAX_SCALE
 
 local frame
+local ticker                  -- the 0.25 s backstop; runs only while the reminder is switched on
 local wasReady = false     -- the sound plays once, when the stacks arrive
 local isSecret = R2F.Util.isSecret
 
@@ -150,6 +151,16 @@ end
 function Maelstrom.Update()
   if not frame then return end
   local d = db()
+  if not d.shown then
+    -- Switched off: read nothing, stop the backstop.
+    wasReady = false
+    frame:Hide()
+    if ticker then ticker:Cancel() ticker = nil end
+    return
+  end
+  if not ticker and C_Timer and C_Timer.NewTicker then
+    ticker = C_Timer.NewTicker(0.25, function() Maelstrom.Update() end)
+  end
   local stacks = Maelstrom.Stacks()
   local ready = stacks ~= nil and stacks >= Maelstrom.STACKS
   if ready and not wasReady and d.shown and d.sound then playWarning() end
@@ -187,8 +198,7 @@ function Maelstrom.Init()
   frame:Place()
   local ev = CreateFrame("Frame")
   ev:SetScript("OnEvent", function() Maelstrom.Update() end)
-  -- Backstop: some clients send no aura events to addons in combat, so look again a few times a second.
-  if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(0.25, function() Maelstrom.Update() end) end
+  -- Backstop (some clients send no aura events to addons in combat): Update starts the ticker while shown.
   for _, e in ipairs({ "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_ENTERING_WORLD", "PLAYER_DEAD" }) do
     pcall(ev.RegisterEvent, ev, e)
   end

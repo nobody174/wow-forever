@@ -59,6 +59,15 @@ def fixtures():
     return json.loads(out.stdout.decode("utf-8"))
 
 
+# A profile that has been used before and has every optional reminder ticked, as the old defaults left it. Tests of one
+# reminder's behaviour start here; what a new or an old profile gets by default is tested from R2FDB = nil and from the
+# frozen files (test_defaults_off).
+USED_DB = ("R2FDB = { stance = { shown = true }, tracking = { shown = true }, buffs = { shown = true }, ammo = { shown = true }, "
+           "aspect = { shown = true }, imbue = { shown = true }, maelstrom = { shown = true, sound = true }, "
+           "clearcasting = { shown = true, sound = true }, timers = { walkonair = { shown = true }, wellfed = { shown = true }, "
+           "seal = { shown = true }, sliceanddice = { shown = true } } }")
+
+
 def new_runtime(templates=True, before_load=None):
     """Fresh Lua 5.1 state with the WoW stubs and the addon loaded in TOC order.
     before_load: optional Lua source run after the stubs but before any addon
@@ -69,7 +78,7 @@ def new_runtime(templates=True, before_load=None):
     stubs = os.path.join(HERE, "wow_stubs.lua").replace("\\", "/")
     lua.execute('assert(loadfile("%s"))()' % stubs)
     # An install that has been used before: the first-login welcome (test_welcome) would open the window in every test.
-    lua.execute("R2FDB = {}")
+    lua.execute(USED_DB)
     if before_load:
         lua.execute(before_load)
     if not templates:
@@ -575,7 +584,7 @@ def test_stance():
     T.fire("PLAYER_LOGIN")
     check(lua.eval("R2FStanceFrame ~= nil"), "stance: frame built for a Warrior")
     st = "R2FDB.stance"
-    check(lua.eval(st + ".shown") is True and lua.eval(st + ".scale") == 1.25 and lua.eval(st + ".lock") is True, "stance: defaults (owner's setup, locked)")
+    check(lua.eval(st + ".shown") is True and lua.eval(st + ".scale") == 1.25 and lua.eval(st + ".lock") is True, "stance: ticked profile, default size, locked")
     lua.execute("TEST.stanceIndex = 3 R2F.Stance.Update()")
     check(lua.eval("R2FStanceFrame.border ~= nil"), "stance: border texture exists")
     lua.execute(st + ".lock = false")
@@ -1846,7 +1855,7 @@ def test_reminders():
       GetTime = function() return TEST.now end
       C_UnitAuras = { GetUnitAuras = function() if TEST.aura then return { TEST.aura } end return {} end }""")
     check(abs(lua.eval("(R2F.Timers.Remaining(R2F.Timers.TRACK[1]))") - 7) < 1e-9, "timer: 7 seconds left on Walking on Air")
-    lua.execute("R2F.Timers.TRACK[1].module.SetLock(true) R2F.Timers.TRACK[1].module.Apply()")
+    lua.execute("R2FDB.timers.walkonair.shown = true R2F.Timers.TRACK[1].module.SetLock(true) R2F.Timers.TRACK[1].module.Apply()")
     check(lua.eval("R2FWalkonairFrame:IsShown()") is True and lua.eval("R2FWalkonairFrame.count.__text") == "7.0", "timer: the icon counts down: 7.0")
     lua.execute("TEST.now = 1002.5 R2F.Timers.TRACK[1].module.Apply()")
     check(lua.eval("R2FWalkonairFrame.count.__text") == "4.5", "timer: 4.5 a little later")
@@ -1868,7 +1877,7 @@ def test_reminders():
     # Food buff (0.64.1): any "Well Fed" buff counts down in minutes; optional "No food" nag only when the auras were readable.
     lua.execute("""WF = R2F.Timers.TRACK[2] TEST.now = 2000
       C_UnitAuras = { GetUnitAuras = function() return { { name = 'Well Fed', spellId = 5, expirationTime = 2900, icon = 'f' } } end }
-      WF.module.SetLock(true) WF.module.Apply()""")
+      R2FDB.timers.wellfed.shown = true WF.module.SetLock(true) WF.module.Apply()""")
     check(lua.eval("WF.key") == "wellfed" and lua.eval("R2FWellfedFrame:IsShown()") is False, "food: Well Fed on, locked: no icon, no timer")
     lua.execute("R2FDB.timers.wellfed.remindMissing = true WF.module.Apply()")
     check(lua.eval("R2FWellfedFrame:IsShown()") is False, "food: Well Fed on, nag on: still nothing on screen")
@@ -1983,14 +1992,14 @@ def test_reminders():
     check(lua.eval("(R2F.Ammo.Count())") is None, "15.4.1 no ranged weapon: nothing to count")
     lua.execute("R2F.Ammo.SetLock(true) R2F.Ammo.Update()")
     check(lua.eval("R2FAmmoFrame:IsShown()") is False, "15.4.1 no ranged weapon + locked: the icon stays hidden (no red 'low ammo' for a Hunter who isn't shooting)")
-    lua.execute("R2F.Ammo.SetLock(false) R2F.Ammo.Update()")
+    lua.execute("R2FDB.ammo.shown = true R2F.Ammo.SetLock(false) R2F.Ammo.Update()")
     check(lua.eval("R2FAmmoFrame:IsShown()") is True and lua.eval("R2FAmmoFrame.count.__text") == "-", "15.4.1 unlocked with nothing to count: shown grey with '-' so it can be placed")
     lua.execute("TEST.noRanged = nil TEST.rangedItem = 2504 R2F.Ammo.Update()")
     check(lua.eval("R2FAmmoFrame.icon.__tex") == "Interface\\Icons\\INV_Ammo_Arrow_03", "15.4.1 the icon is the arrows' icon from the bags")
 
     # --- Threshold, hide when fine, colours ---------------------------------------------------
     lua, T = reminder_runtime("HUNTER")
-    check(lua.eval("R2FDB.ammo.threshold") == 200 and lua.eval("R2FDB.ammo.shown") is True, "15.4 ammo defaults: on, threshold 200")
+    check(lua.eval("R2FDB.ammo.threshold") == 200 and lua.eval("R2FDB.ammo.shown") is True, "15.4 ammo: ticked profile, threshold 200")
     lua.execute("TEST.ammoItem = 11285 TEST.ammoCount = 1500 R2F.Ammo.SetLock(true)")
     check(lua.eval("R2FAmmoFrame:IsShown()") is False, "15.4 locked and ammo fine: hidden")
     lua.execute("TEST.ammoCount = 200 R2F.Ammo.Update()")
@@ -2084,8 +2093,8 @@ def test_reminders():
     check(pt[1] == "CENTER" and pt[4] == 70 / 1.5 and pt[5] == -80 / 1.5, "15.4 relog: the icon is placed at the saved spot (%s, %s)" % (pt[4], pt[5]))
     # Bad saved values are repaired, not trusted.
     lua, T = reminder_runtime("HUNTER", "{ ammo = { threshold = 5, scale = 9, shown = 'yes' } }")
-    check(lua.eval("R2FDB.ammo.threshold") == 200 and lua.eval("R2FDB.ammo.scale") == 1 and lua.eval("R2FDB.ammo.shown") is True,
-          "15.4 invalid saved ammo values fall back to the defaults")
+    check(lua.eval("R2FDB.ammo.threshold") == 200 and lua.eval("R2FDB.ammo.scale") == 1 and lua.eval("R2FDB.ammo.shown") is False,
+          "15.4 invalid saved ammo values fall back to the defaults (off)")
 
 
 PLAN_MAPS_LUA = """
@@ -3538,7 +3547,7 @@ def test_ui_smoke(templates, fx):
     lua = new_runtime(templates)
     T = lua.eval("TEST")
     T.fire("ADDON_LOADED", "SomeOtherAddon")
-    check(lua.eval("next(R2FDB) == nil"), "other addons' ADDON_LOADED is ignored")
+    check(lua.eval("R2FDB.library == nil and R2FDB.settings == nil"), "other addons' ADDON_LOADED is ignored")
     T.fire("ADDON_LOADED", "RoadToForever")
     T.fire("PLAYER_LOGIN")
     check(lua.eval("R2F.playerClass") == "WARRIOR", "class read on PLAYER_LOGIN")
@@ -8767,6 +8776,7 @@ def main():
     test_polish()
     test_talent_game_art()
     test_hunter_aspect()
+    test_audit_fixes()
     test_shaman_maelstrom()
     test_combat_banner_pet()
     test_class_timers()
@@ -9434,6 +9444,99 @@ def test_training():
     check(any(l.startswith("Train now: 1 spell") for l in lua_table_to_list(lua.eval("GameTooltip.lines"))), "train: minimap tooltip line")
     check(lua.eval("(function() for _, p in ipairs(R2F.GameplayTab.PAGES) do if p.key == 'alerts' then for _, k in ipairs(p.features) do if k == 'training' then return true end end end end end)()") is True,
           "train: the reminder switch is on Tweaks > Alerts")
+
+
+# A saved file as 0.90 left it: a player who ticked the Warrior stance icon, moved it, and still carries the retired
+# recorder and Mr.BiZ data. It has none of the keys added since (Clearcasting, Maelstrom, Aspect, the timers...).
+OLD_PROFILE_0_90 = """{
+  version = 1,
+  settings = { welcomed = true, theme = "codex", shellRev = 2, lastTab = "pvp", menuScale = 1.1 },
+  stance = { shown = true, lock = false, scale = 1.5, x = 10, y = 20 },
+  nav = { x = 40, y = 250, size = "large" },
+  gameplay = { questturnin = true },
+  recorder = { loot = { { 1, 2 } } }, bizQuality = {}, bizProbe = {},
+}"""
+CLASSES = ("PRIEST", "WARLOCK", "MAGE", "ROGUE", "DRUID", "SHAMAN", "HUNTER", "PALADIN", "WARRIOR")
+
+
+def test_audit_fixes():
+    """Outside review 2026-12-09, findings 2, 3, 5, 7 (lastTab) and 8."""
+    # --- 2: an existing profile never gets a reminder (or a sound) it did not tick -------------------------------------
+    for cls in CLASSES:
+        lua, T = reminder_runtime(cls, OLD_PROFILE_0_90)
+        want = 1 if cls == "WARRIOR" else 0      # the stance icon is the one thing this profile ticked
+        check(lua.eval("R2F.Home.RemindersOn()") == want, "audit 2: old profile as %s: %d reminders on" % (cls, want))
+        check(lua.eval("R2FDB.stance.shown and R2FDB.stance.x == 10 and R2FDB.stance.y == 20 and R2FDB.stance.scale == 1.5"),
+              "audit 2: old profile as %s: its own stance choices are kept" % cls)
+        check(lua.eval("R2FDB.clearcasting.sound == false and R2FDB.maelstrom.sound == false and R2FDB.clearcasting.shown == false "
+                       "and R2FDB.aspect.shown == false and R2FDB.timers.walkonair.shown == false and R2FDB.timers.seal.shown == false"),
+              "audit 2: old profile as %s: the reminders added since are off and silent" % cls)
+        check(lua.eval("R2FDB.nav.x == 40 and R2FDB.nav.size == 'large' and R2FDB.gameplay.questturnin == true"),
+              "audit 2: old profile as %s: other saved choices are kept" % cls)
+    # --- 7: a window left on the PvP tab reopens there --------------------------------------------------------------------
+    check(lua.eval("R2FDB.settings.lastTab") == "pvp", "audit 7: lastTab = pvp survives Library.Init")
+    # --- 8: the Cheetah / Pack daze warning shows in a battleground; the "no aspect" nag does not ---------------------------
+    lua, T = reminder_runtime("HUNTER")
+    lua.execute("""TEST.auras = { 'Aspect of the Cheetah' } TEST.fight = true TEST.mounted = false TEST.selfDead = false TEST.known = true
+      TEST.inst = { true, 'pvp' }
+      C_UnitAuras = { GetUnitAuras = function() local t = {} for _, n in ipairs(TEST.auras) do t[#t + 1] = { name = n } end return t end }
+      UnitIsDeadOrGhost = function() return TEST.selfDead end
+      IsMounted = function() return TEST.mounted end
+      UnitAffectingCombat = function() return TEST.fight end
+      IsPlayerSpell = function() return TEST.known end
+      IsInInstance = function() return TEST.inst[1], TEST.inst[2] end
+      C_Spell = { GetSpellInfo = function() return { spellID = 13165 } end }""")
+    shown = "(function() R2F.Aspect.Update() return R2FAspectFrame:IsShown() end)()"
+    check(lua.eval(shown) is True, "audit 8: Cheetah up in combat in a battleground: the warning shows")
+    lua.execute("TEST.auras = { 'Aspect of the Pack' }")
+    check(lua.eval(shown) is True, "audit 8: Pack too")
+    lua.execute("TEST.auras = {}")
+    check(lua.eval(shown) is False, "audit 8: no aspect at all in a battleground: still quiet")
+    lua.execute("TEST.inst = { false, 'none' } TEST.auras = {}")
+    check(lua.eval(shown) is True, "audit 8: no aspect outside a battleground: the nag shows")
+    # --- 5: switched-off Shaman procs read nothing and run no ticker --------------------------------------------------------
+    lua, T = reminder_runtime("SHAMAN", OLD_PROFILE_0_90)
+    lua.execute("""CALLS = 0
+      local cc, mw = R2F.Clearcasting.Up, R2F.Maelstrom.Stacks
+      R2F.Clearcasting.Up = function() CALLS = CALLS + 1 return cc() end
+      R2F.Maelstrom.Stacks = function() CALLS = CALLS + 1 return mw() end""")
+    def live():
+        return sum(1 for t in lua.eval("TEST.tickers").values() if t.interval == 0.25 and not t.cancelled)
+    check(live() == 0, "audit 5: both procs off: no 0.25 s ticker running (%d)" % live())
+    lua.execute("R2F.Clearcasting.Update() R2F.Maelstrom.Update() TEST.fire('UNIT_AURA', 'player')")
+    check(lua.eval("CALLS") == 0, "audit 5: both procs off: no reader runs (%s calls)" % lua.eval("CALLS"))
+    lua.execute("R2F.Clearcasting.SetShown(true) R2F.Maelstrom.SetShown(true)")
+    check(live() == 2 and lua.eval("CALLS") > 0, "audit 5: ticked on: the tickers run and read (%d)" % live())
+    lua.execute("R2F.Clearcasting.SetShown(false) R2F.Maelstrom.SetShown(false) CALLS = 0")
+    for t in lua.eval("TEST.tickers").values():
+        if not t.cancelled and t.interval == 0.25:
+            t.fn()
+    check(live() == 0 and lua.eval("CALLS") == 0, "audit 5: ticked off again: tickers cancelled, nothing read")
+    # --- 3: opening a profession window leaves the player's filter alone; Export clears it, once, on request --------------------
+    lua, T = reminder_runtime("MAGE")
+    lua.execute("""FILTERS = 0 OPENED = false
+      TradeSkillFrame = { IsShown = function() return OPENED end }
+      TradeSkillOnlyShowMakeable = function() FILTERS = FILTERS + 1 end
+      SetTradeSkillItemNameFilter = function() FILTERS = FILTERS + 1 end
+      ExpandTradeSkillSubClass = function() FILTERS = FILTERS + 1 end
+      GetTradeSkillLine = function() return 'Tailoring', 150, 300 end
+      GetNumTradeSkills = function() return 1 end
+      GetTradeSkillInfo = function() return 'Bolt of Linen Cloth', 'optimal', 5, true end
+      GetTradeSkillItemLink = function() return '|cff|Hitem:2996::::|h[Bolt]|h|r' end
+      GetTradeSkillNumReagents = function() return 0 end
+      COPIED = nil UnitFactionGroup = function() return 'Alliance' end
+      R2F.UI.ShowCopy = function(str) COPIED = str end""")
+    lua.execute("OPENED = true TEST.fire('TRADE_SKILL_SHOW') TEST.fire('TRADE_SKILL_UPDATE') TEST.fire('TRADE_SKILL_LIST_UPDATE')")
+    T.runTimers()
+    check(lua.eval("FILTERS") == 0, "audit 3: opening the window touches no filter, search or header (%s)" % lua.eval("FILTERS"))
+    check(lua.eval("next(R2FCharDB.professions) == nil"), "audit 3: opening the window saves nothing")
+    lua.execute("R2F.Professions.Export()")
+    T.runTimers()
+    check(lua.eval("FILTERS") == 3, "audit 3: Export prepares the window (%s calls)" % lua.eval("FILTERS"))
+    check(lua.eval("R2FCharDB.professions.Tailoring ~= nil and #R2FCharDB.professions.Tailoring.recipes == 1") is True
+          and lua.eval("COPIED ~= nil and COPIED:find('^R2FP1:') ~= nil") is True, "audit 3: Export reads the window and opens the copy box")
+    lua.execute("OPENED = false FILTERS = 0 COPIED = nil R2F.Professions.Export()")
+    check(lua.eval("FILTERS") == 0 and lua.eval("COPIED ~= nil") is True, "audit 3: no window open: exports what is saved, touches nothing")
 
 
 def test_hunter_aspect():

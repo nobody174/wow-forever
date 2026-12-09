@@ -296,10 +296,12 @@ function Timers.Init()
     end
     for _, def in ipairs(Timers.TRACK) do update(def) end
   end)
-  for _, e in ipairs({ "UNIT_AURA", "PLAYER_ENTERING_WORLD", "PLAYER_DEAD", "PLAYER_ALIVE", "ZONE_CHANGED_NEW_AREA",
+  for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_DEAD", "PLAYER_ALIVE", "ZONE_CHANGED_NEW_AREA",
                   "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED", "UNIT_SPELLCAST_SUCCEEDED", "UNIT_SPELLCAST_SENT",
                   "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do
     pcall(ev.RegisterEvent, ev, e)
   end
+  -- Only the player's own aura changes (not every raid member's).
+  if not pcall(ev.RegisterUnitEvent, ev, "UNIT_AURA", "player") then pcall(ev.RegisterEvent, ev, "UNIT_AURA") end
   for _, def in ipairs(Timers.TRACK) do update(def) end
 end

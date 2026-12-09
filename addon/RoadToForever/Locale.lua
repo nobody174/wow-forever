@@ -933,7 +933,7 @@ R2F.L = {
     "/r2f import  paste a macro import string from the site",
     "/r2f copybuild  copy your talents as a link for the site",
     "/r2f talentcheck  compare your class's talent tree in the game with the Road to Forever data (the game wins)",
-    "/r2f profs  copy your professions for the site (open each profession window once first)",
+    "/r2f profs  copy your professions for the site (press Export on each profession window first)",
     "/r2f av  Alterac Valley wins, losses and matches left to Exalted (/r2f av reset)",
     "/r2f copychat [window number]  a box with the chat text, to select and copy",
     "/r2f stance  show or hide the Warrior stance icon (/r2f stance lock locks it)",
@@ -1003,11 +1003,11 @@ R2F.L = {
   UNKNOWN_DEBUG = "unknown debug tool \"%s\". Type /r2f debug for the list.",
   -- Professions export
   PROF_SAVED = "saved %d %s recipes (skill %d). Type /r2f profs to copy them for the site.",
-  PROF_NONE = "no professions saved yet. Open each profession window once (e.g. Enchanting), then type /r2f profs.",
+  PROF_NONE = "no professions saved yet. Open each profession window (e.g. Enchanting), press its Export button, then type /r2f profs.",
   PROF_COPY_HINT = "Press Ctrl+C, then paste it on the site or in Discord.",
   PROF_BUTTON = "Export",
   HOME_PROFS = "Export professions",
-  HOME_PROFS_TIP = "Copy your professions and recipes for the Crafters page on the Road to Forever site. Open each profession window once first so the addon can read it (chat says \"saved N recipes\").",
+  HOME_PROFS_TIP = "Copy your professions and recipes for the Crafters page on the Road to Forever site. Open each profession window and press its Export button first so the addon can read it (chat says \"saved N recipes\").",
   PROF_BUTTON_TIP = "Road to Forever: copy your professions for the Professions page of the site.",
 }
 

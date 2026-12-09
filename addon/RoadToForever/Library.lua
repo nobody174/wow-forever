@@ -142,11 +142,13 @@ function Library.Init()
   -- Warrior stance indicator (Stance.lua).
   if type(db.stance) ~= "table" then db.stance = {} end
   local st = db.stance
-  if type(st.shown) ~= "boolean" then st.shown = true end
+  if type(st.shown) ~= "boolean" then st.shown = false end
   if type(st.lock) ~= "boolean" then st.lock = true end
   if type(st.scale) ~= "number" or st.scale < 0.5 or st.scale > 3 then st.scale = 1.25 end
   if type(st.x) ~= "number" then st.x = -2 end
   if type(st.y) ~= "number" then st.y = 498 end
+  -- Reminder defaults below are all OFF (shown and sound): a missing key means the feature is new to this profile,
+  -- never that the player chose it. Keys already saved are never touched.
   -- Gameplay features (Gameplay.lua): one true / false per feature, all OFF until ticked.
   if type(db.gameplay) ~= "table" then db.gameplay = {} end
   for _, key in ipairs({ "repair", "sellgray", "duels", "errorfilter", "xpbar", "mailalts", "bagslots", "bagsort", "fastloot",
@@ -180,7 +182,7 @@ function Library.Init()
   -- Tracking reminder (Tracking.lua): any class that has Find Minerals / Herbs / Treasure.
   if type(db.tracking) ~= "table" then db.tracking = {} end
   local tr = db.tracking
-  if type(tr.shown) ~= "boolean" then tr.shown = true end
+  if type(tr.shown) ~= "boolean" then tr.shown = false end
   if type(tr.lock) ~= "boolean" then tr.lock = true end
   if type(tr.scale) ~= "number" or tr.scale < 0.5 or tr.scale > 3 then tr.scale = 1 end
   if type(tr.x) ~= "number" then tr.x = 83 end
@@ -191,7 +193,7 @@ function Library.Init()
   -- Group buff reminder (Buffs.lua): on, locked (unlock to place it), one switch per buff.
   if type(db.buffs) ~= "table" then db.buffs = {} end
   local bf = db.buffs
-  if type(bf.shown) ~= "boolean" then bf.shown = true end
+  if type(bf.shown) ~= "boolean" then bf.shown = false end
   if type(bf.lock) ~= "boolean" then bf.lock = true end
   if type(bf.scale) ~= "number" or bf.scale < 0.5 or bf.scale > 3 then bf.scale = 1 end
   if type(bf.x) ~= "number" then bf.x = -20 end
@@ -204,7 +206,7 @@ function Library.Init()
   -- Hunter ammo reminder (Ammo.lua).
   if type(db.ammo) ~= "table" then db.ammo = {} end
   local am = db.ammo
-  if type(am.shown) ~= "boolean" then am.shown = true end
+  if type(am.shown) ~= "boolean" then am.shown = false end
   if type(am.lock) ~= "boolean" then am.lock = false end
   if type(am.scale) ~= "number" or am.scale < 0.5 or am.scale > 3 then am.scale = 1 end
   if type(am.x) ~= "number" then am.x = 327 end
@@ -232,7 +234,7 @@ function Library.Init()
   -- Aspect reminder (Aspect.lua).
   if type(db.aspect) ~= "table" then db.aspect = {} end
   local ap = db.aspect
-  if type(ap.shown) ~= "boolean" then ap.shown = true end
+  if type(ap.shown) ~= "boolean" then ap.shown = false end
   if type(ap.lock) ~= "boolean" then ap.lock = false end
   if type(ap.scale) ~= "number" or ap.scale < 0.5 or ap.scale > 3 then ap.scale = 1 end
   if type(ap.x) ~= "number" then ap.x = 238 end
@@ -240,25 +242,25 @@ function Library.Init()
   -- Maelstrom Weapon warning (Maelstrom.lua).
   if type(db.maelstrom) ~= "table" then db.maelstrom = {} end
   local mw = db.maelstrom
-  if type(mw.shown) ~= "boolean" then mw.shown = true end
+  if type(mw.shown) ~= "boolean" then mw.shown = false end
   if type(mw.lock) ~= "boolean" then mw.lock = true end
-  if type(mw.sound) ~= "boolean" then mw.sound = true end
+  if type(mw.sound) ~= "boolean" then mw.sound = false end
   if type(mw.scale) ~= "number" or mw.scale < 0.5 or mw.scale > 3 then mw.scale = 1.5 end
   if type(mw.x) ~= "number" then mw.x = 0 end
   if type(mw.y) ~= "number" then mw.y = 150 end
   -- Clearcasting warning (Clearcasting.lua).
   if type(db.clearcasting) ~= "table" then db.clearcasting = {} end
   local cc = db.clearcasting
-  if type(cc.shown) ~= "boolean" then cc.shown = true end
+  if type(cc.shown) ~= "boolean" then cc.shown = false end
   if type(cc.lock) ~= "boolean" then cc.lock = true end
-  if type(cc.sound) ~= "boolean" then cc.sound = true end
+  if type(cc.sound) ~= "boolean" then cc.sound = false end
   if type(cc.scale) ~= "number" or cc.scale < 0.5 or cc.scale > 3 then cc.scale = 1.2 end
   if type(cc.x) ~= "number" then cc.x = 0 end
   if type(cc.y) ~= "number" then cc.y = 70 end
   -- Imbue reminder (Imbue.lua).
   if type(db.imbue) ~= "table" then db.imbue = {} end
   local ib = db.imbue
-  if type(ib.shown) ~= "boolean" then ib.shown = true end
+  if type(ib.shown) ~= "boolean" then ib.shown = false end
   if type(ib.lock) ~= "boolean" then ib.lock = true end
   if type(ib.scale) ~= "number" or ib.scale < 0.5 or ib.scale > 3 then ib.scale = 1 end
   if type(ib.x) ~= "number" then ib.x = 0 end
@@ -285,7 +287,7 @@ function Library.Init()
   for key, pos in pairs({ walkonair = { 2, 462 }, wellfed = { 230, 515 }, seal = { -2, 498 }, sliceanddice = { -2, 498 } }) do
     if type(db.timers[key]) ~= "table" then db.timers[key] = {} end
     local tm = db.timers[key]
-    if type(tm.shown) ~= "boolean" then tm.shown = true end
+    if type(tm.shown) ~= "boolean" then tm.shown = false end
     if type(tm.lock) ~= "boolean" then tm.lock = true end
     if type(tm.scale) ~= "number" or tm.scale < 0.5 or tm.scale > 3 then tm.scale = 1.15 end
     if type(tm.x) ~= "number" then tm.x = pos[1] end
@@ -334,7 +336,7 @@ function Library.Init()
   -- windowPos (the window's saved spot) is written by UI.Window when moved.
   -- Any tab of the main window (MainWindow.TABS), so a window last left on
   -- Plan / Gameplay / Settings reopens there.
-  local TABS = { home = true, macros = true, talents = true, gameplay = true, training = true, options = true }
+  local TABS = { home = true, macros = true, talents = true, gameplay = true, training = true, pvp = true, options = true }
   if s.lastTab == "setup" or s.lastTab == "settings" then s.lastTab = "options" end   -- both tabs moved to the settings page
   if not TABS[s.lastTab] then s.lastTab = "home" end   -- includes the retired "settings"
   -- The Setup undo data used to live here, account wide (another character could undo it). It cannot be attributed to a

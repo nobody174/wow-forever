@@ -26,6 +26,7 @@ local COST_RATIO = 0.8        -- a cost under this share of the remembered one c
 Clearcasting.MIN_SCALE, Clearcasting.MAX_SCALE = R2F.Reminders.MIN_SCALE, R2F.Reminders.MAX_SCALE
 
 local frame
+local ticker                  -- the 0.25 s backstop; runs only while the reminder is switched on
 local wasUp = false           -- the sound plays once, when the proc arrives
 local baseCost = {}           -- each shock's normal mana cost, learned while the buff is known to be absent
 local isSecret = R2F.Util.isSecret
@@ -134,6 +135,16 @@ end
 function Clearcasting.Update()
   if not frame then return end
   local d = db()
+  if not d.shown then
+    -- Switched off: read nothing (the readers cost aura scans and spell cost lookups), stop the backstop.
+    wasUp = false
+    frame:Hide()
+    if ticker then ticker:Cancel() ticker = nil end
+    return
+  end
+  if not ticker and C_Timer and C_Timer.NewTicker then
+    ticker = C_Timer.NewTicker(0.25, function() Clearcasting.Update() end)
+  end
   local up = Clearcasting.Up()
   if up and not wasUp and d.shown and d.sound then playWarning() end
   if up ~= nil then wasUp = up end   -- unreadable is not "gone": no second sound when it can be read again
@@ -184,8 +195,7 @@ function Clearcasting.Init()
   ev:HookScript("OnEvent", function(_, event)
     if event == "SPELLS_CHANGED" or event == "PLAYER_LEVEL_UP" then baseCost = {} end
   end)
-  -- Backstop: some clients send no aura events to addons in combat.
-  if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(0.25, function() Clearcasting.Update() end) end
+  -- Backstop (some clients send no aura events to addons in combat): Update starts the ticker while shown.
   Clearcasting.Update()
 end
 

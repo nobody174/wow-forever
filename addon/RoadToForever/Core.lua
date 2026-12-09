@@ -148,14 +148,10 @@ handlers.PLAYER_LEVEL_UP = function()
 end
 -- Professions: the game only lists recipes while a profession window
 -- is open. Most professions use the trade skill window; Enchanting (and Beast
--- Training) used the older "craft" window in Classic. Both are read.
+-- Training) used the older "craft" window in Classic. Opening one only adds our Export button; the
+-- window is read when the player presses it (Professions.Export), never on open.
 handlers.TRADE_SKILL_SHOW = function() R2F.Professions.OnShow("trade") end
-handlers.TRADE_SKILL_UPDATE = function() R2F.Professions.OnUpdate("trade") end
 handlers.CRAFT_SHOW = function() R2F.Professions.OnShow("craft") end
-handlers.CRAFT_UPDATE = function() R2F.Professions.OnUpdate("craft") end
--- Modern clients: the recipe list arrives with these instead.
-handlers.TRADE_SKILL_LIST_UPDATE = function() R2F.Professions.OnUpdate("trade") end
-handlers.TRADE_SKILL_DATA_SOURCE_CHANGED = function() R2F.Professions.OnUpdate("trade") end
 -- A CVar changed (/console, Blizzard's options, another addon, or our own
 -- Quick settings): redraw the Quick settings boxes from the live values. They
 -- are also re-read every time Tweaks > Game opens, so a client without this

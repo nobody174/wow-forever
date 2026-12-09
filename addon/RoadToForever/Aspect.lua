@@ -81,7 +81,9 @@ function Aspect.Update()
   if not frame then return end
   local d = db()
   local problem = Aspect.Problem()
-  local show = d.shown and (problem ~= nil or not d.lock) and not R2F.Reminders.Quiet()
+  -- Battlegrounds silence only the "no aspect" upkeep nag; the Cheetah / Pack daze warning is combat safety.
+  local quiet = problem ~= "cheetah" and R2F.Reminders.Quiet()
+  local show = d.shown and (problem ~= nil or not d.lock) and not quiet
   frame:SetShown(show)
   if not show then return end
   R2F.Reminders.SetState(frame, (problem == "none" and "missing") or (problem == "cheetah" and "warn") or "idle")

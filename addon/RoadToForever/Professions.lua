@@ -2,8 +2,8 @@
 -- the site's Professions page.
 --
 -- The game only lists recipes while a profession window is open, so we read
--- them on TRADE_SKILL_SHOW / CRAFT_SHOW (and the UPDATE events that follow
--- while it's open) and keep the result per character in
+-- the open window when the player asks (the Export button on it, /r2f profs or the
+-- Home / Settings button) and keep the result per character in
 -- R2FCharDB.professions[<profession name>]:
 --   { rank, max, api = "trade"|"craft", ts = time(), recipes = {
 --       { name, id = <crafted item id or enchant spell id>, kind = "i"|"s",
@@ -16,10 +16,10 @@
 --   craft: GetCraftDisplaySkillLine / GetNumCrafts / GetCraftInfo /
 --          GetCraftItemLink / GetCraftReagentInfo / ...ItemLink
 -- Classic Enchanting uses the craft window; if Forever moved it to the trade
--- window, the trade path reads it the same way. Collapsed headers and the
--- "Have materials" filter would hide recipes, so before reading we expand all
--- headers and clear that filter (both are plain UI state changes, not
--- protected).
+-- window, the trade path reads it the same way. Collapsed headers, the search box and the
+-- "Have materials" filter would hide recipes, so an export read first expands all headers
+-- and clears the filter and the search (plain UI state, not protected). That changes what the
+-- player sees, so it happens ONLY on that request, never when a window opens.
 --
 -- Export string: "R2FP1:" .. base64(text), text = lines
 -- joined by "\n", fields by "\t":
@@ -35,7 +35,6 @@ local Professions = {}
 R2F.Professions = Professions
 
 local pending = {}        -- api -> true while a re-read is scheduled
-local prepared = {}       -- api -> true once headers/filter were opened this showing
 
 local function idFromLink(link, kind)
   if type(link) ~= "string" then return nil end
@@ -183,14 +182,15 @@ local function readAny(api)
 end
 Professions.ReadAny = readAny
 
--- Re-read shortly after the last update event: the window fires a burst of
--- them while it fills, and item links can arrive a moment later.
-local function schedule(api, announce)
+-- Re-read shortly after the window was prepared: it refills with a burst of update events, and
+-- item links can arrive a moment later. done(): called once the read has run.
+local function schedule(api, announce, done)
   if pending[api] then return end
   pending[api] = true
   local run = function()
     pending[api] = nil
     local profName, entry = readAny(api)
+    if done then done() end
     if profName and announce then
       local before = Professions.lastCount and Professions.lastCount[profName]
       Professions.lastCount = Professions.lastCount or {}
@@ -221,8 +221,7 @@ local function addButton(api)
   b:SetText(L.PROF_BUTTON)
   b:SetFrameLevel(parent:GetFrameLevel() + 5)
   b:SetScript("OnClick", function()
-    readAny(api)
-    Professions.Export()
+    Professions.Export()   -- reads this window (after clearing its filter), then opens the copy box
   end)
   b:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -233,19 +232,15 @@ local function addButton(api)
   buttons[api] = b
 end
 
+-- A profession window opened: only add our Export button. Nothing is read or changed here (the player's
+-- own filter and search stay as they were).
 function Professions.OnShow(api)
-  prepared[api] = nil
   pcall(addButton, api)
-  -- Open every header and clear "Have materials" once per showing, so the
-  -- list holds every known recipe; the UPDATE that follows triggers the read.
-  pcall(API[api].prepare)
-  prepared[api] = true
-  schedule(api, true)
 end
 
-function Professions.OnUpdate(api)
-  if not prepared[api] then return end
-  schedule(api, true)
+local function windowOpen(api)
+  local f = api == "craft" and _G.CraftFrame or _G.TradeSkillFrame or _G.ProfessionsFrame
+  return f ~= nil and f.IsShown ~= nil and f:IsShown() == true
 end
 
 -- ---------------------------------------------------------------------------
@@ -287,9 +282,7 @@ function Professions.ExportString()
   return "R2FP1:" .. R2F.Base64.Encode(table.concat(lines, "\n"))
 end
 
-function Professions.Export()
-  -- Nothing saved yet but a window is open right now: read it first.
-  if not next(R2F.Library.cdb.professions) then readAny("trade"); readAny("craft") end
+local function showExport()
   local s = Professions.ExportString()
   if not s then
     R2F.Print(L.PROF_NONE)
@@ -297,6 +290,26 @@ function Professions.Export()
   end
   R2F.UI.ShowCopy(s, L.PROF_COPY_HINT)
   return s
+end
+
+-- Export what is saved. A profession window that is open right now is read first (this is the one place
+-- its filter, search and headers are reset, so the list is complete); the copy box opens after that read.
+-- Returns the string when it could be built at once, nil when the read is still to come.
+function Professions.Export()
+  local open = {}
+  for _, api in ipairs({ "trade", "craft" }) do
+    if windowOpen(api) then open[#open + 1] = api end
+  end
+  if #open == 0 then return showExport() end
+  local left = #open
+  for _, api in ipairs(open) do
+    pcall(API[api].prepare)
+    schedule(api, true, function()
+      left = left - 1
+      if left == 0 then showExport() end
+    end)
+  end
+  return nil
 end
 
 -- /r2f profdebug: what this client offers, so a silent profession

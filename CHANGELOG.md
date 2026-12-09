@@ -5,6 +5,9 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-09 (site: Enhancement Shaman quick start)
+- New `shaman-enhancement.html`: icon rows for what to press (one enemy, several enemies, interrupt, runner, tough fight), imbue and totem rows, Rage of the Farseer, the 17/34/0 raid and dungeon talent tree, a collapsed level-by-level table, six macros read from `class-macros.js`. Facts from Wowhead Forever's Enhancement guides and tooltip data (Stormstrike 8 s cooldown, level 40; Rage of the Farseer 3 min; Windfury Weapon and Totem stack; two-handed only). Not yet tested in game. In `tools/sync_topbar.py`'s page list; linked from the Home page's Tools list.
+
 ## 2026-12-09 (site: Restoration Shaman guides)
 - New `shaman-resto.html`, a quick start for new healers: spell-icon rows for what to press in each situation, the before-the-pull totem row, mana row, the beginner 5/10/36 talent tree (compact Talent Calc), six macros with Copy buttons read from `class-macros.js`. New `shaman-resto-guide.html`, the full guide as collapsible cards (all start closed) with real totem numbers from Wowhead Forever's tooltip data. Both are in `tools/sync_topbar.py`'s page list and linked from the Home page's Tools list (quick start). Facts checked on Wowhead and tested in game (Riptide not consumed, +25% only on the first Chain Heal target, Call of the Elements 3 s cast, Nature's Swiftness 3 min, Reincarnation 1 h).
 - `data.py`: the Riptide description and the "Riptide to Chain Heal" macro note no longer say "your next Chain Heal" (the Riptide is not used up and the bounces get no bonus); macros page, `wow-forever-macros.md`, `class-macros.js` and `MacroData.lua` rebuilt.

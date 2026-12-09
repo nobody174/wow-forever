@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-09", "title": "Enhancement Shaman quick start", "text": "A short visual page for melee Shamans: what to press for one enemy or a pack, your weapon imbues and totems, the raid and dungeon talent tree and macros to copy.", "link": "shaman-enhancement.html"},
     {"date": "2026-12-09", "title": "Restoration Shaman quick start", "text": "New for healers: a short visual page with the spells to press in each situation, your totems, the beginner talent tree and macros to copy. A longer guide explains every spell and totem with real numbers.", "link": "shaman-resto.html"},
     {"date": "2026-12-09", "title": "Talent Calculator fits laptops", "text": "On laptops and tablets all three talent trees now sit side by side, and they start higher on the page so you see more of each tree without scrolling.", "link": "talents.html"},
     {"date": "2026-12-09", "title": "Site fixes", "text": "The Talent Calculator now asks for your class on a first visit, and a Builds link opens the class you picked. Auction House searches no longer show old prices, Crafters no longer gets stuck sorting, Addons says what each addon does, and Macros has less empty space.", "link": "news.html"},

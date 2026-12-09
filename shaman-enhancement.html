@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enhancement Shaman quick start — WoW Forever</title>
+<meta name="description" content="Enhancement Shaman quick start for WoW Forever: what to press, your totems, talents and macros to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Road to Forever">
+<meta property="og:title" content="Enhancement Shaman quick start — Road to Forever">
+<meta property="og:description" content="Enhancement Shaman quick start for WoW Forever: what to press, your totems, talents and macros to copy.">
+<meta property="og:url" content="https://nobody174.github.io/wow-forever/shaman-enhancement.html">
+<meta property="og:image" content="https://nobody174.github.io/wow-forever/assets/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Road to Forever">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--sans)}
+body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:var(--gold)}
+/* topbar:begin */
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600) 0%,var(--leather-800) 100%);
+  border-bottom:2px solid var(--bronze-500);box-shadow:inset 0 -8px 12px -8px rgba(var(--abyss-rgb),.8),0 1px 0 rgba(var(--gold-rgb),.3),0 4px 14px rgba(var(--abyss-rgb),.6);
+  transition:background-color .25s ease,border-color .25s ease}
+.topbar .site-title{display:flex;align-items:center;min-height:44px;font:400 21px/1.1 var(--serif);color:var(--gold-300);text-decoration:none;letter-spacing:.04em;justify-self:start}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;justify-self:center}
+@media (max-width:1250px){
+  .topbar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px}
+  .topbar .site-title{justify-self:center;min-height:32px}
+}
+/* links: small capitals on the leather, no boxes; a glowing diamond marks the page, a gold line grows under the pointer */
+.topbar nav a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;
+  font:400 15px/1.1 var(--serif);letter-spacing:.12em;color:var(--vellum-dim);text-decoration:none;text-shadow:0 1px 2px var(--abyss);
+  background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
+.topbar nav a:hover{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
+.topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+/* the main tool carries a small gem */
+@media (min-width:701px){
+  .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
+}
+.topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+.topbar .nav-more{display:none}
+@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
+@media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
+/* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
+@media (max-width:700px){
+  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
+  .topbar.menu-open{z-index:100}
+  .topbar .site-title{flex:1 1 auto;min-width:0;min-height:44px;text-align:left;justify-self:start;font-size:16px;white-space:nowrap}
+  .topbar .menu-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;
+    background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .menu-btn span{display:block;width:20px;height:2px;background:var(--gold-300)}
+  .topbar nav{position:fixed;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;
+    width:min(320px,86vw);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
+    border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
+    transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
+  .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
+    font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .nav-group{display:block;flex:none;margin:12px 20px 4px;padding-bottom:6px;border-bottom:1px solid var(--bronze-500);
+    font:400 13px/1 var(--serif);letter-spacing:.16em;color:var(--vellum-dim)}
+  .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
+    flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a.nav-more{display:flex}
+  .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
+  .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
+  .topbar nav a[aria-current="page"]::after{display:none}
+  .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
+html.menu-lock,html.menu-lock body{overflow:hidden}
+/* topbar:end */
+@media (prefers-reduced-motion:reduce){.topbar nav a{transition:none}}
+.wrap{max-width:900px;margin:0 auto;padding:40px 16px 70px;--c:#4C8BFF}
+body.pg-shq .banner{margin:0 0 14px}
+body.pg-shq .banner h1{margin:0;text-align:left;font:700 clamp(28px,5vw,52px)/1.05 var(--display)}
+body.pg-shq .banner p{margin:4px 0 0}
+.pn{margin:0 0 16px;padding:16px 18px 18px;background:var(--panel);border:1px solid var(--edge);border-top:3px solid var(--c);border-radius:var(--radius)}
+.pn h2{margin:0 0 4px;font:400 24px/1.2 var(--serif);color:var(--gold);letter-spacing:.02em}
+.pn .sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.ab{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:92px;text-align:center;vertical-align:top}
+.ab img{display:block;width:56px;height:56px;border:2px solid var(--bronze-500);border-radius:var(--radius);box-shadow:0 0 0 1px var(--abyss,#000),0 2px 6px rgba(0,0,0,.6);background:var(--stone-900)}
+.ab b{font:400 14px/1.2 var(--serif);letter-spacing:.02em;color:var(--gold-300);font-weight:400}
+.ab .cap{font-size:12.5px;line-height:1.2;color:var(--muted)}
+.ar{align-self:flex-start;margin:14px 2px 0;font-size:24px;line-height:1;color:var(--bronze-500)}
+.sit{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--edge)}
+.sit:first-of-type{border-top:0}
+.lab{flex:0 0 110px;font:400 16px/1.2 var(--serif);letter-spacing:.06em;text-transform:uppercase;color:var(--vellum)}
+.seq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.seq .note{align-self:center;margin-left:8px;max-width:210px;font-size:13.5px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 4px}
+.row+.row{margin-top:12px}
+.tag{display:block;margin:0 0 6px;font:400 13px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.macs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+.mac{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px 14px;background:var(--stone-800);border:1px solid var(--edge);border-radius:var(--radius)}
+.mh{display:flex;gap:12px;align-items:center}
+.mh img{flex:none;border:2px solid var(--bronze-500);border-radius:var(--radius)}
+.mac h3{margin:0;font:400 18px/1.2 var(--serif);color:var(--gold-300)}
+.mac p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.mac pre{margin:0;padding:8px 10px;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius);font:12.5px/1.45 var(--mono,ui-monospace,Consolas,monospace);color:var(--vellum);white-space:pre-wrap;overflow-wrap:anywhere}
+.mac button{align-self:flex-start;min-height:44px;padding:8px 18px;cursor:pointer}
+.mac.miss{display:none}
+.calc{min-height:120px}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.more a{display:inline-block;min-height:44px;padding:13px 18px;font:700 14px/1 var(--serif);letter-spacing:.08em;text-decoration:none;color:var(--vellum);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.more a:hover{color:var(--gold-300);border-color:var(--gold-400)}
+
+details.lv{margin-top:12px;background:var(--stone-800);border:1px solid var(--edge);border-radius:var(--radius)}
+details.lv>summary{min-height:48px;padding:13px 44px 13px 14px;cursor:pointer;list-style:none;position:relative;font:400 17px/1.25 var(--serif);color:var(--gold-300)}
+details.lv>summary::-webkit-details-marker{display:none}
+details.lv>summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--gold-300);border-bottom:2px solid var(--gold-300);transform:rotate(45deg)}
+details.lv[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+details.lv table{width:100%;border-collapse:collapse;font-size:15px}
+details.lv td{padding:7px 12px;border-top:1px solid var(--edge);vertical-align:top}
+details.lv td:first-child{white-space:nowrap;color:var(--muted)}
+details.lv .tw{margin:0;border:0}
+.foot{margin-top:18px;color:var(--muted);font-size:13.5px;text-align:center}
+@media (max-width:640px){
+  .sit{flex-direction:column;align-items:flex-start;gap:8px}
+  .lab{flex:none}
+  .ab{width:80px}
+  .seq .note{max-width:none;margin:0;flex-basis:100%}
+}
+</style>
+<link rel="stylesheet" href="talentcalc.css?v=20261209b">
+<link rel="stylesheet" href="specs.css?v=2">
+<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="pages.css?v=22">
+</head>
+<body class="pg-shq">
+<div class="topbar">
+  <a class="site-title" href="index.html">Road to Forever</a>
+  <nav id="site-nav" aria-label="Site">
+    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <span class="nav-group">Character</span>
+    <a href="builds.html">Builds</a>
+    <a href="talents.html">Talent / Legacy Calc</a>
+    <a href="professions.html">Professions</a>
+    <a href="auction-house.html">Auction House</a>
+    <span class="nav-group">Interface</span>
+    <a href="macros.html">Macros</a>
+    <a href="addons.html">Addons</a>
+    <span class="nav-group nav-more">More</span>
+    <a class="nav-more" href="library-books.html">Library Books</a>
+    <a class="nav-more" href="news.html">News</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="menu-shade"></div>
+</div>
+<script src="nav.js?v=9" defer></script>
+<main class="wrap">
+  <header class="banner" style="--c:#4C8BFF">
+    <div class="banner-art" aria-hidden="true"><i data-spec="shaman-enhancement"></i><i data-spec="shaman-enhancement"></i><i data-spec="shaman-enhancement"></i></div>
+    <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg" alt="" width="64" height="64"><div><h1>Enhancement Shaman</h1><p>Quick start: swing, shock, Stormstrike.</p></div></div>
+  </header>
+  <div id="provenance"></div>
+
+  <section class="pn" aria-labelledby="h-press">
+    <h2 id="h-press">What do I press?</h2>
+    <p class="sub">Stay in melee range. Left to right: press the first button that is ready.</p>
+    <div class="sit"><span class="lab">One enemy</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_shaman_stormstrike.jpg" width="56" height="56" alt="" loading="lazy"><b>Stormstrike</b><span class="cap">1: on cooldown</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_lightning.jpg" width="56" height="56" alt="" loading="lazy"><b>Lightning Bolt</b><span class="cap">2: at 5 stacks</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_earthshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Earth Shock</b><span class="cap">3: otherwise</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_flameshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Flame Shock</b><span class="cap">keep it on</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_sealoffire.jpg" width="56" height="56" alt="" loading="lazy"><b>Fire Nova</b><span class="cap">filler, mana to spare</span></span></div></div><div class="sit"><span class="lab">Several enemies</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_selfdestruct.jpg" width="56" height="56" alt="" loading="lazy"><b>Magma Totem</b><span class="cap">keep it down</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_sealoffire.jpg" width="56" height="56" alt="" loading="lazy"><b>Fire Nova</b><span class="cap">on cooldown</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_flameshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Flame Shock</b><span class="cap">on each enemy</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_shaman_stormstrike.jpg" width="56" height="56" alt="" loading="lazy"><b>Stormstrike</b><span class="cap">on cooldown</span></span></div></div><div class="sit"><span class="lab">Enemy is casting</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_earthshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Earth Shock</b><span class="cap">interrupts it</span></span></div></div><div class="sit"><span class="lab">Enemy runs away</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_frostshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Frost Shock</b><span class="cap">slows it</span></span></div></div><div class="sit"><span class="lab">Tough fight</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_bloodlust.jpg" width="56" height="56" alt="" loading="lazy"><b>Rage of the Farseer</b><span class="cap">+30% attack speed, 25 s</span></span></div></div><div class="sit"><span class="lab">You are hurt</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_magicimmunity.jpg" width="56" height="56" alt="" loading="lazy"><b>Healing Wave</b><span class="cap">heal yourself</span></span></div></div>
+    <p class="sub" style="margin:12px 0 0">Under level 40 you have no Stormstrike yet: swing, Flame Shock and Earth Shock. Enhancement uses a two-handed weapon in Forever, so there is no dual wield.</p>
+  </section>
+
+  <section class="pn" aria-labelledby="h-pull">
+    <h2 id="h-pull">Before the pull</h2>
+    <p class="sub">Imbue your weapon (again after you die or log in), then drop your totems.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_cyclone.jpg" width="56" height="56" alt="" loading="lazy"><b>Windfury Weapon</b><span class="cap">on your weapon, level 30</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_flametounge.jpg" width="56" height="56" alt="" loading="lazy"><b>Flametongue Weapon</b><span class="cap">before Windfury (level 10)</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shaman_dropall_01.jpg" width="56" height="56" alt="" loading="lazy"><b>Call of the Elements</b><span class="cap">drops all 4 totems</span></span></div>
+    <div class="row" style="margin-top:14px"><div><span class="tag">Default totems</span><div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_earthbindtotem.jpg" width="56" height="56" alt="" loading="lazy"><b>Strength of Earth Totem</b><span class="cap">melee damage</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_windfury.jpg" width="56" height="56" alt="" loading="lazy"><b>Windfury Totem</b><span class="cap">extra melee hits</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_manaregentotem.jpg" width="56" height="56" alt="" loading="lazy"><b>Mana Spring Totem</b><span class="cap">party mana</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_selfdestruct.jpg" width="56" height="56" alt="" loading="lazy"><b>Magma Totem</b><span class="cap">damage to a pack</span></span></div></div></div>
+    <div class="row"><div><span class="tag">Swap in when needed</span><div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_invisibilitytotem.jpg" width="56" height="56" alt="" loading="lazy"><b>Grace of Air Totem</b><span class="cap">if a Windfury Totem is down</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_stoneskintotem.jpg" width="56" height="56" alt="" loading="lazy"><b>Stoneskin Totem</b><span class="cap">if Strength of Earth is down</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_tremortotem.jpg" width="56" height="56" alt="" loading="lazy"><b>Tremor Totem</b><span class="cap">fear coming</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_groundingtotem.jpg" width="56" height="56" alt="" loading="lazy"><b>Grounding Totem</b><span class="cap">enemy caster</span></span></div></div></div>
+    <p class="sub" style="margin:12px 0 0">Windfury Weapon and Windfury Totem stack in Forever, so use both. Every melee group wants a Windfury Totem.</p>
+  </section>
+
+  <section class="pn" aria-labelledby="h-cd">
+    <h2 id="h-cd">Your big button</h2>
+    <p class="sub">Rage of the Farseer: +30% attack speed for 25 seconds, every 3 minutes. Use it on a tough fight, with your trinkets.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_bloodlust.jpg" width="56" height="56" alt="" loading="lazy"><b>Rage of the Farseer</b><span class="cap">3 minute cooldown</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-util">
+    <h2 id="h-util">Other buttons</h2>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_earthshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Earth Shock</b><span class="cap">interrupt a cast</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_frostshock.jpg" width="56" height="56" alt="" loading="lazy"><b>Frost Shock</b><span class="cap">slow a runner</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_purge.jpg" width="56" height="56" alt="" loading="lazy"><b>Purge</b><span class="cap">enemy buff</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_spiritwolf.jpg" width="56" height="56" alt="" loading="lazy"><b>Ghost Wolf</b><span class="cap">run (no attacking)</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_chainlightning.jpg" width="56" height="56" alt="" loading="lazy"><b>Chain Lightning</b><span class="cap">bolt a clump</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-talents">
+    <h2 id="h-talents">Talents</h2>
+    <p class="sub">The raid and dungeon build (17 / 34 / 0). Full Enhancement tree plus a deep Elemental dip.</p>
+    <div id="calc" class="calc">Loading talents&hellip;</div>
+    <details class="lv"><summary>Level-by-level order (leveling build)</summary><div class="tw"><table><tbody><tr><td>10-14</td><td><strong>Thundering Strikes 5/5</strong></td><td>+5% crit</td></tr><tr><td>15-17</td><td><strong>Mental Dexterity 3/3</strong></td><td>Intellect becomes attack power</td></tr><tr><td>18-19</td><td><strong>Improved Ghost Wolf 2/2</strong></td><td>Instant, works indoors</td></tr><tr><td>20</td><td><strong>Shamanistic Focus</strong></td><td>Shocks cost 45% less mana</td></tr><tr><td>21-23</td><td><strong>Elemental Weapons 3/3</strong></td><td>Stronger Windfury Weapon</td></tr><tr><td>24</td><td><strong>Anticipation 1/3</strong></td><td>+2% dodge</td></tr><tr><td>25-29</td><td><strong>Flurry 5/5</strong></td><td>Swing faster after a crit</td></tr><tr><td>30-31</td><td><strong>Mental Quickness 2/2</strong></td><td>Spell damage from Intellect</td></tr><tr><td>32-34</td><td><strong>Toughness 3/5</strong></td><td>More Stamina</td></tr><tr><td>35-39</td><td><strong>Maelstrom Weapon 5/5</strong></td><td>Swings build instant Lightning Bolts</td></tr><tr><td>40</td><td><strong>Stormstrike</strong></td><td>Your signature strike</td></tr><tr><td>41</td><td><strong>Rage of the Farseer</strong></td><td>+30% attack speed</td></tr><tr><td>42-43</td><td><strong>Improved Stormstrike 2/2</strong></td><td>Mana back, Stormstrike resets</td></tr><tr><td>44-48</td><td><strong>Convection 5/5</strong></td><td>Spells and shocks cost less</td></tr><tr><td>49-51</td><td><strong>Elemental Devastation 3/3</strong></td><td>Spell crits give melee crit</td></tr><tr><td>52-56</td><td><strong>Reverberation 5/5</strong></td><td>Shocks come back 1 s sooner</td></tr><tr><td>57-59</td><td><strong>Call of Flame 3/3</strong></td><td>Stronger fire totems</td></tr><tr><td>60</td><td><strong>Elemental Focus</strong></td><td>Sometimes a free spell</td></tr></tbody></table></div></details>
+    <div class="more"><a href="builds.html?class=Shaman">More builds</a></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-macros">
+    <h2 id="h-macros">Macros to copy</h2>
+    <p class="sub">Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.</p>
+    <div class="macs"><article class="mac" data-name="Stormstrike"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_shaman_stormstrike.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Stormstrike</h3><p>Starts your swings and strikes. Your most pressed key.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Stormstrike → Earth Shock"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_shaman_stormstrike.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Stormstrike → Earth Shock</h3><p>Two presses, one key.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Burst opener"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_bloodlust.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Burst opener</h3><p>Trinkets, Rage, racial and Stormstrike on one key.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Weapon imbue selector"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_cyclone.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Weapon imbue selector</h3><p>Plain press: Windfury Weapon. Shift: Flametongue. Ctrl: Frostbrand. Alt: Rockbiter.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Melee totem sequence"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_earthbindtotem.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Melee totem sequence</h3><p>Press three times: Strength of Earth, Windfury, Mana Spring.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Earth Shock (interrupt)"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_earthshock.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Earth Shock (interrupt)</h3><p>Press when an enemy starts a bad cast.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article></div>
+    <div class="more"><a href="macros.html">All Shaman macros</a></div>
+  </section>
+  <p class="foot">Numbers from Wowhead&rsquo;s WoW: Forever data (patch 1.60.1). Not all of it is tested in game yet: your tooltip wins.</p>
+</main>
+<script src="talentcalc.js?v=20261209b"></script>
+<script src="class-macros.js?v=3"></script>
+<script>
+(function(){
+  "use strict";
+  var S=(window.CLASS_MACROS||{}).Shaman||[];
+  document.querySelectorAll(".mac").forEach(function(el){
+    var name=el.getAttribute("data-name"), m=null;
+    for(var i=0;i<S.length;i++){ if(S[i][2]===name&&(S[i][0]==="enh"||S[i][0]==="all")){m=S[i];break;} }
+    if(!m){el.classList.add("miss");return;}
+    el.querySelector("code").textContent=m[6];
+    var b=el.querySelector("button");
+    function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1500);}
+    function fallback(){var t=document.createElement("textarea");t.value=m[6];t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(t);}
+    b.addEventListener("click",function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m[6]).then(done,fallback);}else{fallback();}
+    });
+  });
+  var host=document.getElementById("calc");
+  if(window.TalentCalc){
+    window.TalentCalc.load().then(function(raw){
+      host.textContent="";
+      window.TalentCalc.mountSync(host,raw,{cls:"shaman",compact:true,code:"053303102-053030310051212251"});
+    }).catch(function(){host.textContent="The talent view could not load. Open the Talent Calculator instead.";});
+  }
+})();
+</script>
+<script src="footer.js" defer></script>
+<script src="provenance.js" defer></script>
+</body>
+</html>

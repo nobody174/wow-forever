@@ -51,11 +51,11 @@ Tab.PAGES = {
     features = { "questaccept", "questturnin", "gossipshop", "rewardvalue", "questzone" } },
   { key = "vendors", label = "GP_PAGE_VENDORS",
     features = { "repair", "sellgray", "fastloot", "mailalts" } },
-  { key = "screen", label = "GP_PAGE_SCREEN", features = { "errorfilter", "xpbar", "copychat", "duels", "updatecheck" } },
+  { key = "screen", label = "GP_PAGE_SCREEN", features = { "errorfilter", "xpbar", "copychat", "duels" } },
   { key = "bags", label = "GP_PAGE_BAGS", features = { "bagslots", "bagsort" } },
   { key = "alerts", label = "GP_PAGE_ALERTS",
     features = { "reactalert", "reactlock", "reactblizz", "training", "flighttimer", "rarefinder", "avcount" } },
-  { key = "arrow", label = "GP_PAGE_ARROW", features = { "corpsearrow" } },
+  { key = "arrow", label = "GP_PAGE_ARROW", features = { "corpsearrow", "tomtomshim" } },
   { key = "icons", label = "GP_PAGE_ICONS", features = {} },
   { key = "bars", label = "GP_PAGE_BARS", features = { "barrange", "barresource", "barcd", "barcdbig" } },
   { key = "game", label = "GP_PAGE_GAME", features = {} },   -- the game's own settings (UI/Settings.lua)

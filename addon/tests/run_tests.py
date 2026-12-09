@@ -1279,7 +1279,9 @@ def test_waypoint():
 
     # Questie: Ctrl + click on a map icon calls TomTom:AddWaypoint(uiMapId, x/100, y/100, {title, crazy, from})
     # and, on the next click, TomTom:RemoveWaypoint(saved) first (same icon = toggle off).
-    check(lua.eval("TomTom == R2F.Nav.TomTomShim") is True, "BiZNav: without TomTom the stand-in is installed at login")
+    check(lua.eval("TomTom") is None, "BiZNav: the stand-in is not installed until the switch is ticked")
+    lua.execute("R2F.Gameplay.SetOn('tomtomshim', true)")
+    check(lua.eval("TomTom == R2F.Nav.TomTomShim") is True, "BiZNav: without TomTom the stand-in is installed once ticked")
     T.chat = lua.table()
     lua.execute("QWP = TomTom:AddWaypoint(1426, 0.3, 0.7, { title = 'Wendigo', crazy = true, from = 'Questie' })")
     tgt = lua.eval("R2F.Nav.Target()")
@@ -1379,7 +1381,7 @@ def test_corpse_arrow():
       R2F.Nav.Clear()
       R2F.Nav.SetTarget(1426, 40, 50, 'Anvilmar', 'Dun Morogh')
     """)
-    check(lua.eval("R2F.Gameplay.IsOn('corpsearrow')") is True, "corpse arrow: on by default for a new character")
+    check(lua.eval("R2F.Gameplay.IsOn('corpsearrow')") is True, "corpse arrow: ticked on")
     T.fire("PLAYER_DEAD")
     check(lua.eval("R2F.Nav.Target().label") == "Your corpse" and lua.eval("R2F.Nav.Target().x") == 30 and lua.eval("R2F.Nav.Target().y") == 60,
           "corpse arrow: dying points the arrow at the corpse (map percent 30, 60)")
@@ -1908,19 +1910,7 @@ def test_reminders():
     lua.execute("issecretvalue = function() return true end C_UnitAuras.GetUnitAuras = function() return { { name = 'x' } } end WF.module.Apply()")
     check(lua.eval("R2FWellfedFrame:IsShown()") is False, "food: auras unreadable: no nag")
     lua.execute("issecretvalue = nil R2FDB.timers.wellfed.remindMissing = false")
-    # Newer version heard (0.64.1): compared as three numbers, said once, saved, ignored when old / invalid / mine / switched off.
-    check(lua.eval("R2F.Version.Compare('0.64.1', '0.64.0')") == 1 and lua.eval("R2F.Version.Compare('0.9.0', '0.10.0')") == -1
-          and lua.eval("R2F.Version.Compare('1.0.0', '1.0.0')") == 0 and lua.eval("R2F.Version.Compare('x', '1.0.0')") is None, "version: numbers compare as numbers")
-    lua.execute("TEST.metadata.Version = '0.64.0' R2FDB.newerVersion = nil TEST.chat = {}")
-    lua.execute("R2F.Version.OnAddonMessage('R2FV', 'V	0.63.0', 'GUILD', 'Old-Realm') R2F.Version.OnAddonMessage('R2FV', 'V	junk', 'GUILD', 'X-R')")
-    lua.execute("R2F.Version.OnAddonMessage('OTHER', 'V	9.9.9', 'GUILD', 'X-R') R2F.Version.OnAddonMessage('R2FV', 'V	9.9.9', 'GUILD', UnitName('player') .. '-R')")
-    check(lua.eval("R2FDB.newerVersion") is None and lua.eval("R2F.Version.Newer()") is None, "version: older, invalid, other prefix and my own message change nothing")
-    lua.execute("R2F.Version.OnAddonMessage('R2FV', 'V	0.65.0', 'GUILD', 'New-Realm') R2F.Version.OnAddonMessage('R2FV', 'V	0.66.0', 'PARTY', 'New2-Realm')")
-    check(lua.eval("R2F.Version.Newer()") == "0.66.0", "version: the newest heard version is kept")
-    check(sum(1 for c in lua_table_to_list(lua.eval("TEST.chat")) if "new version is out" in c) == 1, "version: the chat line comes once")
-    lua.execute("R2F.Gameplay.SetOn('updatecheck', false) R2FDB.newerVersion = nil R2F.Version.OnAddonMessage('R2FV', 'V	7.0.0', 'GUILD', 'A-R')")
-    check(lua.eval("R2FDB.newerVersion") is None, "version: switched off, nothing is heard")
-    lua.execute("R2F.Gameplay.SetOn('updatecheck', true) R2FDB.newerVersion = nil")
+    # The version check was removed (review 2026-12-09, finding 6): see test_audit_fixes.
     # Pet reminder (0.62.0): Hunters and Warlocks only; missing / dead / unhappy, quiet when mounted or dead yourself.
     check(lua.eval("R2FPetFrame ~= nil") and lua.eval("R2FPetScale ~= nil"), "pet: the Hunter has the pet icon and its size slider")
     lua.execute("""TEST.pet = { exists = false, dead = false, happy = 3 } TEST.mounted = false TEST.selfDead = false
@@ -9477,7 +9467,7 @@ CLASSES = ("PRIEST", "WARLOCK", "MAGE", "ROGUE", "DRUID", "SHAMAN", "HUNTER", "P
 
 
 def test_audit_fixes():
-    """Outside review 2026-12-09, findings 2, 3, 5, 7 (lastTab) and 8."""
+    """Outside review 2026-12-09, findings 2, 3, 5, 6, 7 (lastTab), 8 and 9."""
     # --- 2: an existing profile never gets a reminder (or a sound) it did not tick -------------------------------------
     for cls in CLASSES:
         lua, T = reminder_runtime(cls, OLD_PROFILE_0_90)
@@ -9492,6 +9482,39 @@ def test_audit_fixes():
               "audit 2: old profile as %s: other saved choices are kept" % cls)
     # --- 7: a window left on the PvP tab reopens there --------------------------------------------------------------------
     check(lua.eval("R2FDB.settings.lastTab") == "pvp", "audit 7: lastTab = pvp survives Library.Init")
+    # --- 6: no version notice, no version message in or out ---------------------------------------------------------------
+    lua, T = reminder_runtime("MAGE", OLD_PROFILE_0_90.replace("gameplay = {", "newerVersion = '9.0.0', gameplay = {"))
+    check(lua.eval("R2F.Version") is None and lua.eval("R2FDB.newerVersion") is None, "audit 6: no Version module, the saved heard version is dropped")
+    lua.execute("""SENT = 0 C_ChatInfo = C_ChatInfo or {} C_ChatInfo.SendAddonMessage = function() SENT = SENT + 1 end
+      IsInGuild = function() return true end TEST.chat = {}""")
+    T.fire("GROUP_ROSTER_UPDATE")
+    T.runTimers()
+    lua.execute("TEST.fire('CHAT_MSG_ADDON', 'R2FV', 'V	9.9.9', 'GUILD', 'Joker-Realm') R2F.Home.Refresh()")
+    check(lua.eval("SENT") == 0 and "new version" not in chat_all(lua), "audit 6: nothing sent, a guild message shows no notice")
+    check(lua.eval("R2F.Gameplay.IsOn('updatecheck')") is False, "audit 6: the old switch is gone from the registry")
+    # --- 9: corpse arrow and TomTom stand-in are off until ticked; saved values never change -------------------------------
+    lua, T = reminder_runtime("MAGE", "nil")
+    check(lua.eval("R2FDB.gameplay.corpsearrow == false and R2FDB.gameplay.tomtomshim == false and TomTom == nil"),
+          "audit 9: a new install: corpse arrow off, stand-in off and not installed")
+    lua, T = reminder_runtime("MAGE", OLD_PROFILE_0_90)
+    check(lua.eval("R2FDB.gameplay.corpsearrow == false and R2FDB.gameplay.tomtomshim == false and TomTom == nil"),
+          "audit 9: an old profile that never saved them gets off")
+    old_on = OLD_PROFILE_0_90.replace("gameplay = { questturnin = true }", "gameplay = { questturnin = true, corpsearrow = true, tomtomshim = true, updatecheck = true }")
+    lua, T = reminder_runtime("MAGE", old_on)
+    check(lua.eval("R2FDB.gameplay.corpsearrow == true and R2FDB.gameplay.tomtomshim == true and R2FDB.gameplay.updatecheck == true"),
+          "audit 9: saved true values are kept")
+    check(lua.eval("TomTom == R2F.Nav.TomTomShim"), "audit 9: ticked stand-in is installed at login")
+    lua.execute("R2F.Gameplay.SetOn('tomtomshim', false)")
+    check(lua.eval("TomTom") is None, "audit 9: unticking removes our stand-in")
+    old_off = OLD_PROFILE_0_90.replace("gameplay = { questturnin = true }", "gameplay = { corpsearrow = false }")
+    lua, T = reminder_runtime("MAGE", old_off)
+    check(lua.eval("R2FDB.gameplay.corpsearrow == false"), "audit 9: saved false is kept")
+    lua.execute("REAL = {} TomTom = REAL R2F.Gameplay.SetOn('tomtomshim', true) R2F.Gameplay.SetOn('tomtomshim', false)")
+    check(lua.eval("TomTom == REAL"), "audit 9: another addon's TomTom is never touched")
+    lua.execute("TomTom = nil")
+    lua.execute("R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage('arrow')")
+    check(lua.eval("(function() for _, p in ipairs(R2F.GameplayTab.PAGES) do if p.key == 'arrow' then local n = 0 for _, k in ipairs(p.features) do if k == 'corpsearrow' or k == 'tomtomshim' then n = n + 1 end end return n end end end)()") == 2,
+          "audit 9: both switches are on Tweaks > Arrow")
     # --- 8: the Cheetah / Pack daze warning shows in a battleground; the "no aspect" nag does not ---------------------------
     lua, T = reminder_runtime("HUNTER")
     lua.execute("""TEST.auras = { 'Aspect of the Cheetah' } TEST.fight = true TEST.mounted = false TEST.selfDead = false TEST.known = true

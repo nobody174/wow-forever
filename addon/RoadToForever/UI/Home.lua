@@ -3,7 +3,7 @@
 --   [ character plate: class crest · spec and points · level · experience                                  ]
 --   [ Train now: spells, cost, icons, next level      ] [ Next talent point: icon, name, level            ]
 --   [ Macros: N on bars ]       [ Waypoint: none ]       [ Reminders: N on ]
---   update line / version footer
+--   version footer
 --
 -- No settings here (those are behind the cog) and no cut-off sentences: icons carry the lists, each with its tooltip.
 -- Every empty state is a sentence with a button. Cards are clickable as a whole. The gold "relic" frame goes to the
@@ -289,12 +289,6 @@ function Home.VersionLine()
 end
 
 local function buildFooter(f)
-  -- "Update available: 0.65.0" (Version.lua heard of a newer copy from your guild or group), above the footer.
-  ui.update = f:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
-  ui.update:SetPoint("BOTTOMLEFT", 0, 28)
-  ui.update:SetWidth(640)
-  ui.update:SetJustifyH("LEFT")
-  R2F.Theme.PaintText(ui.update, "heading")
   ui.footer = f:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
   ui.footer:SetPoint("BOTTOMLEFT", 0, 10)
   ui.footer:SetWidth(600)
@@ -424,8 +418,6 @@ function Home.Refresh()
   setRelic(ui.train, payable)
   setRelic(ui.talent, not payable and waiting)
   refreshShortcuts()
-  local newer = R2F.Version.Newer()
-  ui.update:SetText(newer and (L.HOME_UPDATE:format(newer) .. "  " .. R2F.Version.URL) or "")
 end
 
 -- The first login: the plate greets the player until Home is left.

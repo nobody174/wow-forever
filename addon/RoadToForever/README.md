@@ -58,10 +58,7 @@ Unzip into the `Interface/AddOns/` folder of your WoW Forever installation so yo
 The addon is for WoW Forever only (the game folder is `_forever_`; English client). It loads no other addons and contacts no servers:
 everything moves between the site and the game by copy and paste.
 
-**One thing it sends:** by default it tells your guild and group, through the game's
-addon-message channel, which addon version you run (one short line, shown to nobody; it is how
-`/r2f update` can tell you a newer version exists, and you can turn it off in Tweaks > Chat &
-screen). It sends nothing else about you.
+It sends nothing about you to anyone.
 
 ## Getting started
 
@@ -88,7 +85,6 @@ screen). It sends nothing else about you.
 | `/r2f stance`, `/r2f ammo`, `/r2f repair`, `/r2f pet`, `/r2f aspect`, `/r2f rested` | show or hide that icon (add `lock` to lock it, except rested) |
 | `/r2f reminders` | the reminders settings |
 | `/r2f move` | drag every on-screen reminder into place (Done, Revert, Reset positions) |
-| `/r2f update` | is there a newer version (as heard from guild and group) |
 | `/r2f minimap` | show or hide the minimap button |
 | `/r2f debug` | troubleshooting tools; paste what they print into a report |
 | `/r2f help` | this list in game |

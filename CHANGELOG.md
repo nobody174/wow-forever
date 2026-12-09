@@ -5,14 +5,16 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
-## 2026-12-09 (addon, unreleased: fixes from an outside review, findings 1, 2, 3, 5, 7, 8)
+## 2026-12-09 (addon, unreleased: fixes from an outside review, findings 1, 2, 3, 5, 6, 7, 8, 9)
 - Auto turn-in (finding 1): a quest that takes gold or items (repeatable reputation hand-ins) is no longer completed by itself; the window stays open for you to confirm. Uses `GetQuestMoneyToGet` and `GetNumQuestItems`, both confirmed on the client by `/dump`. Without them nothing is handed in. Auto-accept is unchanged: the client's gossip quest entries showed no `repeatable` field to use. Test: stubbed gold and item costs.
 - Reminders (finding 2): every reminder and its sound now defaults to off, so a reminder added in a later version no longer switches itself on (with a raid-warning sound for Clearcasting) for players who already have a profile. Saved values are never touched, so nobody's current setup changes. Test: a frozen 0.90 profile logged in as all nine classes.
 - Profession windows (finding 3): opening one no longer clears "Have materials", the search box or the folded headers. That reset now happens only when the player presses Export on the window (or `/r2f profs` with a window open), right before it is read. Opening a window no longer saves recipes by itself: press Export on each profession window once. Site text and chat lines say so.
 - Shaman procs (finding 5): Clearcasting and Maelstrom read nothing and run no 0.25 s timer while switched off; the timer starts when ticked on and stops when ticked off. The buff countdowns listen to the player's aura changes only.
 - PvP tab (finding 7, the bug only): a window left on the PvP tab reopens there after a login. Showing the tab only at level 51 is not done.
 - Hunter aspect (finding 8): the Cheetah / Pack warning in combat now also shows in battlegrounds and arenas; the "no aspect" nag stays quiet there.
-- Not done: finding 1 (auto turn-in cost check) waits for the owner's `/dump` output; findings 4, 6, 9, 10 left alone on purpose.
+- Version check removed (finding 6): `Version.lua`, the guild/party/raid version broadcast (prefix R2FV), the chat and Home "newer version" notice, `/r2f update` and the Tweaks switch are gone. Nothing inside the game can confirm a version is real (no internet), and a notice based on what other players say can be faked or caused by an unreleased local build. A saved `newerVersion` is dropped at login.
+- Off until ticked (finding 9): the corpse arrow is off for a profile that never saved it; the TomTom stand-in has its own switch, "Let other addons use this arrow" (Tweaks > Arrow, off, installed at login only when ticked, removed when unticked, never touches a real TomTom). A saved value is never changed. The 3D arrow stays on (a look, not a behaviour). The version broadcast is gone with finding 6.
+- Not done: finding 1 (auto turn-in cost check) waits for the owner's `/dump` output; findings 4 and 10 left alone on purpose.
 
 ## 2026-12-09 (site: fixes from an outside review)
 - Talent calculator (outside review finding 1): from 701 to 1140 px the three trees stay in one row (cell and gap scale with the screen); with a class chosen the title, Talents/Legacy switch and Rites share a row, the intro is hidden and the click hint moved into the points bar, so trees start at y≈190 and show to row 5 at 1024×768, 1280×720 and 1366×768. `?v=` bumped to `20261209a`.

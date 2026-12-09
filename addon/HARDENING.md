@@ -138,7 +138,7 @@ verified point by point, 17,873 passing tests). What stands between it and a pub
 
 - **No teammate-facing `/r2f report`.** The owner tests and fetches the error logs; teammates only tell the owner. Kept as optional later work: per-module error isolation (`pcall` around each module's init) and an error log the owner can retrieve.
 - **Questie stays on the Addons page** with a known-issues note (party quest progress not showing).
-- **The version broadcast stays on** (addon-message prefix `R2FV`, a version string to guild/party/raid, switch in Tweaks > Chat & screen) and is disclosed in the addon README.
+- **No version check.** An addon cannot verify a version from inside the game, so the guild/party broadcast and the "newer version" notice were removed (2026-12-09, review finding 6).
 - The full review report file `R2F-full-review-2026-10-16.md` was not available on the owner's PC when this was written, so these corrections live here; copy them into the report when it is found.
 
 ## Step 4b: Lua performance pass (2026-10-12)

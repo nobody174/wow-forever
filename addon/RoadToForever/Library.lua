@@ -156,11 +156,13 @@ function Library.Init()
     "reactblizz", "gossipshop", "flighttimer", "rarefinder" }) do
     if type(db.gameplay[key]) ~= "boolean" then db.gameplay[key] = false end
   end
-  -- "Arrow to corpse when you die" (Nav.lua) starts ON as well: it only acts when you die.
-  if db.gameplay.corpsearrow == nil then db.gameplay.corpsearrow = true end
+  -- "Arrow to corpse when you die" and "Let other addons use this arrow" (Nav.lua): off until ticked. Only a profile that
+  -- never saved the key gets this; a saved true or false stays as it is.
+  for _, key in ipairs({ "corpsearrow", "tomtomshim" }) do
+    if type(db.gameplay[key]) ~= "boolean" then db.gameplay[key] = false end
+  end
   -- The 3D arrow (Nav.lua) starts ON; switching it off gives the flat dart.
   if db.gameplay.arrow3d == nil then db.gameplay.arrow3d = true end
-  if db.gameplay.updatecheck == nil then db.gameplay.updatecheck = true end
   -- Where the floating combat text starts (GameplayExtras.lua): offset from the screen centre, UIParent units.
   if type(db.loadouts) ~= "table" then db.loadouts = {} end
   -- Waypoint arrow position (Nav.lua): offset from the screen centre, UIParent units.
@@ -265,7 +267,7 @@ function Library.Init()
   if type(ib.scale) ~= "number" or ib.scale < 0.5 or ib.scale > 3 then ib.scale = 1 end
   if type(ib.x) ~= "number" then ib.x = 0 end
   if type(ib.y) ~= "number" then ib.y = 230 end
-  if db.newerVersion ~= nil and type(db.newerVersion) ~= "string" then db.newerVersion = nil end   -- Version.lua
+  db.newerVersion = nil   -- the retired version check (0.97) saved a heard version here
   -- Rested XP reminder (Rested.lua).
   if type(db.rested) ~= "table" then db.rested = {} end
   local rs = db.rested

@@ -714,7 +714,17 @@ end
 R2F.Gameplay.Register({ key = "arrow3d", group = "screen", title = "NAV_3D_TITLE", tip = "NAV_3D_TIP",
   onToggle = function() Nav.ApplyStyle() end })
 
--- Tweaks > Waypoint arrow: "Arrow to corpse when you die" (on by default, Library.lua).
+-- Tweaks > Waypoint arrow: "Let other addons use this arrow" (off by default, Library.lua). On puts the TomTom stand-in in
+-- place (Gameplay.Init does it at login, after every addon has loaded); off takes it away again, and only ours.
+R2F.Gameplay.Register({
+  key = "tomtomshim", group = "screen", title = "NAV_SHIM_TITLE", tip = "NAV_SHIM_TIP",
+  onToggle = function(on)
+    if on then Nav.InstallTomTomShim()
+    elseif _G.TomTom == Nav.TomTomShim then _G.TomTom = nil end
+  end,
+})
+
+-- Tweaks > Waypoint arrow: "Arrow to corpse when you die" (off by default, Library.lua).
 R2F.Gameplay.Register({
   key = "corpsearrow", group = "screen", title = "NAV_CORPSE_TITLE", tip = "NAV_CORPSE_TIP",
   events = {
@@ -734,6 +744,5 @@ local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:RegisterEvent("ADDON_LOADED")
 ev:SetScript("OnEvent", function(_, event, name)
-  if event == "PLAYER_LOGIN" then Nav.InstallTomTomShim() end
   if event == "PLAYER_LOGIN" or name == "Blizzard_WorldMap" then Nav.HookMap() end
 end)

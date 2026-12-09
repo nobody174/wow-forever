@@ -33,6 +33,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Builds: a second source for the three most played specs.
 - Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 - Extra animations (7.15 of the visual identity review): spec-switch flash, point-spent tick, title "ink in".
+- Class quick starts for every class and spec (25 specs left), one task at a time: plan in `docs/class-quickstarts-plan.md` (Task 0: turn the Shaman pages into a template with `tools/gen_quickstart.py` and shared CSS; then a Shaman hub; then one class at a time). Kickoff prompt for a new chat is at the end of that file.
 - Shaman guides: all three quick starts are built (Resto and Enhancement pushed, Elemental in review). Owner tests the Enhancement and Elemental rotations in game. Still to do: library guides for Enhancement and Elemental, an Elemental leveling table, maybe a Shaman hub page. Same pattern (quick start + library), maybe a Shaman hub linking all three. Check Copy button feedback on a real phone.
 
 ## Maintenance

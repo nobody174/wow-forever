@@ -81,7 +81,7 @@ read_globals = {
   "GetCraftReagentInfo", "GetCraftReagentItemLink", "GetCraftSkillLine", "GetGossipActiveQuests",
   "GetInventoryItemDurability", "GetXPExhaustion", "UnitXP", "RAID_CLASS_COLORS", "UnitXPMax", "GetInventoryItemID", "GetMoney", "GetNormalizedRealmName", "GetNumActiveQuests", "GetNumAvailableQuests",
   "GetNumCrafts", "GetNumGossipActiveQuests", "GetNumGossipAvailableQuests", "GetNumGroupMembers",
-  "GetNumLootItems", "GetNumQuestChoices", "GetNumSpellTabs", "GetNumTradeSkills", "GetPlayerInfoByGUID",
+  "GetNumLootItems", "GetNumQuestChoices", "GetNumQuestItems", "GetQuestMoneyToGet", "GetNumSpellTabs", "GetNumTradeSkills", "GetPlayerInfoByGUID",
   "GetQuestItemLink", "GetQuestReward", "GetRealmName", "GetRepairAllCost", "GetShapeshiftForm",
   "GetSpellBookItemName", "GetSpellTabInfo", "GetSubZoneText", "GetTime", "GetTradeSkillInfo",
   "GetTradeSkillItemLink", "GetTradeSkillLine", "GetTradeSkillNumReagents", "GetTradeSkillReagentInfo",

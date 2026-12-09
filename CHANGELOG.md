@@ -5,7 +5,8 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
-## 2026-12-09 (addon, unreleased: fixes from an outside review, findings 2, 3, 5, 7, 8)
+## 2026-12-09 (addon, unreleased: fixes from an outside review, findings 1, 2, 3, 5, 7, 8)
+- Auto turn-in (finding 1): a quest that takes gold or items (repeatable reputation hand-ins) is no longer completed by itself; the window stays open for you to confirm. Uses `GetQuestMoneyToGet` and `GetNumQuestItems`, both confirmed on the client by `/dump`. Without them nothing is handed in. Auto-accept is unchanged: the client's gossip quest entries showed no `repeatable` field to use. Test: stubbed gold and item costs.
 - Reminders (finding 2): every reminder and its sound now defaults to off, so a reminder added in a later version no longer switches itself on (with a raid-warning sound for Clearcasting) for players who already have a profile. Saved values are never touched, so nobody's current setup changes. Test: a frozen 0.90 profile logged in as all nine classes.
 - Profession windows (finding 3): opening one no longer clears "Have materials", the search box or the folded headers. That reset now happens only when the player presses Export on the window (or `/r2f profs` with a window open), right before it is read. Opening a window no longer saves recipes by itself: press Export on each profession window once. Site text and chat lines say so.
 - Shaman procs (finding 5): Clearcasting and Maelstrom read nothing and run no 0.25 s timer while switched off; the timer starts when ticked on and stops when ticked off. The buff countdowns listen to the player's aura changes only.

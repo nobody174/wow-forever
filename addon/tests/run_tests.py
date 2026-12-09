@@ -2902,6 +2902,9 @@ def test_gameplay_extras():
 GAMEPLAY3_LUA = """
   ACCEPTED, COMPLETED, REWARDS, SEL_AVAIL, SEL_ACTIVE, GREET_AVAIL, GREET_ACTIVE = 0, 0, {}, {}, {}, {}, {}
   AUTOACC, COMPLETABLE, CHOICES = false, true, 0
+  MONEY_TO_GET, QUEST_ITEMS = 0, 0
+  GetQuestMoneyToGet = function() return MONEY_TO_GET end
+  GetNumQuestItems = function() return QUEST_ITEMS end
   AVAIL, ACTIVE = {}, {}
   AcceptQuest = function() ACCEPTED = ACCEPTED + 1 end
   QuestGetAutoAccept = function() return AUTOACC end
@@ -2981,6 +2984,20 @@ def test_gameplay_quests():
     lua.execute("COMPLETABLE = false")
     T.fire("QUEST_PROGRESS")
     check(lua.eval("COMPLETED") == 1, "17.3 not completable: nothing")
+    # review finding 1: a quest that takes gold or items is never handed in by itself
+    lua.execute("COMPLETABLE = true MONEY_TO_GET = 500")
+    T.fire("QUEST_PROGRESS")
+    check(lua.eval("COMPLETED") == 1, "review 1: a quest that costs gold is left for you")
+    lua.execute("MONEY_TO_GET = 0 QUEST_ITEMS = 2")
+    T.fire("QUEST_PROGRESS")
+    check(lua.eval("COMPLETED") == 1, "review 1: a quest that takes items is left for you")
+    lua.execute("QUEST_ITEMS = 0")
+    T.fire("QUEST_PROGRESS")
+    check(lua.eval("COMPLETED") == 2, "review 1: a quest with no cost is still handed in")
+    lua.execute("SAVED_M, SAVED_I = GetQuestMoneyToGet, GetNumQuestItems GetQuestMoneyToGet, GetNumQuestItems = nil, nil")
+    T.fire("QUEST_PROGRESS")
+    check(lua.eval("COMPLETED") == 2, "review 1: no way to see the cost: nothing is handed in")
+    lua.execute("GetQuestMoneyToGet, GetNumQuestItems = SAVED_M, SAVED_I COMPLETED = 1")
     lua.execute("CHOICES = 0")
     T.fire("QUEST_COMPLETE")
     check(lua_table_to_list(lua.eval("REWARDS")) == [1], "17.3 no reward choice: the quest is turned in")

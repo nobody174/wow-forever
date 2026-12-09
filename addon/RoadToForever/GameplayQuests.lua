@@ -118,6 +118,10 @@ Gameplay.Register({
     end,
     QUEST_PROGRESS = function()
       if paused() then return end
+      -- A quest that takes gold or items (repeatable hand-ins) is never completed by itself: you
+      -- confirm it. Without the APIs to see the cost, nothing happens.
+      if not (GetQuestMoneyToGet and GetNumQuestItems) then return end
+      if (GetQuestMoneyToGet() or 0) > 0 or (GetNumQuestItems() or 0) > 0 then return end
       if IsQuestCompletable and IsQuestCompletable() and CompleteQuest then CompleteQuest() end
     end,
     QUEST_COMPLETE = function()

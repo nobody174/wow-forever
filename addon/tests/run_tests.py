@@ -8791,6 +8791,7 @@ def main():
     test_timers_in_combat()
     test_training_forever_shape()
     test_item_api_modern()
+    test_bizme_fmb()
     print("%d checks passed, %d failed" % (PASSES, len(FAILS)))
     sys.exit(1 if FAILS else 0)
 
@@ -9958,5 +9959,95 @@ def install_item_stubs(lua):
     """)
 
 
+
+def test_bizme_fmb():
+    """BiZMe! Phase 1: the ForeverMyBIS adapter (detect, version gate, guarded reads, read only) and the effort
+    ranking (docs/bizme-tab-plan.md), against tests/fmb_sample.lua (FMB 0.2.75's shapes)."""
+    sample = os.path.join(HERE, "fmb_sample.lua").replace("\\", "/")
+    lua = new_runtime(True)
+    lua.execute("TEST.reset()")
+    lua.execute('assert(loadfile("%s"))()' % sample)
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    detect = lua.eval("function() local s, v = R2F.Fmb.Detect() return s, v end")
+    # without FMB
+    check(detect()[0] == "missing", "bizme: no FMB global and not installed -> missing")
+    lua.execute("C_AddOns.GetAddOnInfo = function(n) if n == 'ForeverMyBis' then return 'ForeverMyBis', 'ForeverMyBIS', '', false, 'DISABLED' end end")
+    check(detect()[0] == "disabled", "bizme: installed but not loaded -> disabled")
+    check(lua.eval("R2F.BiZMe.Build().status") == "disabled", "bizme: Build reports disabled, no list")
+    lua.execute("C_AddOns.GetAddOnInfo = nil")
+    # with FMB
+    lua.execute("FMB_SAMPLE()")
+    s, v = detect()
+    check(s == "ok" and v == "0.2.75", "bizme: FMB 0.2.75 detected as ok")
+    check(lua.eval("R2F.Fmb.MajorMinor('0.2.75')") == "0.2" and lua.eval("R2F.Fmb.MajorMinor('x')") is None,
+          "bizme: major.minor parse")
+    lua.execute("ForeverMyBis.VERSION = '0.3.0'")
+    check(detect()[0] == "unsupported", "bizme: an unknown FMB version -> unsupported")
+    lua.execute("ForeverMyBis.VERSION = '0.2.75'; local i = ForeverMyBis.items; ForeverMyBis.items = nil; _ITEMS = i")
+    check(detect()[0] == "unsupported", "bizme: a missing data table -> unsupported")
+    lua.execute("ForeverMyBis.items = _ITEMS")
+    # read only: any new key in FMB's tables is an error
+    lua.execute("""
+      local function lock(t) setmetatable(t, { __newindex = function(_, k) error('BiZMe wrote into FMB: ' .. tostring(k)) end }) end
+      lock(ForeverMyBis); lock(ForeverMyBis.items); lock(ForeverMyBis.state); lock(ForeverMyBis.dungeons)
+      C_Map = C_Map or {}
+      C_Map.GetBestMapForUnit = function() return 1435 end
+      C_QuestLog = C_QuestLog or {}
+      C_QuestLog.IsQuestFlaggedCompleted = function(q) return false end
+      GetMoney = function() return 1000000 end
+    """)
+    lua.execute("R = R2F.BiZMe.Build(); BY = {} for _, s in ipairs(R.slots or {}) do BY[s.key] = s end")
+    check(lua.eval("R.status") == "ok" and lua.eval("#R.slots") == 6, "bizme: Build ranks every FMB slot")
+    check(lua.eval("ForeverMyBis.calls[1][1]") == "druid-feral" and lua.eval("ForeverMyBis.calls[1][4]") == 48,
+          "bizme: FMB asked with its own spec and the player's level")
+    check(lua.eval("R.ctx.specSource") == "talents", "bizme: the spec source is kept for the header")
+    check(lua.eval("BY.head.suggestion.id") == 90004 and lua.eval("BY.head.suggestion.tier") == 1,
+          "bizme: head -> the quest whose giver is in my zone (tier 1) beats better-ranked harder items")
+    check(lua.eval("#BY.head.rows") == 2 and lua.eval("BY.head.rows[2].id") == 90003 and lua.eval("BY.head.rows[2].tier") == 2,
+          "bizme: head -> dungeon quest next; raid, rep and too-high items hidden; worse than worn left out")
+    check(lua.eval("BY.head.best") == 90001, "bizme: FMB's best stays as the reference line, even when hidden")
+    check(lua.eval("BY.wrist.suggestion.id") == 10800 and lua.eval("BY.wrist.suggestion.tier") == 3,
+          "bizme: wrist -> Sunken Temple drop is tier 3")
+    check(lua.eval("BY.back.done") is True and lua.eval("#BY.back.rows") == 0, "bizme: back -> wearing FMB's best, nothing to do")
+    check(lua.eval("BY.hands.suggestion.id") == 90007 and lua.eval("BY.hands.suggestion.tier") == 5,
+          "bizme: hands -> without prices a BoE world drop is 'other' (tier 5), FMB order inside the tier")
+    check(lua.eval("#BY.trinket1.rows") == 0, "bizme: trinket1 -> other-faction pick left out, worse than worn dropped")
+    check(lua.eval("BY.trinket2.suggestion.id") == 90008 and lua.eval("BY.trinket2.suggestion.tier") == 0,
+          "bizme: trinket2 -> skips the trinket worn in the other slot; an item in the bags is tier 0")
+    # quests: in the log counts anywhere, a done quest does not count
+    lua.execute("C_Map.GetBestMapForUnit = function() return 1 end")
+    check(lua.eval("R2F.BiZMe.Build().slots[1].suggestion.id") == 90003, "bizme: giver elsewhere -> the dungeon quest wins")
+    lua.execute("C_QuestLog.GetNumQuestLogEntries = function() return 2 end;"
+                "C_QuestLog.GetInfo = function(i) if i == 1 then return { isHeader = true } end return { questID = 9004 } end")
+    check(lua.eval("R2F.BiZMe.Build().slots[1].suggestion.id") == 90004, "bizme: quest in the log -> on route anywhere")
+    lua.execute("C_QuestLog.GetNumQuestLogEntries = function() return 0 end;"
+                "C_Map.GetBestMapForUnit = function() return 1435 end;"
+                "C_QuestLog.IsQuestFlaggedCompleted = function(q) return q == 9004 or q == 9003 end")
+    check(lua.eval("R2F.BiZMe.Build().slots[1].suggestion") is None, "bizme: done quests are not suggested")
+    # cheap AH: both caps
+    lua.execute("C_QuestLog.IsQuestFlaggedCompleted = function() return false end;"
+                "R2F.BiZMe.Price = function(id) if id == 90007 then return 50000 end end")
+    lua.execute("R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[4].suggestion.tier") == 4 and lua.eval("R.slots[4].suggestion.src.unaffordable") is False,
+          "bizme: a 5g BoE with 100g carried is cheap AH (tier 4)")
+    lua.execute("GetMoney = function() return 100000 end; R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[4].suggestion.src.unaffordable") is True, "bizme: 5g with 10g carried -> greyed (over 25%)")
+    verdict = lua.eval("function(p, m) return R2F.BiZMe.AhVerdict(p, { money = m }) end")
+    check(verdict(100001, 10 ** 9) is None and verdict(None, 10 ** 9) is None and verdict(100000, 400000) == "cheap",
+          "bizme: over the 10g cap or no price -> not AH; exactly 25% is still cheap")
+    lua.execute("R2F.BiZMe.Price = function() return nil end")
+    # combat and a throwing FMB
+    lua.execute("TEST.combat = true")
+    check(lua.eval("R2F.BiZMe.Build().status") == "combat", "bizme: refuses in combat")
+    lua.execute("TEST.combat = false")
+    lua.execute("rawset(ForeverMyBis, 'SlotEntry', function() error('boom') end)")
+    check(lua.eval("R2F.BiZMe.Build().status") == "unsupported", "bizme: an FMB error turns the tab unsupported, no error")
+    check("boom" in (lua.eval("R2F.Fmb.Broken()") or ""), "bizme: the reason is kept for debug")
+    check(detect()[0] == "unsupported", "bizme: stays unsupported for the session")
+
+
 if __name__ == "__main__":
     main()
+

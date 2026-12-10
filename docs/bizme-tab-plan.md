@@ -1,6 +1,7 @@
 # BiZMe! tab (R2F addon): easiest upgrade on my route, FMB as source
 
-Status: Phase 0 done and open questions answered (2026-12-10). Nothing built. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
+Status: Phase 0 done, Phase 1 built (2026-12-10): `addon/RoadToForever/FmbAdapter.lua`, `BiZMe.lua`, tests
+`test_bizme_fmb` on `addon/tests/fmb_sample.lua`. No UI yet (Phase 2). Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
 (data build 1.60.1.71346, exported 2026-12-10).
 
 ## TL;DR
@@ -164,7 +165,7 @@ price table (generated, dated) ─► BiZMe.Price(id)
 - **Only `FmbAdapter.lua` touches `ForeverMyBis`.** It checks a known shape (`meta.version` major.minor in a supported
   list plus duck-typing: `items`, `slots`, `SlotEntry`, `Alternatives` are of the right type) and wraps every call in
   `pcall`. Any failure → "unsupported" state, tab shows "FMB version not supported yet". Tests run the adapter against
-  a saved sample (a trimmed copy of a few items, two specs' level runs and `meta`, committed under `addon/tests/fixtures/`;
+  a saved sample (a trimmed copy of a few items, two specs' level runs and `meta`, committed as `addon/tests/fmb_sample.lua`;
   test fixture only, not shipped; check the release-tree guard excludes it).
 - Use `ns.SlotEntry` (what the player sees in FMB, their FMB settings applied) rather than `FmbRawEntry`: see open Q.
 - Refresh: on tab show, `PLAYER_EQUIPMENT_CHANGED`, `PLAYER_LEVEL_UP`, `QUEST_LOG_UPDATE` (throttled), `PLAYER_MONEY`;
@@ -172,7 +173,10 @@ price table (generated, dated) ─► BiZMe.Price(id)
 
 ## Phases (tests per phase)
 0. **Audit** — done (this doc).
-1. **Adapter + data layer** (pure Lua): `FmbAdapter.lua`, `BiZMe.lua` (tiering, worn filter, hidden kinds, level gate,
+1. **Adapter + data layer** (pure Lua) - **built 2026-12-10**. Also checked once by hand against the installed FMB
+   0.2.75 (its real files loaded under Lua 5.1, druid-feral, level 30, Westfall): status ok, every slot ranked, no
+   adapter error. Deferred to later phases: the carry rule (skip a trip for an item FMB replaces within a few levels)
+   and "both ring/trinket slots suggest the same item" (the tab will show it once). Original Phase 1 scope: `FmbAdapter.lua`, `BiZMe.lua` (tiering, worn filter, hidden kinds, level gate,
    carry rule salvaged). Tests: detect states (missing / disabled / ok / unsupported / malformed tables), slot read on
    the fixture, tier mapping per source kind, raid and rep hidden, rolled-suffix id mapping, `pcall` on a throwing stub,
    no writes into `ForeverMyBis` (metatable guard in the test).

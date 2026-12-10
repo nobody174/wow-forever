@@ -13,7 +13,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Flight timer: `FlightData.lua` holds the Alliance routes; add Horde and unflown routes from a player's `R2FDB.flightTimes`
   (see `docs/maintainers.md`).
 - **BiZMe! tab** (easiest upgrade per slot, ForeverMyBIS as data source): Phase 0 audit done, plan and open
-  questions in [docs/bizme-tab-plan.md](docs/bizme-tab-plan.md); owner answers recorded, next is Phase 1 (adapter + data layer).
+  questions in [docs/bizme-tab-plan.md](docs/bizme-tab-plan.md); Phase 1 (adapter + ranking, tested, no UI) is in; next is Phase 2 (the tab).
 - `/bizway` keeps its name (it is the waypoint arrow, not part of Mr.BiZ); rename if the owner wants.
 - CurseForge upload / sharing: HOLD until the owner says the addon works 100% for them and their friends.
 - Releases: push tags one or two at a time (GitHub starts no build for more than three).

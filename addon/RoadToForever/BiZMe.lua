@@ -1,0 +1,213 @@
+-- BiZMe.lua: the easiest upgrade per slot, from ForeverMyBIS's picks (logic only; the tab comes in Phase 2).
+--
+-- FMB decides what is better (its list per slot, best first); this file only sorts what beats your worn item by how
+-- easy it is to get right now. No own scores, weights or best-in-slot logic. Effort tiers:
+--   0 in your bags already      1 quest on your route (in your log, or its giver is in your zone and you have not done it)
+--   2 dungeon, elite or group quest      3 dungeon drop (5-man)      4 cheap AH (under both caps)
+--   5 anything else you can get (world drop, vendor, crafted, other quests): shown last, greyed
+-- Hidden: raid gear, reputation and honor gear, items not in Forever yet, and items above your level.
+-- Inside a tier FMB's order decides. Everything reads only; nothing is written into the game or into FMB.
+-- Plan: docs/bizme-tab-plan.md.
+
+local _, R2F = ...
+
+local M = {}
+R2F.BiZMe = M
+
+M.TIER = { BAGS = 0, ROUTE = 1, GROUP_QUEST = 2, DUNGEON = 3, AH = 4, OTHER = 5 }
+M.QUEST_LEVEL_SLACK = 2          -- a quest up to this many levels above you still counts as on your route
+M.AH_CAP_DEFAULT = 10 * 100 * 100 -- 10 gold, in copper (the slider in Phase 4)
+M.AFFORD_SHARE = 0.25            -- never suggest an AH item above this share of the gold you carry
+
+-- Raids in FMB's dungeon names (FMB lists raids among its dungeons).
+M.RAIDS = {
+  ["Molten Core"] = true, ["Onyxia's Lair"] = true, ["Blackwing Lair"] = true, ["Zul'Gurub"] = true,
+  ["Ruins of Ahn'Qiraj"] = true, ["Ahn'Qiraj Temple"] = true, Naxxramas = true,
+  ["Barrow Deeps"] = true, ["Hyjal Summit"] = true,
+}
+
+local PAIR = { finger1 = "finger2", finger2 = "finger1", trinket1 = "trinket2", trinket2 = "trinket1" }
+
+local function isRaidDungeon(name) return M.RAIDS[name] == true end
+
+--- Pure: is this item hidden from BiZMe! (raid, rep, honor, not in Forever yet)? isRaid: FMB's own raid check result.
+function M.Hidden(item, isRaid)
+  if not item or item.unavailable or isRaid then return true end
+  for _, d in ipairs(item.dungeons or {}) do
+    if isRaidDungeon(d) then return true end
+  end
+  for _, s in ipairs(item.sources or {}) do
+    if s.kind == "rep" or s.kind == "honor" then return true end
+    if s.kind == "quest" and s.questType == "r" then return true end
+  end
+  return false
+end
+
+--- Pure: the AH verdict for a price in copper. Returns "cheap", "unaffordable" (under the cap, over your share of
+--- gold), or nil (no price, or over the cap).
+function M.AhVerdict(price, ctx)
+  if type(price) ~= "number" or price <= 0 then return nil end
+  local cap = ctx.ahCap or M.AH_CAP_DEFAULT
+  if price > cap then return nil end
+  local money = ctx.money or 0
+  if price > money * (ctx.affordShare or M.AFFORD_SHARE) then return "unaffordable" end
+  return "cheap"
+end
+
+-- Pure: is a quest source on the player's route? ctx.questsInLog = { [questId] = true }, ctx.zoneMapId,
+-- ctx.questDone(questId) -> bool.
+local function questOnRoute(src, item, ctx)
+  local q = src.questId
+  if q and ctx.questsInLog and ctx.questsInLog[q] then return true end
+  if q and ctx.questDone and ctx.questDone(q) then return false end
+  if src.questLevel and src.questLevel > (ctx.level or 1) + M.QUEST_LEVEL_SLACK then return false end
+  if not ctx.zoneMapId then return false end
+  for _, loc in ipairs(item.questLocs or {}) do
+    if loc.mapId == ctx.zoneMapId and (not loc.faction or not ctx.faction or loc.faction == ctx.faction) then
+      return true
+    end
+  end
+  return false
+end
+
+--- Pure: the easiest tier for one item, and the source that gives it ({kind, ...}), or nil when hidden or not
+--- obtainable now. ctx: level, faction, questsInLog, zoneMapId, questDone, inBags(id), price(id), money, ahCap.
+function M.Tier(item, ctx, isRaid)
+  if M.Hidden(item, isRaid) then return nil end
+  if (item.reqLevel or 1) > (ctx.level or 1) then return nil end
+  if item.faction and ctx.faction and item.faction ~= ctx.faction then return nil end
+  if ctx.inBags and ctx.inBags(item.id) then return M.TIER.BAGS, { kind = "bags" } end
+  local bestTier, bestSrc
+  local function take(t, s)
+    if not bestTier or t < bestTier then bestTier, bestSrc = t, s end
+  end
+  local hasDungeon = false
+  for _, d in ipairs(item.dungeons or {}) do
+    if not isRaidDungeon(d) then hasDungeon = true end
+  end
+  for _, s in ipairs(item.sources or {}) do
+    if s.kind == "quest" then
+      local t = s.questType
+      if t == "d" or t == "e" or t == "g" then
+        if not (s.questId and ctx.questDone and ctx.questDone(s.questId)) then take(M.TIER.GROUP_QUEST, s) end
+      elseif questOnRoute(s, item, ctx) then
+        take(M.TIER.ROUTE, s)
+      elseif not (s.questId and ctx.questDone and ctx.questDone(s.questId)) then
+        take(M.TIER.OTHER, s)
+      end
+    elseif s.kind == "drop" and hasDungeon then
+      take(M.TIER.DUNGEON, s)
+    else
+      take(M.TIER.OTHER, s)
+    end
+  end
+  if item.bind == "boe" and ctx.price then
+    local price = ctx.price(item.id)
+    local verdict = M.AhVerdict(price, ctx)
+    if verdict then take(M.TIER.AH, { kind = "ah", price = price, unaffordable = verdict == "unaffordable" }) end
+  end
+  return bestTier, bestSrc
+end
+
+--- Pure: rank one slot. slot = { key, best, cands = {{id, fit, rank}}, worn }; itemOf(id) -> normalized item or nil;
+--- isRaid(id) -> bool; wornPair = the id worn in the paired slot (rings, trinkets).
+--- Returns { key, best, worn, done = true when you wear FMB's best, rows = { {id, tier, src, rank, fit} } easiest
+--- first, suggestion = rows[1] }.
+function M.RankSlot(slot, ctx, itemOf, isRaid, wornPair)
+  local out = { key = slot.key, best = slot.best, worn = slot.worn, rows = {} }
+  if slot.best and (slot.worn == slot.best or wornPair == slot.best) then out.done = true end
+  -- only what FMB ranks above the worn item counts (FMB's list is best first); not on the list: everything counts
+  local wornRank
+  for _, c in ipairs(slot.cands or {}) do
+    if c.id == slot.worn then wornRank = c.rank; break end
+  end
+  for _, c in ipairs(slot.cands or {}) do
+    if wornRank and c.rank >= wornRank then break end
+    if c.id ~= slot.worn and c.id ~= wornPair then
+      local item = itemOf(c.id)
+      if item then
+        local tier, src = M.Tier(item, ctx, isRaid and isRaid(c.id))
+        if tier then
+          out.rows[#out.rows + 1] = { id = c.id, tier = tier, src = src, rank = c.rank, fit = c.fit, name = item.name }
+        end
+      end
+    end
+  end
+  table.sort(out.rows, function(a, b)
+    if a.tier ~= b.tier then return a.tier < b.tier end
+    return a.rank < b.rank
+  end)
+  out.suggestion = out.rows[1]
+  return out
+end
+
+-- ---------------------------------------------------------------------------------------------
+-- Game side: the context from the game's getters, and the whole list through the FMB adapter.
+
+local function questLogSet()
+  local set = {}
+  if not (C_QuestLog and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo) then return set end
+  local ok, n = pcall(C_QuestLog.GetNumQuestLogEntries)
+  if not ok or type(n) ~= "number" then return set end
+  for i = 1, n do
+    local okI, info = pcall(C_QuestLog.GetInfo, i)
+    if okI and type(info) == "table" and not info.isHeader and type(info.questID) == "number" then
+      set[info.questID] = true
+    end
+  end
+  return set
+end
+
+local function questDone(q)
+  if not (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) then return false end
+  local ok, res = pcall(C_QuestLog.IsQuestFlaggedCompleted, q)
+  return ok and res == true
+end
+
+local function zoneMapId()
+  if not (C_Map and C_Map.GetBestMapForUnit) then return nil end
+  local ok, id = pcall(C_Map.GetBestMapForUnit, "player")
+  return ok and tonumber(id) or nil
+end
+
+local function money()
+  if not GetMoney then return 0 end
+  local ok, m = pcall(GetMoney)
+  return ok and tonumber(m) or 0
+end
+
+--- The context for ranking, from FMB's view of the player plus the game. nil when FMB is not usable.
+function M.Context()
+  local f = R2F.Fmb.Context()
+  if not f then return nil end
+  f.questsInLog, f.questDone, f.zoneMapId, f.money = questLogSet(), questDone, zoneMapId(), money()
+  f.inBags = R2F.Fmb.HaveItem
+  f.price = M.Price
+  return f
+end
+
+--- Price in copper for an item, or nil (the dated AHledger table arrives in Phase 4).
+function M.Price(_) return nil end
+
+--- Every slot ranked: { status = "ok" | "missing" | "disabled" | "unsupported" | "combat", version, ctx, slots }.
+--- Refuses in combat (FMB may build lists on first read).
+function M.Build()
+  local status, version = R2F.Fmb.Detect()
+  if status ~= "ok" then return { status = status, version = version } end
+  if R2F.InCombat and R2F.InCombat() then return { status = "combat", version = version } end
+  local ctx = M.Context()
+  if not ctx then return { status = "unsupported", version = version } end
+  local slots, byKey = {}, {}
+  for _, key in ipairs(R2F.Fmb.SlotKeys()) do
+    local s = R2F.Fmb.Slot(key, ctx)
+    if s then byKey[key] = s; slots[#slots + 1] = s end
+  end
+  local out = {}
+  for _, s in ipairs(slots) do
+    local pair = PAIR[s.key] and byKey[PAIR[s.key]]
+    out[#out + 1] = M.RankSlot(s, ctx, R2F.Fmb.Item, R2F.Fmb.IsRaidGear, pair and pair.worn)
+  end
+  -- a read that failed half-way turns the adapter unsupported: show that, not a partial list
+  if R2F.Fmb.Broken() then return { status = "unsupported", version = version } end
+  return { status = "ok", version = version, ctx = ctx, slots = out }
+end

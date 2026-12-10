@@ -8,6 +8,7 @@
 ## IconTexture: Interface\AddOns\RoadToForever\media\logo64
 ## SavedVariables: R2FDB
 ## SavedVariablesPerCharacter: R2FCharDB
+## OptionalDeps: ForeverMyBis
 
 # Interface 16001 = WoW Forever: GetBuildInfo() returns version="1.60.1",
 # tocversion=16001. A Classic Era number (11507) makes the game flag the addon
@@ -60,6 +61,8 @@ GameplayChat.lua
 Bags.lua
 Waypoint.lua
 Nav.lua
+FmbAdapter.lua
+BiZMe.lua
 TrainingData.lua
 Training.lua
 AlteracValley.lua

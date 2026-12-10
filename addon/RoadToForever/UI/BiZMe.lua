@@ -288,10 +288,10 @@ function Tab.Build(f)
   capRow = CreateFrame("Frame", nil, f)
   capRow:SetPoint("TOPLEFT", f, "TOPLEFT", 6, -404)
   capRow:SetSize(VIEW_W, 40)
-  local function slider(key, x, min, max, step, caption)
+  local function slider(key, left, min, max, step, caption)
     local sl = UI.TryTemplate("Slider", nil, capRow, "OptionsSliderTemplate", function(s) return s.SetMinMaxValues ~= nil end)
       or CreateFrame("Slider", nil, capRow)
-    sl:SetPoint("TOPLEFT", capRow, "TOPLEFT", x, -18)
+    sl:SetPoint("TOPLEFT", capRow, "TOPLEFT", left, -18)
     sl:SetSize(200, 16)
     sl:SetMinMaxValues(min, max)
     if sl.SetValueStep then sl:SetValueStep(step) end
@@ -305,7 +305,7 @@ function Tab.Build(f)
     label:SetWidth(260)
     label:SetJustifyH("LEFT")
     sl.r2fLabel, sl.r2fCaption, sl.r2fSetting = label, caption, key
-    sl:SetScript("OnValueChanged", function(self, v)
+    sl:SetScript("OnValueChanged", function(_, v)
       v = math.floor(v / step + 0.5) * step
       label:SetText(L[caption]:format(v))
       local st = R2F.Library.db.settings

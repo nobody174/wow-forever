@@ -30,7 +30,8 @@ MainWindow.STRIP = { "home", "talents", "training", "bizme", "pvp", "macros", "g
 -- Tabs that were folded into the settings page.
 local ALIAS = { settings = "options", setup = "options" }
 local TITLES = { home = "TITLE_HOME", macros = "TITLE_MACROS", talents = "TITLE_TALENTS",
-                 gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING", pvp = "TITLE_PVP", bizme = "TITLE_BIZME", options = "TITLE_OPTIONS" }
+                 gameplay = "TITLE_GAMEPLAY", training = "TITLE_TRAINING", pvp = "TITLE_PVP", bizme = "TITLE_BIZME",
+                 options = "TITLE_OPTIONS" }
 local LABELS = { home = "TAB_HOME", macros = "TAB_MACROS", talents = "TAB_TALENTS",
                  gameplay = "TAB_GAMEPLAY", training = "TAB_TRAINING", pvp = "TAB_PVP", bizme = "TAB_BIZME" }
 local LOGO = "Interface\\AddOns\\RoadToForever\\media\\logo128"

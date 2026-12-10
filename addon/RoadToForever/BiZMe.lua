@@ -276,9 +276,8 @@ function M.MarketKey(regionId, faction)
   return r .. "." .. faction
 end
 
-local function market()
-  local data = R2F.PriceData
-  if type(data) ~= "table" or type(data.markets) ~= "table" then return nil end
+-- This player's market key ("eu.alliance"), or nil outside the US and EU regions.
+local function ownKey()
   local region
   if GetCurrentRegion then
     local ok, id = pcall(GetCurrentRegion)
@@ -289,8 +288,24 @@ local function market()
     local ok, f = pcall(UnitFactionGroup, "player")
     faction = ok and type(f) == "string" and f:lower() or nil
   end
-  local key = M.MarketKey(region, faction)
+  return M.MarketKey(region, faction)
+end
+
+local function market()
+  local data = R2F.PriceData
+  if type(data) ~= "table" or type(data.markets) ~= "table" then return nil end
+  local key = ownKey()
   return key and data.markets[key], key
+end
+
+--- At login: keep only this player's market and let the other three go (about 0.6 MB of the 0.8 MB the table
+--- takes). Kept whole when the market is unknown (another region, faction not known yet).
+function M.KeepOwnMarket()
+  local data = R2F.PriceData
+  if type(data) ~= "table" or type(data.markets) ~= "table" then return end
+  local key = ownKey()
+  local m = key and data.markets[key]
+  if m then data.markets = { [key] = m } end
 end
 
 --- Price in copper for a game item id in your region and faction's market, or nil.

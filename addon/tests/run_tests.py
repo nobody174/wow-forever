@@ -10090,6 +10090,13 @@ def test_bizme_tab():
           "bizme tab: Pin points the arrow at the quest giver")
     lua.execute("TEST.combat = true; HEAD.pin:Click(); TEST.combat = false")
     check(lua.eval("#NAVCALLS") == 1, "bizme tab: Pin refuses in combat")
+    lua.execute("""
+      local tab = R2F.BiZMeTab
+      local before = tab.Last()
+      TEST.combat = true; tab.Request(); TEST.combat = false
+      BIZ_KEPT = tab.Last() == before and before.status == "ok"
+    """)
+    check(lua.eval("BIZ_KEPT") is True, "bizme tab: an event in combat keeps the list (no swap to the combat line)")
     # item links: Shift-click -> chat, Ctrl-click -> dressing room, the "FMB's best" line too
     lua.execute("""
       C_Item = C_Item or {}
@@ -10205,6 +10212,23 @@ def test_bizme_prices():
         ['eu.horde'] = { label = 'Normal Horde EU', p = { [90007] = 999 } } } }
     """)
     check(lua.eval("R2F.BiZMe.Price(90007)") == 50000, "bizme prices: my region and faction's price")
+    lua.execute("""
+      local keep = R2F.PriceData
+      R2F.PriceData = { date = '2026-12-10', markets = { ['eu.alliance'] = keep.markets['eu.alliance'],
+        ['eu.horde'] = keep.markets['eu.horde'], ['us.alliance'] = { label = 'x', p = {} } } }
+      R2F.BiZMe.KeepOwnMarket()
+      local n = 0; for _ in pairs(R2F.PriceData.markets) do n = n + 1 end
+      BIZ_PRUNED = n == 1 and R2F.BiZMe.Price(90007) == 50000
+      local saved = GetCurrentRegion; GetCurrentRegion = function() return 2 end
+      R2F.PriceData.markets['eu.horde'] = keep.markets['eu.horde']
+      R2F.BiZMe.KeepOwnMarket()
+      n = 0; for _ in pairs(R2F.PriceData.markets) do n = n + 1 end
+      BIZ_UNKNOWN_KEPT = n == 2
+      GetCurrentRegion = saved
+      R2F.PriceData = keep
+    """)
+    check(lua.eval("BIZ_PRUNED") is True, "bizme prices: login keeps only my market, its prices still read")
+    check(lua.eval("BIZ_UNKNOWN_KEPT") is True, "bizme prices: an unknown region keeps every market")
     lua.execute("UnitFactionGroup = function() return 'Horde', 'Horde' end")
     check(lua.eval("R2F.BiZMe.Price(90007)") == 999, "bizme prices: the other faction reads its own market")
     lua.execute("UnitFactionGroup = function() return 'Alliance', 'Alliance' end; GetCurrentRegion = function() return 2 end")

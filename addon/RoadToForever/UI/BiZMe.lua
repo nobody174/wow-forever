@@ -278,9 +278,12 @@ function Tab.Refresh()
   content:SetHeight(math.max(#last.slots * ROW_H, VIEW_H))
 end
 
--- Coalesce bursts of events (bag updates, quest log) into one refresh, only while the page shows.
+-- Coalesce bursts of events (bag updates, quest log) into one refresh, only while the page shows. In combat the
+-- list on screen stays as it is (a rebuild would only swap it for the "not in combat" line); PLAYER_REGEN_ENABLED
+-- refreshes it after the fight.
 local function request()
   if not (page and page:IsVisible()) or pending then return end
+  if R2F.InCombat and R2F.InCombat() and last and last.status == "ok" then return end
   pending = true
   if C_Timer and C_Timer.After then
     C_Timer.After(0.5, function() if pending and page:IsVisible() then Tab.Refresh() else pending = false end end)

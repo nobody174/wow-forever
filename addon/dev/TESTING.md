@@ -7,6 +7,8 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 **Setup:** newest release zip in AddOns, `/console scriptErrors 1`. Taint check: `/console taintLog 1`, play, `/reload`, search `Logs\taint.log` for `RoadToForever`.
 
 ## To test
+- **5.174 BiZMe! in combat and prices (unreleased, 2026-12-10, after 5.172):** open the BiZMe! tab and start a fight (loot or a bag change during it): the list stays as it was, it does not switch to the "not in combat" line. After the fight it refreshes by itself. The price line at the bottom still names your own region and faction after a reload.
+
 - **5.173 BiZMe! item links (unreleased, 2026-12-10, after 5.170):** Shift-click a row: the suggested item's link goes into the chat box (open or not), so you can send it. Shift-click the "FMB's best for this slot" line: that item's link. Ctrl-click a row: the dressing room shows the item on your character. A plain click does nothing. Hovering shows "Shift-click: link it in chat. Ctrl-click: try it on."
 
 - **5.172 BiZMe! auction house prices (unreleased, 2026-12-10, after 5.170):** the line at the bottom of the tab says "Prices from AHledger (Normal Alliance EU, <date>)" (or Horde, or US). A bind-on-equip upgrade under both caps shows the chip "Auction house" and "Auction house, about Xg"; compare the price with the auction house. Move the gold slider below that price: the row changes. With little gold on you, an affordable-by-cap item shows greyed (icon grey, "more than you should spend now"). Reload: both sliders keep their values.

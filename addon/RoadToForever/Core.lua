@@ -19,6 +19,8 @@ end
 
 handlers.PLAYER_LOGIN = function()
   R2F.playerClass = select(2, UnitClass("player"))
+  -- BiZMe! prices: drop the other regions' and faction's tables (only this player's market is ever read).
+  R2F.BiZMe.KeepOwnMarket()
   if R2F.Library.newLookNotice then
     R2F.Library.newLookNotice = nil
     R2F.Print(R2F.L.THEME_NEW_LOOK)

@@ -45,8 +45,11 @@ function FMB_SAMPLE()
   ns.bags = { [90008] = true }
   ns.calls = {}
   function ns.MilestoneLevel(m, level) return m == "now" and level or tonumber(m) end
+  -- ns.future = { [level] = { slotKey = entry } }: lists for later levels (the carry rule looks ahead); off by default
   function ns.SlotEntry(specId, faction, slotKey, level)
     ns.calls[#ns.calls + 1] = { specId, faction, slotKey, level }
+    local f = ns.future and ns.future[level]
+    if f and f[slotKey] then return f[slotKey] end
     return entries[slotKey]
   end
   function ns.EquippedId(slotKey) return ns.worn[slotKey] end

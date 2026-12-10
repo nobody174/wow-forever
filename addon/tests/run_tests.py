@@ -8793,6 +8793,7 @@ def main():
     test_item_api_modern()
     test_bizme_fmb()
     test_bizme_tab()
+    test_bizme_route()
     print("%d checks passed, %d failed" % (PASSES, len(FAILS)))
     sys.exit(1 if FAILS else 0)
 
@@ -10095,6 +10096,60 @@ def test_bizme_tab():
     lua.execute("ForeverMyBis.VERSION = '9.0.0'; R2F.BiZMeTab.Refresh()")
     find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.BIZME_UNSUPPORTED and f.__shown ~= false", "UNS")
     check(lua.eval("#UNS") == 1, "bizme tab: an unknown FMB version says 'not supported yet'")
+
+
+
+def test_bizme_route():
+    """BiZMe! Phase 3: why a quest is on your route (log / zone), the carry rule (FMB drops it soon -> sorts last),
+    and two rings or trinkets never suggesting the same item."""
+    sample = os.path.join(HERE, "fmb_sample.lua").replace("\\", "/")
+    lua = new_runtime(True)
+    lua.execute("TEST.reset()")
+    lua.execute('assert(loadfile("%s"))()' % sample)
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    lua.execute("""
+      FMB_SAMPLE()
+      C_Map = C_Map or {}; C_Map.GetBestMapForUnit = function() return 1435 end
+      C_QuestLog = C_QuestLog or {}; C_QuestLog.IsQuestFlaggedCompleted = function() return false end
+      C_QuestLog.GetNumQuestLogEntries = function() return 0 end
+      GetMoney = function() return 1000000 end
+    """)
+    lua.execute("R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[1].suggestion.src.why") == "zone", "bizme route: giver in my zone -> why = zone")
+    check(lua.eval("R.slots[1].suggestion.shortLived") is None, "bizme route: no later lists -> nothing short-lived")
+    lua.execute("C_QuestLog.GetNumQuestLogEntries = function() return 1 end;"
+                "C_QuestLog.GetInfo = function() return { questID = 9004 } end")
+    check(lua.eval("R2F.BiZMe.Build().slots[1].suggestion.src.why") == "log", "bizme route: quest in the log -> why = log")
+    lua.execute("C_QuestLog.GetNumQuestLogEntries = function() return 0 end")
+    # carry: at 53 (48 + CARRY_ROUTE) FMB's head list no longer has the route quest helm
+    lua.execute("ForeverMyBis.future = { [53] = { head = { p = 90001, c = { { 90001, 40 }, { 90003, 25 } } } } }")
+    lua.execute("R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[1].suggestion.id") == 90004 and lua.eval("R.slots[1].suggestion.shortLived") is True
+          and lua.eval("R.slots[1].suggestion.until_") == 53,
+          "bizme carry: a route quest FMB drops within 5 levels is marked, but easier still wins over a harder tier")
+    lua.execute("""
+      CR = { rows = { { id = 1, tier = 3, rank = 1 }, { id = 2, tier = 3, rank = 2 }, { id = 3, tier = 2, rank = 3 } } }
+      R2F.BiZMe.ApplyCarry(CR, 30, 60, function(at) return { [2] = true, [3] = true } end)
+    """)
+    check(lua.eval("CR.rows[1].id") == 3 and lua.eval("CR.rows[2].id") == 2 and lua.eval("CR.rows[3].id") == 1
+          and lua.eval("CR.rows[3].shortLived") is True,
+          "bizme carry: inside a tier the item FMB keeps longer comes first; tiers stay in order")
+    calls = lua.eval("(function() local n = 0 for _, c in ipairs(ForeverMyBis.calls) do if c[4] == 58 then n = n + 1 end end return n end)()")
+    check(calls > 0, "bizme carry: trips (dungeon, group quest) look 10 levels ahead")
+    lua.execute("ForeverMyBis.state.level = 59; ForeverMyBis.calls = {}; R = R2F.BiZMe.Build()")
+    over = lua.eval("(function() for _, c in ipairs(ForeverMyBis.calls) do if c[4] > 60 then return true end end return false end)()")
+    check(over is False, "bizme carry: never looks past the level cap")
+    lua.execute("ForeverMyBis.state.level = 48; ForeverMyBis.future = nil")
+    # pairs: both trinket slots would suggest the bag trinket; the second takes its next row
+    lua.execute("ForeverMyBis.worn.trinket1 = nil")
+    lua.execute("R2F.MainWindow.Show('bizme'); R2F.BiZMeTab.Refresh()")
+    find_frames(lua, "f.__kind == 'Button' and f.r2fRow ~= nil and f.__shown ~= false", "BROWS")
+    ids = lua.eval("(function() local t = {} for _, b in ipairs(BROWS) do t[#t + 1] = b.r2fRow.id end return table.concat(t, ',') end)()")
+    check(ids.split(",").count("90008") == 1 and "744" in ids.split(","), "bizme pairs: one bag trinket, the other slot shows the next item (%s)" % ids)
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.BIZME_CHIP_ROUTE", "CHIPS")
+    check(lua.eval("#CHIPS") == 1, "bizme route: the chip says On your route")
 
 
 if __name__ == "__main__":

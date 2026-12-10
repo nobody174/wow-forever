@@ -18,6 +18,11 @@ M.TIER = { BAGS = 0, ROUTE = 1, GROUP_QUEST = 2, DUNGEON = 3, AH = 4, OTHER = 5 
 M.QUEST_LEVEL_SLACK = 2          -- a quest up to this many levels above you still counts as on your route
 M.AH_CAP_DEFAULT = 10 * 100 * 100 -- 10 gold, in copper (the slider in Phase 4)
 M.AFFORD_SHARE = 0.25            -- never suggest an AH item above this share of the gold you carry
+-- Carry rule (from Mr.BiZ): an item FMB drops from its list within this many levels is "short-lived" and sorts after
+-- the others of the same effort tier (never across tiers: FMB's levelling lists change every few levels, so most items
+-- are short-lived and easier must still win). A quest on your route costs no trip, so it gets the short window.
+M.CARRY_ROUTE = 5
+M.CARRY_TRIP = 10
 
 -- Raids in FMB's dungeon names (FMB lists raids among its dungeons).
 M.RAIDS = {
@@ -58,13 +63,13 @@ end
 -- ctx.questDone(questId) -> bool.
 local function questOnRoute(src, item, ctx)
   local q = src.questId
-  if q and ctx.questsInLog and ctx.questsInLog[q] then return true end
+  if q and ctx.questsInLog and ctx.questsInLog[q] then return "log" end
   if q and ctx.questDone and ctx.questDone(q) then return false end
   if src.questLevel and src.questLevel > (ctx.level or 1) + M.QUEST_LEVEL_SLACK then return false end
   if not ctx.zoneMapId then return false end
   for _, loc in ipairs(item.questLocs or {}) do
     if loc.mapId == ctx.zoneMapId and (not loc.faction or not ctx.faction or loc.faction == ctx.faction) then
-      return true
+      return "zone"
     end
   end
   return false
@@ -90,10 +95,13 @@ function M.Tier(item, ctx, isRaid)
       local t = s.questType
       if t == "d" or t == "e" or t == "g" then
         if not (s.questId and ctx.questDone and ctx.questDone(s.questId)) then take(M.TIER.GROUP_QUEST, s) end
-      elseif questOnRoute(s, item, ctx) then
-        take(M.TIER.ROUTE, s)
-      elseif not (s.questId and ctx.questDone and ctx.questDone(s.questId)) then
-        take(M.TIER.OTHER, s)
+      else
+        local why = questOnRoute(s, item, ctx)
+        if why then
+          take(M.TIER.ROUTE, setmetatable({ why = why }, { __index = s }))
+        elseif not (s.questId and ctx.questDone and ctx.questDone(s.questId)) then
+          take(M.TIER.OTHER, s)
+        end
       end
     elseif s.kind == "drop" and hasDungeon then
       take(M.TIER.DUNGEON, s)
@@ -146,12 +154,43 @@ end
 M.FILTER_OF = { [1] = "quest", [2] = "quest", [3] = "dungeon", [4] = "ah" }
 
 --- Pure: the first row the filters let through (filters = { quest = bool, dungeon = bool, ah = bool }; nil = on).
-function M.Pick(slotResult, filters)
+--- exclude: an item id to skip (the one already suggested for the paired ring or trinket slot).
+function M.Pick(slotResult, filters, exclude)
   for _, r in ipairs(slotResult.rows or {}) do
     local f = M.FILTER_OF[r.tier]
-    if not f or not filters or filters[f] ~= false then return r end
+    if r.id ~= exclude and (not f or not filters or filters[f] ~= false) then return r end
   end
   return nil
+end
+
+--- Pure: the carry window for a row (levels it should stay on FMB's list to be worth the effort).
+function M.CarryWindow(row)
+  if row.tier == M.TIER.BAGS or row.tier == M.TIER.AH then return nil end
+  if row.tier == M.TIER.ROUTE then return M.CARRY_ROUTE end
+  return M.CARRY_TRIP
+end
+
+--- Pure: mark the rows FMB drops within their carry window and sort them after the rest of their tier.
+--- laterCands(level) -> { [id] = true } for FMB's list at that level, or nil when unknown (then nothing is marked).
+function M.ApplyCarry(result, level, maxLevel, laterCands)
+  local cache = {}
+  for _, r in ipairs(result.rows) do
+    local win = M.CarryWindow(r)
+    local at = win and math.min(level + win, maxLevel or 60)
+    if at and at > level then
+      if cache[at] == nil then cache[at] = laterCands(at) or false end
+      local later = cache[at]
+      if later and not later[r.id] then r.shortLived, r.until_ = true, at end
+    end
+  end
+  for i, r in ipairs(result.rows) do r.order = i end
+  table.sort(result.rows, function(a, b)
+    if a.tier ~= b.tier then return a.tier < b.tier end
+    if (a.shortLived or false) ~= (b.shortLived or false) then return not a.shortLived end
+    return a.order < b.order
+  end)
+  result.suggestion = result.rows[1]
+  return result
 end
 
 --- Pure: where Pin points for a row: { mapId, x, y, label, zone } or nil (bags, AH, world drops have no place).
@@ -242,7 +281,15 @@ function M.Build()
   local out = {}
   for _, s in ipairs(slots) do
     local pair = PAIR[s.key] and byKey[PAIR[s.key]]
-    out[#out + 1] = M.RankSlot(s, ctx, R2F.Fmb.Item, R2F.Fmb.IsRaidGear, pair and pair.worn)
+    local res = M.RankSlot(s, ctx, R2F.Fmb.Item, R2F.Fmb.IsRaidGear, pair and pair.worn)
+    M.ApplyCarry(res, ctx.level, ctx.maxLevel, function(at)
+      local later = R2F.Fmb.Slot(s.key, ctx, at)
+      if not later then return nil end
+      local set = {}
+      for _, c in ipairs(later.cands) do set[c.id] = true end
+      return set
+    end)
+    out[#out + 1] = res
   end
   -- a read that failed half-way turns the adapter unsupported: show that, not a partial list
   if R2F.Fmb.Broken() then return { status = "unsupported", version = version } end

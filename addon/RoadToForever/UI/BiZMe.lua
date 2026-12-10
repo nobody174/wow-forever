@@ -140,9 +140,12 @@ local function row(i)
   return b
 end
 
-local function fillRow(b, s, faction)
+local PAIR_FIRST = { finger2 = "finger1", trinket2 = "trinket1" }
+
+-- exclude: the item already suggested for the paired slot (two rings or trinkets never suggest the same one).
+local function fillRow(b, s, faction, exclude)
   b.slot:SetText(slotLabel(s.key))
-  local r = R2F.BiZMe.Pick(s, filters)
+  local r = R2F.BiZMe.Pick(s, filters, exclude)
   b.r2fRow = r
   local bestName = s.best and (itemText(s.best, R2F.Fmb.Item(s.best)))
   b.best:SetText(bestName and L.BIZME_BEST:format(bestName) or "")
@@ -151,8 +154,11 @@ local function fillRow(b, s, faction)
     b.icon:SetTexture(icon)
     b.icon:SetDesaturated(r.src and r.src.unaffordable or false)
     b.name:SetText(text)
-    b.source:SetText(sourceText(r))
-    b.chip:SetText(L[CHIP[r.tier]] or "")
+    local src = sourceText(r)
+    if r.shortLived then src = L.BIZME_SHORT:format(src, r.until_) end
+    b.source:SetText(src)
+    local chip = (r.tier == R2F.BiZMe.TIER.ROUTE and r.src and r.src.why == "log") and "BIZME_CHIP_LOG" or CHIP[r.tier]
+    b.chip:SetText(L[chip] or "")
     R2F.Theme.PaintText(b.chip, (r.tier == R2F.BiZMe.TIER.OTHER or (r.src and r.src.unaffordable)) and "dim" or "heading")
     b.r2fTarget = R2F.BiZMe.PinTarget(r, faction, R2F.Fmb.Entrance)
   else
@@ -166,6 +172,7 @@ local function fillRow(b, s, faction)
   b.pin.r2fTarget = b.r2fTarget
   if b.r2fTarget then b.pin:Enable() else b.pin:Disable() end
   b:Show()
+  return r
 end
 
 function Tab.Refresh()
@@ -196,7 +203,12 @@ function Tab.Refresh()
   local from = ctx.specSource == "chosen" and L.BIZME_SPEC_CHOSEN or L.BIZME_SPEC_TALENTS
   headLeft:SetText(L.BIZME_HEAD)
   headRight:SetText(L.BIZME_HEAD_RIGHT:format(spec, from, ctx.level, ctx.version or "?"))
-  for i, s in ipairs(last.slots) do fillRow(row(i), s, ctx.faction) end
+  local picked = {}
+  for i, s in ipairs(last.slots) do
+    local first = PAIR_FIRST[s.key]
+    local r = fillRow(row(i), s, ctx.faction, first and picked[first] or nil)
+    picked[s.key] = r and r.id or nil
+  end
   for i = #last.slots + 1, #rows do rows[i]:Hide() end
   content:SetHeight(math.max(#last.slots * ROW_H, VIEW_H))
 end

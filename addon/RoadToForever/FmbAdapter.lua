@@ -103,7 +103,7 @@ function A.Context()
     return {
       specId = st.specId, specSource = st.specSource, classId = st.classId,
       level = tonumber(st.level) or 1, faction = st.faction == "horde" and "horde" or "alliance",
-      version = g.VERSION or meta.version, build = meta.build,
+      version = g.VERSION or meta.version, build = meta.build, maxLevel = tonumber(meta.maxLevel) or 60,
     }
   end)
 end
@@ -123,14 +123,19 @@ end
 
 --- One slot as FMB shows it to the player at their level (their FMB settings applied):
 --- { key, best = FMB's pick (or nil), cands = { {id = n, fit = n, rank = i}, ... } in FMB's order, worn = id or nil }.
-function A.Slot(slotKey, ctx)
+--- atLevel (optional): FMB's list for that level instead (the carry rule looks ahead).
+function A.Slot(slotKey, ctx, atLevel)
   if not A.Ok() then return nil end
   ctx = ctx or A.Context()
   if not ctx then return nil end
   local g = fmb()
   return guard("slot " .. tostring(slotKey), function()
     local level = ctx.level
-    if type(g.MilestoneLevel) == "function" then level = g.MilestoneLevel("now", ctx.level) or level end
+    if atLevel then
+      level = atLevel
+    elseif type(g.MilestoneLevel) == "function" then
+      level = g.MilestoneLevel("now", ctx.level) or level
+    end
     local e = g.SlotEntry(ctx.specId, ctx.faction, slotKey, level)
     local out = { key = slotKey, cands = {}, worn = g.EquippedId(slotKey) }
     if type(e) ~= "table" then return out end

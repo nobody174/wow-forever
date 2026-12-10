@@ -51,7 +51,7 @@ All tables hang off the namespace `ns`, which is the global `ForeverMyBis`.
 | `so` source records | `k="q"` quest (`q`=questID, `lv`, `g`=giver NPC, `f`, `t`: d=dungeon, r=raid, e=elite, g=group, `cl`, `sk`); `k="d"` drop (`n`=NPC id, `w`=place index); `k="v"` vendor (`co` cost); `k="c"` crafted (`sk`, `r` rank); `k="p"` plans; `k="w"` world drop; `k="r"` reputation; `k="h"` honor rank; `k="hm"` honor marks; `k="rt"/"rq"/"rp"` recipe sources. Counts in 0.2.75: d 4276, q 2516, w 1853, v 1559, c 1196, p 448. |
 | `ns.dungeons[name]` | entrance `{m=uiMapID, z, x, y, i=parent}`; also lists raids (MC, BWL, ZG, AQ, Onyxia), so raid is not "not a dungeon" |
 | `ns.guides[id]` | hand-written guide: `s` summary, `c` confidence, `d` date, `r` steps `{k="quest"/"crafted"/"reputation"/"vendor", ...}` (130 items) |
-| `ns.loadouts[specId][faction]` | lazy tables (text, `loadstring` on first read): `levels`, `rolls`, `raid`, `pvp`, `pvp0`, `pvp10`, `pvpl`, `pre`, `rpre`, `lv`, tank variants. `levels[slotKey]` = runs `{l=level, p=pickId, c={{id, fit}, ...}, n=noteHash}` |
+| `ns.loadouts[specId][faction]` | lazy tables (text, `loadstring` on first read): `levels`, `rolls`, `raid`, `pvp`, `pvp0`, `pvp10`, `pvpl`, `pre`, `rpre`, `lv`, tank variants. `levels[slotKey]` = runs `{l=level, p=pickId, c={ {id, fit}, ...}, n=noteHash}` |
 | `ns.slots`, `ns.classes`, `ns.specs` | slot defs (`key`, `inv`, `label`), class to specs, spec to class |
 
 Spec ids are strings like `"warrior-arms"`. Slot keys: `head`, `mainHand`, `offHand`, `finger1/2`, `trinket1/2`, ...
@@ -81,7 +81,7 @@ Spec ids are strings like `"warrior-arms"`. Slot keys: `head`, `mainHand`, `offH
 
 ### How FMB picks
 - The data holds, per spec, faction and **level run** (`l` = first level the run applies), the pick `p` and a candidate
-  list `c = {{id, fit}, ...}` **ordered by `fit` descending** (FMB's score). `ns.Alternatives` takes everything after
+  list `c = { {id, fit}, ...}` **ordered by `fit` descending** (FMB's score). `ns.Alternatives` takes everything after
   the pick (not capped at five; the UI shows five). So gain **can** be shown, in FMB's own numbers (`pct` of the pick).
 - Level: `ns.MilestoneLevel(milestone, level)`; milestones `now, 20, 30, 40, 50, 60, raid, pvp`. At 60 "now" = the
   Pre-raid list. Runs exist for every level from 10 (`meta.minLevel`).
@@ -150,8 +150,8 @@ Not: recorder, gear score, EJ/mem/inspect diagnostics.
 FMB (global ForeverMyBis)            R2F
   meta/VERSION  ───────────────► FmbAdapter.Detect()  → "ok" | "missing" | "disabled" | "unsupported"
   state (spec, level, faction) ─► FmbAdapter.Context()
-  SlotEntry/Alternatives ───────► FmbAdapter.Slot(slotKey) → { best = id, cands = {{id, fit, pct}} }
-  items[id] (so, dz, ql, b, r) ─► FmbAdapter.Item(id) → normalized { name, reqLevel, bind, sources = {{kind, ...}} }
+  SlotEntry/Alternatives ───────► FmbAdapter.Slot(slotKey) → { best = id, cands = { {id, fit, pct} } }
+  items[id] (so, dz, ql, b, r) ─► FmbAdapter.Item(id) → normalized { name, reqLevel, bind, sources = { {kind, ...} } }
   dungeons[name] ───────────────► FmbAdapter.Entrance(name)
                                         │
 quest log, zone, level, money ──► BiZMe.Context()

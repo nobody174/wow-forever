@@ -1,6 +1,6 @@
 # BiZMe! tab (R2F addon): easiest upgrade on my route, FMB as source
 
-Status: Phase 0 done (2026-12-10). Nothing built. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
+Status: Phase 0 done and open questions answered (2026-12-10). Nothing built. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
 (data build 1.60.1.71346, exported 2026-12-10).
 
 ## TL;DR
@@ -211,14 +211,11 @@ price table (generated, dated) ─► BiZMe.Price(id)
 - AH prices go stale; always show the date. Market (region/faction/realm type) must match the player or be labelled.
 - FMB's `state` reflects FMB's spec override, which may differ from R2F's `Spec.lua`; show which one is used.
 
-## Open questions for the owner
-1. Use FMB's view as the player sees it (`ns.SlotEntry`: their FMB settings, ignored items and, at 60, their own FMB
-   weights) or FMB's pure ranking (`ns.FmbSlotEntry`)? Recommendation: `SlotEntry`, so the tab never contradicts FMB.
-2. Spec: follow FMB's `state.specId` (includes an override set in FMB) or R2F's own `Spec.lua`? Recommendation: FMB's,
-   with the source shown ("from talents" / "chosen in FMB").
-3. Elite and group quests (`t="e"`, `t="g"`): tier 1 (on route) or between dungeon quest and dungeon drop?
-4. Cheap AH needs a price source. Options: (a) shipped dated AHledger table for FMB's BoE items, one market per faction
-   (EU/US?), (b) ask Emerge to expose FMB's AH scan, (c) both. Which market(s)?
-5. Send the Emerge request (above) now, or only after Phase 2 works on the internal namespace?
-6. "Up to five alternatives": FMB's list is longer than five; consider all candidates for "easiest", or only the pick
-   plus the first five? Recommendation: all, since easy items are often lower on the list.
+## Owner decisions on the Phase 0 questions (2026-12-10: "use your recommendations")
+1. **FMB view:** `ns.SlotEntry` (what the player sees in FMB, their settings, ignored items and own weights applied).
+2. **Spec:** FMB's `state.specId`, with its source shown ("from talents" / "chosen in FMB").
+3. **Elite and group quests** (`t="e"`, `t="g"`): tier 2, with dungeon quests (they need a group too), not tier 1.
+4. **Prices:** both. Ship a dated AHledger table for FMB's BoE list items, EU markets for both factions (the site's
+   default market), labelled with market and date; use FMB's AH scan instead if Emerge exposes it.
+5. **Emerge request:** send only after Phase 2 works on the internal namespace (so the request is concrete).
+6. **Candidates:** consider every candidate in FMB's list for "easiest", not only the pick plus five.

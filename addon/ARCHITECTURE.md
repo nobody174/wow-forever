@@ -15,7 +15,7 @@ It sits outside `RoadToForever/`, so it never ships.
 ## Layers (load order)
 1. **Plumbing**: `Locale`, `Util` (shared helpers such as `isSecret`), `ItemApi`, `Base64`, `Library` (DB, macro library), `Import`.
 2. **Data**: generated, never hand-edit (see `docs/pipeline.md`): `MacroData`, `TalentData`, `TrainingData`, `SpecData` (from the site's `specs.css`). Hand-kept: `FlightData` (flight times learned by the flight timer, shipped as a fallback).
-3. **Features**: macros (`Ranks`, `Macros`, `Setup`, `General`, `Bundle`), talents (`Talents`, `TalentCalc`, `Spec`: leading tree, painting, sigil, hue), `Professions`, waypoints (`Waypoint`, `Nav`), BiZMe! logic (`FmbAdapter`: the only reader of the ForeverMyBIS global, read only, version gate; `BiZMe`: effort ranking, no own scores; plan in `docs/bizme-tab-plan.md`), `Training`.
+3. **Features**: macros (`Ranks`, `Macros`, `Setup`, `General`, `Bundle`), talents (`Talents`, `TalentCalc`, `Spec`: leading tree, painting, sigil, hue), `Professions`, waypoints (`Waypoint`, `Nav`), BiZMe! (`UI/BiZMe` the tab; `FmbAdapter`: the only reader of the ForeverMyBIS global, read only, version gate; `BiZMe`: effort ranking, no own scores; plan in `docs/bizme-tab-plan.md`), `Training`.
 4. **Tweaks and reminders**: `Gameplay` (the registry: `R2F.Gameplay.Register{key, group, title, tip}`), `GameplayExtras/Quests/Chat`, `ActionBars`, `Bags`,
    and the reminder family on `R2F.Reminders.NewIcon` (`Stance`, `Ammo`, `Repair`, `Pet`, `Aspect`, `Timers`, `Rested`, `CombatBanner`, `Tracking`, `Buffs`);
    `QuickSettings` holds every CVar read and write.

@@ -103,6 +103,11 @@ def pages(lua, cls, spec):
         out.append(("gameplay-" + key, "R2F.MainWindow.Show('gameplay') R2F.GameplayTab.ShowPage(%r)" % key, "R2FMain"))
     out.append(("training", "R2F.MainWindow.Show('training')", "R2FMain"))
     out.append(("pvp", "R2F.MainWindow.Show('pvp')", "R2FMain"))
+    out.append(("bizme", "ForeverMyBis = nil R2F.MainWindow.Show('bizme') R2F.BiZMeTab.Refresh()", "R2FMain"))
+    sample = lua_path(os.path.join(TESTS, "fmb_sample.lua"))
+    out.append(("bizme-fmb", 'assert(loadfile("%s"))() FMB_SAMPLE() C_Map = C_Map or {} '
+                             'C_Map.GetBestMapForUnit = function() return 1435 end '
+                             "R2F.MainWindow.Show('bizme') R2F.BiZMeTab.Refresh()" % sample, "R2FMain"))
     out.append(("options", "R2F.MainWindow.Show('options')", "R2FMain"))
     out += [
         ("dialog-import", "R2F.ImportFrame.Show()", "R2FImport"),

@@ -128,7 +128,8 @@ function M.RankSlot(slot, ctx, itemOf, isRaid, wornPair)
       if item then
         local tier, src = M.Tier(item, ctx, isRaid and isRaid(c.id))
         if tier then
-          out.rows[#out.rows + 1] = { id = c.id, tier = tier, src = src, rank = c.rank, fit = c.fit, name = item.name }
+          out.rows[#out.rows + 1] = { id = c.id, tier = tier, src = src, rank = c.rank, fit = c.fit, name = item.name,
+            item = item }
         end
       end
     end
@@ -139,6 +140,42 @@ function M.RankSlot(slot, ctx, itemOf, isRaid, wornPair)
   end)
   out.suggestion = out.rows[1]
   return out
+end
+
+-- Filter groups for the tab's switches: which tiers each switch hides. Bags and "other" always show.
+M.FILTER_OF = { [1] = "quest", [2] = "quest", [3] = "dungeon", [4] = "ah" }
+
+--- Pure: the first row the filters let through (filters = { quest = bool, dungeon = bool, ah = bool }; nil = on).
+function M.Pick(slotResult, filters)
+  for _, r in ipairs(slotResult.rows or {}) do
+    local f = M.FILTER_OF[r.tier]
+    if not f or not filters or filters[f] ~= false then return r end
+  end
+  return nil
+end
+
+--- Pure: where Pin points for a row: { mapId, x, y, label, zone } or nil (bags, AH, world drops have no place).
+--- entrance(name) -> { mapId, x, y, zone } (FMB's dungeon entrances).
+function M.PinTarget(row, faction, entrance)
+  local item = row and row.item
+  if not item then return nil end
+  local kind = row.src and row.src.kind
+  if kind == "quest" then
+    for _, loc in ipairs(item.questLocs or {}) do
+      if not loc.faction or not faction or loc.faction == faction then
+        return { mapId = loc.mapId, x = loc.x, y = loc.y, label = loc.npc or loc.quest or item.name, zone = loc.zone }
+      end
+    end
+  end
+  if kind == "quest" or kind == "drop" then
+    for _, d in ipairs(item.dungeons or {}) do
+      local e = not M.RAIDS[d] and entrance and entrance(d)
+      if e and e.mapId and e.x and e.y then
+        return { mapId = e.mapId, x = e.x, y = e.y, label = d, zone = e.zone }
+      end
+    end
+  end
+  return nil
 end
 
 -- ---------------------------------------------------------------------------------------------

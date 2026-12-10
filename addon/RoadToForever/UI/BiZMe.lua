@@ -1,0 +1,281 @@
+-- UI/BiZMe.lua: the BiZMe! tab. Per slot, the easiest upgrade you can get now, from ForeverMyBIS's picks.
+--
+-- A header plate (spec, level, FMB version), three switches (quests, dungeons, auction house), then one row per slot:
+-- the slot, the item's icon and name, how to get it, FMB's best for the slot as a reference, an effort chip and a Pin
+-- button (the BiZNav arrow). Without FMB, with an FMB version we do not know, or in a fight the list gives way to one
+-- line that says so. The logic is BiZMe.lua, the only FMB reader FmbAdapter.lua. Read only apart from the arrow:
+-- our own frames, our own tooltip lines, nothing written into the game or into FMB.
+
+local _, R2F = ...
+local L = R2F.L
+local UI = R2F.UI
+
+local Tab = {}
+R2F.BiZMeTab = Tab
+
+local ROW_H = 50
+local VIEW_W, VIEW_H = 622, 372
+local ICON_FALLBACK = "Interface\\Icons\\INV_Misc_QuestionMark"
+local CHIP = { [0] = "BIZME_CHIP_BAGS", "BIZME_CHIP_ROUTE", "BIZME_CHIP_GROUP", "BIZME_CHIP_DUNGEON", "BIZME_CHIP_AH",
+  "BIZME_CHIP_OTHER" }
+local STATUS = { missing = "BIZME_MISSING", disabled = "BIZME_DISABLED", unsupported = "BIZME_UNSUPPORTED",
+  combat = "BIZME_COMBAT" }
+local FILTERS = { "quest", "dungeon", "ah" }
+
+local page, scroll, content, status, headLeft, headRight, credit
+local rows, boxes = {}, {}
+local filters = { quest = true, dungeon = true, ah = true } -- this session only
+local last -- the last BiZMe.Build() result
+local pending = false
+
+-- The game's name (in its language and quality colour, as a link) and icon, else FMB's English name.
+local function itemText(id, item)
+  local gameId = item and item.gameId or id
+  local name, link = R2F.Item.Info(gameId)
+  local icon = select(5, R2F.Item.Instant(gameId))
+  return link or name or (item and item.name) or ("#" .. tostring(id)), icon or ICON_FALLBACK
+end
+
+local function slotLabel(key)
+  return L["BIZME_SLOT_" .. key:upper()] or key
+end
+
+local function sourceText(r)
+  local kind = r.src and r.src.kind
+  if kind == "bags" then return L.BIZME_SRC_BAGS end
+  if kind == "ah" then
+    return (r.src.unaffordable and L.BIZME_SRC_AH_POOR or L.BIZME_SRC_AH):format(R2F.Gameplay.Money(r.src.price))
+  end
+  local line = R2F.Fmb.SourceLine(r.id)
+  if line then return line end
+  -- FMB gave no words: our own short line from its record
+  local item = r.item or {}
+  if kind == "quest" then
+    local loc = item.questLocs and item.questLocs[1]
+    if loc and loc.quest then return L.BIZME_SRC_QUEST:format(loc.quest, loc.zone or "?") end
+  elseif kind == "drop" and item.dungeons and item.dungeons[1] then
+    return L.BIZME_SRC_DROP:format(item.dungeons[1])
+  end
+  return L.BIZME_SRC_UNKNOWN
+end
+
+local function showTip(self)
+  local r = self.r2fRow
+  if not r then return end
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  local gameId = r.item and r.item.gameId or r.id
+  if GameTooltip.SetItemByID then
+    GameTooltip:SetItemByID(gameId)
+  else
+    GameTooltip:AddLine(r.name or tostring(r.id), 1, 1, 1)
+  end
+  GameTooltip:AddLine(" ")
+  GameTooltip:AddLine(L.BIZME_TIP_FMB, 0.7, 0.7, 0.7, true)
+  GameTooltip:Show()
+end
+
+local function pin(self)
+  local t = self.r2fTarget
+  if not t then return end
+  if R2F.InCombat() then R2F.Print(L.BIZME_PIN_COMBAT) return end
+  if R2F.Nav.SetTarget(t.mapId, t.x, t.y, t.label, t.zone) then
+    R2F.Print(L.NAV_SET:format(t.label or ""))
+  else
+    R2F.Print(L.NAV_NO_WORLD)
+  end
+end
+
+local function row(i)
+  if rows[i] then return rows[i] end
+  local b = CreateFrame("Button", nil, content)
+  b:SetSize(VIEW_W - 6, ROW_H)
+  b:SetPoint("TOPLEFT", content, "TOPLEFT", 0, -(i - 1) * ROW_H)
+  b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+  local hl = b.GetHighlightTexture and b:GetHighlightTexture()
+  if hl then R2F.Theme.PaintVertex(hl, "highlight") end
+  b.slot = b:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
+  b.slot:SetPoint("TOPLEFT", 6, -6)
+  b.slot:SetWidth(72)
+  b.slot:SetJustifyH("LEFT")
+  b.icon = b:CreateTexture(nil, "BORDER")
+  b.icon:SetSize(30, 30)
+  b.icon:SetPoint("TOPLEFT", 84, -10)
+  local border = b:CreateTexture(nil, "OVERLAY")
+  border:SetTexture("Interface\\Buttons\\UI-Quickslot2")
+  border:SetSize(52, 52)
+  border:SetPoint("CENTER", b.icon, "CENTER", 0, -1)
+  R2F.Deco.Slot(b, b.icon, border, 30)
+  b.name = b:CreateFontString(nil, "ARTWORK", "R2FBody")
+  b.name:SetPoint("TOPLEFT", 126, -4)
+  b.name:SetWidth(330)
+  b.name:SetJustifyH("LEFT")
+  b.name:SetWordWrap(false)
+  b.source = b:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
+  b.source:SetPoint("TOPLEFT", 126, -19)
+  b.source:SetWidth(330)
+  b.source:SetJustifyH("LEFT")
+  b.source:SetWordWrap(false)
+  b.best = b:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
+  b.best:SetPoint("TOPLEFT", 126, -33)
+  b.best:SetWidth(330)
+  b.best:SetJustifyH("LEFT")
+  b.best:SetWordWrap(false)
+  b.chip = b:CreateFontString(nil, "ARTWORK", "R2FHeadingSmall")
+  b.chip:SetPoint("TOPRIGHT", b, "TOPRIGHT", -70, -6)
+  b.chip:SetWidth(90)
+  b.chip:SetJustifyH("RIGHT")
+  b.pin = UI.Button(b, "secondary", L.BIZME_PIN)
+  b.pin:SetSize(56, 20)
+  b.pin:SetPoint("TOPRIGHT", b, "TOPRIGHT", -6, -4)
+  b.pin:SetScript("OnClick", pin)
+  b.pin:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    GameTooltip:AddLine(self.r2fTarget and L.BIZME_PIN_TIP or L.BIZME_PIN_NONE, 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  b.pin:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  b:SetScript("OnEnter", showTip)
+  b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  rows[i] = b
+  return b
+end
+
+local function fillRow(b, s, faction)
+  b.slot:SetText(slotLabel(s.key))
+  local r = R2F.BiZMe.Pick(s, filters)
+  b.r2fRow = r
+  local bestName = s.best and (itemText(s.best, R2F.Fmb.Item(s.best)))
+  b.best:SetText(bestName and L.BIZME_BEST:format(bestName) or "")
+  if r then
+    local text, icon = itemText(r.id, r.item)
+    b.icon:SetTexture(icon)
+    b.icon:SetDesaturated(r.src and r.src.unaffordable or false)
+    b.name:SetText(text)
+    b.source:SetText(sourceText(r))
+    b.chip:SetText(L[CHIP[r.tier]] or "")
+    R2F.Theme.PaintText(b.chip, (r.tier == R2F.BiZMe.TIER.OTHER or (r.src and r.src.unaffordable)) and "dim" or "heading")
+    b.r2fTarget = R2F.BiZMe.PinTarget(r, faction, R2F.Fmb.Entrance)
+  else
+    b.icon:SetTexture(ICON_FALLBACK)
+    b.icon:SetDesaturated(true)
+    b.name:SetText(s.done and L.BIZME_DONE or L.BIZME_NOTHING)
+    b.source:SetText("")
+    b.chip:SetText("")
+    b.r2fTarget = nil
+  end
+  b.pin.r2fTarget = b.r2fTarget
+  if b.r2fTarget then b.pin:Enable() else b.pin:Disable() end
+  b:Show()
+end
+
+function Tab.Refresh()
+  if not page then return end
+  pending = false
+  last = R2F.BiZMe.Build()
+  local ok = last.status == "ok"
+  scroll:SetShown(ok)
+  for _, key in ipairs(FILTERS) do
+    boxes[key]:SetShown(ok)
+    if boxes[key].SetChecked then boxes[key]:SetChecked(filters[key]) end
+  end
+  if not ok then
+    status:SetText(L[STATUS[last.status]] or L.BIZME_UNSUPPORTED)
+    status:Show()
+    headLeft:SetText(L.BIZME_HEAD)
+    headRight:SetText(last.version and L.BIZME_FMB_VERSION:format(last.version) or "")
+    for _, b in ipairs(rows) do b:Hide() end
+    return
+  end
+  status:Hide()
+  local ctx = last.ctx
+  local spec = R2F.Fmb.SpecName(ctx.specId)
+  if not spec then -- "druid-feral" -> "Feral"
+    local tail = tostring(ctx.specId):match("%-(.+)$") or tostring(ctx.specId)
+    spec = tail:sub(1, 1):upper() .. tail:sub(2)
+  end
+  local from = ctx.specSource == "chosen" and L.BIZME_SPEC_CHOSEN or L.BIZME_SPEC_TALENTS
+  headLeft:SetText(L.BIZME_HEAD)
+  headRight:SetText(L.BIZME_HEAD_RIGHT:format(spec, from, ctx.level, ctx.version or "?"))
+  for i, s in ipairs(last.slots) do fillRow(row(i), s, ctx.faction) end
+  for i = #last.slots + 1, #rows do rows[i]:Hide() end
+  content:SetHeight(math.max(#last.slots * ROW_H, VIEW_H))
+end
+
+-- Coalesce bursts of events (bag updates, quest log) into one refresh, only while the page shows.
+local function request()
+  if not (page and page:IsVisible()) or pending then return end
+  pending = true
+  if C_Timer and C_Timer.After then
+    C_Timer.After(0.5, function() if pending and page:IsVisible() then Tab.Refresh() else pending = false end end)
+  else
+    Tab.Refresh()
+  end
+end
+Tab.Request = request
+
+local function onWheel(self, delta)
+  local max = math.max(0, content:GetHeight() - VIEW_H)
+  self:SetVerticalScroll(math.max(0, math.min(max, (self:GetVerticalScroll() or 0) - delta * ROW_H)))
+end
+
+function Tab.Build(f)
+  if page then return end
+  page = f
+  local plate = CreateFrame("Frame", nil, f)
+  plate:SetPoint("TOPLEFT", 6, -4)
+  plate:SetSize(VIEW_W, 32)
+  R2F.Deco.Panel(plate, "hairline", 0, 0, VIEW_W, 32)
+  headLeft = plate:CreateFontString(nil, "ARTWORK", "R2FHeading")
+  headLeft:SetPoint("LEFT", 12, 0)
+  headLeft:SetWidth(200)
+  headLeft:SetJustifyH("LEFT")
+  headRight = plate:CreateFontString(nil, "ARTWORK", "R2FBody")
+  headRight:SetPoint("RIGHT", -12, 0)
+  headRight:SetWidth(390)
+  headRight:SetJustifyH("RIGHT")
+
+  local x = 12
+  for _, key in ipairs(FILTERS) do
+    local box = UI.CheckButton(f, L["BIZME_FILTER_" .. key:upper()])
+    box:SetPoint("TOPLEFT", f, "TOPLEFT", x, -42)
+    box:SetScript("OnClick", function()
+      filters[key] = not filters[key]
+      Tab.Refresh()
+    end)
+    boxes[key] = box
+    x = x + 150
+  end
+
+  scroll = UI.TryTemplate("ScrollFrame", "R2FBiZMeScroll", f, "UIPanelScrollFrameTemplate",
+    function(s) return s.SetScrollChild ~= nil end) or CreateFrame("ScrollFrame", "R2FBiZMeScrollPlain", f)
+  scroll:SetPoint("TOPLEFT", 6, -72)
+  scroll:SetSize(VIEW_W, VIEW_H)
+  content = CreateFrame("Frame", nil, scroll)
+  content:SetSize(VIEW_W - 6, VIEW_H)
+  scroll:SetScrollChild(content)
+  scroll:EnableMouseWheel(true)
+  scroll:SetScript("OnMouseWheel", onWheel)
+
+  status = f:CreateFontString(nil, "ARTWORK", "R2FBody")
+  status:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -60)
+  status:SetWidth(VIEW_W - 40)
+  status:SetJustifyH("LEFT")
+  status:Hide()
+
+  credit = f:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
+  credit:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 10, 10)
+  credit:SetWidth(VIEW_W)
+  credit:SetJustifyH("LEFT")
+  credit:SetText(L.BIZME_CREDIT)
+
+  local ev = CreateFrame("Frame")
+  for _, e in ipairs({ "PLAYER_EQUIPMENT_CHANGED", "BAG_UPDATE_DELAYED", "QUEST_LOG_UPDATE", "PLAYER_MONEY",
+    "ZONE_CHANGED_NEW_AREA", "PLAYER_LEVEL_UP", "GET_ITEM_INFO_RECEIVED", "PLAYER_REGEN_ENABLED" }) do
+    pcall(ev.RegisterEvent, ev, e)
+  end
+  ev:SetScript("OnEvent", request)
+end
+
+function Tab.Frame() return page end
+function Tab.Last() return last end
+function Tab.SetFilter(key, on) filters[key] = on and true or false end

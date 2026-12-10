@@ -73,6 +73,7 @@ UI\Reminders.lua
 UI\Gameplay.lua
 UI\Training.lua
 UI\PvP.lua
+UI\BiZMe.lua
 UI\SetupTab.lua
 UI\Settings.lua
 UI\MacroBook.lua

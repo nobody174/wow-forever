@@ -215,3 +215,21 @@ function A.HaveItem(id)
   local ok, res = pcall(g.HaveItem, id)
   return ok and res and true or false
 end
+
+--- FMB's name for a spec ("Feral"), or nil.
+function A.SpecName(specId)
+  if not A.Ok() then return nil end
+  local g = fmb()
+  local ok, name = pcall(function() local s = g.specs and g.specs[specId] return s and s.name end)
+  return ok and type(name) == "string" and name or nil
+end
+
+--- FMB's own words for where an item comes from, in the game's language ("Drop: X in Sunken Temple"), or nil.
+--- Text only: a failure here does not turn the adapter unsupported.
+function A.SourceLine(id)
+  if not A.Ok() then return nil end
+  local g = fmb()
+  if type(g.ItemSourceLine) ~= "function" then return nil end
+  local ok, line = pcall(g.ItemSourceLine, id)
+  return ok and type(line) == "string" and line or nil
+end

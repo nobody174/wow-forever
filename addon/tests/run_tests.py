@@ -1803,8 +1803,8 @@ def test_reminders():
     # The HUD slot colours come from the look's roles (Theme hudMissing).
     RED = lua.eval("(function() local c = R2F.Reminders.StateColor(\"missing\") return table.concat({ c[1], c[2], c[3] }, \",\") end)()")
     MW = lua.eval("R2F.MainWindow")
-    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 8)]
-    check(keys == ["home", "talents", "training", "pvp", "macros", "gameplay", "options"], "15.4/15.5/19 tab order: %s" % keys)
+    keys = [lua.eval("R2F.MainWindow.TABS[%d]" % i) for i in range(1, 9)]
+    check(keys == ["home", "talents", "training", "bizme", "pvp", "macros", "gameplay", "options"], "15.4/15.5/19 tab order: %s" % keys)
     lua.execute('SlashCmdList.R2F("reminders")')
     lua.execute('R2F.GameplayTab.ShowPage("icons")')
     check(MW.CurrentTab() == "gameplay", "15.4 /r2f reminders (the old name) opens the Gameplay tab")
@@ -3991,12 +3991,12 @@ def check_shell(lua):
     """Overhaul phase 4: 680 x 560, a tab strip, the cog page, one content rectangle, the size clamp, combat."""
     lua.execute("R2FDB.settings.menuScale = 1 R2F.MainWindow.Show('home')")
     check(lua.eval("R2FMain:GetWidth()") == 680 and lua.eval("R2FMain:GetHeight()") == 560, "the window is 680 x 560")
-    check(lua_table_to_list(lua.eval("R2F.MainWindow.STRIP")) == ["home", "talents", "training", "pvp", "macros", "gameplay"],
+    check(lua_table_to_list(lua.eval("R2F.MainWindow.STRIP")) == ["home", "talents", "training", "bizme", "pvp", "macros", "gameplay"],
           "the tab strip")
     check(lua.eval("""(function() for _, key in ipairs(R2F.MainWindow.TABS) do R2F.MainWindow.Show(key) end
       local n = 0 for _, f in ipairs(TEST.allFrames) do
         if f.__parent == R2FMain and f.__kind == 'Frame' and f.__w == R2F.UI.CONTENT.w and f.__h == R2F.UI.CONTENT.h then n = n + 1 end
-      end return n end)()""") == 7, "every page is the one content rectangle")
+      end return n end)()""") == 8, "every page is the one content rectangle")
     lua.execute("R2F.MainWindow.Show('home') R2FMain.r2fCog:Click()")
     check(lua.eval("R2F.MainWindow.CurrentTab()") == "options" and lua.eval("R2F.MainWindow.Title()") == "Road to Forever: Settings",
           "the cog opens the settings page")
@@ -4693,7 +4693,7 @@ def test_step6_ui(templates, fx):
 
     # ---- Main window tabs ----------------------------------------------------
     n = find_frames(lua, "f.r2fKey ~= nil", "MTABS")
-    check(n == 6, "six tabs on the strip")
+    check(n == 7, "seven tabs on the strip")
     lua.execute("NAV = {} for _, f in ipairs(MTABS) do NAV[f.r2fKey] = f end "
                 "MTABS = {NAV.home, NAV.macros, NAV.talents, NAV.gameplay, NAV.training}")
     labels = [lua.eval("MTABS[%d]:GetText()" % i) for i in range(1, 6)]
@@ -8792,6 +8792,7 @@ def main():
     test_training_forever_shape()
     test_item_api_modern()
     test_bizme_fmb()
+    test_bizme_tab()
     print("%d checks passed, %d failed" % (PASSES, len(FAILS)))
     sys.exit(1 if FAILS else 0)
 
@@ -10046,6 +10047,54 @@ def test_bizme_fmb():
     check(lua.eval("R2F.BiZMe.Build().status") == "unsupported", "bizme: an FMB error turns the tab unsupported, no error")
     check("boom" in (lua.eval("R2F.Fmb.Broken()") or ""), "bizme: the reason is kept for debug")
     check(detect()[0] == "unsupported", "bizme: stays unsupported for the session")
+
+
+
+def test_bizme_tab():
+    """BiZMe! Phase 2: the tab. Empty states without FMB, one row per slot with FMB, filters, Pin -> the arrow."""
+    sample = os.path.join(HERE, "fmb_sample.lua").replace("\\", "/")
+    lua = new_runtime(True)
+    lua.execute("TEST.reset()")
+    lua.execute('assert(loadfile("%s"))()' % sample)
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    lua.execute("R2F.MainWindow.Show('bizme')")
+    check(lua.eval("R2F.MainWindow.CurrentTab()") == "bizme", "bizme tab: opens")
+    check(lua.eval("R2F.MainWindow.Title()") == "Road to Forever: BiZMe!", "bizme tab: title")
+    check(lua.eval("R2F.BiZMeTab.Last().status") == "missing", "bizme tab: without FMB -> missing")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.BIZME_MISSING and f.__shown ~= false", "MISS")
+    check(lua.eval("#MISS") == 1, "bizme tab: says 'Install ForeverMyBIS to use this tab'")
+    lua.execute("""
+      FMB_SAMPLE()
+      C_Map = C_Map or {}; C_Map.GetBestMapForUnit = function() return 1435 end
+      C_QuestLog = C_QuestLog or {}; C_QuestLog.IsQuestFlaggedCompleted = function() return false end
+      GetMoney = function() return 1000000 end
+      NAVCALLS = {}
+      R2F.Nav.SetTarget = function(m, x, y, label) NAVCALLS[#NAVCALLS + 1] = { m, x, y, label } return true end
+    """)
+    lua.execute("R2F.BiZMeTab.Refresh()")
+    check(lua.eval("R2F.BiZMeTab.Last().status") == "ok", "bizme tab: with FMB -> ok")
+    find_frames(lua, "f.__kind == 'Button' and f.r2fRow ~= nil and f.__shown ~= false", "BROWS")
+    check(lua.eval("#BROWS") == 4, "bizme tab: a suggestion on the four slots that have one")
+    find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:find(\"FMB's best for this slot\")", "BEST")
+    check(lua.eval("#BEST") >= 5, "bizme tab: the reference line on every slot that has an FMB best")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.BIZME_DONE", "DONE")
+    check(lua.eval("#DONE") == 1, "bizme tab: back says you wear FMB's best")
+    lua.execute("HEAD = nil for _, b in ipairs(BROWS) do if b.r2fRow.id == 90004 then HEAD = b end end")
+    check(lua.eval("HEAD ~= nil and HEAD.pin.r2fTarget ~= nil") is True, "bizme tab: the route quest row can be pinned")
+    lua.execute("HEAD.pin:Click()")
+    check(lua.eval("#NAVCALLS") == 1 and lua.eval("NAVCALLS[1][1]") == 1435 and lua.eval("NAVCALLS[1][4]") == "Someone",
+          "bizme tab: Pin points the arrow at the quest giver")
+    lua.execute("TEST.combat = true; HEAD.pin:Click(); TEST.combat = false")
+    check(lua.eval("#NAVCALLS") == 1, "bizme tab: Pin refuses in combat")
+    lua.execute("R2F.BiZMeTab.SetFilter('quest', false); R2F.BiZMeTab.Refresh()")
+    check(lua.eval("R2F.BiZMe.Pick(R2F.BiZMeTab.Last().slots[1], { quest = false })") is None,
+          "bizme tab: quests off -> the head slot has nothing left")
+    lua.execute("R2F.BiZMeTab.SetFilter('quest', true)")
+    lua.execute("ForeverMyBis.VERSION = '9.0.0'; R2F.BiZMeTab.Refresh()")
+    find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.BIZME_UNSUPPORTED and f.__shown ~= false", "UNS")
+    check(lua.eval("#UNS") == 1, "bizme tab: an unknown FMB version says 'not supported yet'")
 
 
 if __name__ == "__main__":

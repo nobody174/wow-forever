@@ -1,7 +1,8 @@
 # BiZMe! tab (R2F addon): easiest upgrade on my route, FMB as source
 
 Status: Phase 0 done, Phase 1 built (2026-12-10): `addon/RoadToForever/FmbAdapter.lua`, `BiZMe.lua`, tests
-`test_bizme_fmb` on `addon/tests/fmb_sample.lua`. No UI yet (Phase 2). Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
+`test_bizme_fmb` on `addon/tests/fmb_sample.lua`. Phase 2 built (2026-12-10): `UI/BiZMe.lua`, tab between Training and PvP, `/r2f bizme` / `/r2f biz`,
+tests `test_bizme_tab`, layout preview pages `bizme` and `bizme-fmb`. In-game tests: TESTING 5.169, 5.170. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
 (data build 1.60.1.71346, exported 2026-12-10).
 
 ## TL;DR
@@ -180,7 +181,8 @@ price table (generated, dated) ─► BiZMe.Price(id)
    carry rule salvaged). Tests: detect states (missing / disabled / ok / unsupported / malformed tables), slot read on
    the fixture, tier mapping per source kind, raid and rep hidden, rolled-suffix id mapping, `pcall` on a throwing stub,
    no writes into `ForeverMyBis` (metatable guard in the test).
-2. **Tab**: list, empty states, reference line, Pin via BiZNav, filters (quest / dungeon / AH), locale strings,
+2. **Tab** - **built 2026-12-10** (the `/biz` slash alias became `/r2f biz`, no new global; filters are per
+   session; the tab strip shrinks tabs to 90 px to fit seven). Original scope: list, empty states, reference line, Pin via BiZNav, filters (quest / dungeon / AH), locale strings,
    `OptionalDeps`, `/biz` alias, `GET_ITEM_INFO_RECEIVED`. Tests: `layout_preview.py --check`, locale keys present,
    no combat refresh (stub `InCombatLockdown`), Pin calls `Nav.SetTarget` with FMB coords; in-game TESTING.md entries
    (with FMB, without FMB, FMB disabled).

@@ -38,3 +38,5 @@ A browser from a Claude session: a `claude -p --allowedTools "mcp__claude-in-chr
 ## Where to look
 `CLAUDE.md` (rules and the doc table) -> `docs/` (per area) -> `addon/ARCHITECTURE.md` (the addon in one page) -> `addon/ADDON_PLAN.md` (design history, read by section) -> `BACKLOG.md` / `CHANGELOG.md`.
 Reviews: `docs/reviews/`.
+
+Phone width: `python -m http.server 8765` in the repo root, then `node tools/phone_check.mjs <folder outside the repo> index.html "talents.html#druid" ...` (Chrome mobile emulation 390x844: overflow, tap targets, script errors, screenshots). The browser-review skill cannot shrink its window; use this.

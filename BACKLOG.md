@@ -35,7 +35,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Builds: a second source for the three most played specs.
 - Art, if the owner makes it: Warrior Arms painting (faint hard-edged centre strip).
 - Extra animations (7.15 of the visual identity review): spec-switch flash, point-spent tick, title "ink in".
-- Class quick starts: all nine classes are built and shipped (see CHANGELOG). Still to do: owner tests the rotations in game and reports mistakes; phone-width check on a real phone; tap size of the talent toolbar buttons (about 28px); optional local fallback for the hotlinked zamimg icons; library (full guide) pages for the other classes.
+- Class quick starts: all nine classes are built and shipped (see CHANGELOG). Still to do: owner tests the rotations in game and reports mistakes; phone width checked in emulation 2026-12-10 (fine), a real phone still untested; tap size of the talent toolbar buttons (about 28px); optional local fallback for the hotlinked zamimg icons; library (full guide) pages for the other classes.
 - Shaman guides: all three quick starts are built (Resto and Enhancement pushed, Elemental in review). Owner tests the Enhancement and Elemental rotations in game. Still to do: library guides for Enhancement and Elemental, an Elemental leveling table, maybe a Shaman hub page. Same pattern (quick start + library), maybe a Shaman hub linking all three. Check Copy button feedback on a real phone.
 
 ## Maintenance

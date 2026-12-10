@@ -284,19 +284,29 @@
      "when": "Trinkets, Rage, racial and Stormstrike on one key."
     },
     {
-     "name": "Weapon imbue selector",
+     "name": "Windfury Weapon",
      "i": "spell_nature_cyclone",
-     "when": "Plain press: Windfury Weapon. Shift: Flametongue. Ctrl: Frostbrand. Alt: Rockbiter."
+     "when": "Sources are unsure about /use 16. Remove it if the imbue applies without it."
+    },
+    {
+     "name": "Flametongue Weapon",
+     "i": "spell_fire_flametounge",
+     "when": "Sources are unsure about /use 16. Remove it if the imbue applies without it."
+    },
+    {
+     "name": "Frostbrand Weapon",
+     "i": "spell_frost_frostbrand",
+     "when": "Sources are unsure about /use 16. Remove it if the imbue applies without it."
+    },
+    {
+     "name": "Rockbiter Weapon",
+     "i": "spell_nature_rockbiter",
+     "when": "Reapply the weapon buff in one press."
     },
     {
      "name": "Melee totem sequence",
      "i": "spell_nature_earthbindtotem",
      "when": "Press three times: Strength of Earth, Windfury, Mana Spring."
-    },
-    {
-     "name": "Earth Shock (interrupt)",
-     "i": "spell_nature_earthshock",
-     "when": "Press when an enemy starts a bad cast."
     }
    ],
    "links": [

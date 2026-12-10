@@ -255,19 +255,9 @@
      "when": "Casts Holy Shock."
     },
     {
-     "name": "Holy Light / Flash of Light: mouseover",
-     "i": "spell_holy_flashheal",
-     "when": "Big heal; Shift for the quick one."
-    },
-    {
-     "name": "Light's Vigil, then Holy Shock",
-     "i": "ability_paladin_judgementofthepure",
-     "when": "Place the Vigil; Shift to set it off."
-    },
-    {
-     "name": "Divine Favor heal",
-     "i": "spell_holy_heal",
-     "when": "Guaranteed-crit heal; Shift for Flash of Light."
+     "name": "Holy Light",
+     "i": "spell_holy_holybolt",
+     "when": "Casts Holy Light."
     },
     {
      "name": "Flash of Light",
@@ -275,9 +265,14 @@
      "when": "Casts Flash of Light."
     },
     {
-     "name": "Holy Light",
-     "i": "spell_holy_holybolt",
-     "when": "Casts Holy Light."
+     "name": "Light's Vigil",
+     "i": "ability_paladin_judgementofthepure",
+     "when": "Casts Light's Vigil."
+    },
+    {
+     "name": "Divine Favor heal",
+     "i": "spell_holy_heal",
+     "when": "Guaranteed-crit heal; Shift for Flash of Light."
     }
    ],
    "links": [

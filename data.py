@@ -2648,7 +2648,7 @@ MAGE_PAGE_MACROS = [
      "Buffs",
      "Remove Lesser Curse: mouseover",
      "Decurse what you hover.",
-     "Alt or no target casts on yourself.",
+     "With no target it casts on yourself.",
      "",
      "#showtooltip Remove Lesser Curse\n/cast [@mouseover,help,nodead][help,nodead][@player] Remove Lesser Curse",
      ["fdb"],

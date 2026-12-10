@@ -279,9 +279,14 @@
      "when": "Marks your target and sends your pet in."
     },
     {
-     "name": "Arcane Shot / Summon Hawk",
+     "name": "Arcane Shot",
+     "i": "ability_impalingbolt",
+     "when": "Casts Arcane Shot, Auto Shot."
+    },
+    {
+     "name": "Summon Hawk",
      "i": "ability_hunter_animalhandler",
-     "when": "Plain press: Arcane Shot. Shift: Summon Hawk."
+     "when": "Casts Auto Shot, Summon Hawk."
     },
     {
      "name": "Bestial Wrath burst",
@@ -289,9 +294,14 @@
      "when": "Pet in, trinket, Bestial Wrath. Hold Shift to add Rapid Fire."
     },
     {
-     "name": "One-key pet care",
+     "name": "Call / Revive / Mend (one button)",
      "i": "ability_hunter_mendpet",
-     "when": "Calls your pet, revives it (or Shift), or mends it: whichever applies."
+     "when": "Casts Call Pet, Mend Pet, Revive Pet."
+    },
+    {
+     "name": "Revive Pet",
+     "i": "ability_hunter_beastsoothe",
+     "when": "Casts Revive Pet."
     },
     {
      "name": "Aspect: Hawk in combat, Cheetah out",
@@ -299,9 +309,9 @@
      "when": "Hawk in a fight, Cheetah out of one."
     },
     {
-     "name": "Freezing / Frost Trap",
+     "name": "Freezing Trap",
      "i": "spell_frost_chainsofice",
-     "when": "Freezing Trap; Shift for Frost Trap. Stops your attacks so the trap holds."
+     "when": "Stops attacking and parks the pet."
     }
    ],
    "links": [

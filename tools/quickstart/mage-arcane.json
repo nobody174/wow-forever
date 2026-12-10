@@ -239,9 +239,19 @@
    "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
    "items": [
     {
-     "name": "Arcane Blast key",
+     "name": "Arcane Blast",
      "i": "spell_arcane_blast",
-     "when": "Blast, with Missiles and Frostbolt on modifiers."
+     "when": "Casts Arcane Blast."
+    },
+    {
+     "name": "Arcane Missiles (spam-safe)",
+     "i": "spell_nature_starfall",
+     "when": "Spam without cutting the channel."
+    },
+    {
+     "name": "Frostbolt",
+     "i": "spell_nature_starfall",
+     "when": "Casts Frostbolt."
     },
     {
      "name": "Arcane Power burst",
@@ -249,24 +259,24 @@
      "when": "Trinkets, Arcane Power, then Blast."
     },
     {
-     "name": "Presence of Mind instant cast",
+     "name": "Presence of Mind, then Arcane Blast",
      "i": "spell_nature_enchantarmor",
-     "when": "Instant big spell; pick it with a modifier."
+     "when": "If the first cooldown is not ready the macro may stop there; keep your normal spells bound too."
     },
     {
-     "name": "Counterspell (interrupt)",
-     "i": "spell_frost_iceshock",
-     "when": "Stops the cast, even mid-cast."
+     "name": "Presence of Mind + Pyroblast",
+     "i": "spell_fire_fireball02",
+     "when": "The classic burst combo for Arcane/Fire hybrids: instant Pyroblast. While the first spell is on cooldown this button does nothing: use the plain spell button then."
     },
     {
-     "name": "Polymorph: focus, mouseover or target",
-     "i": "spell_nature_polymorph",
-     "when": "Sheep without losing your target."
+     "name": "Presence of Mind, then Polymorph",
+     "i": "spell_nature_enchantarmor",
+     "when": "If the first cooldown is not ready the macro may stop there; keep your normal spells bound too."
     },
     {
-     "name": "Use any mana gem",
-     "i": "inv_misc_gem_ruby_01",
-     "when": "Uses the best gem you carry."
+     "name": "Presence of Mind + Frostbolt",
+     "i": "spell_frost_frostbolt02",
+     "when": "Instant-cast next spell. While the first spell is on cooldown this button does nothing: use the plain spell button then."
     }
    ],
    "links": [

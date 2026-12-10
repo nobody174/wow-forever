@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## 0.97.0 (2026-12-10)
+- Macros: no more Shift, Ctrl or Alt choices. Each spell has its own macro now (Lightning Bolt and Chain Lightning, Magma Totem and Fire Nova, every curse, every seal, ...). Only Warrior stance swapping and Druid form swapping keep their modifier keys.
+
 ## 0.96.1 (2026-12-10)
 - No change in game. This release goes out with the site's new quick start pages for every class and the Water Walking and Water Breathing macro icons on the macros page.
 

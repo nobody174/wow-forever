@@ -220,9 +220,14 @@
      "when": "Casts Greater Heal."
     },
     {
-     "name": "Heal / Flash Heal: mouseover",
+     "name": "Heal",
      "i": "spell_holy_heal02",
-     "when": "Steady heal; Shift for the fast one."
+     "when": "Casts Heal."
+    },
+    {
+     "name": "Flash Heal",
+     "i": "spell_holy_flashheal",
+     "when": "Casts Flash Heal."
     },
     {
      "name": "Prayer of Mending",

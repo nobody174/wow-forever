@@ -293,9 +293,14 @@
      "when": "Press three times: Searing Totem, Flame Shock, Lightning Bolt."
     },
     {
-     "name": "Lightning Bolt, Shift Chain",
+     "name": "Lightning Bolt: assist",
      "i": "spell_nature_lightning",
-     "when": "Plain press: Lightning Bolt. Hold Shift: Chain Lightning."
+     "when": "Bolts your target, or your friend's target."
+    },
+    {
+     "name": "Chain Lightning",
+     "i": "spell_nature_chainlightning",
+     "when": "Casts Chain Lightning."
     },
     {
      "name": "Lightning Mastery + Lightning Bolt",
@@ -308,14 +313,19 @@
      "when": "Trinkets, racial and a bolt on one press. Use it with Lightning Mastery."
     },
     {
-     "name": "Fire totems and Fire Nova",
+     "name": "Fire Nova",
      "i": "spell_fire_sealoffire",
-     "when": "Plain press: Fire Nova. Shift: Searing Totem. Ctrl: Magma Totem."
+     "when": "Fire Nova needs an active fire totem."
     },
     {
-     "name": "Earth Shock (interrupt)",
-     "i": "spell_nature_earthshock",
-     "when": "Press when an enemy starts a bad cast."
+     "name": "Searing Totem",
+     "i": "spell_fire_searingtotem",
+     "when": "Fire Nova needs an active fire totem."
+    },
+    {
+     "name": "Magma Totem",
+     "i": "spell_fire_selfdestruct",
+     "when": "Fire Nova needs an active fire totem."
     }
    ],
    "links": [

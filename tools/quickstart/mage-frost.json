@@ -239,9 +239,14 @@
    "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
    "items": [
     {
-     "name": "Ice Lance, Fire Blast, Cone of Cold",
+     "name": "Ice Lance",
      "i": "spell_frost_frostblast",
-     "when": "Instants that interrupt your cast."
+     "when": "Casts Ice Lance."
+    },
+    {
+     "name": "Cone of Cold",
+     "i": "spell_frost_glacier",
+     "when": "Casts Cone of Cold."
     },
     {
      "name": "Frost Nova, then Ice Lance",
@@ -249,9 +254,14 @@
      "when": "Root and shatter."
     },
     {
-     "name": "Ice Block toggle, Cold Snap on Shift",
+     "name": "Ice Block (press again to cancel)",
      "i": "spell_frost_frost",
-     "when": "Block, cancel, reset."
+     "when": "First press casts Ice Block, second press cancels it early."
+    },
+    {
+     "name": "Cold Snap",
+     "i": "spell_frost_wizardmark",
+     "when": "Casts Cold Snap."
     },
     {
      "name": "Counterspell (interrupt)",
@@ -264,9 +274,9 @@
      "when": "Sheep without losing your target."
     },
     {
-     "name": "Shields and wards",
-     "i": "spell_ice_lament",
-     "when": "Mana Shield, with Barrier and Wards on modifiers."
+     "name": "Mana Shield",
+     "i": "spell_shadow_detectlesserinvisibility",
+     "when": "Ice Barrier is a talent."
     }
    ],
    "links": [

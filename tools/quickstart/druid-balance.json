@@ -200,9 +200,14 @@
    "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
    "items": [
     {
-     "name": "Starfire / Wrath",
+     "name": "Starfire",
      "i": "spell_arcane_starfire",
-     "when": "Both nukes on one key."
+     "when": "Level 20."
+    },
+    {
+     "name": "Wrath",
+     "i": "spell_nature_abolishmagic",
+     "when": "Level 1. Caster form (leave Bear / Cat Form first)."
     },
     {
      "name": "Eclipse cycle",
@@ -223,11 +228,6 @@
      "name": "Insect Swarm: mouseover",
      "i": "spell_nature_insectswarm",
      "when": "Spread dots."
-    },
-    {
-     "name": "Starfire (back into Moonkin, Ctrl = Wrath)",
-     "i": "spell_nature_forceofnature",
-     "when": "Casts Moonkin Form then Starfire. Hold Ctrl: Wrath."
     }
    ],
    "links": [

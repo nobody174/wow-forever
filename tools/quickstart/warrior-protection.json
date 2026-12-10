@@ -284,9 +284,9 @@
      "when": "Taunt what you hover."
     },
     {
-     "name": "Shield Wall, Shift Last Stand",
+     "name": "Shield Wall",
      "i": "ability_warrior_shieldwall",
-     "when": "Both panic buttons on one key."
+     "when": "Needs a shield for Shield Wall."
     }
    ],
    "links": [

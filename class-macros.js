@@ -119,56 +119,6 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "discipline",
-   "Damage / offensive",
-   "Power Infusion: mouseover",
-   "Buff who you hover; Alt for yourself.",
-   "No target swap mid-heal.",
-   "Power Infusion is a talent.",
-   "#showtooltip Power Infusion\n/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Power Infusion",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Power Infusion"
-   ]
-  ],
-  [
-   "shadow",
-   "Damage / offensive",
-   "Mind Blast / Mind Flay",
-   "Blast; Shift to channel.",
-   "Both fillers, safely.",
-   "",
-   "#showtooltip [mod:shift] Mind Flay; Mind Blast\n/cast [mod:shift,nochanneling:Mind Flay] Mind Flay; [nomod] Mind Blast",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Mind Blast",
-    "Mind Flay|Shift"
-   ]
-  ],
-  [
-   "shadow",
-   "Damage / offensive",
-   "Pain / Devouring Plague: mouseover",
-   "Spread your dots.",
-   "Dot a second enemy without switching.",
-   "",
-   "#showtooltip Shadow Word: Pain\n/cast [mod:shift,@mouseover,harm,nodead][mod:shift,harm,nodead] Devouring Plague; [@mouseover,harm,nodead][harm,nodead] Shadow Word: Pain",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Shadow Word: Pain",
-    "Devouring Plague|Shift"
-   ]
-  ],
-  [
    "shadow",
    "Damage / offensive",
    "Shadow Word: Death: mouseover",
@@ -183,23 +133,6 @@ window.CLASS_MACROS = {
    ],
    [
     "Shadow Word: Death"
-   ]
-  ],
-  [
-   "all",
-   "Damage / offensive",
-   "Holy Fire / Smite",
-   "Big hit; Shift for Smite.",
-   "Healer damage key.",
-   "",
-   "#showtooltip [mod:shift] Smite; Holy Fire\n/cast [mod:shift] Smite; Holy Fire",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Holy Fire",
-    "Smite|Shift"
    ]
   ],
   [
@@ -366,54 +299,6 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "discipline",
-   "Mouseover healing / utility",
-   "Power Word: Shield with aim options",
-   "Shield your mouseover, target or yourself.",
-   "Alt for yourself, Shift for your target's target.",
-   "",
-   "#showtooltip Power Word: Shield\n/cast [mod:alt,@player][mod:shift,@targettarget,help,nodead][@mouseover,help,nodead][help,nodead][@player] Power Word: Shield",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Power Word: Shield"
-   ]
-  ],
-  [
-   "discipline",
-   "Mouseover healing / utility",
-   "Penance: friend or enemy",
-   "Heal or hurt with one key.",
-   "Never cuts your own channel.",
-   "",
-   "#showtooltip Penance\n/stopmacro [channeling:Penance]\n/cast [mod:shift,harm,nodead][@mouseover,help,nodead][help,nodead][@player] Penance",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Penance"
-   ]
-  ],
-  [
-   "holy",
-   "Mouseover healing / utility",
-   "Heal / Flash Heal: mouseover",
-   "Steady heal; Shift for the fast one.",
-   "The core healing key.",
-   "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Flash Heal; [@mouseover,help,nodead][help,nodead][@player] Heal",
-   [
-    "fdb"
-   ],
-   [
-    "Heal",
-    "Flash Heal|Shift"
-   ]
-  ],
-  [
    "holy",
    "Mouseover healing / utility",
    "Prayer of Healing: mouseover's party",
@@ -482,23 +367,6 @@ window.CLASS_MACROS = {
    [],
    [
     "Abolish Disease"
-   ]
-  ],
-  [
-   "all",
-   "Cleanse / dispel",
-   "Abolish / Cure Disease",
-   "Abolish; Shift to cure now.",
-   "Both disease tools.",
-   "",
-   "#showtooltip Abolish Disease\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Abolish Disease",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Abolish Disease",
-    "Cure Disease|Shift"
    ]
   ],
   [
@@ -608,23 +476,6 @@ window.CLASS_MACROS = {
   [
    "all",
    "Buffs",
-   "Fortitude, Spirit, Shadow Protection",
-   "Three buffs, one key.",
-   "Shift Spirit, Ctrl Shadow Protection.",
-   "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,@player] Divine Spirit; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,@player] Shadow Protection; [@mouseover,help,nodead][help,nodead][@player] Power Word: Fortitude",
-   [
-    "fdb"
-   ],
-   [
-    "Power Word: Fortitude",
-    "Divine Spirit|Shift",
-    "Shadow Protection|Ctrl"
-   ]
-  ],
-  [
-   "all",
-   "Buffs",
    "Fear Ward: mouseover or tank",
    "Ward who matters.",
    "Falls back to your focus.",
@@ -673,22 +524,6 @@ window.CLASS_MACROS = {
   [
    "shadow",
    "Class QoL",
-   "Shadowform toggle",
-   "On; Shift to leave.",
-   "Never drops form by accident.",
-   "",
-   "#showtooltip Shadowform\n/cancelaura [mod:shift] Shadowform\n/cast [nomod,noform:1] Shadowform",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Shadowform"
-   ]
-  ],
-  [
-   "shadow",
-   "Class QoL",
    "Leave Shadowform to Flash Heal",
    "Emergency heal from form.",
    "One press to drop form and heal.",
@@ -703,36 +538,35 @@ window.CLASS_MACROS = {
    ]
   ],
   [
-   "shadow",
+   "all",
    "Class QoL",
-   "Instant Silence",
-   "Cuts your cast to silence.",
-   "Your interrupt.",
-   "Silence is a talent.",
-   "#showtooltip Silence\n/stopcasting\n/cast [mod:shift,@mouseover,harm,nodead][harm,nodead] Silence",
+   "Psychic Scream",
+   "",
+   "",
+   "",
+   "#showtooltip Psychic Scream\n/stopcasting\n/cast Psychic Scream",
    [
     "fw",
     "s60"
    ],
    [
-    "Silence"
+    "Psychic Scream"
    ]
   ],
   [
    "all",
    "Class QoL",
-   "Psychic Scream or Fade",
-   "Fear; Shift to drop threat.",
-   "Both emergency buttons.",
+   "Fade",
    "",
-   "#showtooltip [mod:shift] Fade; Psychic Scream\n/stopcasting\n/cast [mod:shift] Fade; Psychic Scream",
+   "",
+   "",
+   "#showtooltip Fade\n/stopcasting\n/cast Fade",
    [
     "fw",
     "s60"
    ],
    [
-    "Psychic Scream",
-    "Fade|Shift"
+    "Fade"
    ]
   ],
   [
@@ -753,23 +587,6 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Mind Control / Shackle",
-   "Control; Shift to shackle.",
-   "PvP and add control.",
-   "",
-   "#showtooltip [mod:shift] Shackle Undead; Mind Control\n/cast [mod:shift,@mouseover,harm,nodead][mod:shift,harm,nodead] Shackle Undead; [@mouseover,harm,nodead][harm,nodead] Mind Control",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Mind Control",
-    "Shackle Undead|Shift"
-   ]
-  ],
-  [
-   "all",
-   "Class QoL",
    "Mana Burn: mouseover",
    "Drain a healer you hover.",
    "PvP pressure without switching.",
@@ -781,22 +598,6 @@ window.CLASS_MACROS = {
    ],
    [
     "Mana Burn"
-   ]
-  ],
-  [
-   "all",
-   "Class QoL",
-   "Levitate off your mount",
-   "Dismount and float; Shift to drop.",
-   "Save yourself from a fall.",
-   "Needs a Light Feather.",
-   "#showtooltip Levitate\n/dismount\n/cancelaura [mod:shift] Levitate\n/cast [nomod] Levitate",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Levitate"
    ]
   ],
   [
@@ -978,19 +779,17 @@ window.CLASS_MACROS = {
   [
    "affliction",
    "Damage / offensive",
-   "Dot spreader",
-   "Corruption, with Agony and Siphon Life on modifiers.",
-   "Hover and dot without switching target.",
+   "Siphon Life",
+   "",
+   "",
    "Siphon Life is a talent.",
-   "#showtooltip\n/cast [mod:shift,@mouseover,harm,nodead][mod:shift] Bane of Agony; [mod:ctrl,@mouseover,harm,nodead][mod:ctrl] Siphon Life; [@mouseover,harm,nodead][] Corruption",
+   "#showtooltip\n/cast [@mouseover,harm,nodead][] Siphon Life",
    [
     "fw",
     "s60"
    ],
    [
-    "Corruption",
-    "Bane of Agony|Shift",
-    "Siphon Life|Ctrl"
+    "Siphon Life"
    ]
   ],
   [
@@ -1018,20 +817,17 @@ window.CLASS_MACROS = {
   [
    "affliction",
    "Damage / offensive",
-   "Channel selector",
-   "Drain Life, with modifiers for the rest.",
-   "Spam-safe: never cuts a running channel.",
+   "Life Tap",
    "",
-   "#showtooltip\n/cast [mod:alt] Life Tap; [nochanneling,mod:ctrl] Wrack; [nochanneling,mod:shift] Drain Soul; [nochanneling] Drain Life",
+   "",
+   "",
+   "#showtooltip\n/cast Life Tap",
    [
     "fw",
     "s60"
    ],
    [
-    "Drain Life",
-    "Drain Soul|Shift",
-    "Wrack|Ctrl",
-    "Life Tap|Alt"
+    "Life Tap"
    ]
   ],
   [
@@ -1053,20 +849,33 @@ window.CLASS_MACROS = {
   [
    "destruction",
    "Damage / offensive",
-   "Nuke selector",
-   "Shadow Bolt, with the Fire nukes on modifiers.",
-   "One key for every bolt.",
+   "Incinerate",
    "",
-   "#showtooltip\n/cast [mod:shift] Incinerate; [mod:ctrl] Conflagrate; [mod:alt] Shadowburn; Shadow Bolt",
+   "",
+   "",
+   "#showtooltip\n/cast Incinerate",
    [
     "fw",
     "s60"
    ],
    [
-    "Shadow Bolt",
-    "Incinerate|Shift",
-    "Conflagrate|Ctrl",
-    "Shadowburn|Alt"
+    "Incinerate"
+   ]
+  ],
+  [
+   "destruction",
+   "Damage / offensive",
+   "Conflagrate",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Conflagrate",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Conflagrate"
    ]
   ],
   [
@@ -1120,39 +929,81 @@ window.CLASS_MACROS = {
   [
    "all",
    "Damage / offensive",
-   "Curse selector",
-   "Elements, with other curses on modifiers.",
-   "Your raid curse assignment on one key.",
+   "Curse of the Elements",
    "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,harm,nodead][mod:shift] Curse of Weakness; [mod:ctrl,@mouseover,harm,nodead][mod:ctrl] Curse of Recklessness; [mod:alt] Curse of Tongues; [@mouseover,harm,nodead][] Curse of the Elements",
+   "",
+   "",
+   "#showtooltip\n/cast [@mouseover,harm,nodead][] Curse of the Elements",
    [
     "fw",
     "s60"
    ],
    [
-    "Curse of the Elements",
-    "Curse of Weakness|Shift",
-    "Curse of Recklessness|Ctrl",
-    "Curse of Tongues|Alt"
+    "Curse of the Elements"
    ]
   ],
   [
    "all",
    "Damage / offensive",
-   "PvP curse selector",
-   "Tongues first.",
-   "Slow casting, running or hitting.",
+   "Curse of Weakness",
    "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,harm,nodead][mod:shift] Curse of Exhaustion; [mod:ctrl,@mouseover,harm,nodead][mod:ctrl] Curse of Weakness; [mod:alt] Curse of the Elements; [@mouseover,harm,nodead][] Curse of Tongues",
+   "",
+   "",
+   "#showtooltip\n/cast [@mouseover,harm,nodead][] Curse of Weakness",
    [
     "fw",
     "s60"
    ],
    [
-    "Curse of Tongues",
-    "Curse of Exhaustion|Shift",
-    "Curse of Weakness|Ctrl",
-    "Curse of the Elements|Alt"
+    "Curse of Weakness"
+   ]
+  ],
+  [
+   "all",
+   "Damage / offensive",
+   "Curse of Recklessness",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast [@mouseover,harm,nodead][] Curse of Recklessness",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Curse of Recklessness"
+   ]
+  ],
+  [
+   "all",
+   "Damage / offensive",
+   "Curse of Tongues",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Curse of Tongues",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Curse of Tongues"
+   ]
+  ],
+  [
+   "all",
+   "Damage / offensive",
+   "Curse of Exhaustion",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast [@mouseover,harm,nodead][] Curse of Exhaustion",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Curse of Exhaustion"
    ]
   ],
   [
@@ -1326,47 +1177,121 @@ window.CLASS_MACROS = {
   [
    "demonology",
    "Class QoL",
-   "Fel Domination summoner",
-   "Fast resummon; pick with modifiers.",
-   "Your recovery button when the demon dies.",
+   "Fel Domination, then Summon Imp",
+   "",
+   "",
    "If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.",
-   "#showtooltip\n/cast Fel Domination\n/cast [mod:shift] Summon Imp; [mod:ctrl] Summon Succubus; [mod:alt] Summon Felhunter; Summon Voidwalker",
+   "#showtooltip\n/cast Fel Domination\n/cast Summon Imp",
    [
     "fw",
     "s60"
    ],
    [
-    "Fel Domination",
-    ">",
-    "Summon Voidwalker"
+    "Fel Domination"
    ]
   ],
   [
    "demonology",
    "Class QoL",
-   "Sacrifice and re-summon",
-   "Sacrifice, then pick the next demon.",
-   "Two presses to set up the buff.",
+   "Fel Domination, then Summon Succubus",
+   "",
+   "",
+   "If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.",
+   "#showtooltip\n/cast Fel Domination\n/cast Summon Succubus",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Fel Domination"
+   ]
+  ],
+  [
+   "demonology",
+   "Class QoL",
+   "Demonic Sacrifice, then Summon Felhunter",
+   "",
+   "",
    "Check which demon you are sacrificing first.",
-   "#showtooltip Demonic Sacrifice\n/cast Demonic Sacrifice\n/cast [mod:shift] Summon Imp; [mod:ctrl] Summon Voidwalker; [mod:alt] Summon Succubus; Summon Felhunter",
+   "#showtooltip Demonic Sacrifice\n/cast Demonic Sacrifice\n/cast Summon Felhunter",
    [
     "fw",
     "s60"
    ],
    [
     "Demonic Sacrifice",
-    ">",
     "Summon Felhunter"
+   ]
+  ],
+  [
+   "demonology",
+   "Class QoL",
+   "Demonic Sacrifice, then Summon Imp",
+   "",
+   "",
+   "Check which demon you are sacrificing first.",
+   "#showtooltip Demonic Sacrifice\n/cast Demonic Sacrifice\n/cast Summon Imp",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Demonic Sacrifice"
+   ]
+  ],
+  [
+   "demonology",
+   "Class QoL",
+   "Demonic Sacrifice, then Summon Voidwalker",
+   "",
+   "",
+   "Check which demon you are sacrificing first.",
+   "#showtooltip Demonic Sacrifice\n/cast Demonic Sacrifice\n/cast Summon Voidwalker",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Demonic Sacrifice"
+   ]
+  ],
+  [
+   "demonology",
+   "Class QoL",
+   "Demonic Sacrifice, then Summon Succubus",
+   "",
+   "",
+   "Check which demon you are sacrificing first.",
+   "#showtooltip Demonic Sacrifice\n/cast Demonic Sacrifice\n/cast Summon Succubus",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Demonic Sacrifice"
    ]
   ],
   [
    "all",
    "Class QoL",
-   "Pet attack, follow, passive",
-   "One key for pet commands.",
-   "Shift calls it back, Ctrl sets defensive.",
+   "Pet follow and passive",
    "",
-   "/petattack [nomod,@mouseover,harm,nodead][nomod]\n/petfollow [mod:shift]\n/petpassive [mod:shift]\n/petdefensive [mod:ctrl]",
+   "",
+   "",
+   "/petfollow\n/petpassive",
+   [
+    "fdb"
+   ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Pet defensive",
+   "",
+   "",
+   "",
+   "/petdefensive",
    [
     "fdb"
    ],
@@ -1406,20 +1331,65 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Demon summoner",
-   "Pick a demon with modifiers.",
-   "Four summons, one key.",
+   "Summon Voidwalker",
    "",
-   "#showtooltip\n/cast [mod:shift] Summon Imp; [mod:ctrl] Summon Succubus; [mod:alt] Summon Felhunter; Summon Voidwalker",
+   "",
+   "",
+   "#showtooltip\n/cast Summon Voidwalker",
    [
     "fw",
     "s60"
    ],
    [
-    "Summon Voidwalker",
-    "Summon Imp|Shift",
-    "Summon Succubus|Ctrl",
-    "Summon Felhunter|Alt"
+    "Summon Voidwalker"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Summon Imp",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Summon Imp",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Summon Imp"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Summon Succubus",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Summon Succubus",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Summon Succubus"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Summon Felhunter",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Summon Felhunter",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Summon Felhunter"
    ]
   ],
   [
@@ -1455,18 +1425,33 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Death Coil and Howl",
-   "Instant control, cutting your cast.",
-   "Ctrl for the area fear.",
+   "Death Coil",
    "",
-   "#showtooltip\n/stopcasting\n/cast [mod:ctrl] Howl of Terror; [mod:shift,@mouseover,harm,nodead][] Death Coil",
+   "",
+   "",
+   "#showtooltip\n/stopcasting\n/cast Death Coil",
    [
     "fw",
     "s60"
    ],
    [
-    "Death Coil|Shift",
-    "Howl of Terror|Ctrl"
+    "Death Coil"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Howl of Terror",
+   "",
+   "",
+   "",
+   "#showtooltip\n/stopcasting\n/cast Howl of Terror",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Howl of Terror"
    ]
   ],
   [
@@ -1502,11 +1487,11 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Healthstone, any rank",
-   "Uses your best one.",
-   "Shift adds Drain Life.",
+   "Major Healthstone, then Minor Healthstone",
    "",
-   "#showtooltip\n/use Major Healthstone\n/use Greater Healthstone\n/use Healthstone\n/use Lesser Healthstone\n/use Minor Healthstone\n/cast [mod:shift] Drain Life",
+   "",
+   "",
+   "#showtooltip\n/use Major Healthstone\n/use Greater Healthstone\n/use Healthstone\n/use Lesser Healthstone\n/use Minor Healthstone",
    [
     "fw",
     "s60"
@@ -1530,19 +1515,62 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Stone creator",
-   "Pick a stone with modifiers.",
-   "Four recipes, one key.",
+   "Create Healthstone",
    "",
-   "#showtooltip\n/cast [mod:shift] Create Soulstone; [mod:ctrl] Create Spellstone; [mod:alt] Create Firestone; Create Healthstone",
+   "",
+   "",
+   "#showtooltip\n/cast Create Healthstone",
    [
     "fw",
     "s60"
    ],
    [
-    "Create Healthstone",
-    "Create Soulstone|Shift"
+    "Create Healthstone"
    ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Create Soulstone",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Create Soulstone",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Create Soulstone"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Create Spellstone",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Create Spellstone",
+   [
+    "fw",
+    "s60"
+   ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Create Firestone",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Create Firestone",
+   [
+    "fw",
+    "s60"
+   ],
+   []
   ],
   [
    "all",
@@ -1558,23 +1586,6 @@ window.CLASS_MACROS = {
    ],
    [
     "Ritual of Summoning"
-   ]
-  ],
-  [
-   "all",
-   "Class QoL",
-   "Breath and invisibility sight",
-   "Buff what you hover.",
-   "Shift for Detect Invisibility.",
-   "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help][mod:shift,@player] Detect Invisibility; [@mouseover,help,nodead][help][@player] Unending Breath",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Unending Breath",
-    "Detect Invisibility|Shift"
    ]
   ],
   [
@@ -1754,19 +1765,33 @@ window.CLASS_MACROS = {
   [
    "arcane",
    "Damage / offensive",
-   "Arcane Blast key",
-   "Blast, with Missiles and Frostbolt on modifiers.",
-   "Won't clip a running Missiles channel.",
+   "Arcane Blast",
    "",
-   "#showtooltip Arcane Blast\n/cast [mod:shift,nochanneling:Arcane Missiles] Arcane Missiles; [mod:ctrl,nochanneling:Arcane Missiles] Frostbolt; [nochanneling:Arcane Missiles] Arcane Blast",
+   "",
+   "",
+   "#showtooltip Arcane Blast\n/cast [nochanneling:Arcane Missiles] Arcane Blast",
    [
     "fw",
     "s60"
    ],
    [
-    "Arcane Blast",
-    "Arcane Missiles|Shift",
-    "Frostbolt|Ctrl"
+    "Arcane Blast"
+   ]
+  ],
+  [
+   "arcane",
+   "Damage / offensive",
+   "Frostbolt",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast [nochanneling:Arcane Missiles] Frostbolt",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Frostbolt"
    ]
   ],
   [
@@ -1790,22 +1815,35 @@ window.CLASS_MACROS = {
   [
    "arcane",
    "Damage / offensive",
-   "Presence of Mind instant cast",
-   "Instant big spell; pick it with a modifier.",
-   "Pyroblast on Shift, sheep on Ctrl.",
+   "Presence of Mind, then Arcane Blast",
+   "",
+   "",
    "If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.",
-   "#showtooltip Presence of Mind\n/stopcasting\n/cast Presence of Mind\n/cast [mod:shift] Pyroblast; [mod:ctrl] Polymorph; [mod:alt] Frostbolt; Arcane Blast",
+   "#showtooltip Presence of Mind\n/stopcasting\n/cast Presence of Mind\n/cast Arcane Blast",
    [
     "fw",
     "s60"
    ],
    [
     "Presence of Mind",
-    ">",
-    "Arcane Blast",
-    "Pyroblast|Shift",
-    "Polymorph|Ctrl",
-    "Frostbolt|Alt"
+    "Arcane Blast"
+   ]
+  ],
+  [
+   "arcane",
+   "Damage / offensive",
+   "Presence of Mind, then Polymorph",
+   "",
+   "",
+   "If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.",
+   "#showtooltip Presence of Mind\n/stopcasting\n/cast Presence of Mind\n/cast Polymorph",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Presence of Mind",
+    "Polymorph"
    ]
   ],
   [
@@ -1829,36 +1867,49 @@ window.CLASS_MACROS = {
   [
    "fire",
    "Damage / offensive",
-   "Fireball with Pyroblast and Fire Blast",
-   "All three main fire casts.",
-   "Shift for Pyroblast, Ctrl for Fire Blast.",
+   "Fireball",
    "",
-   "#showtooltip Fireball\n/cast [mod:shift] Pyroblast; [mod:ctrl] Fire Blast; Fireball",
+   "",
+   "",
+   "#showtooltip Fireball\n/cast Fireball",
    [
     "fw",
     "s60"
    ],
    [
-    "Fireball",
-    "Pyroblast|Shift",
-    "Fire Blast|Ctrl"
+    "Fireball"
    ]
   ],
   [
    "fire",
    "Damage / offensive",
-   "Fireball / Frostfire Bolt",
-   "Both main bolts.",
-   "For Frostfire builds.",
+   "Pyroblast",
    "",
-   "#showtooltip Fireball\n/cast [mod:shift] Frostfire Bolt; Fireball",
+   "",
+   "",
+   "#showtooltip\n/cast Pyroblast",
    [
     "fw",
     "s60"
    ],
    [
-    "Fireball",
-    "Frostfire Bolt|Shift"
+    "Pyroblast"
+   ]
+  ],
+  [
+   "fire",
+   "Damage / offensive",
+   "Frostfire Bolt",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Frostfire Bolt",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Frostfire Bolt"
    ]
   ],
   [
@@ -1901,16 +1952,31 @@ window.CLASS_MACROS = {
    "Trinkets and Combustion.",
    "One burst key.",
    "If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.",
-   "#showtooltip Combustion\n/use 13\n/use 14\n/cast Combustion\n/cast [mod:shift] Scorch; Fireball",
+   "#showtooltip Combustion\n/use 13\n/use 14\n/cast Combustion\n/cast Fireball",
    [
     "fw",
     "s60"
    ],
    [
     "Combustion",
-    ">",
-    "Fireball",
-    "Scorch|Shift"
+    "Fireball"
+   ]
+  ],
+  [
+   "fire",
+   "Damage / offensive",
+   "Combustion, then Scorch",
+   "",
+   "",
+   "If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.",
+   "#showtooltip Combustion\n/use 13\n/use 14\n/cast Combustion\n/cast Scorch",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Combustion",
+    "Scorch"
    ]
   ],
   [
@@ -1932,19 +1998,33 @@ window.CLASS_MACROS = {
   [
    "frost",
    "Damage / offensive",
-   "Ice Lance, Fire Blast, Cone of Cold",
-   "Instants that interrupt your cast.",
-   "Use the Fingers of Frost window at once.",
+   "Ice Lance",
    "",
-   "#showtooltip Ice Lance\n/stopcasting\n/cast [mod:shift] Fire Blast; [mod:ctrl] Cone of Cold; Ice Lance",
+   "",
+   "",
+   "#showtooltip Ice Lance\n/stopcasting\n/cast Ice Lance",
    [
     "fw",
     "s60"
    ],
    [
-    "Ice Lance",
-    "Fire Blast|Shift",
-    "Cone of Cold|Ctrl"
+    "Ice Lance"
+   ]
+  ],
+  [
+   "frost",
+   "Damage / offensive",
+   "Cone of Cold",
+   "",
+   "",
+   "",
+   "#showtooltip\n/stopcasting\n/cast Cone of Cold",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Cone of Cold"
    ]
   ],
   [
@@ -1982,7 +2062,7 @@ window.CLASS_MACROS = {
    "Cleanse / dispel",
    "Remove Lesser Curse (friend or foe)",
    "Decurse what you hover.",
-   "Alt or no target casts on yourself.",
+   "With no target it casts on yourself.",
    "",
    "#showtooltip Remove Lesser Curse\n/cast [@mouseover, exists][exists][@player] Remove Lesser Curse",
    [],
@@ -2032,28 +2112,27 @@ window.CLASS_MACROS = {
   [
    "all",
    "Buffs",
-   "Intellect or Brilliance",
-   "Single; Shift for the group.",
-   "Mouseover buffing.",
+   "Arcane Brilliance",
+   "",
+   "",
    "Brilliance needs a reagent.",
-   "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Arcane Brilliance; [@mouseover,help,nodead][help,nodead][@player] Arcane Intellect",
+   "#showtooltip\n/cast [@mouseover,help,nodead][help,nodead][@player] Arcane Brilliance",
    [
     "fw",
     "s60"
    ],
    [
-    "Arcane Intellect",
-    "Arcane Brilliance|Shift"
+    "Arcane Brilliance"
    ]
   ],
   [
    "all",
    "Buffs",
-   "Slow Fall with a cancel key",
-   "Dismount and fall softly.",
-   "Shift drops it.",
+   "Slow Fall",
+   "",
+   "",
    "Needs a Light Feather.",
-   "#showtooltip Slow Fall\n/dismount [nomod:shift]\n/cancelaura [mod:shift] Slow Fall\n/cast [nomod:shift,@player] Slow Fall",
+   "#showtooltip Slow Fall\n/dismount\n/cast [@player] Slow Fall",
    [
     "fw",
     "s60"
@@ -2078,18 +2157,17 @@ window.CLASS_MACROS = {
   [
    "frost",
    "Panic / defensive",
-   "Ice Block toggle, Cold Snap on Shift",
-   "Block, cancel, reset.",
-   "Everything about Ice Block on one key.",
+   "Cold Snap",
    "",
-   "#showtooltip [mod:shift] Cold Snap; Ice Block\n/stopcasting\n/cancelaura Ice Block\n/cast [mod:shift] Cold Snap; Ice Block",
+   "",
+   "",
+   "#showtooltip Cold Snap\n/stopcasting\n/cancelaura Ice Block\n/cast Cold Snap",
    [
     "fw",
     "s60"
    ],
    [
-    "Ice Block",
-    "Cold Snap|Shift"
+    "Cold Snap"
    ]
   ],
   [
@@ -2110,20 +2188,65 @@ window.CLASS_MACROS = {
   [
    "all",
    "Panic / defensive",
-   "Shields and wards",
-   "Mana Shield, with Barrier and Wards on modifiers.",
-   "All absorbs on one key.",
+   "Mana Shield",
+   "",
+   "",
    "Ice Barrier is a talent.",
-   "#showtooltip\n/stopcasting\n/cast [mod:shift] Ice Barrier; [mod:ctrl] Frost Ward; [mod:alt] Fire Ward; Mana Shield",
+   "#showtooltip\n/stopcasting\n/cast Mana Shield",
    [
     "fw",
     "s60"
    ],
    [
-    "Mana Shield",
-    "Ice Barrier|Shift",
-    "Frost Ward|Ctrl",
-    "Fire Ward|Alt"
+    "Mana Shield"
+   ]
+  ],
+  [
+   "all",
+   "Panic / defensive",
+   "Ice Barrier",
+   "",
+   "",
+   "Ice Barrier is a talent.",
+   "#showtooltip\n/stopcasting\n/cast Ice Barrier",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Ice Barrier"
+   ]
+  ],
+  [
+   "all",
+   "Panic / defensive",
+   "Frost Ward",
+   "",
+   "",
+   "Ice Barrier is a talent.",
+   "#showtooltip\n/stopcasting\n/cast Frost Ward",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Frost Ward"
+   ]
+  ],
+  [
+   "all",
+   "Panic / defensive",
+   "Fire Ward",
+   "",
+   "",
+   "Ice Barrier is a talent.",
+   "#showtooltip\n/stopcasting\n/cast Fire Ward",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Fire Ward"
    ]
   ],
   [
@@ -2162,21 +2285,6 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Polymorph, Shift sets focus",
-   "Mark your sheep target and keep it.",
-   "Re-sheep with one press.",
-   "",
-   "#showtooltip Polymorph\n/focus [mod:shift,@mouseover,harm,nodead][mod:shift]\n/cast [@focus,harm,nodead][] Polymorph",
-   [
-    "fdb"
-   ],
-   [
-    "Polymorph"
-   ]
-  ],
-  [
-   "all",
-   "Class QoL",
    "Counterspell: focus or mouseover",
    "Interrupts even mid-cast.",
    "Cancels your own cast first.",
@@ -2192,11 +2300,11 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Evocation with a stop key",
-   "Spam-safe; Shift cancels.",
-   "You won't restart your own channel.",
+   "Evocation",
    "",
-   "#showtooltip Evocation\n/stopcasting [mod:shift]\n/stopmacro [mod:shift]\n/cast [nochanneling:Evocation] Evocation",
+   "",
+   "",
+   "#showtooltip Evocation\n/cast [nochanneling:Evocation] Evocation",
    [
     "fw",
     "s60"
@@ -2239,27 +2347,54 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Water, food or gem",
-   "One conjure key.",
-   "Shift food, Ctrl gem.",
+   "Conjure Water",
    "",
-   "#showtooltip\n/cast [mod:shift] Conjure Food; [mod:ctrl] Conjure Mana Agate; Conjure Water",
+   "",
+   "",
+   "#showtooltip\n/cast Conjure Water",
    [
     "fdb"
    ],
    [
-    "Conjure Water",
-    "Conjure Food|Shift"
+    "Conjure Water"
    ]
   ],
   [
    "all",
    "Class QoL",
-   "Alliance teleports",
-   "Four cities, one key.",
-   "Saves three bar slots.",
+   "Conjure Food",
    "",
-   "#showtooltip\n/cast [mod:shift] Teleport: Ironforge; [mod:ctrl] Teleport: Darnassus; [mod:alt] Teleport: Dalaran; Teleport: Stormwind",
+   "",
+   "",
+   "#showtooltip\n/cast Conjure Food",
+   [
+    "fdb"
+   ],
+   [
+    "Conjure Food"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Conjure Mana Agate",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Conjure Mana Agate",
+   [
+    "fdb"
+   ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Teleport: Stormwind",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Teleport: Stormwind",
    [
     "fw",
     "s60"
@@ -2271,11 +2406,53 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Horde teleports",
-   "Four cities, one key.",
-   "Saves three bar slots.",
+   "Teleport: Ironforge",
    "",
-   "#showtooltip\n/cast [mod:shift] Teleport: Undercity; [mod:ctrl] Teleport: Thunder Bluff; [mod:alt] Teleport: Dalaran; Teleport: Orgrimmar",
+   "",
+   "",
+   "#showtooltip\n/cast Teleport: Ironforge",
+   [
+    "fw",
+    "s60"
+   ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Teleport: Darnassus",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Teleport: Darnassus",
+   [
+    "fw",
+    "s60"
+   ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Teleport: Dalaran",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Teleport: Dalaran",
+   [
+    "fw",
+    "s60"
+   ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Teleport: Orgrimmar",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Teleport: Orgrimmar",
    [
     "fw",
     "s60"
@@ -2283,6 +2460,34 @@ window.CLASS_MACROS = {
    [
     "Teleport: Orgrimmar"
    ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Teleport: Undercity",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Teleport: Undercity",
+   [
+    "fw",
+    "s60"
+   ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Teleport: Thunder Bluff",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Teleport: Thunder Bluff",
+   [
+    "fw",
+    "s60"
+   ],
+   []
   ],
   [
    "all",
@@ -2486,18 +2691,33 @@ window.CLASS_MACROS = {
    "assassination",
    "Damage / offensive",
    "Cold Blood plus a finisher",
-   "Guaranteed crit; Shift for Mutilate.",
+   "",
    "Lines up the crit with the hit.",
    "If the first cooldown is not ready the macro may stop there; keep the second ability bound too.",
-   "#showtooltip [mod:shift] Mutilate; Eviscerate\n/cast Cold Blood\n/cast [mod:shift] Mutilate; Eviscerate",
+   "#showtooltip Eviscerate\n/cast Cold Blood\n/cast Eviscerate",
    [
     "fw",
     "s60"
    ],
    [
     "Cold Blood",
-    ">",
     "Eviscerate"
+   ]
+  ],
+  [
+   "assassination",
+   "Damage / offensive",
+   "Cold Blood, then Mutilate",
+   "",
+   "",
+   "If the first cooldown is not ready the macro may stop there; keep the second ability bound too.",
+   "#showtooltip Mutilate\n/cast Cold Blood\n/cast Mutilate",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Cold Blood"
    ]
   ],
   [
@@ -2521,28 +2741,11 @@ window.CLASS_MACROS = {
   [
    "combat",
    "Damage / offensive",
-   "Sinister Strike / Backstab",
-   "Builder; Shift to Backstab.",
-   "One builder key for swords or daggers.",
+   "Blade Flurry",
    "",
-   "#showtooltip [mod:shift] Backstab; Sinister Strike\n/startattack\n/cast [mod:shift] Backstab; Sinister Strike",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Sinister Strike",
-    "Backstab|Shift"
-   ]
-  ],
-  [
-   "combat",
-   "Damage / offensive",
-   "Blade Flurry toggle",
-   "On; Shift to cancel.",
-   "Cancel it before you hit a controlled enemy.",
    "",
-   "#showtooltip Blade Flurry\n/cancelaura [mod:shift] Blade Flurry\n/startattack [nomod]\n/cast [nomod] Blade Flurry",
+   "",
+   "#showtooltip Blade Flurry\n/startattack\n/cast Blade Flurry",
    [
     "fw",
     "s60"
@@ -2589,52 +2792,62 @@ window.CLASS_MACROS = {
   [
    "all",
    "Damage / offensive",
-   "Finisher selector",
-   "Eviscerate, with Rupture and Expose Armor on modifiers.",
-   "All finishers on one key.",
+   "Expose Armor",
    "",
-   "#showtooltip [mod:shift] Rupture; [mod:ctrl] Expose Armor; Eviscerate\n/startattack\n/cast [mod:shift] Rupture; [mod:ctrl] Expose Armor; Eviscerate",
+   "",
+   "",
+   "#showtooltip Expose Armor\n/startattack\n/cast Expose Armor",
    [
     "fw",
     "s60"
    ],
    [
-    "Eviscerate",
-    "Rupture|Shift",
-    "Expose Armor|Ctrl"
+    "Expose Armor"
    ]
   ],
   [
    "all",
    "Damage / offensive",
-   "Slice and Dice, Venom with Shift",
-   "Both upkeep buffs.",
-   "Your maintenance key.",
+   "Slice and Dice",
+   "",
+   "",
    "Venom is a talent.",
-   "#showtooltip [mod:shift] Venom; Slice and Dice\n/cast [mod:shift] Venom; Slice and Dice",
+   "#showtooltip Slice and Dice\n/cast Slice and Dice",
    [
     "s60"
    ],
    [
-    "Slice and Dice",
-    "Venom|Shift"
+    "Slice and Dice"
    ]
   ],
   [
    "all",
    "Damage / offensive",
-   "Stealth opener by modifier",
-   "Ambush or Cheap Shot out of Stealth, Sinister Strike otherwise.",
-   "One key from first hit to filler.",
+   "Venom",
+   "",
+   "",
+   "Venom is a talent.",
+   "#showtooltip Venom\n/cast Venom",
+   [
+    "s60"
+   ],
+   [
+    "Venom"
+   ]
+  ],
+  [
+   "all",
+   "Damage / offensive",
+   "Ambush or Sinister Strike",
+   "",
+   "",
    "Ambush needs a dagger.",
-   "#showtooltip\n/cast [stealth,mod:shift] Cheap Shot; [stealth,mod:ctrl] Garrote; [stealth] Ambush; Sinister Strike\n/startattack [nostealth]",
+   "#showtooltip\n/cast [stealth] Ambush; Sinister Strike\n/startattack [nostealth]",
    [
     "fdb"
    ],
    [
     "Sinister Strike",
-    "Cheap Shot|Shift",
-    "Garrote|Ctrl",
     "Ambush"
    ]
   ],
@@ -2687,18 +2900,46 @@ window.CLASS_MACROS = {
   [
    "all",
    "Panic / defensive",
-   "Evasion, Sprint, Vanish",
-   "Three panic buttons, one key.",
-   "Shift Sprint, Ctrl Vanish.",
+   "Evasion",
    "",
-   "#showtooltip\n/stopattack [mod:ctrl]\n/cast [mod:shift] Sprint; [mod:ctrl] Vanish; Evasion",
+   "",
+   "",
+   "#showtooltip\n/cast Evasion",
    [
     "fdb"
    ],
    [
-    "Evasion",
-    "Sprint|Shift",
-    "Vanish|Ctrl"
+    "Evasion"
+   ]
+  ],
+  [
+   "all",
+   "Panic / defensive",
+   "Sprint",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Sprint",
+   [
+    "fdb"
+   ],
+   [
+    "Sprint"
+   ]
+  ],
+  [
+   "all",
+   "Panic / defensive",
+   "Vanish",
+   "",
+   "",
+   "",
+   "#showtooltip\n/stopattack\n/cast Vanish",
+   [
+    "fdb"
+   ],
+   [
+    "Vanish"
    ]
   ],
   [
@@ -2825,26 +3066,11 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Blind your target or focus",
-   "Stops your attack so Blind holds.",
-   "Shift blinds your focus.",
+   "Cheap Shot or Kidney Shot",
    "",
-   "#showtooltip Blind\n/stopattack [nomod]\n/cast [mod:shift,@focus,harm,nodead][nomod] Blind",
-   [
-    "fdb"
-   ],
-   [
-    "Blind"
-   ]
-  ],
-  [
-   "all",
-   "Class QoL",
-   "Stun by situation",
-   "Cheap Shot in Stealth, Kidney Shot out; Shift for mouseover.",
-   "One stun key.",
    "",
-   "#showtooltip [stealth] Cheap Shot; Kidney Shot\n/cast [stealth,mod:shift,@mouseover,harm,nodead] Cheap Shot; [stealth] Cheap Shot; [mod:shift,@mouseover,harm,nodead] Kidney Shot; Kidney Shot",
+   "",
+   "#showtooltip [stealth] Cheap Shot; Kidney Shot\n/cast [stealth] Cheap Shot; Kidney Shot",
    [
     "fw",
     "s60"
@@ -2874,11 +3100,11 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "One-key poisons",
-   "Instant, Shift Deadly; Alt for off hand.",
-   "Repoison without opening bags.",
+   "Deadly Poison",
+   "",
+   "",
    "Needs the poisons in your bags. The last line confirms replacing an old poison.",
-   "#showtooltip\n/use [mod:shift] Deadly Poison; Instant Poison\n/use [mod:alt] 17; 16\n/click StaticPopup1Button1",
+   "#showtooltip\n/use Deadly Poison\n/use 16\n/click StaticPopup1Button1",
    [
     "fw",
     "s60"
@@ -2888,11 +3114,11 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "PvP poisons",
-   "Crippling, Wound or Mind-numbing.",
-   "Swap poisons for the opponent.",
-   "Alt applies to the off hand.",
-   "#showtooltip\n/use [mod:shift] Wound Poison; [mod:ctrl] Mind-numbing Poison; Crippling Poison\n/use [mod:alt] 17; 16\n/click StaticPopup1Button1",
+   "Crippling Poison",
+   "",
+   "",
+   "",
+   "#showtooltip\n/use Crippling Poison\n/use 16\n/click StaticPopup1Button1",
    [
     "fw",
     "s60"
@@ -2902,19 +3128,30 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Dagger swap for openers",
-   "Equip daggers, then Ambush or Backstab.",
-   "For sword or mace Rogues.",
-   "Replace the item names with yours.",
-   "#showtooltip [mod:shift] Backstab; Ambush\n/equipslot 16 Dagger Name\n/equipslot 17 Off-Hand Name\n/cast [mod:shift] Backstab; Ambush\n/startattack [nostealth]",
+   "Wound Poison",
+   "",
+   "",
+   "",
+   "#showtooltip\n/use Wound Poison\n/use 16\n/click StaticPopup1Button1",
    [
     "fw",
     "s60"
    ],
+   []
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Mind-numbing Poison",
+   "",
+   "",
+   "",
+   "#showtooltip\n/use Mind-numbing Poison\n/use 16\n/click StaticPopup1Button1",
    [
-    "Ambush",
-    "Backstab|Shift"
-   ]
+    "fw",
+    "s60"
+   ],
+   []
   ],
   [
    "all",
@@ -3072,21 +3309,6 @@ window.CLASS_MACROS = {
    [],
    [
     "Hurricane"
-   ]
-  ],
-  [
-   "balance",
-   "Damage / offensive",
-   "Starfire (back into Moonkin, Ctrl = Wrath)",
-   "",
-   "",
-   "Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, or Wrath while Ctrl is held. Leave out the first part if you don't have the talent.",
-   "#showtooltip Starfire\n/cast [noform] Moonkin Form; [mod:ctrl] Wrath; Starfire",
-   [],
-   [
-    "Moonkin Form",
-    "Starfire",
-    "Wrath"
    ]
   ],
   [
@@ -3327,23 +3549,6 @@ window.CLASS_MACROS = {
   [
    "balance",
    "Damage / offensive",
-   "Starfire / Wrath",
-   "Both nukes on one key.",
-   "Shift for the Wrath that banks Eclipse.",
-   "",
-   "#showtooltip [mod:shift] Wrath; Starfire\n/cast [mod:shift] Wrath; Starfire",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Starfire",
-    "Wrath|Shift"
-   ]
-  ],
-  [
-   "balance",
-   "Damage / offensive",
    "Eclipse cycle",
    "One Wrath, two Starfire.",
    "The core loop in one key.",
@@ -3445,68 +3650,32 @@ window.CLASS_MACROS = {
   [
    "feral-dps",
    "Damage / offensive",
-   "Prowl opener: Ravage or Pounce",
-   "Shift to stun.",
-   "Claw when you're seen.",
+   "Ravage or Claw",
    "",
-   "#showtooltip\n/cast [stealth,mod:shift] Pounce; [stealth] Ravage; Claw",
+   "",
+   "",
+   "#showtooltip\n/cast [stealth] Ravage; Claw",
    [
     "fdb"
    ],
    [
     "Claw",
-    "Pounce|Shift",
     "Ravage"
    ]
   ],
   [
    "feral-dps",
    "Damage / offensive",
-   "Ferocious Bite / Rip",
-   "Both finishers.",
-   "Shift for the bleed.",
+   "Pounce",
    "",
-   "#showtooltip [mod:shift] Rip; Ferocious Bite\n/cast [mod:shift] Rip; Ferocious Bite",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Ferocious Bite",
-    "Rip|Shift"
-   ]
-  ],
-  [
-   "feral-tank",
-   "Damage / offensive",
-   "Bear Form, then Maul or Swipe",
-   "Shift into bear, then dump rage.",
-   "One key from caster to tanking.",
    "",
-   "#showtooltip\n/startattack [form:1,harm,nodead]\n/cast [form:1,mod:shift] Swipe; [form:1] Maul; Bear Form",
+   "",
+   "#showtooltip\n/cast [stealth] Pounce",
    [
     "fdb"
    ],
    [
-    "Maul",
-    "Swipe|Shift"
-   ]
-  ],
-  [
-   "feral-tank",
-   "Damage / offensive",
-   "Swipe / Demoralizing Roar",
-   "AoE threat and mitigation.",
-   "Shift for the roar.",
-   "",
-   "#showtooltip [mod:shift] Demoralizing Roar; Swipe\n/startattack\n/cast [mod:shift] Demoralizing Roar; Swipe",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Swipe",
-    "Demoralizing Roar|Shift"
+    "Pounce"
    ]
   ],
   [
@@ -3571,20 +3740,6 @@ window.CLASS_MACROS = {
    ],
    [
     "Feral Charge"
-   ]
-  ],
-  [
-   "all",
-   "Mouseover healing / utility",
-   "Heal from any form (Healing Touch, Shift = Regrowth)",
-   "",
-   "",
-   "Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly target it heals you.",
-   "#showtooltip Healing Touch\n/cancelform\n/cast [mod:shift, @mouseover, help, nodead][mod:shift, help, nodead][mod:shift, @player] Regrowth; [@mouseover, help, nodead][help, nodead][@player] Healing Touch",
-   [],
-   [
-    "Healing Touch",
-    "Regrowth"
    ]
   ],
   [
@@ -3682,34 +3837,16 @@ window.CLASS_MACROS = {
   [
    "restoration",
    "Mouseover healing / utility",
-   "Rejuvenation / Regrowth: mouseover",
-   "Both HoTs.",
-   "Core healing key.",
+   "Swiftmend",
    "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Regrowth; [@mouseover,help,nodead][help,nodead][@player] Rejuvenation",
-   [
-    "fdb"
-   ],
-   [
-    "Rejuvenation",
-    "Regrowth|Shift"
-   ]
-  ],
-  [
-   "restoration",
-   "Mouseover healing / utility",
-   "Drop form and heal",
-   "Drops form, then heals.",
-   "Rejuvenation, Swiftmend, Wild Growth.",
+   "",
    "Swiftmend and Wild Growth are talents. Wild Growth has a 3 sec cast: stand still, or use Nature's Swiftness first.",
-   "#showtooltip Rejuvenation\n/cancelform\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,@player] Swiftmend; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,@player] Wild Growth; [@mouseover,help,nodead][@player] Rejuvenation",
+   "#showtooltip\n/cancelform\n/cast [@mouseover,help,nodead][@player] Swiftmend",
    [
     "s60"
    ],
    [
-    "Rejuvenation",
-    "Swiftmend|Shift",
-    "Wild Growth|Ctrl"
+    "Swiftmend"
    ]
   ],
   [
@@ -3717,18 +3854,33 @@ window.CLASS_MACROS = {
    "Mouseover healing / utility",
    "Nature's Swiftness into a heal",
    "Instant emergency heal.",
-   "Shift for Regrowth instead.",
+   "",
    "If Nature's Swiftness is on cooldown the macro may stop there; keep your normal heals bound too.",
-   "#showtooltip Nature's Swiftness\n/cancelform\n/cast Nature's Swiftness\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Regrowth; [@mouseover,help,nodead][help,nodead][@player] Healing Touch",
+   "#showtooltip Nature's Swiftness\n/cancelform\n/cast Nature's Swiftness\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch",
    [
     "fw",
     "s60"
    ],
    [
     "Nature's Swiftness",
-    ">",
-    "Healing Touch",
-    "Regrowth|Shift"
+    "Healing Touch"
+   ]
+  ],
+  [
+   "restoration",
+   "Mouseover healing / utility",
+   "Nature's Swiftness, then Regrowth",
+   "",
+   "",
+   "If Nature's Swiftness is on cooldown the macro may stop there; keep your normal heals bound too.",
+   "#showtooltip Nature's Swiftness\n/cancelform\n/cast Nature's Swiftness\n/cast [@mouseover,help,nodead][help,nodead][@player] Regrowth",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Nature's Swiftness",
+    "Regrowth"
    ]
   ],
   [
@@ -3747,72 +3899,6 @@ window.CLASS_MACROS = {
     "Rejuvenation",
     ">",
     "Swiftmend"
-   ]
-  ],
-  [
-   "restoration",
-   "Mouseover healing / utility",
-   "Tranquility, Shift to cancel",
-   "Spam-safe channel.",
-   "Won't restart itself.",
-   "",
-   "#showtooltip Tranquility\n/stopcasting [mod:shift]\n/stopmacro [mod:shift]\n/cancelform\n/cast [nochanneling:Tranquility] Tranquility",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Tranquility"
-   ]
-  ],
-  [
-   "all",
-   "Mouseover healing / utility",
-   "Mark of the Wild / Thorns",
-   "Buff what you hover.",
-   "Shift for Thorns.",
-   "",
-   "#showtooltip [mod:shift] Thorns; Mark of the Wild\n/cancelform\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Thorns; [@mouseover,help,nodead][help,nodead][@player] Mark of the Wild",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Mark of the Wild",
-    "Thorns|Shift"
-   ]
-  ],
-  [
-   "all",
-   "Mouseover healing / utility",
-   "Remove Curse / Abolish Poison",
-   "Cleansing, self on Ctrl or Alt.",
-   "Both removals on one key.",
-   "",
-   "#showtooltip Remove Curse\n/cancelform\n/cast [mod:ctrl,@player] Remove Curse; [mod:alt,@player] Abolish Poison; [mod:shift,@mouseover,help,nodead][mod:shift,@player] Abolish Poison; [@mouseover,help,nodead][@player] Remove Curse",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Remove Curse",
-    "Abolish Poison|Shift"
-   ]
-  ],
-  [
-   "all",
-   "Mouseover healing / utility",
-   "Faerie Fire: mouseover",
-   "Armor debuff anywhere.",
-   "Drops forms that can't cast it.",
-   "",
-   "#showtooltip Faerie Fire\n/cancelform [form:2/4]\n/cast [mod:shift,@mouseover,harm,nodead][harm] Faerie Fire",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Faerie Fire"
    ]
   ],
   [
@@ -3852,20 +3938,6 @@ window.CLASS_MACROS = {
    [],
    [
     "Abolish Poison"
-   ]
-  ],
-  [
-   "all",
-   "Cleanse / dispel",
-   "Cleanse (Abolish Poison, Shift = Remove Curse)",
-   "",
-   "",
-   "One button for both. Poison by default, curse with Shift.",
-   "#showtooltip Abolish Poison\n/cast [mod:shift, @mouseover, help, nodead][mod:shift, help, nodead][mod:shift, @player] Remove Curse; [@mouseover, help, nodead][help, nodead][@player] Abolish Poison",
-   [],
-   [
-    "Abolish Poison",
-    "Remove Curse"
    ]
   ],
   [
@@ -3910,14 +3982,26 @@ window.CLASS_MACROS = {
   [
    "all",
    "Panic / defensive",
-   "Barkskin (Shift = Nature's Grasp)",
+   "Barkskin",
    "",
    "",
-   "Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.",
-   "#showtooltip [mod:shift] Nature's Grasp; Barkskin\n/cast [mod:shift] Nature's Grasp; Barkskin",
+   "",
+   "#showtooltip Barkskin\n/cast Barkskin",
    [],
    [
-    "Barkskin",
+    "Barkskin"
+   ]
+  ],
+  [
+   "all",
+   "Panic / defensive",
+   "Nature's Grasp",
+   "",
+   "",
+   "",
+   "#showtooltip Nature's Grasp\n/cast Nature's Grasp",
+   [],
+   [
     "Nature's Grasp"
    ]
   ],
@@ -3969,24 +4053,6 @@ window.CLASS_MACROS = {
   ],
   [
    "feral-tank",
-   "Panic / defensive",
-   "Barkskin and friends",
-   "Defensives by modifier.",
-   "One survival key.",
-   "",
-   "#showtooltip [mod:shift] Frenzied Regeneration; [mod:ctrl] Nature's Grasp; Barkskin\n/cast [mod:shift,form:1] Enrage\n/cast [mod:shift,form:1] Frenzied Regeneration; [mod:ctrl] Nature's Grasp; [nomod] Barkskin",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Barkskin",
-    "Frenzied Regeneration|Shift",
-    "Nature's Grasp|Ctrl"
-   ]
-  ],
-  [
-   "feral-tank",
    "Targeting helpers",
    "Growl (mouseover)",
    "",
@@ -4017,14 +4083,14 @@ window.CLASS_MACROS = {
    "all",
    "Class QoL",
    "Cat Form (Shift = Bear Form)",
-   "Dismounts, then shifts.",
-   "Shift for Bear.",
+   "",
+   "",
    "Dismounts, then shifts. Pressing it again in that form leaves the form. From level 40 write Dire Bear Form.",
    "#showtooltip [mod:shift] Bear Form; Cat Form\n/dismount\n/cast [mod:shift] Bear Form; Cat Form",
    [],
    [
-    "Cat Form",
-    "Bear Form|Shift"
+    "Bear Form",
+    "Cat Form"
    ]
   ],
   [
@@ -4126,21 +4192,6 @@ window.CLASS_MACROS = {
   ],
   [
    "all",
-   "Class QoL",
-   "Hibernate with focus",
-   "Shift marks, then sleeps.",
-   "Re-apply with one press.",
-   "Beasts and Dragonkin only.",
-   "#showtooltip Hibernate\n/focus [mod:shift,@mouseover,harm,nodead][mod:shift]\n/cast [@focus,harm,nodead][] Hibernate",
-   [
-    "fdb"
-   ],
-   [
-    "Hibernate"
-   ]
-  ],
-  [
-   "all",
    "Focus",
    "Entangling Roots focus",
    "",
@@ -4238,17 +4289,16 @@ window.CLASS_MACROS = {
   [
    "ele",
    "Damage / offensive",
-   "Lightning Bolt, Shift Chain",
-   "Both nukes on one key.",
-   "Bolt by default, Shift for Chain Lightning when it is worth the mana.",
+   "Chain Lightning",
    "",
-   "#showtooltip [mod:shift] Chain Lightning; Lightning Bolt\n/cast [mod:shift] Chain Lightning; Lightning Bolt",
+   "",
+   "",
+   "#showtooltip Chain Lightning\n/cast Chain Lightning",
    [
     "s60"
    ],
    [
-    "Lightning Bolt",
-    "Chain Lightning|Shift"
+    "Chain Lightning"
    ]
   ],
   [
@@ -4305,20 +4355,49 @@ window.CLASS_MACROS = {
   [
    "ele",
    "Damage / offensive",
-   "Nature's Swiftness nuke or heal",
-   "Instant bolt; Shift Chain; Alt heals you.",
-   "Your emergency button in the Nature's Swiftness PvP build.",
+   "Nature's Swiftness, then Lightning Bolt",
+   "",
+   "",
    "Needs the Nature's Swiftness talent.",
-   "#showtooltip Nature's Swiftness\n/cast Nature's Swiftness\n/cast [mod:alt,@player] Healing Wave; [mod:shift,harm,nodead] Chain Lightning; [harm,nodead] Lightning Bolt",
+   "#showtooltip Nature's Swiftness\n/cast Nature's Swiftness\n/cast [harm,nodead] Lightning Bolt",
    [
     "s60"
    ],
    [
     "Nature's Swiftness",
-    ">",
-    "Lightning Bolt",
-    "Chain Lightning|Shift",
-    "Healing Wave|Alt"
+    "Lightning Bolt"
+   ]
+  ],
+  [
+   "ele",
+   "Damage / offensive",
+   "Nature's Swiftness, then Chain Lightning",
+   "",
+   "",
+   "Needs the Nature's Swiftness talent.",
+   "#showtooltip Nature's Swiftness\n/cast Nature's Swiftness\n/cast [harm,nodead] Chain Lightning",
+   [
+    "s60"
+   ],
+   [
+    "Nature's Swiftness",
+    "Chain Lightning"
+   ]
+  ],
+  [
+   "ele",
+   "Damage / offensive",
+   "Nature's Swiftness, then Healing Wave",
+   "",
+   "",
+   "Needs the Nature's Swiftness talent.",
+   "#showtooltip Nature's Swiftness\n/cast Nature's Swiftness\n/cast [@player] Healing Wave",
+   [
+    "s60"
+   ],
+   [
+    "Nature's Swiftness",
+    "Healing Wave"
    ]
   ],
   [
@@ -4337,24 +4416,6 @@ window.CLASS_MACROS = {
     "Stormstrike",
     ">",
     "Earth Shock"
-   ]
-  ],
-  [
-   "enh",
-   "Damage / offensive",
-   "Stormstrike follow-up chooser",
-   "Earth Shock; Shift Bolt; Ctrl Chain Lightning.",
-   "Spends the Stormstrike bonus on whatever the moment needs.",
-   "",
-   "#showtooltip [mod:shift] Lightning Bolt; [mod:ctrl] Chain Lightning; Earth Shock\n/cast [mod:shift] Lightning Bolt; [mod:ctrl] Chain Lightning; Earth Shock",
-   [
-    "s60",
-    "fw"
-   ],
-   [
-    "Earth Shock",
-    "Lightning Bolt|Shift",
-    "Chain Lightning|Ctrl"
    ]
   ],
   [
@@ -4481,19 +4542,34 @@ window.CLASS_MACROS = {
    "res",
    "Mouseover healing / utility",
    "Nature's Swiftness heal",
-   "Instant big heal; Shift for Chain Heal.",
+   "",
    "One press when someone is about to die.",
    "If Nature's Swiftness is on cooldown, the heal casts at normal speed.",
-   "#showtooltip Healing Wave\n/cast Nature's Swiftness\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Chain Heal; [@mouseover,help,nodead][help,nodead][@player] Healing Wave",
+   "#showtooltip Healing Wave\n/cast Nature's Swiftness\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Wave",
    [
     "s60",
     "fw"
    ],
    [
     "Nature's Swiftness",
-    ">",
-    "Healing Wave",
-    "Chain Heal|Shift"
+    "Healing Wave"
+   ]
+  ],
+  [
+   "res",
+   "Mouseover healing / utility",
+   "Nature's Swiftness, then Chain Heal",
+   "",
+   "",
+   "If Nature's Swiftness is on cooldown, the heal casts at normal speed.",
+   "#showtooltip\n/cast Nature's Swiftness\n/cast [@mouseover,help,nodead][help,nodead][@player] Chain Heal",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Nature's Swiftness",
+    "Chain Heal"
    ]
   ],
   [
@@ -4520,24 +4596,6 @@ window.CLASS_MACROS = {
    [],
    [
     "Cure Disease"
-   ]
-  ],
-  [
-   "res",
-   "Cleanse / dispel",
-   "Cure Poison / Disease",
-   "Shift swaps the cure.",
-   "Two cleanses on one key, straight from the raid frames.",
-   "",
-   "#showtooltip [mod:shift] Cure Disease; Cure Poison\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Cure Poison",
-   [
-    "s60",
-    "fdb",
-    "fw"
-   ],
-   [
-    "Cure Poison",
-    "Cure Disease|Shift"
    ]
   ],
   [
@@ -4596,37 +4654,94 @@ window.CLASS_MACROS = {
   [
    "ele",
    "Buffs",
-   "Fire totems and Fire Nova",
-   "Nova; Shift Searing; Ctrl Magma.",
-   "Drop a fire totem and detonate around it from one key.",
+   "Fire Nova",
+   "",
+   "",
    "Fire Nova needs an active fire totem.",
-   "#showtooltip Fire Nova\n/cast [mod:shift] Searing Totem; [mod:ctrl] Magma Totem; Fire Nova",
+   "#showtooltip Fire Nova\n/cast Fire Nova",
    [
     "s60"
    ],
    [
-    "Fire Nova",
-    "Searing Totem|Shift",
-    "Magma Totem|Ctrl"
+    "Fire Nova"
+   ]
+  ],
+  [
+   "ele",
+   "Buffs",
+   "Searing Totem",
+   "",
+   "",
+   "Fire Nova needs an active fire totem.",
+   "#showtooltip\n/cast Searing Totem",
+   [
+    "s60"
+   ],
+   [
+    "Searing Totem"
+   ]
+  ],
+  [
+   "ele",
+   "Buffs",
+   "Magma Totem",
+   "",
+   "",
+   "Fire Nova needs an active fire totem.",
+   "#showtooltip\n/cast Magma Totem",
+   [
+    "s60"
+   ],
+   [
+    "Magma Totem"
    ]
   ],
   [
    "enh",
    "Buffs",
-   "Weapon imbue selector",
-   "One key for all four imbues.",
-   "Windfury by default; Shift Flametongue, Ctrl Frostbrand, Alt Rockbiter.",
+   "Windfury Weapon",
+   "",
+   "",
    "Sources are unsure about /use 16. Remove it if the imbue applies without it.",
-   "#showtooltip [mod:alt] Rockbiter Weapon; [mod:ctrl] Frostbrand Weapon; [mod:shift] Flametongue Weapon; Windfury Weapon\n/cast [mod:alt] Rockbiter Weapon; [mod:ctrl] Frostbrand Weapon; [mod:shift] Flametongue Weapon; Windfury Weapon\n/use 16",
+   "#showtooltip Windfury Weapon\n/cast Windfury Weapon\n/use 16",
    [
     "s60",
     "fw"
    ],
    [
-    "Windfury Weapon",
-    "Flametongue Weapon|Shift",
-    "Frostbrand Weapon|Ctrl",
-    "Rockbiter Weapon|Alt"
+    "Windfury Weapon"
+   ]
+  ],
+  [
+   "enh",
+   "Buffs",
+   "Flametongue Weapon",
+   "",
+   "",
+   "Sources are unsure about /use 16. Remove it if the imbue applies without it.",
+   "#showtooltip Flametongue Weapon\n/cast Flametongue Weapon\n/use 16",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Flametongue Weapon"
+   ]
+  ],
+  [
+   "enh",
+   "Buffs",
+   "Frostbrand Weapon",
+   "",
+   "",
+   "Sources are unsure about /use 16. Remove it if the imbue applies without it.",
+   "#showtooltip Frostbrand Weapon\n/cast Frostbrand Weapon\n/use 16",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Frostbrand Weapon"
    ]
   ],
   [
@@ -4652,72 +4767,163 @@ window.CLASS_MACROS = {
   [
    "res",
    "Buffs",
-   "Water totem selector",
-   "Healing Stream; Shift Mana Spring; Ctrl Mana Tide.",
-   "Only one water totem can be down, so one key fits.",
+   "Healing Stream Totem",
+   "",
+   "",
    "Mana Tide Totem is a talent.",
-   "#showtooltip Healing Stream Totem\n/cast [mod:shift] Mana Spring Totem; [mod:ctrl] Mana Tide Totem; Healing Stream Totem",
+   "#showtooltip Healing Stream Totem\n/cast Healing Stream Totem",
    [
     "s60",
     "fw"
    ],
    [
-    "Healing Stream Totem",
-    "Mana Spring Totem|Shift",
-    "Mana Tide Totem|Ctrl"
+    "Healing Stream Totem"
    ]
   ],
   [
    "res",
    "Buffs",
-   "Shield switcher",
-   "Lightning Shield; Shift Water Shield.",
-   "Only one shield can be active. Healers may prefer the reverse, as two sources do.",
+   "Mana Spring Totem",
+   "",
+   "",
+   "Mana Tide Totem is a talent.",
+   "#showtooltip\n/cast Mana Spring Totem",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Mana Spring Totem"
+   ]
+  ],
+  [
+   "res",
+   "Buffs",
+   "Mana Tide Totem",
+   "",
+   "",
+   "Mana Tide Totem is a talent.",
+   "#showtooltip\n/cast Mana Tide Totem",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Mana Tide Totem"
+   ]
+  ],
+  [
+   "res",
+   "Buffs",
+   "Lightning Shield",
+   "",
+   "",
    "Water Shield is a talent.",
-   "#showtooltip [mod:shift] Water Shield; Lightning Shield\n/cast [mod:shift] Water Shield; Lightning Shield",
+   "#showtooltip Lightning Shield\n/cast Lightning Shield",
    [
     "s60",
     "fdb",
     "fw"
    ],
    [
-    "Lightning Shield",
-    "Water Shield|Shift"
+    "Lightning Shield"
+   ]
+  ],
+  [
+   "res",
+   "Buffs",
+   "Water Shield",
+   "",
+   "",
+   "Water Shield is a talent.",
+   "#showtooltip Water Shield\n/cast Water Shield",
+   [
+    "s60",
+    "fdb",
+    "fw"
+   ],
+   [
+    "Water Shield"
    ]
   ],
   [
    "all",
    "Buffs",
-   "Totem sets and recall",
-   "Drop a whole set; Shift recalls.",
-   "Ctrl and Alt give you two more saved sets.",
+   "Call of the Elements",
+   "",
+   "",
    "Set up the Totem Bar first. Sources disagree on which key gets which set.",
-   "#showtooltip [mod:ctrl] Call of the Ancestors; [mod:alt] Call of the Spirits; [mod:shift] Totemic Recall; Call of the Elements\n/cast [mod:ctrl] Call of the Ancestors; [mod:alt] Call of the Spirits; [mod:shift] Totemic Recall; Call of the Elements",
+   "#showtooltip Call of the Elements\n/cast Call of the Elements",
    [
     "s60",
     "fw"
    ],
    [
-    "Call of the Elements",
-    "Totemic Recall|Shift",
-    "Call of the Ancestors|Ctrl",
-    "Call of the Spirits|Alt"
+    "Call of the Elements"
    ]
   ],
   [
    "all",
    "Buffs",
-   "Heal friend or bolt enemy",
-   "One key that reads your target. Alt heals you.",
-   "Handy while leveling or hybrid healing.",
+   "Totemic Recall",
    "",
-   "#showtooltip\n/cast [mod:alt,@player] Healing Wave; [help,nodead] Healing Wave; [harm,nodead] Lightning Bolt; [@player] Healing Wave",
+   "",
+   "Set up the Totem Bar first. Sources disagree on which key gets which set.",
+   "#showtooltip Totemic Recall\n/cast Totemic Recall",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Totemic Recall"
+   ]
+  ],
+  [
+   "all",
+   "Buffs",
+   "Call of the Ancestors",
+   "",
+   "",
+   "Set up the Totem Bar first. Sources disagree on which key gets which set.",
+   "#showtooltip Call of the Ancestors\n/cast Call of the Ancestors",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Call of the Ancestors"
+   ]
+  ],
+  [
+   "all",
+   "Buffs",
+   "Call of the Spirits",
+   "",
+   "",
+   "Set up the Totem Bar first. Sources disagree on which key gets which set.",
+   "#showtooltip Call of the Spirits\n/cast Call of the Spirits",
+   [
+    "s60",
+    "fw"
+   ],
+   [
+    "Call of the Spirits"
+   ]
+  ],
+  [
+   "all",
+   "Buffs",
+   "Healing Wave or Lightning Bolt",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast [help,nodead] Healing Wave; [harm,nodead] Lightning Bolt; [@player] Healing Wave",
    [
     "fw"
    ],
    [
-    "Healing Wave|Friend",
-    "Lightning Bolt|Enemy"
+    "Healing Wave",
+    "Lightning Bolt"
    ]
   ],
   [
@@ -4796,20 +5002,35 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Three shocks, one key",
-   "Earth; Shift Flame; Ctrl Frost.",
-   "The shocks share a cooldown, so separate buttons waste bar space.",
+   "Flame Shock",
    "",
-   "#showtooltip [mod:shift] Flame Shock; [mod:ctrl] Frost Shock; Earth Shock\n/cast [mod:shift] Flame Shock; [mod:ctrl] Frost Shock; Earth Shock",
+   "",
+   "",
+   "#showtooltip Flame Shock\n/cast Flame Shock",
    [
     "s60",
     "fw",
     "eg"
    ],
    [
-    "Earth Shock",
-    "Flame Shock|Shift",
-    "Frost Shock|Ctrl"
+    "Flame Shock"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Frost Shock",
+   "",
+   "",
+   "",
+   "#showtooltip Frost Shock\n/cast Frost Shock",
+   [
+    "s60",
+    "fw",
+    "eg"
+   ],
+   [
+    "Frost Shock"
    ]
   ],
   [
@@ -4830,19 +5051,61 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Defensive totem key",
-   "Grounding; Shift Tremor; Ctrl Earthbind; Alt Stoneclaw.",
-   "Your panic totems in one place.",
+   "Grounding Totem",
    "",
-   "#showtooltip Grounding Totem\n/cast [mod:shift] Tremor Totem; [mod:ctrl] Earthbind Totem; [mod:alt] Stoneclaw Totem; Grounding Totem",
+   "",
+   "",
+   "#showtooltip Grounding Totem\n/cast Grounding Totem",
    [
     "fw"
    ],
    [
-    "Grounding Totem",
-    "Tremor Totem|Shift",
-    "Earthbind Totem|Ctrl",
-    "Stoneclaw Totem|Alt"
+    "Grounding Totem"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Tremor Totem",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Tremor Totem",
+   [
+    "fw"
+   ],
+   [
+    "Tremor Totem"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Earthbind Totem",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Earthbind Totem",
+   [
+    "fw"
+   ],
+   [
+    "Earthbind Totem"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Stoneclaw Totem",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Stoneclaw Totem",
+   [
+    "fw"
+   ],
+   [
+    "Stoneclaw Totem"
    ]
   ],
   [
@@ -5022,83 +5285,96 @@ window.CLASS_MACROS = {
    "beast-mastery",
    "Damage / offensive",
    "Bestial Wrath burst",
-   "Pet in, trinket, Bestial Wrath; Shift adds Rapid Fire.",
+   "",
    "Stacks your burst on one key.",
    "Uses your top trinket on the first press.",
-   "#showtooltip Bestial Wrath\n/petattack\n/use 13\n/cast [mod:shift] Rapid Fire\n/cast Bestial Wrath",
+   "#showtooltip Bestial Wrath\n/petattack\n/use 13\n/cast Bestial Wrath",
    [
     "fw",
     "s60"
    ],
    [
-    "Bestial Wrath",
-    "Rapid Fire|Shift"
+    "Bestial Wrath"
    ]
   ],
   [
    "beast-mastery",
    "Damage / offensive",
-   "Arcane Shot / Summon Hawk",
-   "Shot; Shift or Ctrl for the hawk.",
-   "The two share your instant slot.",
+   "Arcane Shot",
    "",
-   "#showtooltip\n/cast [mod:ctrl,@mouseover,harm,nodead] Summon Hawk; [mod:shift] Summon Hawk; Arcane Shot\n/cast !Auto Shot",
+   "",
+   "",
+   "#showtooltip\n/cast Arcane Shot\n/cast !Auto Shot",
    [
     "fw",
     "s60"
    ],
    [
-    "Arcane Shot",
-    "Summon Hawk|Shift"
+    "Arcane Shot"
+   ]
+  ],
+  [
+   "beast-mastery",
+   "Damage / offensive",
+   "Summon Hawk",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Summon Hawk\n/cast !Auto Shot",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Summon Hawk"
    ]
   ],
   [
    "marksmanship",
    "Damage / offensive",
-   "Aimed Shot / Multi-Shot",
-   "Big shot; Shift for the AoE one.",
-   "Auto Shot stays on.",
+   "Aimed Shot",
    "",
-   "#showtooltip\n/cast [mod:shift] Multi-Shot; [mod:ctrl,@mouseover,harm,nodead] Multi-Shot; Aimed Shot\n/cast !Auto Shot",
+   "",
+   "",
+   "#showtooltip\n/cast Aimed Shot\n/cast !Auto Shot",
    [
     "fw",
     "s60"
    ],
    [
-    "Aimed Shot",
-    "Multi-Shot|Shift"
+    "Aimed Shot"
+   ]
+  ],
+  [
+   "marksmanship",
+   "Damage / offensive",
+   "Multi-Shot",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Multi-Shot\n/cast !Auto Shot",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Multi-Shot"
    ]
   ],
   [
    "marksmanship",
    "Damage / offensive",
    "Sniper Shot with Auto Shot",
-   "Sniper Shot, mouseover with Shift.",
+   "",
    "Keeps you shooting afterwards.",
    "Sniper Shot is a talent.",
-   "#showtooltip Sniper Shot\n/cast [mod:shift,@mouseover,harm,nodead][] Sniper Shot\n/cast !Auto Shot",
+   "#showtooltip Sniper Shot\n/cast Sniper Shot\n/cast !Auto Shot",
    [
     "fw",
     "s60"
    ],
    [
     "Sniper Shot"
-   ]
-  ],
-  [
-   "marksmanship",
-   "Damage / offensive",
-   "Serpent Sting: mouseover with Shift",
-   "Spread the sting.",
-   "Dot a second enemy without switching.",
-   "",
-   "#showtooltip Serpent Sting\n/cast [mod:shift,@mouseover,harm,nodead] Serpent Sting; Serpent Sting\n/cast !Auto Shot",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Serpent Sting"
    ]
   ],
   [
@@ -5136,20 +5412,33 @@ window.CLASS_MACROS = {
   [
    "survival",
    "Damage / offensive",
-   "Melee aspects on one key",
-   "Monkey, with Beast, Hawk and Cheetah on modifiers.",
-   "All aspects for a weaving Hunter.",
+   "Aspect of the Beast",
    "",
-   "#showtooltip\n/cast [mod:shift] !Aspect of the Beast; [mod:ctrl] !Aspect of the Hawk; [mod:alt] !Aspect of the Cheetah; !Aspect of the Monkey",
+   "",
+   "",
+   "#showtooltip\n/cast !Aspect of the Beast",
    [
     "fw",
     "s60"
    ],
    [
-    "Aspect of the Monkey",
-    "Aspect of the Beast|Shift",
-    "Aspect of the Hawk|Ctrl",
-    "Aspect of the Cheetah|Alt"
+    "Aspect of the Beast"
+   ]
+  ],
+  [
+   "survival",
+   "Damage / offensive",
+   "Aspect of the Cheetah",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast !Aspect of the Cheetah",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Aspect of the Cheetah"
    ]
   ],
   [
@@ -5284,17 +5573,6 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Pet attack / Shift = follow",
-   "",
-   "",
-   "Press to send the pet (mouseover first); Shift+press calls it back. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).",
-   "/petfollow [mod:shift]\n/petattack [nomod:shift, @mouseover, harm, exists][nomod:shift, harm]",
-   [],
-   []
-  ],
-  [
-   "all",
-   "Class QoL",
    "Pet follow (come back)",
    "",
    "",
@@ -5335,29 +5613,27 @@ window.CLASS_MACROS = {
   [
    "beast-mastery",
    "Class QoL",
-   "One-key pet care",
-   "Call, heal or revive, whichever applies.",
-   "One button for the whole pet lifecycle.",
+   "Revive Pet",
    "",
-   "#showtooltip\n/cast [@pet,dead][mod:shift] Revive Pet; [nopet] Call Pet; Mend Pet",
+   "",
+   "",
+   "#showtooltip\n/cast [@pet,dead][] Revive Pet",
    [
     "fw",
     "s60"
    ],
    [
-    "Call Pet",
-    "Mend Pet",
-    "Revive Pet|Shift"
+    "Revive Pet"
    ]
   ],
   [
    "beast-mastery",
    "Class QoL",
-   "Pet attack / recall",
-   "Send it in; Shift passive and back.",
-   "Pull your pet off a bad target without fumbling.",
+   "Pet passive and follow",
    "",
-   "/petattack [nomod:shift,harm,nodead]\n/petpassive [mod:shift]\n/petfollow [mod:shift]",
+   "",
+   "",
+   "/petpassive\n/petfollow",
    [
     "fw",
     "s60"
@@ -5383,35 +5659,65 @@ window.CLASS_MACROS = {
   [
    "survival",
    "Class QoL",
-   "Immolation / Explosive Trap",
-   "Single target or AoE trap.",
-   "One damage trap key.",
+   "Immolation Trap",
    "",
-   "#showtooltip\n/cast [mod:shift] Explosive Trap; Immolation Trap",
+   "",
+   "",
+   "#showtooltip\n/cast Immolation Trap",
    [
     "fw",
     "s60"
    ],
    [
-    "Immolation Trap",
-    "Explosive Trap|Shift"
+    "Immolation Trap"
+   ]
+  ],
+  [
+   "survival",
+   "Class QoL",
+   "Explosive Trap",
+   "",
+   "",
+   "",
+   "#showtooltip\n/cast Explosive Trap",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Explosive Trap"
    ]
   ],
   [
    "all",
    "Class QoL",
-   "Freezing / Frost Trap",
-   "Stops your attacks and the pet so the trap holds.",
-   "Shift drops Frost Trap instead.",
+   "Freezing Trap",
+   "",
+   "",
    "Stops attacking and parks the pet.",
-   "#showtooltip [mod:shift] Frost Trap; Freezing Trap\n/stopcasting\n/stopattack [nomod]\n/petstay [nomod,@pettarget,harm]\n/petpassive [nomod,@pettarget,harm]\n/cast [mod:shift] Frost Trap; Freezing Trap",
+   "#showtooltip Freezing Trap\n/stopcasting\n/stopattack\n/petstay [@pettarget,harm]\n/petpassive [@pettarget,harm]\n/cast Freezing Trap",
    [
     "fw",
     "s60"
    ],
    [
-    "Freezing Trap",
-    "Frost Trap|Shift"
+    "Freezing Trap"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Frost Trap",
+   "",
+   "",
+   "Stops attacking and parks the pet.",
+   "#showtooltip Frost Trap\n/stopcasting\n/cast Frost Trap",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Frost Trap"
    ]
   ],
   [
@@ -5430,23 +5736,6 @@ window.CLASS_MACROS = {
     "Scatter Shot",
     ">",
     "Freezing Trap"
-   ]
-  ],
-  [
-   "all",
-   "Class QoL",
-   "Concussive Shot / Wing Clip",
-   "Slow at range; Ctrl in melee.",
-   "Every slow on one key.",
-   "",
-   "#showtooltip Concussive Shot\n/cast [mod:shift,@mouseover,harm,nodead] Concussive Shot; [mod:ctrl] Wing Clip; Concussive Shot",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Concussive Shot",
-    "Wing Clip|Ctrl"
    ]
   ],
   [
@@ -5514,20 +5803,17 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Aspect swap on modifiers",
-   "Hawk, with Cheetah, Monkey and Pack.",
-   "Also drops Cheetah so you don't get dazed.",
+   "Aspect of the Pack",
    "",
-   "#showtooltip\n/cancelaura [nomod] Aspect of the Cheetah\n/cast [mod:shift] !Aspect of the Cheetah; [mod:ctrl] !Aspect of the Monkey; [mod:alt] !Aspect of the Pack; !Aspect of the Hawk",
+   "",
+   "",
+   "#showtooltip\n/cast !Aspect of the Pack",
    [
     "fw",
     "s60"
    ],
    [
-    "Aspect of the Hawk",
-    "Aspect of the Cheetah|Shift",
-    "Aspect of the Monkey|Ctrl",
-    "Aspect of the Pack|Alt"
+    "Aspect of the Pack"
    ]
   ],
   [
@@ -5643,22 +5929,6 @@ window.CLASS_MACROS = {
   [
    "protection",
    "Damage / offensive",
-   "Judgement: mouseover",
-   "Judge or taunt what you hover.",
-   "With Seal of Fury this pulls a loose mob back; Shift resets Judgement first.",
-   "With Shift, if Swift Judgement is on cooldown the macro may stop there.",
-   "#showtooltip Judgement\n/cast [mod:shift] Swift Judgement\n/cast [@mouseover,harm,nodead][] Judgement",
-   [
-    "fdb"
-   ],
-   [
-    "Judgement",
-    "Swift Judgement|Shift"
-   ]
-  ],
-  [
-   "protection",
-   "Damage / offensive",
    "Consecration with auto-attack",
    "Ground damage and swing together.",
    "Keeps your swing going on the pull.",
@@ -5674,11 +5944,11 @@ window.CLASS_MACROS = {
   [
    "protection",
    "Damage / offensive",
-   "Righteous Fury on / off",
-   "Press to apply; Shift to cancel.",
-   "Drop the extra threat when you are not the tank.",
+   "Righteous Fury",
    "",
-   "#showtooltip Righteous Fury\n/cast [nomod:shift] Righteous Fury\n/stopmacro [nomod:shift]\n/cancelaura Righteous Fury",
+   "",
+   "",
+   "#showtooltip Righteous Fury\n/cast Righteous Fury",
    [
     "fw",
     "s60"
@@ -5726,35 +5996,33 @@ window.CLASS_MACROS = {
   [
    "retribution",
    "Damage / offensive",
-   "Holy Strike / Hammer of Wrath",
-   "Strike; Shift for the finisher.",
-   "Both melee-range buttons, attack included.",
+   "Hammer of Wrath",
    "",
-   "#showtooltip [mod:shift] Hammer of Wrath; Holy Strike\n/startattack\n/cast [mod:shift] Hammer of Wrath; Holy Strike",
+   "",
+   "",
+   "#showtooltip Hammer of Wrath\n/startattack\n/cast Hammer of Wrath",
    [
     "fw",
     "s60"
    ],
    [
-    "Holy Strike",
-    "Hammer of Wrath|Shift"
+    "Hammer of Wrath"
    ]
   ],
   [
    "retribution",
    "Damage / offensive",
-   "Exorcism / Turn Undead",
-   "Nuke; Shift to fear.",
-   "Both Undead and Demon tools on one key.",
+   "Exorcism",
+   "",
+   "",
    "Only works on Undead and Demons.",
-   "#showtooltip [mod:shift] Turn Undead; Exorcism\n/cast [mod:shift,harm,nodead] Turn Undead; [harm,nodead] Exorcism",
+   "#showtooltip Exorcism\n/cast [harm,nodead] Exorcism",
    [
     "fw",
     "s60"
    ],
    [
-    "Exorcism",
-    "Turn Undead|Shift"
+    "Exorcism"
    ]
   ],
   [
@@ -5851,68 +6119,49 @@ window.CLASS_MACROS = {
   [
    "holy",
    "Mouseover healing / utility",
-   "Holy Light / Flash of Light: mouseover",
-   "Big heal; Shift for the quick one.",
-   "Your two main heals on one key, on whoever you hover, else your target, else you.",
+   "Light's Vigil",
    "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Flash of Light; [@mouseover,help,nodead][help,nodead][@player] Holy Light",
-   [
-    "fdb"
-   ],
-   [
-    "Holy Light",
-    "Flash of Light|Shift"
-   ]
-  ],
-  [
-   "holy",
-   "Mouseover healing / utility",
-   "Holy Shock: friend or foe",
-   "Heals a friend, hurts an enemy.",
-   "Alt always heals yourself.",
    "",
-   "#showtooltip Holy Shock\n/cast [mod:alt,@player][@mouseover,exists,nodead][exists,nodead][@player] Holy Shock",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Holy Shock"
-   ]
-  ],
-  [
-   "holy",
-   "Mouseover healing / utility",
-   "Light's Vigil, then Holy Shock",
-   "Place the Vigil; Shift to set it off.",
-   "Group healing: apply it ahead of time, then Shock the same player.",
    "",
-   "#showtooltip [mod:shift] Holy Shock; Light's Vigil\n/cast [mod:shift,@mouseover,exists,nodead][mod:shift,exists,nodead] Holy Shock; [@mouseover,help,nodead][help,nodead][@player] Light's Vigil",
+   "#showtooltip Light's Vigil\n/cast [@mouseover,help,nodead][help,nodead][@player] Light's Vigil",
    [
     "fw"
    ],
    [
-    "Light's Vigil",
-    ">",
-    "Holy Shock|Shift"
+    "Light's Vigil"
    ]
   ],
   [
    "holy",
    "Mouseover healing / utility",
    "Divine Favor heal",
-   "Guaranteed-crit heal; Shift for Flash of Light.",
+   "",
    "One press for the emergency heal.",
    "If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.",
-   "#showtooltip [mod:shift] Flash of Light; Holy Light\n/cast Divine Favor\n/cast [mod:shift,@mouseover,help,nodead][mod:shift] Flash of Light; [@mouseover,help,nodead][help,nodead][@player] Holy Light",
+   "#showtooltip Holy Light\n/cast Divine Favor\n/cast [@mouseover,help,nodead][help,nodead][@player] Holy Light",
    [
     "fw",
     "s60"
    ],
    [
     "Divine Favor",
-    ">",
     "Holy Light"
+   ]
+  ],
+  [
+   "holy",
+   "Mouseover healing / utility",
+   "Divine Favor, then Flash of Light",
+   "",
+   "",
+   "If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.",
+   "#showtooltip Flash of Light\n/cast Divine Favor\n/cast [@mouseover,help,nodead][] Flash of Light",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Divine Favor"
    ]
   ],
   [
@@ -5939,68 +6188,6 @@ window.CLASS_MACROS = {
    [],
    [
     "Purify"
-   ]
-  ],
-  [
-   "holy",
-   "Cleanse / dispel",
-   "Cleanse: mouseover",
-   "Dispel what you hover; Alt for yourself.",
-   "Dispel without losing your heal target.",
-   "",
-   "#showtooltip Cleanse\n/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Cleanse",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Cleanse"
-   ]
-  ],
-  [
-   "all",
-   "Cleanse / dispel",
-   "Blessing of Protection: mouseover",
-   "Save who you hover; Alt for yourself.",
-   "Interrupts your cast so the save is instant.",
-   "Shift/Alt keys only work if they are not already bound to something else.",
-   "#showtooltip Blessing of Protection\n/stopcasting\n/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Blessing of Protection",
-   [
-    "fdb"
-   ],
-   [
-    "Blessing of Protection"
-   ]
-  ],
-  [
-   "all",
-   "Cleanse / dispel",
-   "Blessing of Freedom: self on Alt",
-   "Break roots and snares.",
-   "The most used PvP blessing, on anyone, fast.",
-   "Shift/Alt keys only work if they are not already bound to something else.",
-   "#showtooltip Blessing of Freedom\n/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Blessing of Freedom",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Blessing of Freedom"
-   ]
-  ],
-  [
-   "all",
-   "Cleanse / dispel",
-   "Lay on Hands: mouseover or yourself",
-   "Full emergency heal.",
-   "No retargeting in a panic.",
-   "Drains all your mana.",
-   "#showtooltip Lay on Hands\n/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Lay on Hands",
-   [
-    "fdb"
-   ],
-   [
-    "Lay on Hands"
    ]
   ],
   [
@@ -6109,24 +6296,6 @@ window.CLASS_MACROS = {
   ],
   [
    "all",
-   "Buffs",
-   "Might / Wisdom / Kings",
-   "One key, three blessings.",
-   "Plain for Might, Shift for Wisdom, Ctrl for Kings, on your mouseover.",
-   "",
-   "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift] Blessing of Wisdom; [mod:ctrl,@mouseover,help,nodead][mod:ctrl] Blessing of Kings; [@mouseover,help,nodead][] Blessing of Might",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Blessing of Might",
-    "Blessing of Wisdom|Shift",
-    "Blessing of Kings|Ctrl"
-   ]
-  ],
-  [
-   "all",
    "Panic / defensive",
    "Divine Shield (press again to cancel)",
    "Bubble; press again to drop it.",
@@ -6167,18 +6336,33 @@ window.CLASS_MACROS = {
   [
    "protection",
    "Panic / defensive",
-   "Templar's Bulwark / Divine Protection",
-   "Big absorb; Shift for Divine Protection.",
-   "Both defensives where you can find them.",
+   "Templar's Bulwark",
    "",
-   "#showtooltip [mod:shift] Divine Protection; Templar's Bulwark\n/cast [mod:shift] Divine Protection; Templar's Bulwark",
+   "",
+   "",
+   "#showtooltip Templar's Bulwark\n/cast Templar's Bulwark",
    [
     "fw",
     "s60"
    ],
    [
-    "Templar's Bulwark",
-    "Divine Protection|Shift"
+    "Templar's Bulwark"
+   ]
+  ],
+  [
+   "protection",
+   "Panic / defensive",
+   "Divine Protection",
+   "",
+   "",
+   "",
+   "#showtooltip Divine Protection\n/cast Divine Protection",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Divine Protection"
    ]
   ],
   [
@@ -6197,16 +6381,40 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Auras on one button",
-   "Devotion, Shift Concentration, Ctrl Retribution.",
-   "Swap auras without three buttons.",
-   "Plain click: Devotion. Shift: Concentration. Ctrl: Retribution.",
-   "#showtooltip [mod:shift] Concentration Aura; [mod:ctrl] Retribution Aura; Devotion Aura\n/cast [mod:shift] Concentration Aura; [mod:ctrl] Retribution Aura; Devotion Aura",
+   "Devotion Aura",
+   "",
+   "",
+   "",
+   "#showtooltip Devotion Aura\n/cast Devotion Aura",
    [],
    [
-    "Devotion Aura",
-    "Concentration Aura|Shift",
-    "Retribution Aura|Ctrl"
+    "Devotion Aura"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Concentration Aura",
+   "",
+   "",
+   "",
+   "#showtooltip Concentration Aura\n/cast Concentration Aura",
+   [],
+   [
+    "Concentration Aura"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Retribution Aura",
+   "",
+   "",
+   "",
+   "#showtooltip Retribution Aura\n/cast Retribution Aura",
+   [],
+   [
+    "Retribution Aura"
    ]
   ],
   [
@@ -6227,52 +6435,65 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Hammer of Justice: mouseover with Shift",
-   "Stun, dismounting first.",
-   "One stun key that works from horseback.",
+   "Seal of Command",
    "",
-   "#showtooltip Hammer of Justice\n/dismount\n/stopcasting\n/cast [mod:shift,@mouseover,harm,nodead][harm,nodead] Hammer of Justice",
+   "",
+   "",
+   "#showtooltip Seal of Command\n/cast Seal of Command",
    [
     "fw",
     "s60"
    ],
    [
-    "Hammer of Justice"
+    "Seal of Command"
    ]
   ],
   [
    "all",
    "Class QoL",
-   "Repentance: three target choices",
-   "Shift mouseover, Alt target of target.",
-   "Control a second enemy without dropping your kill target.",
-   "Repentance is a talent; Humanoids only.",
-   "#showtooltip Repentance\n/cast [mod:shift,@mouseover,harm,nodead][mod:alt,@targettarget,harm,nodead][harm,nodead] Repentance",
+   "Seal of Justice",
+   "",
+   "",
+   "",
+   "#showtooltip Seal of Justice\n/cast Seal of Justice",
    [
     "fw",
     "s60"
    ],
    [
-    "Repentance"
+    "Seal of Justice"
    ]
   ],
   [
    "all",
    "Class QoL",
-   "Seal picker for PvP",
-   "Command, with Justice, Light and Wisdom on modifiers.",
-   "All your situational seals on one key.",
+   "Seal of Light",
    "",
-   "#showtooltip [mod:shift] Seal of Justice; [mod:ctrl] Seal of Light; [mod:alt] Seal of Wisdom; Seal of Command\n/cast [mod:shift] Seal of Justice; [mod:ctrl] Seal of Light; [mod:alt] Seal of Wisdom; Seal of Command",
+   "",
+   "",
+   "#showtooltip Seal of Light\n/cast Seal of Light",
    [
     "fw",
     "s60"
    ],
    [
-    "Seal of Command",
-    "Seal of Justice|Shift",
-    "Seal of Light|Ctrl",
-    "Seal of Wisdom|Alt"
+    "Seal of Light"
+   ]
+  ],
+  [
+   "all",
+   "Class QoL",
+   "Seal of Wisdom",
+   "",
+   "",
+   "",
+   "#showtooltip Seal of Wisdom\n/cast Seal of Wisdom",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Seal of Wisdom"
    ]
   ],
   [
@@ -6345,15 +6566,27 @@ window.CLASS_MACROS = {
   [
    "all",
    "Damage / offensive",
-   "Heroic Strike / Cleave (Shift)",
-   "Rage dump; Shift for two targets.",
-   "Neither uses the global cooldown, so spend spare rage freely.",
-   "Click: Heroic Strike. Shift-click: Cleave (level 20).",
-   "#showtooltip [mod:shift] Cleave; Heroic Strike\n/startattack [harm]\n/cast [mod:shift, harm] Cleave; [harm] Heroic Strike",
+   "Heroic Strike",
+   "",
+   "",
+   "",
+   "#showtooltip Heroic Strike\n/startattack [harm]\n/cast [harm] Heroic Strike",
    [],
    [
-    "Heroic Strike",
-    "Cleave|Shift"
+    "Heroic Strike"
+   ]
+  ],
+  [
+   "all",
+   "Damage / offensive",
+   "Cleave",
+   "",
+   "",
+   "",
+   "#showtooltip Cleave\n/startattack [harm]\n/cast [harm] Cleave",
+   [],
+   [
+    "Cleave"
    ]
   ],
   [
@@ -6557,50 +6790,17 @@ window.CLASS_MACROS = {
   [
    "arms",
    "Damage / offensive",
-   "Mortal Strike / Hamstring",
-   "Strike; Shift to snare.",
-   "Your two most-used Arms buttons on one key.",
+   "Rend",
    "",
-   "#showtooltip [mod:shift] Hamstring; Mortal Strike\n/startattack\n/cast [mod:shift] Hamstring; Mortal Strike",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Mortal Strike",
-    "Hamstring|Shift"
-   ]
-  ],
-  [
-   "arms",
-   "Damage / offensive",
-   "Rend: target or mouseover",
-   "Rend; Shift for the hovered enemy.",
-   "Spread the bleed without dropping your target.",
    "",
-   "#showtooltip Rend\n/startattack\n/cast [mod:shift,@mouseover,harm,nodead] Rend; Rend",
+   "",
+   "#showtooltip Rend\n/startattack\n/cast [@mouseover,harm,nodead][] Rend",
    [
     "fw",
     "s60"
    ],
    [
     "Rend"
-   ]
-  ],
-  [
-   "fury",
-   "Damage / offensive",
-   "Execute: target or mouseover",
-   "Execute; Shift for the hovered enemy.",
-   "Finish a low enemy without switching target.",
-   "",
-   "#showtooltip Execute\n/startattack\n/cast [stance:2] Battle Stance\n/cast [mod:shift,@mouseover,harm,nodead] Execute; Execute",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Execute"
    ]
   ],
   [
@@ -6704,18 +6904,33 @@ window.CLASS_MACROS = {
   [
    "all",
    "Buffs",
-   "Battle / Demoralizing Shout",
-   "Shift swaps the shout.",
-   "Both shouts you maintain, one key.",
+   "Battle Shout",
    "",
-   "#showtooltip [mod:shift] Demoralizing Shout; Battle Shout\n/cast [mod:shift] Demoralizing Shout; Battle Shout",
+   "",
+   "",
+   "#showtooltip Battle Shout\n/cast Battle Shout",
    [
     "fw",
     "s60"
    ],
    [
-    "Battle Shout",
-    "Demoralizing Shout|Shift"
+    "Battle Shout"
+   ]
+  ],
+  [
+   "all",
+   "Buffs",
+   "Demoralizing Shout",
+   "",
+   "",
+   "",
+   "#showtooltip Demoralizing Shout\n/cast Demoralizing Shout",
+   [
+    "fw",
+    "s60"
+   ],
+   [
+    "Demoralizing Shout"
    ]
   ],
   [
@@ -6781,18 +6996,17 @@ window.CLASS_MACROS = {
   [
    "protection",
    "Panic / defensive",
-   "Shield Wall, Shift Last Stand",
-   "Both panic buttons on one key.",
-   "You never have to hunt for the second cooldown.",
+   "Shield Wall",
+   "",
+   "",
    "Needs a shield for Shield Wall.",
-   "#showtooltip Shield Wall\n/cast [mod:shift] Last Stand\n/cast [nostance:2] Defensive Stance\n/cast Shield Wall",
+   "#showtooltip Shield Wall\n/cast [nostance:2] Defensive Stance\n/cast Shield Wall",
    [
     "fw",
     "s60"
    ],
    [
-    "Shield Wall",
-    "Last Stand|Shift"
+    "Shield Wall"
    ]
   ],
   [
@@ -6956,9 +7170,9 @@ window.CLASS_MACROS = {
    "Class QoL",
    "Stance-aware interrupt",
    "Shield Bash or Pummel, whichever fits.",
-   "One interrupt key in any setup. Shift aims it at your mouseover.",
+   "One interrupt key in any setup.",
    "In the wrong stance without a shield it swaps to Berserker Stance first.",
-   "#showtooltip\n/stopcasting\n/cast [mod:shift,@mouseover,harm,nodead,equipped:Shields,stance:1/2] Shield Bash; [mod:shift,@mouseover,harm,nodead,stance:3] Pummel; [equipped:Shields,stance:1/2] Shield Bash; [stance:3] Pummel; Berserker Stance",
+   "#showtooltip\n/stopcasting\n/cast [equipped:Shields,stance:1/2] Shield Bash; [stance:3] Pummel; Berserker Stance",
    [
     "fw",
     "s60"
@@ -6971,50 +7185,33 @@ window.CLASS_MACROS = {
   [
    "all",
    "Class QoL",
-   "Slow: target, mouseover or nearby",
-   "Hamstring; Ctrl Piercing Howl.",
-   "Every snare you have on one key.",
+   "Piercing Howl",
+   "",
+   "",
    "Piercing Howl is a talent.",
-   "#showtooltip Hamstring\n/startattack\n/cast [mod:ctrl] Piercing Howl; [mod:shift,@mouseover,harm,nodead] Hamstring; Hamstring",
+   "#showtooltip\n/startattack\n/cast Piercing Howl",
    [
     "fw",
     "s60"
    ],
    [
-    "Hamstring",
-    "Piercing Howl|Ctrl"
+    "Piercing Howl"
    ]
   ],
   [
    "all",
    "Class QoL",
-   "Intimidating Shout, attack off",
-   "Fear without breaking it.",
-   "Stops your swing so you don't wake the target you just feared.",
+   "Intimidating Shout",
    "",
-   "#showtooltip Intimidating Shout\n/stopattack\n/cast [mod:shift,@mouseover,harm,nodead] Intimidating Shout; Intimidating Shout",
+   "",
+   "",
+   "#showtooltip Intimidating Shout\n/stopattack\n/cast [@mouseover,harm,nodead][] Intimidating Shout",
    [
     "fw",
     "s60"
    ],
    [
     "Intimidating Shout"
-   ]
-  ],
-  [
-   "all",
-   "Class QoL",
-   "Disarm: target or mouseover",
-   "Disarm from any stance.",
-   "Shuts down melee burst in PvP.",
-   "If you are in another stance, the first press swaps and the second casts.",
-   "#showtooltip Disarm\n/cast [nostance:2] Defensive Stance\n/cast [mod:shift,@mouseover,harm,nodead] Disarm; Disarm",
-   [
-    "fw",
-    "s60"
-   ],
-   [
-    "Disarm"
    ]
   ],
   [

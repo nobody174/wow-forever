@@ -245,9 +245,19 @@
      "when": "Cuts your cast to finish."
     },
     {
-     "name": "Nuke selector",
+     "name": "Shadow Bolt (target / target's target)",
      "i": "spell_shadow_shadowbolt",
-     "when": "Shadow Bolt, with the Fire nukes on modifiers."
+     "when": "Casts on your target if it is a living enemy; if your target is friendly (a tank, say), on what that target is attacking. No mouseover."
+    },
+    {
+     "name": "Incinerate",
+     "i": "spell_fire_burnout",
+     "when": "Casts Incinerate."
+    },
+    {
+     "name": "Conflagrate",
+     "i": "spell_fire_fireball",
+     "when": "Casts Conflagrate."
     },
     {
      "name": "Bane of Havoc: focus or mouseover",
@@ -255,9 +265,9 @@
      "when": "Mark the second target."
     },
     {
-     "name": "Curse selector",
+     "name": "Curse of the Elements",
      "i": "warlock_curse_shadow",
-     "when": "Elements, with other curses on modifiers."
+     "when": "Casts Curse of the Elements."
     }
    ],
    "links": [

@@ -271,24 +271,34 @@
      "when": "Combo points before the first hit."
     },
     {
-     "name": "Finisher selector",
+     "name": "Eviscerate",
+     "i": "ability_rogue_eviscerate",
+     "when": "Casts Eviscerate."
+    },
+    {
+     "name": "Rupture",
      "i": "ability_rogue_rupture",
-     "when": "Eviscerate, with Rupture and Expose Armor on modifiers."
+     "when": "Casts Rupture."
     },
     {
-     "name": "Stealth opener by modifier",
+     "name": "Expose Armor",
+     "i": "ability_warrior_riposte",
+     "when": "Casts Expose Armor."
+    },
+    {
+     "name": "Ambush or Sinister Strike",
      "i": "ability_rogue_ambush",
-     "when": "Ambush or Cheap Shot out of Stealth, Sinister Strike otherwise."
+     "when": "Ambush needs a dagger."
     },
     {
-     "name": "Stealth or Vanish by combat",
-     "i": "ability_vanish",
-     "when": "One stealth key."
+     "name": "Cheap Shot",
+     "i": "ability_cheapshot",
+     "when": "Requires stealth. Classic stunlock opener."
     },
     {
-     "name": "Kick (mouseover)",
-     "i": "ability_kick",
-     "when": "Interrupt priority built in."
+     "name": "Garrote",
+     "i": "ability_rogue_garrote",
+     "when": "Requires stealth."
     }
    ],
    "links": [

@@ -316,19 +316,29 @@
      "when": "Hover the Riptide carrier, press."
     },
     {
-     "name": "Nature's Swiftness heal",
+     "name": "Nature's Swiftness, then Chain Heal",
      "i": "spell_nature_ravenform",
-     "when": "Tank about to die. Hold Shift for Chain Heal."
+     "when": "If Nature's Swiftness is on cooldown, the heal casts at normal speed."
     },
     {
-     "name": "Cure Poison / Disease",
+     "name": "Cure Poison",
      "i": "spell_nature_nullifypoison",
-     "when": "Green: press. Brown: Shift and press."
+     "when": "Casts Cure Poison."
     },
     {
-     "name": "Totem sets and recall",
+     "name": "Cure Disease",
+     "i": "spell_nature_removedisease",
+     "when": "Casts Cure Disease."
+    },
+    {
+     "name": "Call of the Elements",
      "i": "spell_shaman_dropall_01",
-     "when": "Drops your saved totem set before a pull."
+     "when": "Set up the Totem Bar first. Sources disagree on which key gets which set."
+    },
+    {
+     "name": "Totemic Recall",
+     "i": "spell_shaman_totemrecall",
+     "when": "Set up the Totem Bar first. Sources disagree on which key gets which set."
     }
    ],
    "links": [

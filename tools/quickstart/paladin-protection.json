@@ -255,9 +255,9 @@
    "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
    "items": [
     {
-     "name": "Judgement: mouseover",
+     "name": "Judgement taunt (mouseover)",
      "i": "spell_holy_righteousfury",
-     "when": "Judge or taunt what you hover."
+     "when": "With Seal of Fury active, Judgement taunts (10 yd). Hover a loose mob to pull it off the healer without changing target."
     },
     {
      "name": "Consecration with auto-attack",
@@ -265,9 +265,9 @@
      "when": "Ground damage and swing together."
     },
     {
-     "name": "Righteous Fury on / off",
+     "name": "Righteous Fury",
      "i": "spell_holy_sealoffury",
-     "when": "Press to apply; Shift to cancel."
+     "when": "Casts Righteous Fury."
     },
     {
      "name": "Seal that fits your gear",
@@ -275,14 +275,14 @@
      "when": "Fury with a shield, Righteousness without."
     },
     {
-     "name": "Templar's Bulwark / Divine Protection",
+     "name": "Templar's Bulwark",
      "i": "ability_paladin_shieldofthetemplar",
-     "when": "Big absorb; Shift for Divine Protection."
+     "when": "Casts Templar's Bulwark."
     },
     {
-     "name": "Judgement taunt (mouseover)",
-     "i": "spell_holy_righteousfury",
-     "when": "taunt the enemy you hover"
+     "name": "Divine Protection",
+     "i": "spell_holy_restoration",
+     "when": "Casts Divine Protection."
     }
    ],
    "links": [

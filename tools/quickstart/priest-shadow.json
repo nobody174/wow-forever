@@ -220,9 +220,14 @@
      "when": "Never cuts the channel."
     },
     {
-     "name": "Pain / Devouring Plague: mouseover",
+     "name": "Shadow Word: Pain",
      "i": "spell_shadow_shadowwordpain",
-     "when": "Spread your dots."
+     "when": "Casts Shadow Word: Pain."
+    },
+    {
+     "name": "Devouring Plague",
+     "i": "spell_shadow_devouringplague",
+     "when": "Racial priest spell."
     },
     {
      "name": "Shadow Word: Death: mouseover",
@@ -230,9 +235,9 @@
      "when": "Finish what you hover."
     },
     {
-     "name": "Shadowform toggle",
+     "name": "Shadowform (no cancel)",
      "i": "spell_shadow_shadowform",
-     "when": "On; Shift to leave."
+     "when": "Won't drop you out of form if pressed again."
     },
     {
      "name": "Vampiric Embrace",

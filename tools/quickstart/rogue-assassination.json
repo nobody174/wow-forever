@@ -271,9 +271,14 @@
      "when": "Two presses start a long fight."
     },
     {
-     "name": "Slice and Dice, Venom with Shift",
+     "name": "Slice and Dice",
      "i": "ability_rogue_slicedice",
-     "when": "Both upkeep buffs."
+     "when": "Venom is a talent."
+    },
+    {
+     "name": "Venom",
+     "i": "inv_sword_31",
+     "when": "Venom is a talent."
     },
     {
      "name": "Kick (mouseover)",

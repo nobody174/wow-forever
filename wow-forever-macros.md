@@ -137,12 +137,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@targettarget, harm, exists][harm] Mana Burn
 ```
 
-**Holy Fire / Smite** (`HolyFireSmite`) — Big hit; Shift for Smite.
-```
-#showtooltip [mod:shift] Smite; Holy Fire
-/cast [mod:shift] Smite; Holy Fire
-```
-
 **Pain opener, then wand** (`PaiOpeTheWan`) — Two presses and you're wanding.
 ```
 #showtooltip Shadow Word: Pain
@@ -213,12 +207,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, exists][help][@player] Abolish Disease
 ```
 
-**Abolish / Cure Disease** (`AboliCureDisea`) — Abolish; Shift to cure now.
-```
-#showtooltip Abolish Disease
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Abolish Disease
-```
-
 #### Wand / auto-attack
 
 **Wand (spam-safe)** (`Wand`)
@@ -260,12 +248,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, exists][help][@player] Fear Ward
 ```
 
-**Fortitude, Spirit, Shadow Protection** (`ForSpiShaPro`) — Three buffs, one key.
-```
-#showtooltip
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,@player] Divine Spirit; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,@player] Shadow Protection; [@mouseover,help,nodead][help,nodead][@player] Power Word: Fortitude
-```
-
 **Fear Ward: mouseover or tank** (`FeaWarMouTan`) — Ward who matters.
 ```
 #showtooltip Fear Ward
@@ -288,11 +270,18 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Class QoL
 
-**Psychic Scream or Fade** (`PsychScreaFade`) — Fear; Shift to drop threat.
+**Psychic Scream** (`PsychScreaFade`)
 ```
-#showtooltip [mod:shift] Fade; Psychic Scream
+#showtooltip Psychic Scream
 /stopcasting
-/cast [mod:shift] Fade; Psychic Scream
+/cast Psychic Scream
+```
+
+**Fade** (`PsychScreaFadeS`)
+```
+#showtooltip Fade
+/stopcasting
+/cast Fade
 ```
 
 **Shackle Undead: focus or mouseover** (`ShaUndFocMou`) — Hold an undead add.
@@ -301,24 +290,10 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@focus,harm,nodead][@mouseover,harm,nodead][] Shackle Undead
 ```
 
-**Mind Control / Shackle** (`MindContrShack`) — Control; Shift to shackle.
-```
-#showtooltip [mod:shift] Shackle Undead; Mind Control
-/cast [mod:shift,@mouseover,harm,nodead][mod:shift,harm,nodead] Shackle Undead; [@mouseover,harm,nodead][harm,nodead] Mind Control
-```
-
 **Mana Burn: mouseover** (`ManaBurnMouseo`) — Drain a healer you hover.
 ```
 #showtooltip Mana Burn
 /cast [@mouseover,harm,nodead][] Mana Burn
-```
-
-**Levitate off your mount** (`LevitaOffMount`) — Dismount and float; Shift to drop. Needs a Light Feather.
-```
-#showtooltip Levitate
-/dismount
-/cancelaura [mod:shift] Levitate
-/cast [nomod] Levitate
 ```
 
 #### Focus
@@ -337,14 +312,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 ### Priest — Discipline
 
-#### Damage / offensive
-
-**Power Infusion: mouseover** (`PoweInfuMous`) — Buff who you hover; Alt for yourself. Power Infusion is a talent.
-```
-#showtooltip Power Infusion
-/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Power Infusion
-```
-
 #### Mouseover healing / utility
 
 **Power Infusion** (`PowerInf`)
@@ -357,19 +324,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 ```
 #showtooltip Penance
 /cast [@mouseover, exists][exists][@player] Penance
-```
-
-**Power Word: Shield with aim options** (`PoWoShAiOp`) — Shield your mouseover, target or yourself.
-```
-#showtooltip Power Word: Shield
-/cast [mod:alt,@player][mod:shift,@targettarget,help,nodead][@mouseover,help,nodead][help,nodead][@player] Power Word: Shield
-```
-
-**Penance: friend or enemy** (`PenaFrieEnem`) — Heal or hurt with one key.
-```
-#showtooltip Penance
-/stopmacro [channeling:Penance]
-/cast [mod:shift,harm,nodead][@mouseover,help,nodead][help,nodead][@player] Penance
 ```
 
 #### Buffs
@@ -395,12 +349,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 ```
 #showtooltip Prayer of Mending
 /cast [@mouseover, help, exists][help][@player] Prayer of Mending
-```
-
-**Heal / Flash Heal: mouseover** (`HeaFlaHeaMou`) — Steady heal; Shift for the fast one.
-```
-#showtooltip
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Flash Heal; [@mouseover,help,nodead][help,nodead][@player] Heal
 ```
 
 **Prayer of Healing: mouseover's party** (`PraHeaMouPar`) — Heal the group you hover.
@@ -444,18 +392,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@targettarget, harm, exists][harm] Devouring Plague
 ```
 
-**Mind Blast / Mind Flay** (`MinBlaMinFla`) — Blast; Shift to channel.
-```
-#showtooltip [mod:shift] Mind Flay; Mind Blast
-/cast [mod:shift,nochanneling:Mind Flay] Mind Flay; [nomod] Mind Blast
-```
-
-**Pain / Devouring Plague: mouseover** (`PaiDevPlaMou`) — Spread your dots.
-```
-#showtooltip Shadow Word: Pain
-/cast [mod:shift,@mouseover,harm,nodead][mod:shift,harm,nodead] Devouring Plague; [@mouseover,harm,nodead][harm,nodead] Shadow Word: Pain
-```
-
 **Shadow Word: Death: mouseover** (`ShaWorDeaMou`) — Finish what you hover. It hurts you if the target survives.
 ```
 #showtooltip Shadow Word: Death
@@ -472,25 +408,11 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Class QoL
 
-**Shadowform toggle** (`ShadowToggle`) — On; Shift to leave.
-```
-#showtooltip Shadowform
-/cancelaura [mod:shift] Shadowform
-/cast [nomod,noform:1] Shadowform
-```
-
 **Leave Shadowform to Flash Heal** (`LeaShaFlaHea`) — Emergency heal from form.
 ```
 #showtooltip Flash Heal
 /cancelaura Shadowform
 /cast [@mouseover,help,nodead][help,nodead][@player] Flash Heal
-```
-
-**Instant Silence** (`InstantSilence`) — Cuts your cast to silence. Silence is a talent.
-```
-#showtooltip Silence
-/stopcasting
-/cast [mod:shift,@mouseover,harm,nodead][harm,nodead] Silence
 ```
 
 #### Focus
@@ -544,16 +466,34 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Drain Mana
 ```
 
-**Curse selector** (`CurseSelector`) — Elements, with other curses on modifiers.
+**Curse of the Elements** (`CurseSelector`)
 ```
 #showtooltip
-/cast [mod:shift,@mouseover,harm,nodead][mod:shift] Curse of Weakness; [mod:ctrl,@mouseover,harm,nodead][mod:ctrl] Curse of Recklessness; [mod:alt] Curse of Tongues; [@mouseover,harm,nodead][] Curse of the Elements
+/cast [@mouseover,harm,nodead][] Curse of the Elements
 ```
 
-**PvP curse selector** (`PvPCurseSelect`) — Tongues first.
+**Curse of Weakness** (`CurseSelectorS`)
 ```
 #showtooltip
-/cast [mod:shift,@mouseover,harm,nodead][mod:shift] Curse of Exhaustion; [mod:ctrl,@mouseover,harm,nodead][mod:ctrl] Curse of Weakness; [mod:alt] Curse of the Elements; [@mouseover,harm,nodead][] Curse of Tongues
+/cast [@mouseover,harm,nodead][] Curse of Weakness
+```
+
+**Curse of Recklessness** (`CurseSelectorC`)
+```
+#showtooltip
+/cast [@mouseover,harm,nodead][] Curse of Recklessness
+```
+
+**Curse of Tongues** (`CurseSelectorA`)
+```
+#showtooltip
+/cast Curse of Tongues
+```
+
+**Curse of Exhaustion** (`PvPCurseSelectS`)
+```
+#showtooltip
+/cast [@mouseover,harm,nodead][] Curse of Exhaustion
 ```
 
 **Rain of Fire at your cursor** (`RainFireAtCurs`) — Instant placement.
@@ -625,12 +565,15 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /petattack [@mouseover, harm, nodead][harm, nodead][@targettarget, harm, nodead]
 ```
 
-**Pet attack, follow, passive** (`PetAttFolPas`) — One key for pet commands.
+**Pet follow and passive** (`PetAttFolPasS`)
 ```
-/petattack [nomod,@mouseover,harm,nodead][nomod]
-/petfollow [mod:shift]
-/petpassive [mod:shift]
-/petdefensive [mod:ctrl]
+/petfollow
+/petpassive
+```
+
+**Pet defensive** (`PetAttFolPasC`)
+```
+/petdefensive
 ```
 
 **Demon attack with its ability** (`DemAttItsAbi`) — Sends the pet and uses the right skill.
@@ -646,10 +589,28 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [nocombat,pet:Voidwalker] Consume Shadows; Health Funnel
 ```
 
-**Demon summoner** (`DemonSummoner`) — Pick a demon with modifiers.
+**Summon Voidwalker** (`DemonSummoner`)
 ```
 #showtooltip
-/cast [mod:shift] Summon Imp; [mod:ctrl] Summon Succubus; [mod:alt] Summon Felhunter; Summon Voidwalker
+/cast Summon Voidwalker
+```
+
+**Summon Imp** (`DemonSummonerS`)
+```
+#showtooltip
+/cast Summon Imp
+```
+
+**Summon Succubus** (`DemonSummonerC`)
+```
+#showtooltip
+/cast Summon Succubus
+```
+
+**Summon Felhunter** (`DemonSummonerA`)
+```
+#showtooltip
+/cast Summon Felhunter
 ```
 
 **Fear: focus or mouseover** (`FearFocusMouse`) — Fear without losing your target.
@@ -664,11 +625,18 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@focus,harm,nodead][@mouseover,harm,nodead][] Banish
 ```
 
-**Death Coil and Howl** (`DeathCoilHowl`) — Instant control, cutting your cast.
+**Death Coil** (`DeathCoilHowl`)
 ```
 #showtooltip
 /stopcasting
-/cast [mod:ctrl] Howl of Terror; [mod:shift,@mouseover,harm,nodead][] Death Coil
+/cast Death Coil
+```
+
+**Howl of Terror** (`DeathCoilHowlC`)
+```
+#showtooltip
+/stopcasting
+/cast Howl of Terror
 ```
 
 **Spell Lock: focus or mouseover** (`SpeLocFocMou`) — Felhunter interrupt. Needs a Felhunter out.
@@ -683,7 +651,7 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@focus,harm,nodead][@mouseover,harm,nodead][] Seduction
 ```
 
-**Healthstone, any rank** (`HealthAnyRank`) — Uses your best one.
+**Major Healthstone, then Minor Healthstone** (`HealthAnyRank`)
 ```
 #showtooltip
 /use Major Healthstone
@@ -691,7 +659,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /use Healthstone
 /use Lesser Healthstone
 /use Minor Healthstone
-/cast [mod:shift] Drain Life
 ```
 
 **Soulstone a friend** (`SoulstFriend`) — Any rank, on your mouseover.
@@ -704,10 +671,28 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /use [@mouseover,help,nodead][] Minor Soulstone
 ```
 
-**Stone creator** (`StoneCreator`) — Pick a stone with modifiers.
+**Create Healthstone** (`StoneCreator`)
 ```
 #showtooltip
-/cast [mod:shift] Create Soulstone; [mod:ctrl] Create Spellstone; [mod:alt] Create Firestone; Create Healthstone
+/cast Create Healthstone
+```
+
+**Create Soulstone** (`StoneCreatorS`)
+```
+#showtooltip
+/cast Create Soulstone
+```
+
+**Create Spellstone** (`StoneCreatorC`)
+```
+#showtooltip
+/cast Create Spellstone
+```
+
+**Create Firestone** (`StoneCreatorA`)
+```
+#showtooltip
+/cast Create Firestone
 ```
 
 **Ritual of Summoning with a call** (`RituaSummoCall`) — Tells the party to click.
@@ -715,12 +700,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 #showtooltip Ritual of Summoning
 /party Summoning %t, please click the portal
 /cast Ritual of Summoning
-```
-
-**Breath and invisibility sight** (`BreaInviSigh`) — Buff what you hover.
-```
-#showtooltip
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help][mod:shift,@player] Detect Invisibility; [@mouseover,help,nodead][help][@player] Unending Breath
 ```
 
 #### Focus
@@ -784,10 +763,10 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence [harm] reset=target Corruption, Bane of Agony, Siphon Life, Immolate
 ```
 
-**Dot spreader** (`DotSpreader`) — Corruption, with Agony and Siphon Life on modifiers. Siphon Life is a talent.
+**Siphon Life** (`DotSpreaderC`) — Siphon Life is a talent.
 ```
 #showtooltip
-/cast [mod:shift,@mouseover,harm,nodead][mod:shift] Bane of Agony; [mod:ctrl,@mouseover,harm,nodead][mod:ctrl] Siphon Life; [@mouseover,harm,nodead][] Corruption
+/cast [@mouseover,harm,nodead][] Siphon Life
 ```
 
 **Full dot chain into Wrack** (`FuDoChInWr`) — Your opener in order. Resets on a new target.
@@ -797,10 +776,10 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence reset=target Corruption, Bane of Agony, Siphon Life, Wrack
 ```
 
-**Channel selector** (`ChanneSelect`) — Drain Life, with modifiers for the rest.
+**Life Tap** (`ChanneSelectA`)
 ```
 #showtooltip
-/cast [mod:alt] Life Tap; [nochanneling,mod:ctrl] Wrack; [nochanneling,mod:shift] Drain Soul; [nochanneling] Drain Life
+/cast Life Tap
 ```
 
 **Drain Soul: mouseover** (`DrainSoulMouse`) — Shard what you hover.
@@ -827,18 +806,46 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Summon Voidwalker
 ```
 
-**Fel Domination summoner** (`FelDominSummo`) — Fast resummon; pick with modifiers. If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.
+**Fel Domination, then Summon Imp** (`FelDominSummoS`) — If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.
 ```
 #showtooltip
 /cast Fel Domination
-/cast [mod:shift] Summon Imp; [mod:ctrl] Summon Succubus; [mod:alt] Summon Felhunter; Summon Voidwalker
+/cast Summon Imp
 ```
 
-**Sacrifice and re-summon** (`SacrifReSummon`) — Sacrifice, then pick the next demon. Check which demon you are sacrificing first.
+**Fel Domination, then Summon Succubus** (`FelDominSummoC`) — If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.
+```
+#showtooltip
+/cast Fel Domination
+/cast Summon Succubus
+```
+
+**Demonic Sacrifice, then Summon Felhunter** (`SacrifReSummon`) — Check which demon you are sacrificing first.
 ```
 #showtooltip Demonic Sacrifice
 /cast Demonic Sacrifice
-/cast [mod:shift] Summon Imp; [mod:ctrl] Summon Voidwalker; [mod:alt] Summon Succubus; Summon Felhunter
+/cast Summon Felhunter
+```
+
+**Demonic Sacrifice, then Summon Imp** (`SacrifReSummonS`) — Check which demon you are sacrificing first.
+```
+#showtooltip Demonic Sacrifice
+/cast Demonic Sacrifice
+/cast Summon Imp
+```
+
+**Demonic Sacrifice, then Summon Voidwalker** (`SacrifReSummonC`) — Check which demon you are sacrificing first.
+```
+#showtooltip Demonic Sacrifice
+/cast Demonic Sacrifice
+/cast Summon Voidwalker
+```
+
+**Demonic Sacrifice, then Summon Succubus** (`SacrifReSummonA`) — Check which demon you are sacrificing first.
+```
+#showtooltip Demonic Sacrifice
+/cast Demonic Sacrifice
+/cast Summon Succubus
 ```
 
 ### Warlock — Destruction
@@ -851,10 +858,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence [harm] reset=target/10 Immolate, Conflagrate
 ```
 
-**Nuke selector** (`NukeSelector`) — Shadow Bolt, with the Fire nukes on modifiers.
+**Incinerate** (`NukeSelectorS`)
 ```
 #showtooltip
-/cast [mod:shift] Incinerate; [mod:ctrl] Conflagrate; [mod:alt] Shadowburn; Shadow Bolt
+/cast Incinerate
+```
+
+**Conflagrate** (`NukeSelectorC`)
+```
+#showtooltip
+/cast Conflagrate
 ```
 
 **Immolate, then Incinerates** (`ImmolThenIncin`) — The filler loop on one key. Resets on a new target; reapply Immolate if it falls off.
@@ -950,18 +963,17 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, exists][help][@player] Amplify Magic
 ```
 
-**Intellect or Brilliance** (`IntellBrilli`) — Single; Shift for the group. Brilliance needs a reagent.
+**Arcane Brilliance** (`IntellBrilliS`) — Brilliance needs a reagent.
 ```
 #showtooltip
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Arcane Brilliance; [@mouseover,help,nodead][help,nodead][@player] Arcane Intellect
+/cast [@mouseover,help,nodead][help,nodead][@player] Arcane Brilliance
 ```
 
-**Slow Fall with a cancel key** (`SloFalCanKey`) — Dismount and fall softly. Needs a Light Feather.
+**Slow Fall** (`SloFalCanKey`) — Needs a Light Feather.
 ```
 #showtooltip Slow Fall
-/dismount [nomod:shift]
-/cancelaura [mod:shift] Slow Fall
-/cast [nomod:shift,@player] Slow Fall
+/dismount
+/cast [@player] Slow Fall
 ```
 
 #### Panic / defensive
@@ -973,11 +985,32 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Blink
 ```
 
-**Shields and wards** (`ShieldsWards`) — Mana Shield, with Barrier and Wards on modifiers. Ice Barrier is a talent.
+**Mana Shield** (`ShieldsWards`) — Ice Barrier is a talent.
 ```
 #showtooltip
 /stopcasting
-/cast [mod:shift] Ice Barrier; [mod:ctrl] Frost Ward; [mod:alt] Fire Ward; Mana Shield
+/cast Mana Shield
+```
+
+**Ice Barrier** (`ShieldsWardsS`) — Ice Barrier is a talent.
+```
+#showtooltip
+/stopcasting
+/cast Ice Barrier
+```
+
+**Frost Ward** (`ShieldsWardsC`) — Ice Barrier is a talent.
+```
+#showtooltip
+/stopcasting
+/cast Frost Ward
+```
+
+**Fire Ward** (`ShieldsWardsA`) — Ice Barrier is a talent.
+```
+#showtooltip
+/stopcasting
+/cast Fire Ward
 ```
 
 #### Class QoL
@@ -988,13 +1021,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@focus,harm,nodead][@mouseover,harm,nodead][] Polymorph
 ```
 
-**Polymorph, Shift sets focus** (`PolShiSetFoc`) — Mark your sheep target and keep it.
-```
-#showtooltip Polymorph
-/focus [mod:shift,@mouseover,harm,nodead][mod:shift]
-/cast [@focus,harm,nodead][] Polymorph
-```
-
 **Counterspell: focus or mouseover** (`CounFocuMous`) — Interrupts even mid-cast.
 ```
 #showtooltip Counterspell
@@ -1002,11 +1028,9 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@focus,harm,nodead][@mouseover,harm,nodead][] Counterspell
 ```
 
-**Evocation with a stop key** (`EvocatStopKey`) — Spam-safe; Shift cancels.
+**Evocation** (`EvocatStopKey`)
 ```
 #showtooltip Evocation
-/stopcasting [mod:shift]
-/stopmacro [mod:shift]
 /cast [nochanneling:Evocation] Evocation
 ```
 
@@ -1025,22 +1049,64 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast !Shoot
 ```
 
-**Water, food or gem** (`WaterFoodGem`) — One conjure key.
+**Conjure Water** (`WaterFoodGem`)
 ```
 #showtooltip
-/cast [mod:shift] Conjure Food; [mod:ctrl] Conjure Mana Agate; Conjure Water
+/cast Conjure Water
 ```
 
-**Alliance teleports** (`AllianTelepo`) — Four cities, one key.
+**Conjure Food** (`WaterFoodGemS`)
 ```
 #showtooltip
-/cast [mod:shift] Teleport: Ironforge; [mod:ctrl] Teleport: Darnassus; [mod:alt] Teleport: Dalaran; Teleport: Stormwind
+/cast Conjure Food
 ```
 
-**Horde teleports** (`HordeTeleports`) — Four cities, one key.
+**Conjure Mana Agate** (`WaterFoodGemC`)
 ```
 #showtooltip
-/cast [mod:shift] Teleport: Undercity; [mod:ctrl] Teleport: Thunder Bluff; [mod:alt] Teleport: Dalaran; Teleport: Orgrimmar
+/cast Conjure Mana Agate
+```
+
+**Teleport: Stormwind** (`AllianTelepo`)
+```
+#showtooltip
+/cast Teleport: Stormwind
+```
+
+**Teleport: Ironforge** (`AllianTelepoS`)
+```
+#showtooltip
+/cast Teleport: Ironforge
+```
+
+**Teleport: Darnassus** (`AllianTelepoC`)
+```
+#showtooltip
+/cast Teleport: Darnassus
+```
+
+**Teleport: Dalaran** (`AllianTelepoA`)
+```
+#showtooltip
+/cast Teleport: Dalaran
+```
+
+**Teleport: Orgrimmar** (`HordeTeleports`)
+```
+#showtooltip
+/cast Teleport: Orgrimmar
+```
+
+**Teleport: Undercity** (`HordeTeleportsS`)
+```
+#showtooltip
+/cast Teleport: Undercity
+```
+
+**Teleport: Thunder Bluff** (`HordeTeleportsC`)
+```
+#showtooltip
+/cast Teleport: Thunder Bluff
 ```
 
 #### Focus
@@ -1083,10 +1149,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Pyroblast
 ```
 
-**Arcane Blast key** (`ArcaneBlastKey`) — Blast, with Missiles and Frostbolt on modifiers.
+**Arcane Blast** (`ArcaneBlastKey`)
 ```
 #showtooltip Arcane Blast
-/cast [mod:shift,nochanneling:Arcane Missiles] Arcane Missiles; [mod:ctrl,nochanneling:Arcane Missiles] Frostbolt; [nochanneling:Arcane Missiles] Arcane Blast
+/cast [nochanneling:Arcane Missiles] Arcane Blast
+```
+
+**Frostbolt** (`ArcaneBlastKeyC`)
+```
+#showtooltip
+/cast [nochanneling:Arcane Missiles] Frostbolt
 ```
 
 **Three Blasts, then Missiles** (`ThrBlaTheMis`) — The mana-friendly loop in one key. Resets on a new target or after 10 seconds.
@@ -1095,12 +1167,20 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence [nochanneling:Arcane Missiles] reset=10/target Arcane Blast, Arcane Blast, Arcane Blast, Arcane Missiles
 ```
 
-**Presence of Mind instant cast** (`PreMinInsCas`) — Instant big spell; pick it with a modifier. If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+**Presence of Mind, then Arcane Blast** (`PreMinInsCas`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
 ```
 #showtooltip Presence of Mind
 /stopcasting
 /cast Presence of Mind
-/cast [mod:shift] Pyroblast; [mod:ctrl] Polymorph; [mod:alt] Frostbolt; Arcane Blast
+/cast Arcane Blast
+```
+
+**Presence of Mind, then Polymorph** (`PreMinInsCasC`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+```
+#showtooltip Presence of Mind
+/stopcasting
+/cast Presence of Mind
+/cast Polymorph
 ```
 
 **Arcane Power burst** (`ArcaPoweBurs`) — Trinkets, Arcane Power, then Blast. If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
@@ -1116,16 +1196,22 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Fireball with Pyroblast and Fire Blast** (`FirPyrFirBla`) — All three main fire casts.
+**Fireball** (`FirPyrFirBla`)
 ```
 #showtooltip Fireball
-/cast [mod:shift] Pyroblast; [mod:ctrl] Fire Blast; Fireball
+/cast Fireball
 ```
 
-**Fireball / Frostfire Bolt** (`FirebFrostBolt`) — Both main bolts.
+**Pyroblast** (`FirPyrFirBlaS`)
 ```
-#showtooltip Fireball
-/cast [mod:shift] Frostfire Bolt; Fireball
+#showtooltip
+/cast Pyroblast
+```
+
+**Frostfire Bolt** (`FirebFrostBoltS`)
+```
+#showtooltip
+/cast Frostfire Bolt
 ```
 
 **Pyroblast opener** (`PyroblOpener`) — Pyroblast out of combat, Fireball in.
@@ -1147,7 +1233,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /use 13
 /use 14
 /cast Combustion
-/cast [mod:shift] Scorch; Fireball
+/cast Fireball
+```
+
+**Combustion, then Scorch** (`CombusBurstS`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+```
+#showtooltip Combustion
+/use 13
+/use 14
+/cast Combustion
+/cast Scorch
 ```
 
 **Instant Blast Wave** (`InstaBlastWave`) — Cuts your cast to knock them back.
@@ -1161,11 +1256,18 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Ice Lance, Fire Blast, Cone of Cold** (`IcLaFiBlCoCo`) — Instants that interrupt your cast.
+**Ice Lance** (`IcLaFiBlCoCo`)
 ```
 #showtooltip Ice Lance
 /stopcasting
-/cast [mod:shift] Fire Blast; [mod:ctrl] Cone of Cold; Ice Lance
+/cast Ice Lance
+```
+
+**Cone of Cold** (`IcLaFiBlCoCoC`)
+```
+#showtooltip
+/stopcasting
+/cast Cone of Cold
 ```
 
 #### Panic / defensive
@@ -1177,12 +1279,12 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Ice Block
 ```
 
-**Ice Block toggle, Cold Snap on Shift** (`IcBlToCoSnSh`) — Block, cancel, reset.
+**Cold Snap** (`IcBlToCoSnShS`)
 ```
-#showtooltip [mod:shift] Cold Snap; Ice Block
+#showtooltip Cold Snap
 /stopcasting
 /cancelaura Ice Block
-/cast [mod:shift] Cold Snap; Ice Block
+/cast Cold Snap
 ```
 
 #### Class QoL
@@ -1269,23 +1371,29 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, harm, nodead][harm, nodead] Kick
 ```
 
-**Finisher selector** (`FinishSelect`) — Eviscerate, with Rupture and Expose Armor on modifiers.
+**Expose Armor** (`FinishSelectC`)
 ```
-#showtooltip [mod:shift] Rupture; [mod:ctrl] Expose Armor; Eviscerate
+#showtooltip Expose Armor
 /startattack
-/cast [mod:shift] Rupture; [mod:ctrl] Expose Armor; Eviscerate
+/cast Expose Armor
 ```
 
-**Slice and Dice, Venom with Shift** (`SliDicVenShi`) — Both upkeep buffs. Venom is a talent.
+**Slice and Dice** (`SliDicVenShi`) — Venom is a talent.
 ```
-#showtooltip [mod:shift] Venom; Slice and Dice
-/cast [mod:shift] Venom; Slice and Dice
+#showtooltip Slice and Dice
+/cast Slice and Dice
 ```
 
-**Stealth opener by modifier** (`SteaOpenModi`) — Ambush or Cheap Shot out of Stealth, Sinister Strike otherwise. Ambush needs a dagger.
+**Venom** (`SliDicVenShiS`) — Venom is a talent.
+```
+#showtooltip Venom
+/cast Venom
+```
+
+**Ambush or Sinister Strike** (`SteaOpenModi`) — Ambush needs a dagger.
 ```
 #showtooltip
-/cast [stealth,mod:shift] Cheap Shot; [stealth,mod:ctrl] Garrote; [stealth] Ambush; Sinister Strike
+/cast [stealth] Ambush; Sinister Strike
 /startattack [nostealth]
 ```
 
@@ -1312,11 +1420,23 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, harm, nodead][harm, nodead] Blind
 ```
 
-**Evasion, Sprint, Vanish** (`EvasSpriVani`) — Three panic buttons, one key.
+**Evasion** (`EvasSpriVani`)
 ```
 #showtooltip
-/stopattack [mod:ctrl]
-/cast [mod:shift] Sprint; [mod:ctrl] Vanish; Evasion
+/cast Evasion
+```
+
+**Sprint** (`EvasSpriVaniS`)
+```
+#showtooltip
+/cast Sprint
+```
+
+**Vanish** (`EvasSpriVaniC`)
+```
+#showtooltip
+/stopattack
+/cast Vanish
 ```
 
 **Feint: mouseover or target** (`FeinMousTarg`) — Drop threat on the enemy you hover.
@@ -1379,17 +1499,10 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [nostealth] !Stealth; [@mouseover,harm,nodead][@focus,harm,nodead][] Sap
 ```
 
-**Blind your target or focus** (`BlinTargFocu`) — Stops your attack so Blind holds.
-```
-#showtooltip Blind
-/stopattack [nomod]
-/cast [mod:shift,@focus,harm,nodead][nomod] Blind
-```
-
-**Stun by situation** (`StunSituation`) — Cheap Shot in Stealth, Kidney Shot out; Shift for mouseover.
+**Cheap Shot or Kidney Shot** (`StunSituation`)
 ```
 #showtooltip [stealth] Cheap Shot; Kidney Shot
-/cast [stealth,mod:shift,@mouseover,harm,nodead] Cheap Shot; [stealth] Cheap Shot; [mod:shift,@mouseover,harm,nodead] Kidney Shot; Kidney Shot
+/cast [stealth] Cheap Shot; Kidney Shot
 ```
 
 **Gouge, then Backstab** (`GougeThenBacks`) — Gouge, step behind, stab.
@@ -1398,29 +1511,36 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence reset=target/5 Gouge, Backstab
 ```
 
-**One-key poisons** (`OneKeyPoisons`) — Instant, Shift Deadly; Alt for off hand. Needs the poisons in your bags. The last line confirms replacing an old poison.
+**Deadly Poison** (`OneKeyPoisonsS`) — Needs the poisons in your bags. The last line confirms replacing an old poison.
 ```
 #showtooltip
-/use [mod:shift] Deadly Poison; Instant Poison
-/use [mod:alt] 17; 16
+/use Deadly Poison
+/use 16
 /click StaticPopup1Button1
 ```
 
-**PvP poisons** (`PvPPoisons`) — Crippling, Wound or Mind-numbing. Alt applies to the off hand.
+**Crippling Poison** (`PvPPoisons`)
 ```
 #showtooltip
-/use [mod:shift] Wound Poison; [mod:ctrl] Mind-numbing Poison; Crippling Poison
-/use [mod:alt] 17; 16
+/use Crippling Poison
+/use 16
 /click StaticPopup1Button1
 ```
 
-**Dagger swap for openers** (`DaggeSwapOpene`) — Equip daggers, then Ambush or Backstab. Replace the item names with yours.
+**Wound Poison** (`PvPPoisonsS`)
 ```
-#showtooltip [mod:shift] Backstab; Ambush
-/equipslot 16 Dagger Name
-/equipslot 17 Off-Hand Name
-/cast [mod:shift] Backstab; Ambush
-/startattack [nostealth]
+#showtooltip
+/use Wound Poison
+/use 16
+/click StaticPopup1Button1
+```
+
+**Mind-numbing Poison** (`PvPPoisonsC`)
+```
+#showtooltip
+/use Mind-numbing Poison
+/use 16
+/click StaticPopup1Button1
 ```
 
 #### Focus
@@ -1462,11 +1582,18 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Ambush
 ```
 
-**Cold Blood plus a finisher** (`ColBloPluFin`) — Guaranteed crit; Shift for Mutilate. If the first cooldown is not ready the macro may stop there; keep the second ability bound too.
+**Cold Blood plus a finisher** (`ColBloPluFin`) — If the first cooldown is not ready the macro may stop there; keep the second ability bound too.
 ```
-#showtooltip [mod:shift] Mutilate; Eviscerate
+#showtooltip Eviscerate
 /cast Cold Blood
-/cast [mod:shift] Mutilate; Eviscerate
+/cast Eviscerate
+```
+
+**Cold Blood, then Mutilate** (`ColBloPluFinS`) — If the first cooldown is not ready the macro may stop there; keep the second ability bound too.
+```
+#showtooltip Mutilate
+/cast Cold Blood
+/cast Mutilate
 ```
 
 **Mutilate, then Slice and Dice** (`MutTheSliDic`) — Two presses start a long fight.
@@ -1480,19 +1607,11 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Sinister Strike / Backstab** (`SiniStriBack`) — Builder; Shift to Backstab.
-```
-#showtooltip [mod:shift] Backstab; Sinister Strike
-/startattack
-/cast [mod:shift] Backstab; Sinister Strike
-```
-
-**Blade Flurry toggle** (`BladFlurTogg`) — On; Shift to cancel.
+**Blade Flurry** (`BladFlurTogg`)
 ```
 #showtooltip Blade Flurry
-/cancelaura [mod:shift] Blade Flurry
-/startattack [nomod]
-/cast [nomod] Blade Flurry
+/startattack
+/cast Blade Flurry
 ```
 
 **Adrenaline Rush, then Blade Flurry** (`AdRuThBlFl`) — Burst with trinkets. Uses both trinkets on the first press.
@@ -1565,13 +1684,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Mouseover healing / utility
 
-**Heal from any form (Healing Touch, Shift = Regrowth)** (`HealForm`) — Leaves Bear / Cat Form first (every press, even if the heal fails). Without a friendly target it heals you.
-```
-#showtooltip Healing Touch
-/cancelform
-/cast [mod:shift, @mouseover, help, nodead][mod:shift, help, nodead][mod:shift, @player] Regrowth; [@mouseover, help, nodead][help, nodead][@player] Healing Touch
-```
-
 **Rebirth in combat, Revive outside it** (`Rebirth@`) — Revive is level 12, Rebirth level 20 (needs a seed). Rebirth out of combat uses its long cooldown. Leave Bear / Cat Form first.
 ```
 #showtooltip [combat] Rebirth; Revive
@@ -1584,27 +1696,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 #showtooltip Innervate
 /cancelform
 /cast [@mouseover, help, nodead][help, nodead][@player] Innervate
-```
-
-**Mark of the Wild / Thorns** (`MarkWildThorns`) — Buff what you hover.
-```
-#showtooltip [mod:shift] Thorns; Mark of the Wild
-/cancelform
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Thorns; [@mouseover,help,nodead][help,nodead][@player] Mark of the Wild
-```
-
-**Remove Curse / Abolish Poison** (`RemCurAboPoi`) — Cleansing, self on Ctrl or Alt.
-```
-#showtooltip Remove Curse
-/cancelform
-/cast [mod:ctrl,@player] Remove Curse; [mod:alt,@player] Abolish Poison; [mod:shift,@mouseover,help,nodead][mod:shift,@player] Abolish Poison; [@mouseover,help,nodead][@player] Remove Curse
-```
-
-**Faerie Fire: mouseover** (`FaeriFireMouse`) — Armor debuff anywhere.
-```
-#showtooltip Faerie Fire
-/cancelform [form:2/4]
-/cast [mod:shift,@mouseover,harm,nodead][harm] Faerie Fire
 ```
 
 #### Cleanse / dispel
@@ -1625,12 +1716,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 ```
 #showtooltip Abolish Poison
 /cast [@mouseover, help, exists][help][@player] Abolish Poison
-```
-
-**Cleanse (Abolish Poison, Shift = Remove Curse)** (`Cleanse`) — One button for both. Poison by default, curse with Shift.
-```
-#showtooltip Abolish Poison
-/cast [mod:shift, @mouseover, help, nodead][mod:shift, help, nodead][mod:shift, @player] Remove Curse; [@mouseover, help, nodead][help, nodead][@player] Abolish Poison
 ```
 
 #### Buffs
@@ -1655,10 +1740,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Panic / defensive
 
-**Barkskin (Shift = Nature's Grasp)** (`Bark/Grasp`) — Barkskin is level 44, Nature's Grasp level 10. Another Forever guide says neither one drops your form.
+**Barkskin** (`Bark/Grasp`)
 ```
-#showtooltip [mod:shift] Nature's Grasp; Barkskin
-/cast [mod:shift] Nature's Grasp; Barkskin
+#showtooltip Barkskin
+/cast Barkskin
+```
+
+**Nature's Grasp** (`Bark/GraspS`)
+```
+#showtooltip Nature's Grasp
+/cast Nature's Grasp
 ```
 
 #### Class QoL
@@ -1703,13 +1794,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@focus,harm,nodead][@mouseover,harm,nodead][] Bash
 ```
 
-**Hibernate with focus** (`HibernateFocus`) — Shift marks, then sleeps. Beasts and Dragonkin only.
-```
-#showtooltip Hibernate
-/focus [mod:shift,@mouseover,harm,nodead][mod:shift]
-/cast [@focus,harm,nodead][] Hibernate
-```
-
 #### Focus
 
 **Entangling Roots focus** (`Roots F`)
@@ -1746,12 +1830,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@cursor] Hurricane
 ```
 
-**Starfire (back into Moonkin, Ctrl = Wrath)** (`StarMoon`) — Needs the Moonkin Form talent. In caster form it shifts you into Moonkin Form first; then Starfire, or Wrath while Ctrl is held. Leave out the first part if you don't have the talent.
-```
-#showtooltip Starfire
-/cast [noform] Moonkin Form; [mod:ctrl] Wrath; Starfire
-```
-
 **Starsurge** (`Starsurge`) — Forever's own Starsurge (3 sec cast, long range, Arcane damage), not a rune: learn it from your class trainer or talents.
 ```
 #showtooltip Starsurge
@@ -1768,12 +1846,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 ```
 #showtooltip Starfall
 /cast Starfall
-```
-
-**Starfire / Wrath** (`StarfireWrath`) — Both nukes on one key.
-```
-#showtooltip [mod:shift] Wrath; Starfire
-/cast [mod:shift] Wrath; Starfire
 ```
 
 **Eclipse cycle** (`EclipseCycle`) — One Wrath, two Starfire. A missed Wrath gives no charges: reset by waiting or press Wrath by hand.
@@ -1912,30 +1984,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [stealth] Ravage; Shred
 ```
 
-**Prowl opener: Ravage or Pounce** (`ProOpeRavPou`) — Shift to stun.
+**Ravage or Claw** (`ProOpeRavPou`)
 ```
 #showtooltip
-/cast [stealth,mod:shift] Pounce; [stealth] Ravage; Claw
+/cast [stealth] Ravage; Claw
 ```
 
-**Ferocious Bite / Rip** (`FerociBiteRip`) — Both finishers.
-```
-#showtooltip [mod:shift] Rip; Ferocious Bite
-/cast [mod:shift] Rip; Ferocious Bite
-```
-
-**Bear Form, then Maul or Swipe** (`BeFoThMaSw`) — Shift into bear, then dump rage.
+**Pounce** (`ProOpeRavPouS`)
 ```
 #showtooltip
-/startattack [form:1,harm,nodead]
-/cast [form:1,mod:shift] Swipe; [form:1] Maul; Bear Form
-```
-
-**Swipe / Demoralizing Roar** (`SwipeDemorRoar`) — AoE threat and mitigation.
-```
-#showtooltip [mod:shift] Demoralizing Roar; Swipe
-/startattack
-/cast [mod:shift] Demoralizing Roar; Swipe
+/cast [stealth] Pounce
 ```
 
 **Primal Bite with auto attack** (`PriBitAutAtt`) — Main threat button. Primal Bite is a talent.
@@ -1984,13 +2042,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 #showtooltip Frenzied Regeneration
 /cast [form:1] Enrage
 /cast Frenzied Regeneration
-```
-
-**Barkskin and friends** (`BarkskFriend`) — Defensives by modifier.
-```
-#showtooltip [mod:shift] Frenzied Regeneration; [mod:ctrl] Nature's Grasp; Barkskin
-/cast [mod:shift,form:1] Enrage
-/cast [mod:shift,form:1] Frenzied Regeneration; [mod:ctrl] Nature's Grasp; [nomod] Barkskin
 ```
 
 #### Targeting helpers
@@ -2063,17 +2114,11 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Tranquility
 ```
 
-**Rejuvenation / Regrowth: mouseover** (`RejuRegrMous`) — Both HoTs.
+**Swiftmend** (`InstaHealsMoveS`) — Swiftmend and Wild Growth are talents. Wild Growth has a 3 sec cast: stand still, or use Nature's Swiftness first.
 ```
 #showtooltip
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Regrowth; [@mouseover,help,nodead][help,nodead][@player] Rejuvenation
-```
-
-**Drop form and heal** (`InstaHealsMove`) — Drops form, then heals. Swiftmend and Wild Growth are talents. Wild Growth has a 3 sec cast: stand still, or use Nature's Swiftness first.
-```
-#showtooltip Rejuvenation
 /cancelform
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,@player] Swiftmend; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,@player] Wild Growth; [@mouseover,help,nodead][@player] Rejuvenation
+/cast [@mouseover,help,nodead][@player] Swiftmend
 ```
 
 **Nature's Swiftness into a heal** (`NatSwiIntHea`) — Instant emergency heal. If Nature's Swiftness is on cooldown the macro may stop there; keep your normal heals bound too.
@@ -2081,22 +2126,21 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 #showtooltip Nature's Swiftness
 /cancelform
 /cast Nature's Swiftness
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Regrowth; [@mouseover,help,nodead][help,nodead][@player] Healing Touch
+/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch
+```
+
+**Nature's Swiftness, then Regrowth** (`NatSwiIntHeaS`) — If Nature's Swiftness is on cooldown the macro may stop there; keep your normal heals bound too.
+```
+#showtooltip Nature's Swiftness
+/cancelform
+/cast Nature's Swiftness
+/cast [@mouseover,help,nodead][help,nodead][@player] Regrowth
 ```
 
 **Rejuvenation, then Swiftmend** (`RejuvThenSwift`) — Two presses, burst heal.
 ```
 #showtooltip
 /castsequence [help,nodead][@player] reset=target/6 Rejuvenation, Swiftmend
-```
-
-**Tranquility, Shift to cancel** (`TranShifCanc`) — Spam-safe channel.
-```
-#showtooltip Tranquility
-/stopcasting [mod:shift]
-/stopmacro [mod:shift]
-/cancelform
-/cast [nochanneling:Tranquility] Tranquility
 ```
 
 ## Shaman
@@ -2166,16 +2210,34 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, exists][help][@player] Water Breathing
 ```
 
-**Totem sets and recall** (`TotemSetsRecal`) — Drop a whole set; Shift recalls. Set up the Totem Bar first. Sources disagree on which key gets which set.
+**Call of the Elements** (`TotemSetsRecal`) — Set up the Totem Bar first. Sources disagree on which key gets which set.
 ```
-#showtooltip [mod:ctrl] Call of the Ancestors; [mod:alt] Call of the Spirits; [mod:shift] Totemic Recall; Call of the Elements
-/cast [mod:ctrl] Call of the Ancestors; [mod:alt] Call of the Spirits; [mod:shift] Totemic Recall; Call of the Elements
+#showtooltip Call of the Elements
+/cast Call of the Elements
 ```
 
-**Heal friend or bolt enemy** (`HeaFriBolEne`) — One key that reads your target. Alt heals you.
+**Totemic Recall** (`TotemSetsRecalS`) — Set up the Totem Bar first. Sources disagree on which key gets which set.
+```
+#showtooltip Totemic Recall
+/cast Totemic Recall
+```
+
+**Call of the Ancestors** (`TotemSetsRecalC`) — Set up the Totem Bar first. Sources disagree on which key gets which set.
+```
+#showtooltip Call of the Ancestors
+/cast Call of the Ancestors
+```
+
+**Call of the Spirits** (`TotemSetsRecalA`) — Set up the Totem Bar first. Sources disagree on which key gets which set.
+```
+#showtooltip Call of the Spirits
+/cast Call of the Spirits
+```
+
+**Healing Wave or Lightning Bolt** (`HeaFriBolEne`)
 ```
 #showtooltip
-/cast [mod:alt,@player] Healing Wave; [help,nodead] Healing Wave; [harm,nodead] Lightning Bolt; [@player] Healing Wave
+/cast [help,nodead] Healing Wave; [harm,nodead] Lightning Bolt; [@player] Healing Wave
 ```
 
 #### Panic / defensive
@@ -2213,10 +2275,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@focus,harm,nodead][@mouseover,harm,nodead][] Earth Shock
 ```
 
-**Three shocks, one key** (`ThreShocOneKey`) — Earth; Shift Flame; Ctrl Frost.
+**Flame Shock** (`ThreShocOneKeyS`)
 ```
-#showtooltip [mod:shift] Flame Shock; [mod:ctrl] Frost Shock; Earth Shock
-/cast [mod:shift] Flame Shock; [mod:ctrl] Frost Shock; Earth Shock
+#showtooltip Flame Shock
+/cast Flame Shock
+```
+
+**Frost Shock** (`ThreShocOneKeyC`)
+```
+#showtooltip Frost Shock
+/cast Frost Shock
 ```
 
 **Purge: mouseover or focus** (`PurgMousFocu`) — Strip buffs without retargeting.
@@ -2225,10 +2293,28 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover,harm,nodead][@focus,harm,nodead][] Purge
 ```
 
-**Defensive totem key** (`DefensTotemKey`) — Grounding; Shift Tremor; Ctrl Earthbind; Alt Stoneclaw.
+**Grounding Totem** (`DefensTotemKey`)
 ```
 #showtooltip Grounding Totem
-/cast [mod:shift] Tremor Totem; [mod:ctrl] Earthbind Totem; [mod:alt] Stoneclaw Totem; Grounding Totem
+/cast Grounding Totem
+```
+
+**Tremor Totem** (`DefensTotemKeyS`)
+```
+#showtooltip
+/cast Tremor Totem
+```
+
+**Earthbind Totem** (`DefensTotemKeyC`)
+```
+#showtooltip
+/cast Earthbind Totem
+```
+
+**Stoneclaw Totem** (`DefensTotemKeyA`)
+```
+#showtooltip
+/cast Stoneclaw Totem
 ```
 
 #### Focus
@@ -2264,10 +2350,10 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Lightning Bolt
 ```
 
-**Lightning Bolt, Shift Chain** (`LigBolShiCha`) — Both nukes on one key.
+**Chain Lightning** (`LigBolShiChaS`)
 ```
-#showtooltip [mod:shift] Chain Lightning; Lightning Bolt
-/cast [mod:shift] Chain Lightning; Lightning Bolt
+#showtooltip Chain Lightning
+/cast Chain Lightning
 ```
 
 **Opener sequence** (`OpenerSequence`) — Totem, Flame Shock, then Bolt.
@@ -2292,19 +2378,45 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Lightning Bolt
 ```
 
-**Nature's Swiftness nuke or heal** (`NatSwiNukHea`) — Instant bolt; Shift Chain; Alt heals you. Needs the Nature's Swiftness talent.
+**Nature's Swiftness, then Lightning Bolt** (`NatSwiNukHea`) — Needs the Nature's Swiftness talent.
 ```
 #showtooltip Nature's Swiftness
 /cast Nature's Swiftness
-/cast [mod:alt,@player] Healing Wave; [mod:shift,harm,nodead] Chain Lightning; [harm,nodead] Lightning Bolt
+/cast [harm,nodead] Lightning Bolt
+```
+
+**Nature's Swiftness, then Chain Lightning** (`NatSwiNukHeaS`) — Needs the Nature's Swiftness talent.
+```
+#showtooltip Nature's Swiftness
+/cast Nature's Swiftness
+/cast [harm,nodead] Chain Lightning
+```
+
+**Nature's Swiftness, then Healing Wave** (`NatSwiNukHeaA`) — Needs the Nature's Swiftness talent.
+```
+#showtooltip Nature's Swiftness
+/cast Nature's Swiftness
+/cast [@player] Healing Wave
 ```
 
 #### Buffs
 
-**Fire totems and Fire Nova** (`FirTotFirNov`) — Nova; Shift Searing; Ctrl Magma. Fire Nova needs an active fire totem.
+**Fire Nova** (`FirTotFirNov`) — Fire Nova needs an active fire totem.
 ```
 #showtooltip Fire Nova
-/cast [mod:shift] Searing Totem; [mod:ctrl] Magma Totem; Fire Nova
+/cast Fire Nova
+```
+
+**Searing Totem** (`FirTotFirNovS`) — Fire Nova needs an active fire totem.
+```
+#showtooltip
+/cast Searing Totem
+```
+
+**Magma Totem** (`FirTotFirNovC`) — Fire Nova needs an active fire totem.
+```
+#showtooltip
+/cast Magma Totem
 ```
 
 ### Shaman — Enhancement
@@ -2323,12 +2435,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 #showtooltip
 /startattack
 /castsequence reset=combat/target/12 Stormstrike, Earth Shock
-```
-
-**Stormstrike follow-up chooser** (`StorFollUpChoo`) — Earth Shock; Shift Bolt; Ctrl Chain Lightning.
-```
-#showtooltip [mod:shift] Lightning Bolt; [mod:ctrl] Chain Lightning; Earth Shock
-/cast [mod:shift] Lightning Bolt; [mod:ctrl] Chain Lightning; Earth Shock
 ```
 
 **Flame Shock → Earth Shock** (`FlaShoEarSho`) — Burn first, then shock.
@@ -2364,10 +2470,24 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Rockbiter Weapon
 ```
 
-**Weapon imbue selector** (`WeapImbuSele`) — One key for all four imbues. Sources are unsure about /use 16. Remove it if the imbue applies without it.
+**Windfury Weapon** (`WeapImbuSele`) — Sources are unsure about /use 16. Remove it if the imbue applies without it.
 ```
-#showtooltip [mod:alt] Rockbiter Weapon; [mod:ctrl] Frostbrand Weapon; [mod:shift] Flametongue Weapon; Windfury Weapon
-/cast [mod:alt] Rockbiter Weapon; [mod:ctrl] Frostbrand Weapon; [mod:shift] Flametongue Weapon; Windfury Weapon
+#showtooltip Windfury Weapon
+/cast Windfury Weapon
+/use 16
+```
+
+**Flametongue Weapon** (`WeapImbuSeleS`) — Sources are unsure about /use 16. Remove it if the imbue applies without it.
+```
+#showtooltip Flametongue Weapon
+/cast Flametongue Weapon
+/use 16
+```
+
+**Frostbrand Weapon** (`WeapImbuSeleC`) — Sources are unsure about /use 16. Remove it if the imbue applies without it.
+```
+#showtooltip Frostbrand Weapon
+/cast Frostbrand Weapon
 /use 16
 ```
 
@@ -2393,33 +2513,50 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence [@mouseover,help,nodead][help,nodead] reset=10 Riptide, Chain Heal
 ```
 
-**Nature's Swiftness heal** (`NaturSwiftHeal`) — Instant big heal; Shift for Chain Heal. If Nature's Swiftness is on cooldown, the heal casts at normal speed.
+**Nature's Swiftness heal** (`NaturSwiftHeal`) — If Nature's Swiftness is on cooldown, the heal casts at normal speed.
 ```
 #showtooltip Healing Wave
 /cast Nature's Swiftness
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Chain Heal; [@mouseover,help,nodead][help,nodead][@player] Healing Wave
+/cast [@mouseover,help,nodead][help,nodead][@player] Healing Wave
 ```
 
-#### Cleanse / dispel
-
-**Cure Poison / Disease** (`CurePoisoDisea`) — Shift swaps the cure.
+**Nature's Swiftness, then Chain Heal** (`NaturSwiftHealS`) — If Nature's Swiftness is on cooldown, the heal casts at normal speed.
 ```
-#showtooltip [mod:shift] Cure Disease; Cure Poison
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Cure Disease; [@mouseover,help,nodead][help,nodead][@player] Cure Poison
+#showtooltip
+/cast Nature's Swiftness
+/cast [@mouseover,help,nodead][help,nodead][@player] Chain Heal
 ```
 
 #### Buffs
 
-**Water totem selector** (`WateToteSele`) — Healing Stream; Shift Mana Spring; Ctrl Mana Tide. Mana Tide Totem is a talent.
+**Healing Stream Totem** (`WateToteSele`) — Mana Tide Totem is a talent.
 ```
 #showtooltip Healing Stream Totem
-/cast [mod:shift] Mana Spring Totem; [mod:ctrl] Mana Tide Totem; Healing Stream Totem
+/cast Healing Stream Totem
 ```
 
-**Shield switcher** (`ShieldSwitcher`) — Lightning Shield; Shift Water Shield. Water Shield is a talent.
+**Mana Spring Totem** (`WateToteSeleS`) — Mana Tide Totem is a talent.
 ```
-#showtooltip [mod:shift] Water Shield; Lightning Shield
-/cast [mod:shift] Water Shield; Lightning Shield
+#showtooltip
+/cast Mana Spring Totem
+```
+
+**Mana Tide Totem** (`WateToteSeleC`) — Mana Tide Totem is a talent.
+```
+#showtooltip
+/cast Mana Tide Totem
+```
+
+**Lightning Shield** (`ShieldSwitcher`) — Water Shield is a talent.
+```
+#showtooltip Lightning Shield
+/cast Lightning Shield
+```
+
+**Water Shield** (`ShieldSwitcherS`) — Water Shield is a talent.
+```
+#showtooltip Water Shield
+/cast Water Shield
 ```
 
 ## Hunter
@@ -2535,12 +2672,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /petattack [@mouseover, harm, exists][@targettarget, harm, exists][harm]
 ```
 
-**Pet attack / Shift = follow** (`PetAtkShift`) — Press to send the pet (mouseover first); Shift+press calls it back. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
-```
-/petfollow [mod:shift]
-/petattack [nomod:shift, @mouseover, harm, exists][nomod:shift, harm]
-```
-
 **Pet follow (come back)** (`PetFollow`) — Calls the pet back to you. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
 ```
 /petfollow
@@ -2559,14 +2690,21 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /use Tough Jerky
 ```
 
-**Freezing / Frost Trap** (`FreezFrostTrap`) — Stops your attacks and the pet so the trap holds. Stops attacking and parks the pet.
+**Freezing Trap** (`FreezFrostTrap`) — Stops attacking and parks the pet.
 ```
-#showtooltip [mod:shift] Frost Trap; Freezing Trap
+#showtooltip Freezing Trap
 /stopcasting
-/stopattack [nomod]
-/petstay [nomod,@pettarget,harm]
-/petpassive [nomod,@pettarget,harm]
-/cast [mod:shift] Frost Trap; Freezing Trap
+/stopattack
+/petstay [@pettarget,harm]
+/petpassive [@pettarget,harm]
+/cast Freezing Trap
+```
+
+**Frost Trap** (`FreezFrostTrapS`) — Stops attacking and parks the pet.
+```
+#showtooltip Frost Trap
+/stopcasting
+/cast Frost Trap
 ```
 
 **Scatter Shot, then Freezing Trap** (`ScShThFrTr`) — Two presses to lock someone down. Scatter Shot is a talent.
@@ -2574,12 +2712,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 #showtooltip
 /petpassive [@pettarget,harm]
 /castsequence reset=6 Scatter Shot, Freezing Trap
-```
-
-**Concussive Shot / Wing Clip** (`ConShoWinCli`) — Slow at range; Ctrl in melee.
-```
-#showtooltip Concussive Shot
-/cast [mod:shift,@mouseover,harm,nodead] Concussive Shot; [mod:ctrl] Wing Clip; Concussive Shot
 ```
 
 **Scare Beast: focus or mouseover** (`ScaBeaFocMou`) — Fear a beast you are not targeting.
@@ -2606,11 +2738,10 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@cursor] Flare
 ```
 
-**Aspect swap on modifiers** (`AspecSwapModif`) — Hawk, with Cheetah, Monkey and Pack.
+**Aspect of the Pack** (`AspecSwapModifA`)
 ```
 #showtooltip
-/cancelaura [nomod] Aspect of the Cheetah
-/cast [mod:shift] !Aspect of the Cheetah; [mod:ctrl] !Aspect of the Monkey; [mod:alt] !Aspect of the Pack; !Aspect of the Hawk
+/cast !Aspect of the Pack
 ```
 
 **Feed Pet out of combat** (`FeedPetOutComb`) — Feed with one press. Replace the food name with yours.
@@ -2652,35 +2783,40 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Intimidation
 ```
 
-**Bestial Wrath burst** (`BestWratBurs`) — Pet in, trinket, Bestial Wrath; Shift adds Rapid Fire. Uses your top trinket on the first press.
+**Bestial Wrath burst** (`BestWratBurs`) — Uses your top trinket on the first press.
 ```
 #showtooltip Bestial Wrath
 /petattack
 /use 13
-/cast [mod:shift] Rapid Fire
 /cast Bestial Wrath
 ```
 
-**Arcane Shot / Summon Hawk** (`ArcShoSumHaw`) — Shot; Shift or Ctrl for the hawk.
+**Arcane Shot** (`ArcShoSumHaw`)
 ```
 #showtooltip
-/cast [mod:ctrl,@mouseover,harm,nodead] Summon Hawk; [mod:shift] Summon Hawk; Arcane Shot
+/cast Arcane Shot
+/cast !Auto Shot
+```
+
+**Summon Hawk** (`ArcShoSumHawS`)
+```
+#showtooltip
+/cast Summon Hawk
 /cast !Auto Shot
 ```
 
 #### Class QoL
 
-**One-key pet care** (`OneKeyPetCare`) — Call, heal or revive, whichever applies.
+**Revive Pet** (`OneKeyPetCareS`)
 ```
 #showtooltip
-/cast [@pet,dead][mod:shift] Revive Pet; [nopet] Call Pet; Mend Pet
+/cast [@pet,dead][] Revive Pet
 ```
 
-**Pet attack / recall** (`PetAttacRecal`) — Send it in; Shift passive and back.
+**Pet passive and follow** (`PetAttacRecalS`)
 ```
-/petattack [nomod:shift,harm,nodead]
-/petpassive [mod:shift]
-/petfollow [mod:shift]
+/petpassive
+/petfollow
 ```
 
 **Mend Pet without retargeting** (`MenPetWitRet`) — Heal the pet, keep your target.
@@ -2693,24 +2829,24 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Damage / offensive
 
-**Aimed Shot / Multi-Shot** (`AimShoMulSho`) — Big shot; Shift for the AoE one.
+**Aimed Shot** (`AimShoMulSho`)
 ```
 #showtooltip
-/cast [mod:shift] Multi-Shot; [mod:ctrl,@mouseover,harm,nodead] Multi-Shot; Aimed Shot
+/cast Aimed Shot
 /cast !Auto Shot
 ```
 
-**Sniper Shot with Auto Shot** (`SniShoAutSho`) — Sniper Shot, mouseover with Shift. Sniper Shot is a talent.
+**Multi-Shot** (`AimShoMulShoS`)
+```
+#showtooltip
+/cast Multi-Shot
+/cast !Auto Shot
+```
+
+**Sniper Shot with Auto Shot** (`SniShoAutSho`) — Sniper Shot is a talent.
 ```
 #showtooltip Sniper Shot
-/cast [mod:shift,@mouseover,harm,nodead][] Sniper Shot
-/cast !Auto Shot
-```
-
-**Serpent Sting: mouseover with Shift** (`SerStiMouShi`) — Spread the sting.
-```
-#showtooltip Serpent Sting
-/cast [mod:shift,@mouseover,harm,nodead] Serpent Sting; Serpent Sting
+/cast Sniper Shot
 /cast !Auto Shot
 ```
 
@@ -2761,18 +2897,30 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Lacerate
 ```
 
-**Melee aspects on one key** (`MeleAspeOneKey`) — Monkey, with Beast, Hawk and Cheetah on modifiers.
+**Aspect of the Beast** (`MeleAspeOneKeyS`)
 ```
 #showtooltip
-/cast [mod:shift] !Aspect of the Beast; [mod:ctrl] !Aspect of the Hawk; [mod:alt] !Aspect of the Cheetah; !Aspect of the Monkey
+/cast !Aspect of the Beast
+```
+
+**Aspect of the Cheetah** (`MeleAspeOneKeyA`)
+```
+#showtooltip
+/cast !Aspect of the Cheetah
 ```
 
 #### Class QoL
 
-**Immolation / Explosive Trap** (`ImmolExploTrap`) — Single target or AoE trap.
+**Immolation Trap** (`ImmolExploTrap`)
 ```
 #showtooltip
-/cast [mod:shift] Explosive Trap; Immolation Trap
+/cast Immolation Trap
+```
+
+**Explosive Trap** (`ImmolExploTrapS`)
+```
+#showtooltip
+/cast Explosive Trap
 ```
 
 ## Paladin
@@ -2854,25 +3002,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, exists][help][@player] Purify
 ```
 
-**Blessing of Protection: mouseover** (`BlesProtMous`) — Save who you hover; Alt for yourself. Shift/Alt keys only work if they are not already bound to something else.
-```
-#showtooltip Blessing of Protection
-/stopcasting
-/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Blessing of Protection
-```
-
-**Blessing of Freedom: self on Alt** (`BleFreSelAlt`) — Break roots and snares. Shift/Alt keys only work if they are not already bound to something else.
-```
-#showtooltip Blessing of Freedom
-/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Blessing of Freedom
-```
-
-**Lay on Hands: mouseover or yourself** (`LayHanMouYou`) — Full emergency heal. Drains all your mana.
-```
-#showtooltip Lay on Hands
-/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Lay on Hands
-```
-
 #### Buffs
 
 **Blessing of Might** (`BoM`)
@@ -2917,12 +3046,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, exists][help][@player] Blessing of Kings
 ```
 
-**Might / Wisdom / Kings** (`MighWisdKing`) — One key, three blessings.
-```
-#showtooltip
-/cast [mod:shift,@mouseover,help,nodead][mod:shift] Blessing of Wisdom; [mod:ctrl,@mouseover,help,nodead][mod:ctrl] Blessing of Kings; [@mouseover,help,nodead][] Blessing of Might
-```
-
 #### Panic / defensive
 
 **Divine Shield (press again to cancel)** (`Bubble`) — First press bubbles, second press cancels it early.
@@ -2953,30 +3076,46 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, help, exists][help][@player] Divine Intervention
 ```
 
-**Auras on one button** (`Auras`) — Plain click: Devotion. Shift: Concentration. Ctrl: Retribution.
+**Devotion Aura** (`Auras`)
 ```
-#showtooltip [mod:shift] Concentration Aura; [mod:ctrl] Retribution Aura; Devotion Aura
-/cast [mod:shift] Concentration Aura; [mod:ctrl] Retribution Aura; Devotion Aura
-```
-
-**Hammer of Justice: mouseover with Shift** (`HamJusMouShi`) — Stun, dismounting first.
-```
-#showtooltip Hammer of Justice
-/dismount
-/stopcasting
-/cast [mod:shift,@mouseover,harm,nodead][harm,nodead] Hammer of Justice
+#showtooltip Devotion Aura
+/cast Devotion Aura
 ```
 
-**Repentance: three target choices** (`RepThrTarCho`) — Shift mouseover, Alt target of target. Repentance is a talent; Humanoids only.
+**Concentration Aura** (`AurasS`)
 ```
-#showtooltip Repentance
-/cast [mod:shift,@mouseover,harm,nodead][mod:alt,@targettarget,harm,nodead][harm,nodead] Repentance
+#showtooltip Concentration Aura
+/cast Concentration Aura
 ```
 
-**Seal picker for PvP** (`SealPickerPvP`) — Command, with Justice, Light and Wisdom on modifiers.
+**Retribution Aura** (`AurasC`)
 ```
-#showtooltip [mod:shift] Seal of Justice; [mod:ctrl] Seal of Light; [mod:alt] Seal of Wisdom; Seal of Command
-/cast [mod:shift] Seal of Justice; [mod:ctrl] Seal of Light; [mod:alt] Seal of Wisdom; Seal of Command
+#showtooltip Retribution Aura
+/cast Retribution Aura
+```
+
+**Seal of Command** (`SealPickerPvP`)
+```
+#showtooltip Seal of Command
+/cast Seal of Command
+```
+
+**Seal of Justice** (`SealPickerPvPS`)
+```
+#showtooltip Seal of Justice
+/cast Seal of Justice
+```
+
+**Seal of Light** (`SealPickerPvPC`)
+```
+#showtooltip Seal of Light
+/cast Seal of Light
+```
+
+**Seal of Wisdom** (`SealPickerPvPA`)
+```
+#showtooltip Seal of Wisdom
+/cast Seal of Wisdom
 ```
 
 #### Focus
@@ -3003,37 +3142,24 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, exists][exists][@player] Holy Shock
 ```
 
-**Holy Light / Flash of Light: mouseover** (`HoLiFlLiMo`) — Big heal; Shift for the quick one.
+**Light's Vigil** (`LiViThHoSh`)
 ```
-#showtooltip
-/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Flash of Light; [@mouseover,help,nodead][help,nodead][@player] Holy Light
-```
-
-**Holy Shock: friend or foe** (`HolShoFriFoe`) — Heals a friend, hurts an enemy.
-```
-#showtooltip Holy Shock
-/cast [mod:alt,@player][@mouseover,exists,nodead][exists,nodead][@player] Holy Shock
+#showtooltip Light's Vigil
+/cast [@mouseover,help,nodead][help,nodead][@player] Light's Vigil
 ```
 
-**Light's Vigil, then Holy Shock** (`LiViThHoSh`) — Place the Vigil; Shift to set it off.
+**Divine Favor heal** (`DivinFavorHeal`) — If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.
 ```
-#showtooltip [mod:shift] Holy Shock; Light's Vigil
-/cast [mod:shift,@mouseover,exists,nodead][mod:shift,exists,nodead] Holy Shock; [@mouseover,help,nodead][help,nodead][@player] Light's Vigil
-```
-
-**Divine Favor heal** (`DivinFavorHeal`) — Guaranteed-crit heal; Shift for Flash of Light. If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.
-```
-#showtooltip [mod:shift] Flash of Light; Holy Light
+#showtooltip Holy Light
 /cast Divine Favor
-/cast [mod:shift,@mouseover,help,nodead][mod:shift] Flash of Light; [@mouseover,help,nodead][help,nodead][@player] Holy Light
+/cast [@mouseover,help,nodead][help,nodead][@player] Holy Light
 ```
 
-#### Cleanse / dispel
-
-**Cleanse: mouseover** (`CleansMouseo`) — Dispel what you hover; Alt for yourself.
+**Divine Favor, then Flash of Light** (`DivinFavorHealS`) — If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.
 ```
-#showtooltip Cleanse
-/cast [mod:alt,@player][@mouseover,help,nodead][help,nodead][@player] Cleanse
+#showtooltip Flash of Light
+/cast Divine Favor
+/cast [@mouseover,help,nodead][] Flash of Light
 ```
 
 ### Paladin — Protection
@@ -3046,13 +3172,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [@mouseover, harm, nodead][harm] Judgement
 ```
 
-**Judgement: mouseover** (`JudgemMouseo`) — Judge or taunt what you hover. With Shift, if Swift Judgement is on cooldown the macro may stop there.
-```
-#showtooltip Judgement
-/cast [mod:shift] Swift Judgement
-/cast [@mouseover,harm,nodead][] Judgement
-```
-
 **Consecration with auto-attack** (`ConseAutoAttac`) — Ground damage and swing together.
 ```
 #showtooltip Consecration
@@ -3060,12 +3179,10 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Consecration
 ```
 
-**Righteous Fury on / off** (`RighteFuryOff`) — Press to apply; Shift to cancel.
+**Righteous Fury** (`RighteFuryOff`)
 ```
 #showtooltip Righteous Fury
-/cast [nomod:shift] Righteous Fury
-/stopmacro [nomod:shift]
-/cancelaura Righteous Fury
+/cast Righteous Fury
 ```
 
 **Seal that fits your gear** (`SeaThaFitGea`) — Fury with a shield, Righteousness without.
@@ -3084,10 +3201,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Panic / defensive
 
-**Templar's Bulwark / Divine Protection** (`TemBulDivPro`) — Big absorb; Shift for Divine Protection.
+**Templar's Bulwark** (`TemBulDivPro`)
 ```
-#showtooltip [mod:shift] Divine Protection; Templar's Bulwark
-/cast [mod:shift] Divine Protection; Templar's Bulwark
+#showtooltip Templar's Bulwark
+/cast Templar's Bulwark
+```
+
+**Divine Protection** (`TemBulDivProS`)
+```
+#showtooltip Divine Protection
+/cast Divine Protection
 ```
 
 #### Focus
@@ -3109,17 +3232,17 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /startattack
 ```
 
-**Holy Strike / Hammer of Wrath** (`HolStrHamWra`) — Strike; Shift for the finisher.
+**Hammer of Wrath** (`HolStrHamWraS`)
 ```
-#showtooltip [mod:shift] Hammer of Wrath; Holy Strike
+#showtooltip Hammer of Wrath
 /startattack
-/cast [mod:shift] Hammer of Wrath; Holy Strike
+/cast Hammer of Wrath
 ```
 
-**Exorcism / Turn Undead** (`ExorcTurnUndea`) — Nuke; Shift to fear. Only works on Undead and Demons.
+**Exorcism** (`ExorcTurnUndea`) — Only works on Undead and Demons.
 ```
-#showtooltip [mod:shift] Turn Undead; Exorcism
-/cast [mod:shift,harm,nodead] Turn Undead; [harm,nodead] Exorcism
+#showtooltip Exorcism
+/cast [harm,nodead] Exorcism
 ```
 
 #### Class QoL
@@ -3151,11 +3274,18 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Victory Rush
 ```
 
-**Heroic Strike / Cleave (Shift)** (`HS/Cleave`) — Click: Heroic Strike. Shift-click: Cleave (level 20).
+**Heroic Strike** (`HS/Cleave`)
 ```
-#showtooltip [mod:shift] Cleave; Heroic Strike
+#showtooltip Heroic Strike
 /startattack [harm]
-/cast [mod:shift, harm] Cleave; [harm] Heroic Strike
+/cast [harm] Heroic Strike
+```
+
+**Cleave** (`HS/CleaveS`)
+```
+#showtooltip Cleave
+/startattack [harm]
+/cast [harm] Cleave
 ```
 
 **Hamstring** (`Ham`)
@@ -3203,10 +3333,16 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Buffs
 
-**Battle / Demoralizing Shout** (`BattDemoShou`) — Shift swaps the shout.
+**Battle Shout** (`BattDemoShou`)
 ```
-#showtooltip [mod:shift] Demoralizing Shout; Battle Shout
-/cast [mod:shift] Demoralizing Shout; Battle Shout
+#showtooltip Battle Shout
+/cast Battle Shout
+```
+
+**Demoralizing Shout** (`BattDemoShouS`)
+```
+#showtooltip Demoralizing Shout
+/cast Demoralizing Shout
 ```
 
 **Bloodrage plus Rage Potion** (`BloPluRagPot`) — Instant rage for the opener. The potion line does nothing without a Rage Potion.
@@ -3299,28 +3435,21 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 ```
 #showtooltip
 /stopcasting
-/cast [mod:shift,@mouseover,harm,nodead,equipped:Shields,stance:1/2] Shield Bash; [mod:shift,@mouseover,harm,nodead,stance:3] Pummel; [equipped:Shields,stance:1/2] Shield Bash; [stance:3] Pummel; Berserker Stance
+/cast [equipped:Shields,stance:1/2] Shield Bash; [stance:3] Pummel; Berserker Stance
 ```
 
-**Slow: target, mouseover or nearby** (`SloTarMouNea`) — Hamstring; Ctrl Piercing Howl. Piercing Howl is a talent.
+**Piercing Howl** (`SloTarMouNeaC`) — Piercing Howl is a talent.
 ```
-#showtooltip Hamstring
+#showtooltip
 /startattack
-/cast [mod:ctrl] Piercing Howl; [mod:shift,@mouseover,harm,nodead] Hamstring; Hamstring
+/cast Piercing Howl
 ```
 
-**Intimidating Shout, attack off** (`IntShoAttOff`) — Fear without breaking it.
+**Intimidating Shout** (`IntShoAttOff`)
 ```
 #showtooltip Intimidating Shout
 /stopattack
-/cast [mod:shift,@mouseover,harm,nodead] Intimidating Shout; Intimidating Shout
-```
-
-**Disarm: target or mouseover** (`DisaTargMous`) — Disarm from any stance. If you are in another stance, the first press swaps and the second casts.
-```
-#showtooltip Disarm
-/cast [nostance:2] Defensive Stance
-/cast [mod:shift,@mouseover,harm,nodead] Disarm; Disarm
+/cast [@mouseover,harm,nodead][] Intimidating Shout
 ```
 
 #### Focus
@@ -3348,18 +3477,11 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast [harm] Mortal Strike
 ```
 
-**Mortal Strike / Hamstring** (`MortStriHams`) — Strike; Shift to snare.
-```
-#showtooltip [mod:shift] Hamstring; Mortal Strike
-/startattack
-/cast [mod:shift] Hamstring; Mortal Strike
-```
-
-**Rend: target or mouseover** (`RendTargeMouse`) — Rend; Shift for the hovered enemy.
+**Rend** (`RendTargeMouse`)
 ```
 #showtooltip Rend
 /startattack
-/cast [mod:shift,@mouseover,harm,nodead] Rend; Rend
+/cast [@mouseover,harm,nodead][] Rend
 ```
 
 ### Warrior — Fury
@@ -3377,14 +3499,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 ```
 #showtooltip Whirlwind
 /cast [nostance:3] Berserker Stance; Whirlwind
-```
-
-**Execute: target or mouseover** (`ExecTargMous`) — Execute; Shift for the hovered enemy.
-```
-#showtooltip Execute
-/startattack
-/cast [stance:2] Battle Stance
-/cast [mod:shift,@mouseover,harm,nodead] Execute; Execute
 ```
 
 **Death Wish, then Recklessness** (`DeaWisTheRec`) — Burst cooldowns plus trinkets. Fires both trinkets on the first press. Remove those lines to keep them separate.
@@ -3473,10 +3587,9 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 
 #### Panic / defensive
 
-**Shield Wall, Shift Last Stand** (`ShWaShLaSt`) — Both panic buttons on one key. Needs a shield for Shield Wall.
+**Shield Wall** (`ShWaShLaSt`) — Needs a shield for Shield Wall.
 ```
 #showtooltip Shield Wall
-/cast [mod:shift] Last Stand
 /cast [nostance:2] Defensive Stance
 /cast Shield Wall
 ```

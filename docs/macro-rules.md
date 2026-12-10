@@ -3,6 +3,7 @@
 The project's macro decisions. Generic WoW macro syntax lives in the WoW library (02-macros). Moved out of CLAUDE.md 2026-10-16.
 
 ## Macro style rules (strict)
+- **No modifier keys (owner, 2026-12-10).** One macro per spell: no Shift/Ctrl/Alt choices. Only exceptions: Warrior stance swapping and Druid form swapping (`KEEP` in `tools/nomod.py`). Write new macros without `[mod]`. Older macros that still have modifiers are split at build time by `macro_merge._unmod` (with `tools/nomod.py`): one macro per key state, a Shift-for-mouseover becomes one mouseover-first macro, and a split that repeats a macro the class already has is left out. New macros get the old `short` id plus S/C/A. Macro icons for spells no guide lists live in `tools/macro-icons.json` (icon names from Wowhead Forever's tooltips).
 - Short, one-liners whenever possible. No bloated conditions.
 - DPS, Priest only (needs target-of-target): `/cast [@targettarget, harm, exists][harm] SPELL`
 - DPS, every other class (Shaman/Paladin/Warlock/Hunter/Warrior/Rogue — no TT needed):

@@ -84,8 +84,6 @@
     "Tremor Totem": ["spell_nature_tremortotem","Summons a Tremor Totem with 5 health at the feet of the caster that shakes the ground around it, removing Fear, Charm and Sleep effects from party members within 30 yards. Lasts 5 min."],
     "Earthbind Totem": ["spell_nature_strengthofearthtotem02","Summons an Earthbind Totem with 5 health at the feet of the caster for 45 sec that slows the movement speed of enemies within 10 yards."],
     "Stoneclaw Totem": ["spell_nature_stoneclawtotem","Summons a Stoneclaw Totem with 480 health at the feet of the caster for 15 sec that taunts creatures within 8 yards to attack it."],
-    "Water Walking": ["spell_frost_windwalkon","Allows the target to walk across water."],
-    "Water Breathing": ["spell_shadow_demonbreath","Allows the target to breathe underwater."],
     "Ghost Wolf": ["spell_nature_spiritwolf","Turns the Shaman into a Ghost Wolf, increasing speed by 40%. Only useable outdoors."],
     "Totemic Recall": ["spell_shaman_totemrecall","Returns your totems to the earth, giving you 25% of the mana required to cast each totem destroyed by Totemic Recall."],
     "Call of the Elements": ["spell_shaman_dropall_01","Simultaneously places up to 4 totems specified in the Totem Bar."],

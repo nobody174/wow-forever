@@ -244,9 +244,9 @@
      "when": "Whirlwind from any stance."
     },
     {
-     "name": "Execute: target or mouseover",
+     "name": "Execute",
      "i": "inv_sword_48",
-     "when": "Execute; Shift for the hovered enemy."
+     "when": "Level 24. Target under 20% health; Battle or Berserker Stance."
     },
     {
      "name": "Death Wish, then Recklessness",
@@ -254,9 +254,14 @@
      "when": "Burst cooldowns plus trinkets."
     },
     {
-     "name": "Heroic Strike / Cleave (Shift)",
+     "name": "Heroic Strike",
      "i": "ability_rogue_ambush",
-     "when": "Rage dump; Shift for two targets."
+     "when": "Casts Heroic Strike."
+    },
+    {
+     "name": "Cleave",
+     "i": "ability_warrior_cleave",
+     "when": "Casts Cleave."
     },
     {
      "name": "Stance-aware interrupt",

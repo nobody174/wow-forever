@@ -137,11 +137,83 @@ def merge(cls, own, page_macros):
     return sorted(kept, key=lambda x: ORDER.index(x["t"][1])), dropped
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# No modifier keys (owner, 2026-12-10): a macro that picks a spell with Shift, Ctrl or Alt becomes one macro per
+# spell (tools/nomod.py). A new macro that repeats one the class already has (same name or same spells) is left out.
+# ---------------------------------------------------------------------------------------------------------------------
+MODTEXT = re.compile(r"[^.]*(Shift|Ctrl|Alt\b|modifier|-click)[^.]*\.?\s*")
+LETTER = {"": "", "shift": "S", "ctrl": "C", "alt": "A"}
+
+
+def _clean(text):
+    return MODTEXT.sub("", text or "").strip()
+
+
+def _unmod(cls, c, page):
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+    import nomod
+    names, sets = set(), set()
+    for section in c["sections"]:
+        for group in section["groups"]:
+            for m in group["macros"]:
+                if m.get("code") and not nomod.has_mod(m["code"]):
+                    names.add(m["name"]); sets.add(spells(m["code"]))
+    for t in page:
+        if not nomod.has_mod(t[6]):
+            names.add(t[2]); sets.add(spells(t[6]))
+
+    made = set()
+
+    def new(name, code):
+        # Left out when a macro of the class already casts the same spells, or another split made the same macro.
+        if name in names or spells(code) in sets or code in made or (name, spells(code)) in made:
+            return False
+        made.update((code, (name, spells(code))))
+        return True
+
+    for section in c["sections"]:
+        for group in section["groups"]:
+            out = []
+            for m in group["macros"]:
+                if not m.get("code") or not nomod.has_mod(m["code"]):
+                    out.append(m)
+                    continue
+                for i, (name, code, state) in enumerate(nomod.split(cls, m["name"], m["code"])):
+                    if name == m["name"] and code == m["code"]:
+                        out.append(m)
+                        continue
+                    if not new(name, code):
+                        continue
+                    short = (m.get("short") or m["name"])[:16] if not state else (m.get("short") or m["name"])[:15] + LETTER[state]
+                    out.append(dict(m, name=name, code=code, short=short,
+                                    note=_clean(m.get("note")) if name == m["name"] else ""))
+            group["macros"] = out
+    result = []
+    for t in page:
+        if not nomod.has_mod(t[6]):
+            result.append(t)
+            continue
+        for name, code, state in nomod.split(cls, t[2], t[6]):
+            if name == t[2] and code == t[6]:
+                result.append(t)
+                continue
+            if not new(name, code):
+                continue
+            same = name == t[2]
+            have = spells(code)
+            icons = [i for i in t[8] if i.split("|")[0] in have]
+            result.append((t[0], t[1], name, _clean(t[3]) if same else "", _clean(t[4]) if same else "", _clean(t[5]), code,
+                           t[7], [i.split("|")[0] for i in icons], (t[9][:15] + LETTER[state]) if state else t[9]))
+    return result
+
+
 def apply(classes, pages, M, G):
     """Rewrites every class's sections in place (our macros + the new page macros); returns builds.html's tuples."""
     result = {}
     for c in classes:
         cls = c["name"]
+        pages = dict(pages, **{cls: _unmod(cls, c, pages[cls])})
         own = regroup(cls, c["sections"])
         items = merge(cls, own, pages[cls])[0]
         for x in items:

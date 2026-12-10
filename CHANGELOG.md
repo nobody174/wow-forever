@@ -5,6 +5,11 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-10 (site and addon 0.97.0: one macro per spell, every macro has an icon)
+- No modifier keys in macros (owner's rule): `macro_merge._unmod` with `tools/nomod.py` splits every Shift/Ctrl/Alt macro into one macro per spell at build time; a Shift-for-mouseover becomes one mouseover-first macro; splits that repeat an existing macro are left out. Kept: Warrior stance toggle and Druid Cat/Bear form key. Rule in `docs/macro-rules.md`.
+- Every class macro on `macros.html` has a spell icon: `tools/macro-icons.json` (icons from Wowhead Forever's tooltips; Blessing of Salvation, Blessing of Sanctuary and Enslave Demon use their Classic icons, Forever's data does not list them), and macros with their own icon (pet, UI) show it.
+- Quick start pages and the Resto Shaman guide point at the new single-spell macros.
+
 ## 2026-12-10 (addon 0.96.1)
 - Version bump only, no change in game: released together with the class quick starts.
 

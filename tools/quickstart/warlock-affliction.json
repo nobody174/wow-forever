@@ -241,9 +241,19 @@
      "when": "Casts Amplify Curse then Bane of Agony."
     },
     {
-     "name": "Dot spreader",
+     "name": "Corruption mouseover",
      "i": "spell_shadow_abominationexplosion",
-     "when": "Corruption, with Agony and Siphon Life on modifiers."
+     "when": "Mouseover enemy first, then your enemy target, then your friendly target's enemy target. Nothing happens (no error) if none of them is a living enemy."
+    },
+    {
+     "name": "Bane of Agony mouseover",
+     "i": "spell_shadow_curseofsargeras",
+     "when": "Same targeting as Corruption mouseover. Called Bane of Agony in Forever (Curse of Agony in Classic)."
+    },
+    {
+     "name": "Siphon Life",
+     "i": "spell_shadow_requiem",
+     "when": "Siphon Life is a talent."
     },
     {
      "name": "Full dot chain into Wrack",
@@ -251,14 +261,14 @@
      "when": "Your opener in order."
     },
     {
-     "name": "Curse selector",
+     "name": "Curse of the Elements",
      "i": "warlock_curse_shadow",
-     "when": "Elements, with other curses on modifiers."
+     "when": "Casts Curse of the Elements."
     },
     {
-     "name": "Channel selector",
-     "i": "spell_shadow_burningspirit",
-     "when": "Drain Life, with modifiers for the rest."
+     "name": "Curse of Weakness",
+     "i": "spell_shadow_curseofmannoroth",
+     "when": "Casts Curse of Weakness."
     }
    ],
    "links": [

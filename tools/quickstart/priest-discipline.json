@@ -225,9 +225,9 @@
      "when": "Casts Penance."
     },
     {
-     "name": "Power Infusion: mouseover",
+     "name": "Power Infusion",
      "i": "spell_holy_powerinfusion",
-     "when": "Buff who you hover; Alt for yourself."
+     "when": "Casts Power Infusion."
     },
     {
      "name": "Flash Heal",

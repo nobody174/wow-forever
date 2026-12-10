@@ -269,9 +269,14 @@
      "when": "Strider Kick with your swing running."
     },
     {
-     "name": "Immolation / Explosive Trap",
+     "name": "Immolation Trap",
      "i": "spell_fire_flameshock",
-     "when": "Immolation Trap; Shift for Explosive Trap."
+     "when": "Casts Immolation Trap."
+    },
+    {
+     "name": "Explosive Trap",
+     "i": "spell_fire_selfdestruct",
+     "when": "Casts Explosive Trap."
     },
     {
      "name": "Raptor Strike + Wing Clip",
@@ -279,9 +284,14 @@
      "when": "Strike and slow the enemy on one key."
     },
     {
-     "name": "Melee aspects on one key",
+     "name": "Aspect of the Monkey",
+     "i": "ability_hunter_aspectofthemonkey",
+     "when": "Always Monkey (no Hawk / Cheetah swap)."
+    },
+    {
+     "name": "Aspect of the Beast",
      "i": "ability_mount_pinktiger",
-     "when": "Monkey, with Beast, Hawk and Cheetah on Shift, Ctrl and Alt."
+     "when": "Casts Aspect of the Beast."
     }
    ],
    "links": [

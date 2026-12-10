@@ -220,14 +220,19 @@
      "when": "Taunt what you hover."
     },
     {
-     "name": "Bear Form, then Maul or Swipe",
+     "name": "Maul",
      "i": "ability_druid_maul",
-     "when": "Shift into bear, then dump rage."
+     "when": "Level 10. Shifts into Bear Form first, then queues Maul on your next hit. The 1 is Bear Form's place on the form bar. From level 40 write Dire Bear Form in every Bear macro."
     },
     {
-     "name": "Swipe / Demoralizing Roar",
+     "name": "Swipe",
      "i": "inv_misc_monsterclaw_03",
-     "when": "AoE threat and mitigation."
+     "when": "Bear AoE. Shifts into Bear Form first."
+    },
+    {
+     "name": "Demoralizing Roar",
+     "i": "ability_druid_demoralizingroar",
+     "when": "Level 10. Shifts into Bear Form first."
     },
     {
      "name": "Feral Charge and swing",

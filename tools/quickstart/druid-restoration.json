@@ -220,11 +220,6 @@
      "when": "Group HoT where you hover."
     },
     {
-     "name": "Rejuvenation / Regrowth: mouseover",
-     "i": "spell_nature_rejuvenation",
-     "when": "Both HoTs."
-    },
-    {
      "name": "Nature's Swiftness into a heal",
      "i": "spell_nature_ravenform",
      "when": "Instant emergency heal."

@@ -256,14 +256,19 @@
    "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
    "items": [
     {
-     "name": "Sinister Strike / Backstab",
+     "name": "Sinister Strike",
      "i": "spell_shadow_ritualofsacrifice",
-     "when": "Builder; Shift to Backstab."
+     "when": "Casts Sinister Strike."
     },
     {
-     "name": "Blade Flurry toggle",
+     "name": "Backstab",
+     "i": "ability_backstab",
+     "when": "Casts Backstab."
+    },
+    {
+     "name": "Blade Flurry",
      "i": "ability_warrior_punishingblow",
-     "when": "On; Shift to cancel."
+     "when": "Casts Blade Flurry."
     },
     {
      "name": "Adrenaline Rush, then Blade Flurry",
@@ -271,19 +276,24 @@
      "when": "Burst with trinkets."
     },
     {
-     "name": "Slice and Dice, Venom with Shift",
+     "name": "Slice and Dice",
      "i": "ability_rogue_slicedice",
-     "when": "Both upkeep buffs."
+     "when": "Venom is a talent."
     },
     {
-     "name": "Finisher selector",
+     "name": "Venom",
+     "i": "inv_sword_31",
+     "when": "Venom is a talent."
+    },
+    {
+     "name": "Eviscerate",
      "i": "ability_rogue_eviscerate",
-     "when": "Eviscerate, with Rupture and Expose Armor on modifiers."
+     "when": "Casts Eviscerate."
     },
     {
-     "name": "Kick (mouseover)",
-     "i": "ability_kick",
-     "when": "Interrupt priority built in."
+     "name": "Rupture",
+     "i": "ability_rogue_rupture",
+     "when": "Casts Rupture."
     }
    ],
    "links": [

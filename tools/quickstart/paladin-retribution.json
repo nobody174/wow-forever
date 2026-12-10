@@ -220,14 +220,24 @@
      "when": "Three presses open the fight."
     },
     {
-     "name": "Holy Strike / Hammer of Wrath",
+     "name": "Holy Strike + auto-attack",
      "i": "classicon_paladin",
-     "when": "Strike; Shift for the finisher."
+     "when": "New baseline strike in Forever (level 6, 12 sec cooldown)."
     },
     {
-     "name": "Exorcism / Turn Undead",
+     "name": "Hammer of Wrath",
+     "i": "ability_thunderclap",
+     "when": "Casts Hammer of Wrath."
+    },
+    {
+     "name": "Exorcism",
      "i": "spell_holy_excorcism_02",
-     "when": "Nuke; Shift to fear."
+     "when": "Only works on Undead and Demons."
+    },
+    {
+     "name": "Turn Undead focus",
+     "i": "spell_holy_turnundead",
+     "when": "Casts Turn Undead."
     },
     {
      "name": "Seal swap: Command <> Righteousness",
@@ -238,11 +248,6 @@
      "name": "Judgement + Holy Strike",
      "i": "spell_holy_righteousfury",
      "when": "Starts your swings and casts Judgement then Holy Strike."
-    },
-    {
-     "name": "Holy Strike + auto-attack",
-     "i": "classicon_paladin",
-     "when": "hit and keep your auto-attack on"
     }
    ],
    "links": [

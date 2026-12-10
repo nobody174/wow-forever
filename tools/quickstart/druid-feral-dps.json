@@ -250,14 +250,19 @@
      "when": "your 5-point finisher"
     },
     {
-     "name": "Ferocious Bite / Rip",
+     "name": "Ferocious Bite",
      "i": "ability_druid_ferociousbite",
-     "when": "Both finishers."
+     "when": "Level 32, combo points. Shifts into Cat Form first (3, or 2 without Aquatic Form)."
     },
     {
-     "name": "Prowl opener: Ravage or Pounce",
+     "name": "Ravage or Claw",
      "i": "ability_druid_ravage",
-     "when": "Shift to stun."
+     "when": "Casts Claw, Ravage."
+    },
+    {
+     "name": "Pounce",
+     "i": "ability_druid_supriseattack",
+     "when": "Casts Pounce."
     },
     {
      "name": "Tiger's Fury",

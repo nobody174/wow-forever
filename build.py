@@ -239,6 +239,16 @@ def spell_icons(payload):
     spells = {name: v[0] for name, v in json.loads(line.split("=", 1)[1].strip().rstrip(";")).items()}
     with open("shaman.js", encoding="utf-8") as f:
         spells.update(re.findall(r'^    "([^"]+)": \["([a-z0-9_]+)",', f.read(), re.M))
+    # Spells and items no guide lists (utility, conjured items, poisons): icon names read from Wowhead Forever.
+    with open("tools/macro-icons.json", encoding="utf-8") as f:
+        spells.update(json.load(f))
+    own_icon = {}
+    for c in [payload["universal"], *payload["classes"]]:
+        for s in c["sections"]:
+            for g in s["groups"]:
+                for m in g["macros"]:
+                    if m.get("code") and m.get("icon"):
+                        own_icon[m["code"]] = m["icon"].lower()
     out = {}
     codes = [p["code"] for p in payload["patterns"]]
     for c in [payload["universal"], *payload["classes"]]:
@@ -251,6 +261,8 @@ def spell_icons(payload):
                 hits.append((m.start(), -len(name), icon))
         if hits:
             out[code] = min(hits)[2]
+        elif code in own_icon:
+            out[code] = own_icon[code]
     print("spell icons: %d of %d macros" % (len(out), len(codes)))
     return out
 

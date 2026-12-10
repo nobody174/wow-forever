@@ -269,9 +269,14 @@
      "when": "Press three times: your opener."
     },
     {
-     "name": "Aimed Shot / Multi-Shot",
+     "name": "Aimed Shot",
      "i": "inv_spear_07",
-     "when": "Plain press: Aimed Shot. Shift: Multi-Shot."
+     "when": "Casts Aimed Shot, Auto Shot."
+    },
+    {
+     "name": "Multi-Shot",
+     "i": "ability_upgrademoonglaive",
+     "when": "Casts Auto Shot, Multi-Shot."
     },
     {
      "name": "Sniper Shot with Auto Shot",

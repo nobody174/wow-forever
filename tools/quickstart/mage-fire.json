@@ -239,19 +239,24 @@
    "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
    "items": [
     {
-     "name": "Fireball with Pyroblast and Fire Blast",
+     "name": "Fireball",
      "i": "spell_fire_flamebolt",
-     "when": "All three main fire casts."
+     "when": "Casts Fireball."
     },
     {
-     "name": "Combustion burst",
-     "i": "spell_fire_sealoffire",
-     "when": "Trinkets and Combustion."
+     "name": "Pyroblast",
+     "i": "spell_fire_fireball02",
+     "when": "Casts Pyroblast."
     },
     {
      "name": "Instant Fire Blast",
      "i": "spell_fire_fireball",
      "when": "Cuts your cast to fire it."
+    },
+    {
+     "name": "Combustion burst",
+     "i": "spell_fire_sealoffire",
+     "when": "Trinkets and Combustion."
     },
     {
      "name": "Counterspell (interrupt)",

@@ -224,34 +224,44 @@
    "sub": "Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.",
    "items": [
     {
-     "name": "Fel Domination summoner",
+     "name": "Fel Domination + Voidwalker",
+     "i": "spell_shadow_summonvoidwalker",
+     "when": "While the first spell is on cooldown this button does nothing: use the plain spell button then."
+    },
+    {
+     "name": "Fel Domination, then Summon Imp",
      "i": "spell_nature_removecurse",
-     "when": "Fast resummon; pick with modifiers."
+     "when": "If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too."
     },
     {
-     "name": "Sacrifice and re-summon",
+     "name": "Fel Domination, then Summon Succubus",
+     "i": "spell_nature_removecurse",
+     "when": "If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too."
+    },
+    {
+     "name": "Fel Domination + Felhunter",
+     "i": "spell_shadow_summonfelhunter",
+     "when": "While the first spell is on cooldown this button does nothing: use the plain spell button then."
+    },
+    {
+     "name": "Demonic Sacrifice, then Summon Felhunter",
      "i": "spell_shadow_psychicscream",
-     "when": "Sacrifice, then pick the next demon."
+     "when": "Check which demon you are sacrificing first."
     },
     {
-     "name": "Corruption mouseover",
-     "i": "spell_shadow_abominationexplosion",
-     "when": "Casts Corruption."
+     "name": "Demonic Sacrifice, then Summon Imp",
+     "i": "spell_shadow_psychicscream",
+     "when": "Check which demon you are sacrificing first."
     },
     {
-     "name": "Bane of Agony mouseover",
-     "i": "spell_shadow_curseofsargeras",
-     "when": "Casts Bane of Agony."
+     "name": "Demonic Sacrifice, then Summon Voidwalker",
+     "i": "spell_shadow_psychicscream",
+     "when": "Check which demon you are sacrificing first."
     },
     {
-     "name": "Curse selector",
-     "i": "warlock_curse_shadow",
-     "when": "Elements, with other curses on modifiers."
-    },
-    {
-     "name": "Pet attack TT / target",
-     "i": "spell_shadow_summonimp",
-     "when": "send your demon at the target"
+     "name": "Demonic Sacrifice, then Summon Succubus",
+     "i": "spell_shadow_psychicscream",
+     "when": "Check which demon you are sacrificing first."
     }
    ],
    "links": [

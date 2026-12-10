@@ -9,6 +9,8 @@ user-facing release notes.
 - The 36 generated class hubs and spec quick starts, the Hunter hub and the Resto Shaman guide moved from the root into `guides/`. Each carries `<base href="../">`, so links in them resolve from the site root; `gen_quickstart.py` writes there, `sync_topbar.py`, `check_links.py` (also checks the base tag), `check_quickstart.py` and the site-checks workflow read it. New `404.html` forwards old root links (`/wow-forever/druid-balance.html`) to `guides/`, keeping `#` and `?`. Class chip (`nav.js` v12), Home crests, Builds' Hunter hub link and `news.json` point at `guides/`.
 - `talentcalc.js` builds its "Copy link" URL from `document.baseURI` (correct on guide pages); talentcalc/talentsaved/legacycalc `?v=` bumped together.
 - `ADDON_PLAN.md` moved to `addon/`; feature plans and handoffs moved to `docs/plans/`; references updated. `README.md` gained a "Where things live" folder map.
+- Checked the BACKLOG question whether `addon/tools/builds_*from_*.py` are obsolete: no, they are the documented refresh path for the recommended builds (`docs/maintainers.md`, `docs/pipeline.md`); kept, item closed.
+- Outside reviews of 2026-12-09, status: site findings 1-5 and 8-10 fixed (2026-12-09), 6 fixed in part (release approval, no remembered token; separate data repo not done), 7 (personal addresses in old commits) open; addon findings 2, 3, 5-9 fixed, 1 partly (repeatable quests wait for an in-game dump), 4 and 10 left alone on purpose.
 - `.gitignore`'s `reviews/` (browser-review output) is now `/reviews/`: it was also hiding new files in `docs/reviews/`, so the two outside reviews of 2026-12-09 are now in the repo.
 
 ## 2026-12-10 (site and addon 0.97.0: one macro per spell, every macro has an icon)

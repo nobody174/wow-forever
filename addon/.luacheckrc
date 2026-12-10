@@ -35,7 +35,7 @@ read_globals = {
   -- Frames / UI
   "CreateFrame", "UIParent", "GameTooltip", "UIErrorsFrame", "DEFAULT_CHAT_FRAME",
   "BackdropTemplateMixin", "C_XMLUtil", "C_Timer", "ChatFontNormal", "GameFontHighlight",
-  "ChatEdit_InsertLink", "ChatFrame_OpenChat",
+  "ChatEdit_InsertLink", "ChatFrame_OpenChat", "DressUpItemLink", "IsControlKeyDown",
   "CLASS_ICON_TCOORDS", "LOCALIZED_CLASS_NAMES_MALE",
   "PlaySound", "SOUNDKIT",
   -- Main window tabs, minimap button, menu

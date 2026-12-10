@@ -10090,6 +10090,27 @@ def test_bizme_tab():
           "bizme tab: Pin points the arrow at the quest giver")
     lua.execute("TEST.combat = true; HEAD.pin:Click(); TEST.combat = false")
     check(lua.eval("#NAVCALLS") == 1, "bizme tab: Pin refuses in combat")
+    # item links: Shift-click -> chat, Ctrl-click -> dressing room, the "FMB's best" line too
+    lua.execute("""
+      C_Item = C_Item or {}
+      C_Item.GetItemInfo = function(id) if id == 90004 or id == 90001 then return 'Helm ' .. id, '|Hitem:' .. id .. '|h[Helm]|h' end end
+      DRESSED = nil; DressUpItemLink = function(l) DRESSED = l end
+      IsModifiedClick = nil
+      CTRL = false; IsControlKeyDown = function() return CTRL end
+      TEST.chatInsert = nil
+    """)
+    lua.execute("TEST.shift = true; HEAD:Click(); TEST.shift = false")
+    check(lua.eval("TEST.chatInsert") == "|Hitem:90004|h[Helm]|h", "bizme link: Shift-click puts the item link in chat")
+    lua.execute("TEST.chatInsert = nil; HEAD:Click()")
+    check(lua.eval("TEST.chatInsert") is None and lua.eval("DRESSED") is None, "bizme link: a plain click does nothing")
+    lua.execute("CTRL = true; HEAD:Click(); CTRL = false")
+    check(lua.eval("DRESSED") == "|Hitem:90004|h[Helm]|h", "bizme link: Ctrl-click tries it on")
+    lua.execute("TEST.shift = true; HEAD.bestHit:Click(); TEST.shift = false")
+    check(lua.eval("TEST.chatInsert") == "|Hitem:90001|h[Helm]|h", "bizme link: Shift-click on the FMB's best line links that item")
+    check(lua.eval("R2F.BiZMeTab.ItemClick(12345, nil)") is False, "bizme link: no modifier -> not handled")
+    lua.execute("TEST.shift = true; OK_ = R2F.BiZMeTab.ItemClick(12345, nil); TEST.shift = false")
+    check(lua.eval("OK_") is True and lua.eval("TEST.chatInsert") == "|Hitem:90001|h[Helm]|h",
+          "bizme link: an item the game has not loaded yet is not linked (a chat note instead)")
     lua.execute("R2F.BiZMeTab.SetFilter('quest', false); R2F.BiZMeTab.Refresh()")
     check(lua.eval("R2F.BiZMe.Pick(R2F.BiZMeTab.Last().slots[1], { quest = false })") is None,
           "bizme tab: quests off -> the head slot has nothing left")

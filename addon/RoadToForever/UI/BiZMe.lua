@@ -72,8 +72,49 @@ local function showTip(self)
   end
   GameTooltip:AddLine(" ")
   GameTooltip:AddLine(L.BIZME_TIP_FMB, 0.7, 0.7, 0.7, true)
+  GameTooltip:AddLine(L.BIZME_TIP_LINK, 0.7, 0.7, 0.7, true)
   GameTooltip:Show()
 end
+
+-- The "FMB's best" line: hover for its tooltip, Shift-click to link it.
+local function showBestTip(self)
+  local id = self.r2fBest
+  if not id then return end
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  local item = R2F.Fmb.Item(id)
+  if GameTooltip.SetItemByID then GameTooltip:SetItemByID(item and item.gameId or id) end
+  GameTooltip:AddLine(L.BIZME_TIP_LINK, 0.7, 0.7, 0.7, true)
+  GameTooltip:Show()
+end
+
+-- Shift-click: the item's link into chat (the game's CHATLINK modifier); Ctrl-click: the dressing room (DRESSUP).
+local function modified(action, fallback)
+  if IsModifiedClick then
+    local ok, on = pcall(IsModifiedClick, action)
+    if ok then return on and true or false end
+  end
+  return fallback and fallback() or false
+end
+
+--- Link (or try on) an item; true when a modifier was held and something was done.
+local function itemClick(id, item)
+  if not id then return false end
+  local chat = modified("CHATLINK", IsShiftKeyDown)
+  local dress = not chat and modified("DRESSUP", IsControlKeyDown)
+  if not (chat or dress) then return false end
+  local _, link = R2F.Item.Info(item and item.gameId or id)
+  if not link then
+    R2F.Print(L.BIZME_LINK_WAIT)
+    return true
+  end
+  if dress then
+    if DressUpItemLink then pcall(DressUpItemLink, link) end
+  elseif not (ChatEdit_InsertLink and ChatEdit_InsertLink(link)) and ChatFrame_OpenChat then
+    ChatFrame_OpenChat(link)
+  end
+  return true
+end
+Tab.ItemClick = itemClick
 
 local function pin(self)
   local t = self.r2fTarget
@@ -135,6 +176,18 @@ local function row(i)
     GameTooltip:Show()
   end)
   b.pin:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  -- an invisible button over the "FMB's best" line (shown only when there is a best item)
+  b.bestHit = CreateFrame("Button", nil, b)
+  b.bestHit:SetPoint("TOPLEFT", b.best, "TOPLEFT", 0, 0)
+  b.bestHit:SetSize(330, 14)
+  b.bestHit:SetScript("OnEnter", showBestTip)
+  b.bestHit:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  b.bestHit:SetScript("OnClick", function(self) itemClick(self.r2fBest, R2F.Fmb.Item(self.r2fBest or 0)) end)
+  if b.RegisterForClicks then b:RegisterForClicks("LeftButtonUp") end
+  b:SetScript("OnClick", function(self)
+    local r = self.r2fRow
+    if r then itemClick(r.id, r.item) end
+  end)
   b:SetScript("OnEnter", showTip)
   b:SetScript("OnLeave", function() GameTooltip:Hide() end)
   rows[i] = b
@@ -150,6 +203,8 @@ local function fillRow(b, s, faction, exclude)
   b.r2fRow = r
   local bestName = s.best and (itemText(s.best, R2F.Fmb.Item(s.best)))
   b.best:SetText(bestName and L.BIZME_BEST:format(bestName) or "")
+  b.bestHit.r2fBest = s.best
+  b.bestHit:SetShown(s.best ~= nil)
   if r then
     local text, icon = itemText(r.id, r.item)
     b.icon:SetTexture(icon)

@@ -22,10 +22,10 @@ from sync_topbar import CSS as TOPBAR_CSS  # noqa: E402
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"   # one place to change if icons are ever cached locally
 QS_VERSION = "20261210b"          # ?v= of quickstart.css and quickstart.js; every generated page gets the same one (bump here, regenerate)
 # quickstart.css comes first on purpose: its rules used to be inline in <style>, i.e. before every linked sheet
-LINKS = ('<link rel="stylesheet" href="quickstart.css?v=%s">\n<link rel="stylesheet" href="talentcalc.css?v=20261210">\n'
+LINKS = ('<link rel="stylesheet" href="quickstart.css?v=%s">\n<link rel="stylesheet" href="talentcalc.css?v=20261210b">\n'
          '<link rel="stylesheet" href="specs.css?v=2">\n<link rel="stylesheet" href="theme.css?v=4">\n'
          '<link rel="stylesheet" href="pages.css?v=22">') % QS_VERSION
-SCRIPTS = ["talentcalc.js?v=20261210", "class-macros.js?v=3"]
+SCRIPTS = ["talentcalc.js?v=20261210b", "class-macros.js?v=3"]
 ARROW = '<span class="ar" aria-hidden="true">&rarr;</span>'
 
 

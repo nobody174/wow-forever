@@ -119,6 +119,7 @@ body[data-spec]:not(.lc-on)::after{--world:var(--spec-glow)}
   .tc:not(.lc) .tc-tree:not(.tc-shown){display:none}
   .tc:not(.lc) .tc-trees{margin-top:12px}
   .tc-ledger{margin-left:-8px;margin-right:-8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:6px 12px}
+  .tc-ledger .tc-hint{display:none}  /* phones: tapping a talent shows its + and - buttons; the bar keeps to counts and actions */
   .tc-ledger .tc-split b{font-size:20px;margin-left:5px}
   .tc-ledger .tc-stat{font-size:13px}
   .tc-ledger .tc-acts{flex:1 1 100%;flex-wrap:nowrap;gap:5px}

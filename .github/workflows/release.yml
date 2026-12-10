@@ -21,9 +21,7 @@ jobs:
 
   release:
     needs: checks
-    # The "release" environment holds the job until the owner approves it in GitHub, so a pushed tag alone
-    # (a stolen token, say) cannot publish a zip that players install.
-    environment: release
+    # No approval step: the owner chose (2026-12-10) to let a pushed tag publish once the checks are green.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

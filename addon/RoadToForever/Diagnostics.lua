@@ -59,7 +59,7 @@ end
 
 
 -- ---------------------------------------------------------------------------
--- /r2f debug talentdump: what the game's trait tree really says (Track B of docs/claude-code-wclbox-handoff.md)
+-- /r2f debug talentdump: what the game's trait tree really says (Track B of docs/plans/claude-code-wclbox-handoff.md)
 -- ---------------------------------------------------------------------------
 -- Read-only. Walks the live talent config the same way Talents.lua does (active spec group -> combat config -> trees -> nodes ->
 -- entries -> definitions, plus the node's conditions and the tree currency) and copies every plain value (number, string,

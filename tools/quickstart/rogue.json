@@ -10,19 +10,19 @@
    "spec": "rogue-assassination",
    "name": "Assassination",
    "small": "Poisons and Mutilate: big burst from Cold Blood",
-   "href": "rogue-assassination.html"
+   "href": "guides/rogue-assassination.html"
   },
   {
    "spec": "rogue-combat",
    "name": "Combat",
    "small": "Sinister Strike, Blade Flurry, Adrenaline Rush",
-   "href": "rogue-combat.html"
+   "href": "guides/rogue-combat.html"
   },
   {
    "spec": "rogue-subtlety",
    "name": "Subtlety",
    "small": "Stealth, Hemorrhage, Death Mark",
-   "href": "rogue-subtlety.html"
+   "href": "guides/rogue-subtlety.html"
   }
  ],
  "cards": [

@@ -3,7 +3,8 @@
 Static site (GitHub Pages, `main` / root, https://nobody174.github.io/wow-forever/) plus the in-game addon
 `addon/RoadToForever/` for WoW Forever (Classic+, Interface 16001, vanilla spell names, level cap 60).
 Pages: `index` (countdown), `builds`, `talents` (+ Legacy), `professions`,
-`auction-house`, `macros` (generated), `addons`, `news`, `library-books`, `hunter`.
+`auction-house`, `macros` (generated), `addons`, `news`, `library-books`; class guides and hubs in `guides/`
+(generated, `<base href="../">`; `404.html` forwards old root links). Folder map: `README.md`, "Where things live".
 
 General WoW knowledge (taint rules, macro patterns, data sources, addon checklist, roles) lives in the
 **WoW dev support folder**: `../wow-dev-support-folder/` next to this repo (GitHub: `nobody174/wow-dev-support-folder`,
@@ -20,11 +21,12 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 | `docs/professions-bis.md` | `professions.html` (enchants, prices, Crafters) |
 | `docs/addons-page.md` | `addons.html` (no version check: CurseForge addons are links) |
 | `docs/assets-and-meta.md` | images, link previews, manifest |
-| `addon/ARCHITECTURE.md` | any addon work (one page: layers, rules, how to add things); then `ADDON_PLAN.md` (history, by section) and `addon/HARDENING.md` |
+| `addon/ARCHITECTURE.md` | any addon work (one page: layers, rules, how to add things); then `addon/ADDON_PLAN.md` (history, by section) and `addon/HARDENING.md` |
 | `addon/ARCHITECTURE.md`, "Layout preview" | addon layout: run `addon/tools/layout_preview.py --check` after any change to a window or page |
 | `docs/maintainers.md` | releasing, data refreshes (what needs a browser), known traps |
 | `docs/reviews/` | `2026-12-visual-identity.md` = design bible for the visual overhaul (phased, Part 12) |
-| `docs/wclbox-migration-plan.md`, `docs/claude-code-wclbox-handoff.md` | moving item data from Wowhead to WCLBox, talent audit (in progress) |
+| `docs/plans/bizme-tab-plan.md`, `docs/plans/class-quickstarts-plan.md` | the BiZMe! addon tab (FMB), the class quick-start pages |
+| `docs/plans/wclbox-migration-plan.md`, `docs/plans/claude-code-wclbox-handoff.md` | moving item data from Wowhead to WCLBox, talent audit (in progress) |
 | `BACKLOG.md` / `ROADMAP.md` / `CHANGELOG.md` | todo / someday / shipped |
 
 ## Hard rules

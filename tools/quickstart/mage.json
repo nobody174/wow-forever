@@ -10,19 +10,19 @@
    "spec": "mage-arcane",
    "name": "Arcane",
    "small": "Caster: Arcane Blast and fire procs",
-   "href": "mage-arcane.html"
+   "href": "guides/mage-arcane.html"
   },
   {
    "spec": "mage-fire",
    "name": "Fire",
    "small": "Caster: Scorch, Fire Blast, Pyroblast",
-   "href": "mage-fire.html"
+   "href": "guides/mage-fire.html"
   },
   {
    "spec": "mage-frost",
    "name": "Frost",
    "small": "Caster: Frostbolt and Ice Lance",
-   "href": "mage-frost.html"
+   "href": "guides/mage-frost.html"
   }
  ],
  "cards": [

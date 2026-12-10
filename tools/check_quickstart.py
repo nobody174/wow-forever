@@ -120,7 +120,7 @@ def main():
     if r.returncode:
         err(r.stdout.strip())
     vs = set()
-    for p in glob.glob(os.path.join(ROOT, "*.html")):
+    for p in glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "guides", "*.html")):
         vs.update(re.findall(r"quickstart\.css\?v=(\w+)", open(p, encoding="utf-8").read()))
     if len(vs) > 1:
         err("quickstart.css is linked with different ?v= values: %s" % sorted(vs))

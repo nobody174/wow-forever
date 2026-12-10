@@ -10,19 +10,19 @@
    "spec": "warlock-affliction",
    "name": "Affliction",
    "small": "Damage over time: dots and Wrack",
-   "href": "warlock-affliction.html"
+   "href": "guides/warlock-affliction.html"
   },
   {
    "spec": "warlock-demonology",
    "name": "Demonology",
    "small": "Demons: dots and Searing Pain",
-   "href": "warlock-demonology.html"
+   "href": "guides/warlock-demonology.html"
   },
   {
    "spec": "warlock-destruction",
    "name": "Destruction",
    "small": "Fire: Conflagrate, Shadowburn, Incinerate",
-   "href": "warlock-destruction.html"
+   "href": "guides/warlock-destruction.html"
   }
  ],
  "cards": [

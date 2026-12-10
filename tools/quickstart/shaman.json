@@ -6,9 +6,9 @@
  "lede": "Pick your spec for a short quick start, or jump to talents, enchants and macros.",
  "description": "Shaman hub for WoW Forever: quick starts for Elemental, Enhancement and Restoration, talents, enchants and macros.",
  "portals": [
-  {"spec": "shaman-elemental", "name": "Elemental", "small": "Caster: totems, Flame Shock, lightning", "href": "shaman-elemental.html"},
-  {"spec": "shaman-enhancement", "name": "Enhancement", "small": "Melee: swing, shock, Stormstrike", "href": "shaman-enhancement.html"},
-  {"spec": "shaman-restoration", "name": "Restoration", "small": "Healer: Riptide and Chain Heal", "href": "shaman-resto.html"}
+  {"spec": "shaman-elemental", "name": "Elemental", "small": "Caster: totems, Flame Shock, lightning", "href": "guides/shaman-elemental.html"},
+  {"spec": "shaman-enhancement", "name": "Enhancement", "small": "Melee: swing, shock, Stormstrike", "href": "guides/shaman-enhancement.html"},
+  {"spec": "shaman-restoration", "name": "Restoration", "small": "Healer: Riptide and Chain Heal", "href": "guides/shaman-resto.html"}
  ],
  "cards": [
   {"id": "talents", "title": "Talents", "text": "Raid, dungeon and PvP talent builds, and the calculator.",
@@ -18,7 +18,7 @@
   {"id": "macros", "title": "Macros", "text": "Totem sets, shocks, healing on mouseover and more, ready to copy or install with the addon.",
    "links": [{"t": "Macros", "small": "Open the Shaman tab", "href": "macros.html"}]},
   {"id": "guide", "title": "Full guide", "text": "Every Restoration spell, totem numbers, scenarios and common mistakes. The other two specs have no long guide yet.",
-   "links": [{"t": "Restoration full guide", "href": "shaman-resto-guide.html"}]},
+   "links": [{"t": "Restoration full guide", "href": "guides/shaman-resto-guide.html"}]},
   {"id": "addon", "title": "In the addon", "text": "Setup for your bars and layout, and reminders while you play.",
    "links": [{"t": "Get the Road to Forever addon", "href": "addons.html"}]}
  ],

@@ -22,10 +22,10 @@ from sync_topbar import CSS as TOPBAR_CSS  # noqa: E402
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"   # one place to change if icons are ever cached locally
 QS_VERSION = "20261210b"          # ?v= of quickstart.css and quickstart.js; every generated page gets the same one (bump here, regenerate)
 # quickstart.css comes first on purpose: its rules used to be inline in <style>, i.e. before every linked sheet
-LINKS = ('<link rel="stylesheet" href="quickstart.css?v=%s">\n<link rel="stylesheet" href="talentcalc.css?v=20261209b">\n'
+LINKS = ('<link rel="stylesheet" href="quickstart.css?v=%s">\n<link rel="stylesheet" href="talentcalc.css?v=20261210">\n'
          '<link rel="stylesheet" href="specs.css?v=2">\n<link rel="stylesheet" href="theme.css?v=4">\n'
          '<link rel="stylesheet" href="pages.css?v=22">') % QS_VERSION
-SCRIPTS = ["talentcalc.js?v=20261209b", "class-macros.js?v=3"]
+SCRIPTS = ["talentcalc.js?v=20261210", "class-macros.js?v=3"]
 ARROW = '<span class="ar" aria-hidden="true">&rarr;</span>'
 
 
@@ -43,6 +43,7 @@ HEAD = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>@TITLE@@SUFFIX@ — WoW Forever</title>
 <meta name="description" content="@DESC@">
@@ -50,7 +51,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:site_name" content="Road to Forever">
 <meta property="og:title" content="@TITLE@@SUFFIX@ — Road to Forever">
 <meta property="og:description" content="@DESC@">
-<meta property="og:url" content="https://nobody174.github.io/wow-forever/@FILE@.html">
+<meta property="og:url" content="https://nobody174.github.io/wow-forever/guides/@FILE@.html">
 <meta property="og:image" content="https://nobody174.github.io/wow-forever/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -95,7 +96,7 @@ TOPBAR = r"""<div class="topbar">
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <div class="menu-shade"></div>
 </div>
-<script src="nav.js?v=11" defer></script>"""
+<script src="nav.js?v=12" defer></script>"""
 
 
 
@@ -252,7 +253,7 @@ def main():
         d = json.load(open(path, encoding="utf-8"))
         file = os.path.splitext(os.path.basename(path))[0]
         new = page(d, file, colors[d["class"]])
-        target = os.path.join(ROOT, file + ".html")
+        target = os.path.join(ROOT, "guides", file + ".html")
         old = open(target, encoding="utf-8", newline="").read() if os.path.exists(target) else None
         if old != new:
             bad.append(file)

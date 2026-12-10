@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beast Mastery Hunter quick start — WoW Forever</title>
+<meta name="description" content="Beast Mastery Hunter quick start for WoW Forever: what to press, your pet, talents and macros to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Road to Forever">
+<meta property="og:title" content="Beast Mastery Hunter quick start — Road to Forever">
+<meta property="og:description" content="Beast Mastery Hunter quick start for WoW Forever: what to press, your pet, talents and macros to copy.">
+<meta property="og:url" content="https://nobody174.github.io/wow-forever/guides/hunter-beast-mastery.html">
+<meta property="og:image" content="https://nobody174.github.io/wow-forever/assets/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Road to Forever">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* topbar:begin */
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600) 0%,var(--leather-800) 100%);
+  border-bottom:2px solid var(--bronze-500);box-shadow:inset 0 -8px 12px -8px rgba(var(--abyss-rgb),.8),0 1px 0 rgba(var(--gold-rgb),.3),0 4px 14px rgba(var(--abyss-rgb),.6);
+  transition:background-color .25s ease,border-color .25s ease}
+.topbar .site-title{display:flex;align-items:center;min-height:44px;font:400 21px/1.1 var(--serif);color:var(--gold-300);text-decoration:none;letter-spacing:.04em;justify-self:start}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;justify-self:center}
+@media (max-width:1250px){
+  .topbar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px}
+  .topbar .site-title{justify-self:center;min-height:32px}
+}
+/* links: small capitals on the leather, no boxes; a glowing diamond marks the page, a gold line grows under the pointer */
+.topbar nav a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;
+  font:400 15px/1.1 var(--serif);letter-spacing:.12em;color:var(--vellum-dim);text-decoration:none;text-shadow:0 1px 2px var(--abyss);
+  background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
+.topbar nav a:hover{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
+.topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+/* the main tool carries a small gem */
+@media (min-width:701px){
+  .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
+}
+.topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+.topbar .nav-more,.topbar .nav-home{display:none}
+@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
+@media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
+/* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
+@media (max-width:700px){
+  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
+  .topbar.menu-open{z-index:100}
+  .topbar .site-title{flex:1 1 auto;min-width:0;min-height:44px;text-align:left;justify-self:start;font-size:16px;white-space:nowrap}
+  .topbar .menu-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;
+    background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .menu-btn span{display:block;width:20px;height:2px;background:var(--gold-300)}
+  .topbar nav{position:fixed;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;
+    width:min(320px,86vw);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
+    border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
+    transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
+  .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
+    font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .nav-group{display:block;flex:none;margin:12px 20px 4px;padding-bottom:6px;border-bottom:1px solid var(--bronze-500);
+    font:400 13px/1 var(--serif);letter-spacing:.16em;color:var(--vellum-dim)}
+  .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
+    flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
+  .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
+  .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
+  .topbar nav a[aria-current="page"]::after{display:none}
+  .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
+html.menu-lock,html.menu-lock body{overflow:hidden}
+/* topbar:end */
+</style>
+<link rel="stylesheet" href="quickstart.css?v=20261210b">
+<link rel="stylesheet" href="talentcalc.css?v=20261210">
+<link rel="stylesheet" href="specs.css?v=2">
+<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="pages.css?v=22">
+</head>
+<body class="pg-shq">
+<div class="topbar">
+  <a class="site-title" href="index.html">Road to Forever</a>
+  <nav id="site-nav" aria-label="Site">
+    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <a class="nav-home" href="index.html">Home</a>
+    <span class="nav-group">Character</span>
+    <a href="builds.html">Builds</a>
+    <a href="talents.html">Talent / Legacy Calc</a>
+    <a href="professions.html">Professions</a>
+    <a href="auction-house.html">Auction House</a>
+    <span class="nav-group">Interface</span>
+    <a href="macros.html">Macros</a>
+    <a href="addons.html">Addons</a>
+    <span class="nav-group nav-more">More</span>
+    <a class="nav-more" href="library-books.html">Library Books</a>
+    <a class="nav-more" href="news.html">News</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="menu-shade"></div>
+</div>
+<script src="nav.js?v=12" defer></script>
+<main class="wrap" style="--c:#ABD473">
+  <header class="banner" style="--c:#ABD473">
+    <div class="banner-art" aria-hidden="true"><i data-spec="hunter-beast-mastery"></i><i data-spec="hunter-beast-mastery"></i><i data-spec="hunter-beast-mastery"></i></div>
+    <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg" alt="" width="64" height="64"><div><h1>Beast Mastery Hunter</h1><p>Quick start: you shoot, your pet bites.</p></div></div>
+  </header>
+  <div id="provenance"></div>
+
+  <section class="pn" aria-labelledby="h-press">
+    <h2 id="h-press">What do I press?</h2>
+    <p class="sub">Stay at range and keep your pet attacking. Left to right: press the first button that is ready.</p>
+    <div class="sit"><span class="lab">Opening a fight</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_snipershot.jpg" width="56" height="56" alt="" loading="lazy"><b>Hunter&#x27;s Mark</b><span class="cap">and send your pet</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_quickshot.jpg" width="56" height="56" alt="" loading="lazy"><b>Serpent Sting</b><span class="cap">keep it on</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_animalhandler.jpg" width="56" height="56" alt="" loading="lazy"><b>Summon Hawk</b><span class="cap">then shoot</span></span></div></div><div class="sit"><span class="lab">One enemy</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_snipershot.jpg" width="56" height="56" alt="" loading="lazy"><b>Hunter&#x27;s Mark</b><span class="cap">keep it on</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_quickshot.jpg" width="56" height="56" alt="" loading="lazy"><b>Serpent Sting</b><span class="cap">keep it on</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_animalhandler.jpg" width="56" height="56" alt="" loading="lazy"><b>Summon Hawk</b><span class="cap">18 s, two at once</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_impalingbolt.jpg" width="56" height="56" alt="" loading="lazy"><b>Arcane Shot</b><span class="cap">every third time, instead of the hawk</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_spear_07.jpg" width="56" height="56" alt="" loading="lazy"><b>Aimed Shot</b><span class="cap">when ready</span></span></div></div><div class="sit"><span class="lab">Several enemies</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_snipershot.jpg" width="56" height="56" alt="" loading="lazy"><b>Hunter&#x27;s Mark</b><span class="cap">priority target</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_upgrademoonglaive.jpg" width="56" height="56" alt="" loading="lazy"><b>Multi-Shot</b><span class="cap">4 or fewer enemies</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_fire_selfdestruct.jpg" width="56" height="56" alt="" loading="lazy"><b>Explosive Trap</b><span class="cap">run in, if mana allows</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_marksmanship.jpg" width="56" height="56" alt="" loading="lazy"><b>Volley</b><span class="cap">channel all 6 s</span></span></div></div><div class="sit"><span class="lab">Enemy runs away</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_stun.jpg" width="56" height="56" alt="" loading="lazy"><b>Concussive Shot</b><span class="cap">slows it</span></span></div></div><div class="sit"><span class="lab">Enemy is enraged</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_drowsy.jpg" width="56" height="56" alt="" loading="lazy"><b>Tranquilizing Shot</b><span class="cap">strips a frenzy effect</span></span></div></div><div class="sit"><span class="lab">Enemy on you</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_chainsofice.jpg" width="56" height="56" alt="" loading="lazy"><b>Freezing Trap</b><span class="cap">holds one, breaks on damage</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_feigndeath.jpg" width="56" height="56" alt="" loading="lazy"><b>Feign Death</b><span class="cap">enemies may ignore you</span></span></div></div>
+    <p class="sub" style="margin:12px 0 0">Summon Hawk and Arcane Shot share a 6 second cooldown, Aimed Shot and Multi-Shot share another. Summon Hawk and Bestial Wrath are talents: until you have them, use Arcane Shot and Aimed Shot.</p>
+  </section>
+
+  <section class="pn" aria-labelledby="h-pull">
+    <h2 id="h-pull">Before the pull</h2>
+    <p class="sub">Call your pet, put on your Aspect and keep ammo in your quiver or ammo pouch.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ravenform.jpg" width="56" height="56" alt="" loading="lazy"><b>Aspect of the Hawk</b><span class="cap">+120 ranged attack power</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_trueshot.jpg" width="56" height="56" alt="" loading="lazy"><b>Trueshot Aura</b><span class="cap">group ranged attack power (talent)</span></span></div>
+    <div class="row" style="margin-top:14px"><div><span class="tag">Your pet</span><div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_beastcall.jpg" width="56" height="56" alt="" loading="lazy"><b>Call Pet</b><span class="cap">brings it back</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_mendpet.jpg" width="56" height="56" alt="" loading="lazy"><b>Mend Pet</b><span class="cap">heals it, 5 s channel</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_beastsoothe.jpg" width="56" height="56" alt="" loading="lazy"><b>Revive Pet</b><span class="cap">when it died</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_beasttraining.jpg" width="56" height="56" alt="" loading="lazy"><b>Feed Pet</b><span class="cap">keep it happy</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_killcommand.jpg" width="56" height="56" alt="" loading="lazy"><b>Kill Command</b><span class="cap">pet bites +60%, 30 s</span></span></div></div></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-cd">
+    <h2 id="h-cd">Your big buttons</h2>
+    <p class="sub">Rapid Fire: +40% attack speed for 15 s, every 5 minutes. Bestial Wrath (talent): your pet does 50% more damage for 18 s, every 2 minutes. Use both whenever they are ready, with your trinkets and racial.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_runningshot.jpg" width="56" height="56" alt="" loading="lazy"><b>Rapid Fire</b><span class="cap">5 minute cooldown</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_druid_ferociousbite.jpg" width="56" height="56" alt="" loading="lazy"><b>Bestial Wrath</b><span class="cap">2 minute cooldown</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_devour.jpg" width="56" height="56" alt="" loading="lazy"><b>Intimidation</b><span class="cap">your pet stuns, 3 s</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-util">
+    <h2 id="h-util">Other buttons</h2>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_stun.jpg" width="56" height="56" alt="" loading="lazy"><b>Concussive Shot</b><span class="cap">slow a runner</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_drowsy.jpg" width="56" height="56" alt="" loading="lazy"><b>Tranquilizing Shot</b><span class="cap">strip a frenzy</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_chainsofice.jpg" width="56" height="56" alt="" loading="lazy"><b>Freezing Trap</b><span class="cap">hold one enemy</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_feigndeath.jpg" width="56" height="56" alt="" loading="lazy"><b>Feign Death</b><span class="cap">enemies may ignore you</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_mount_jungletiger.jpg" width="56" height="56" alt="" loading="lazy"><b>Aspect of the Cheetah</b><span class="cap">run faster, dazed if hit</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_aspectoftheviper.jpg" width="56" height="56" alt="" loading="lazy"><b>Aspect of the Viper</b><span class="cap">mana back, 50% less damage</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-talents">
+    <h2 id="h-talents">Talents</h2>
+    <p class="sub">The raid and dungeon build (31 / 20 / 0): nearly all Beast Mastery, with some Marksmanship.</p>
+    <div id="calc" class="calc">Loading talents&hellip;</div>
+    <div class="more"><a href="builds.html?class=Hunter">More builds</a></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-macros">
+    <h2 id="h-macros">Macros to copy</h2>
+    <p class="sub">Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.</p>
+    <div class="macs"><article class="mac" data-name="Hunter&#x27;s Mark + send pet (opener)"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_snipershot.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Hunter&#x27;s Mark + send pet (opener)</h3><p>Marks your target and sends your pet in.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Arcane Shot"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_impalingbolt.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Arcane Shot</h3><p>Casts Arcane Shot, Auto Shot.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Summon Hawk"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_animalhandler.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Summon Hawk</h3><p>Casts Auto Shot, Summon Hawk.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Bestial Wrath burst"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_druid_ferociousbite.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Bestial Wrath burst</h3><p>Pet in, trinket, Bestial Wrath. Hold Shift to add Rapid Fire.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Call / Revive / Mend (one button)"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_mendpet.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Call / Revive / Mend (one button)</h3><p>Casts Call Pet, Mend Pet, Revive Pet.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Revive Pet"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_hunter_beastsoothe.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Revive Pet</h3><p>Casts Revive Pet.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Aspect: Hawk in combat, Cheetah out"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ravenform.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Aspect: Hawk in combat, Cheetah out</h3><p>Hawk in a fight, Cheetah out of one.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Freezing Trap"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_frost_chainsofice.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Freezing Trap</h3><p>Stops attacking and parks the pet.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article></div>
+    <div class="more"><a href="macros.html">All Hunter macros</a></div>
+  </section>
+  <p class="foot">Numbers from Wowhead&rsquo;s WoW: Forever data (patch 1.60.1). Not all of it is tested in game yet: your tooltip wins.</p>
+</main>
+<script src="talentcalc.js?v=20261210"></script>
+<script src="class-macros.js?v=3"></script>
+<script>window.QS={"cls":"hunter","clsName":"Hunter","key":"beast-mastery","build":{"code":"5320001505101251-00530520014","order":"0a0a0a0a0a0c0c0b0b0b0g0h0h0h0h0m0h0k0k0k0q0q0k0k0p0r0r0r0r0r0s1c1c1c1c1c1f1f1f1f1f1d1d1d1g1g1k1m1m1m1m","order_url":"https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/talent-builds-pve-dps"}};</script>
+<script src="quickstart.js?v=20261210b"></script>
+<script src="footer.js" defer></script>
+<script src="provenance.js" defer></script>
+</body>
+</html>

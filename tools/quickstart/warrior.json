@@ -10,19 +10,19 @@
    "spec": "warrior-arms",
    "name": "Arms",
    "small": "Melee damage: Mortal Strike and Overpower",
-   "href": "warrior-arms.html"
+   "href": "guides/warrior-arms.html"
   },
   {
    "spec": "warrior-fury",
    "name": "Fury",
    "small": "Melee damage: Bloodthirst and Whirlwind",
-   "href": "warrior-fury.html"
+   "href": "guides/warrior-fury.html"
   },
   {
    "spec": "warrior-protection",
    "name": "Protection",
    "small": "Tank: shield, threat, Shield Wall",
-   "href": "warrior-protection.html"
+   "href": "guides/warrior-protection.html"
   }
  ],
  "cards": [

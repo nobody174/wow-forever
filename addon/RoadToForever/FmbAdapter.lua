@@ -4,7 +4,7 @@
 -- updates often, so every read goes through here: a version and shape check first, every call wrapped in pcall, and
 -- any surprise turns the adapter "unsupported" (the BiZMe! tab then says so) instead of raising an error.
 -- Read only: nothing here writes into FMB's tables or calls anything that changes FMB's state.
--- Plan and data format: docs/bizme-tab-plan.md.
+-- Plan and data format: docs/plans/bizme-tab-plan.md.
 
 local _, R2F = ...
 

@@ -7,7 +7,7 @@
 --   5 anything else you can get (world drop, vendor, crafted, other quests): shown last, greyed
 -- Hidden: raid gear, reputation and honor gear, items not in Forever yet, and items above your level.
 -- Inside a tier FMB's order decides. Everything reads only; nothing is written into the game or into FMB.
--- Plan: docs/bizme-tab-plan.md.
+-- Plan: docs/plans/bizme-tab-plan.md.
 
 local _, R2F = ...
 

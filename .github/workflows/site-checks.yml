@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "*.html"
+      - "guides/*.html"
       - "tools/sync_topbar.py"
       - "tools/check_links.py"
       - "tools/gen_quickstart.py"
@@ -24,6 +25,7 @@ on:
   pull_request:
     paths:
       - "*.html"
+      - "guides/*.html"
       - "tools/sync_topbar.py"
       - "tools/check_links.py"
       - "tools/gen_quickstart.py"

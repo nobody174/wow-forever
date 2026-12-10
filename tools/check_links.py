@@ -27,7 +27,10 @@ def read(name):
         return f.read()
 
 
-PAGES = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "*.html")))
+# Root pages plus the class guides in guides/. A guide page carries <base href="../">, so its links resolve from the
+# site root like a root page's (checked below).
+PAGES = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/")
+               for p in glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "guides", "*.html")))
 SOURCES = {p: read(p) for p in PAGES}
 
 
@@ -112,6 +115,8 @@ def main():
 
     for page in PAGES:
         html = SOURCES[page]
+        if page.startswith("guides/") and '<base href="../">' not in html:
+            problems.append("%s: no <base href=\"../\"> (its links would resolve inside guides/)" % page)
         seen, dupes = set(), set()
         for i in IDS[page]:
             (dupes if i in seen else seen).add(i)

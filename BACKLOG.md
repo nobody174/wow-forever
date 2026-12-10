@@ -13,7 +13,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Flight timer: `FlightData.lua` holds the Alliance routes; add Horde and unflown routes from a player's `R2FDB.flightTimes`
   (see `docs/maintainers.md`).
 - **BiZMe! tab** (easiest upgrade per slot, ForeverMyBIS as data source): Phase 0 audit done, plan and open
-  questions in [docs/bizme-tab-plan.md](docs/bizme-tab-plan.md); Phases 1-5 built (tab, route details, AHledger prices, Addons page card); waiting for in-game tests 5.169-5.172, then a release (CHANGELOG + news.json then).
+  questions in [docs/plans/bizme-tab-plan.md](docs/plans/bizme-tab-plan.md); Phases 1-5 built (tab, route details, AHledger prices, Addons page card); waiting for in-game tests 5.169-5.172, then a release (CHANGELOG + news.json then).
 - `/bizway` keeps its name (it is the waypoint arrow, not part of Mr.BiZ); rename if the owner wants.
 - CurseForge upload / sharing: HOLD until the owner says the addon works 100% for them and their friends.
 - Releases: push tags one or two at a time (GitHub starts no build for more than three).
@@ -22,7 +22,7 @@ locked decisions in [ROADMAP.md](ROADMAP.md); what needs in-game testing in [add
 - Talents: re-run `python addon/tools/gen_talent_data.py` when Wowhead changes the trees or `builds.html` gets a build;
   before each release run it with `--drift`.
 - Talent audit in game (Track B): read-only C_Traits dump command first, then `/r2f talentcheck`
-  (`docs/claude-code-wclbox-handoff.md`).
+  (`docs/plans/claude-code-wclbox-handoff.md`).
 - Professions enchants (level 60): check the unconfirmed recipe sources again later (last read 2026-12-08, no change) (re-read ForeverChanges, run
   `tools/build_enchants60.py`); head and shoulder enchants are not covered.
 - Marksmanship tree: Mobalytics lists an Improved Serpent Sting that Wowhead's Forever data lacks; check share links if it is added.

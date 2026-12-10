@@ -13,7 +13,7 @@ Reference for what is generated, from what, and which command refreshes it. Move
   (`groupHTML`/`details.section`), since search spans multiple classes/groups at once.
   Also holds the addon **export mode** ("Export macros" toggle, checkboxes,
   export tray, `R2F1:` import string, selection in localStorage `wf-export-v1`);
-  spec and build decisions in `ADDON_PLAN.md` sections 4 and 7.
+  spec and build decisions in `addon/ADDON_PLAN.md` sections 4 and 7.
 - `build.py` — generates `macros.html` and `wow-forever-macros.md` from `data.py` +
   `template.html`; then `data-version.json` follows in the same run.
 - Site checks you can run any time (no network needed):
@@ -35,7 +35,7 @@ Reference for what is generated, from what, and which command refreshes it. Move
   (model `blender_arrow3d_picture.py`, shared `blender_arrow_parts.py` / `blender_arrow_render.py`, painted pictures via `make_image_looks.py` +
   `sources/`), `export_arrow.py` the flat dart, `export_logo.py` the logo. Details in ADDON_PLAN section 21. Release = all checks green first.
 
-- `ADDON_PLAN.md` — plan for the "Road to Forever" in-game addon (macro import,
+- `addon/ADDON_PLAN.md` — plan for the "Road to Forever" in-game addon (macro import,
   talent import/export, minimap button, arrow; built, design history, the Plan tab was removed 2026-11-17; see addon/RoadToForever/README.md). Read it before touching
   anything addon-related, the `short`/`icon` macro fields, or the talent link format.
 

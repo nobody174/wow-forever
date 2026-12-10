@@ -4,9 +4,9 @@
     {"date": "2026-12-10", "title": "One macro per spell, and Road to Forever 0.97.0", "text": "No more Shift or Ctrl choices in macros: Lightning Bolt and Chain Lightning, Magma Totem and Fire Nova and the rest each get their own macro. Only Warrior stances and Druid forms keep a modifier key. Every macro on the Macros page now has its spell icon.", "link": "macros.html"},
     {"date": "2026-12-10", "title": "Quick starts for every class", "text": "Every class now has a short visual page per spec: what to press, your talent tree with a level-by-level slider, and macros to copy. Click your class crest on the home page to find them.", "link": "index.html#calling"},
     {"date": "2026-12-09", "title": "Road to Forever 0.96.0", "text": "Auto turn-in now stops only for quests that cost gold, the saved file is cleaned of old leftover data, and the arrow to your corpse and the TomTom stand-in are off until you tick them. The in-game newer-version notice is gone.", "link": "addons.html"},
-    {"date": "2026-12-09", "title": "Elemental Shaman quick start", "text": "A short visual page for caster Shamans: what to press for one enemy or a pack, your totems, Lightning Mastery, the Mana Tide talent build and macros to copy.", "link": "shaman-elemental.html"},
-    {"date": "2026-12-09", "title": "Enhancement Shaman quick start", "text": "A short visual page for melee Shamans: what to press for one enemy or a pack, your weapon imbues and totems, the raid and dungeon talent tree and macros to copy.", "link": "shaman-enhancement.html"},
-    {"date": "2026-12-09", "title": "Restoration Shaman quick start", "text": "New for healers: a short visual page with the spells to press in each situation, your totems, the beginner talent tree and macros to copy. A longer guide explains every spell and totem with real numbers.", "link": "shaman-resto.html"},
+    {"date": "2026-12-09", "title": "Elemental Shaman quick start", "text": "A short visual page for caster Shamans: what to press for one enemy or a pack, your totems, Lightning Mastery, the Mana Tide talent build and macros to copy.", "link": "guides/shaman-elemental.html"},
+    {"date": "2026-12-09", "title": "Enhancement Shaman quick start", "text": "A short visual page for melee Shamans: what to press for one enemy or a pack, your weapon imbues and totems, the raid and dungeon talent tree and macros to copy.", "link": "guides/shaman-enhancement.html"},
+    {"date": "2026-12-09", "title": "Restoration Shaman quick start", "text": "New for healers: a short visual page with the spells to press in each situation, your totems, the beginner talent tree and macros to copy. A longer guide explains every spell and totem with real numbers.", "link": "guides/shaman-resto.html"},
     {"date": "2026-12-09", "title": "Talent Calculator fits laptops", "text": "On laptops and tablets all three talent trees now sit side by side, and they start higher on the page so you see more of each tree without scrolling.", "link": "talents.html"},
     {"date": "2026-12-09", "title": "Site fixes", "text": "The Talent Calculator now asks for your class on a first visit, and a Builds link opens the class you picked. Auction House searches no longer show old prices, Crafters no longer gets stuck sorting, Addons says what each addon does, and Macros has less empty space.", "link": "news.html"},
     {"date": "2026-12-08", "title": "Road to Forever addon 0.95.0", "text": "New PvP tab with your Alterac Valley wins, losses, reputation and matches left to Exalted. Upkeep reminders now stay quiet in battlegrounds. The Auction House and Professions pages open on Normal Alliance EU.", "link": "addons.html"},
@@ -233,7 +233,7 @@
       "date": "2026-11-01",
       "title": "Hunter hub and a better Mr.BiZ",
       "text": "A new Hunter page links your plan, talents, gear, macros and pets in one place. Mr.BiZ now shows the stat weights and the badge legend above the list, the next best pick on every row, and can copy a whole spec's picks for the addon.",
-      "link": "hunter.html"
+      "link": "guides/hunter.html"
     },
     {
       "date": "2026-11-01",

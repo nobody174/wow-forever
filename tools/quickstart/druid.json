@@ -10,25 +10,25 @@
    "spec": "druid-balance",
    "name": "Balance",
    "small": "Damage: Moonfire, Wrath and Starfire",
-   "href": "druid-balance.html"
+   "href": "guides/druid-balance.html"
   },
   {
    "spec": "druid-feral-combat",
    "name": "Feral (DPS)",
    "small": "Cat Form: Rake, Rip, Shred",
-   "href": "druid-feral-dps.html"
+   "href": "guides/druid-feral-dps.html"
   },
   {
    "spec": "druid-feral-combat",
    "name": "Feral (Tank)",
    "small": "Bear Form: Lacerate, Maul",
-   "href": "druid-feral-tank.html"
+   "href": "guides/druid-feral-tank.html"
   },
   {
    "spec": "druid-restoration",
    "name": "Restoration",
    "small": "Healer: heals over time",
-   "href": "druid-restoration.html"
+   "href": "guides/druid-restoration.html"
   }
  ],
  "cards": [

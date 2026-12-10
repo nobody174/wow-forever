@@ -5,6 +5,12 @@ version log is at the bottom. Working
 history for whoever builds this next (including a future Claude session) — not
 user-facing release notes.
 
+## 2026-12-10 (repo tidy: class guides in guides/)
+- The 36 generated class hubs and spec quick starts, the Hunter hub and the Resto Shaman guide moved from the root into `guides/`. Each carries `<base href="../">`, so links in them resolve from the site root; `gen_quickstart.py` writes there, `sync_topbar.py`, `check_links.py` (also checks the base tag), `check_quickstart.py` and the site-checks workflow read it. New `404.html` forwards old root links (`/wow-forever/druid-balance.html`) to `guides/`, keeping `#` and `?`. Class chip (`nav.js` v12), Home crests, Builds' Hunter hub link and `news.json` point at `guides/`.
+- `talentcalc.js` builds its "Copy link" URL from `document.baseURI` (correct on guide pages); talentcalc/talentsaved/legacycalc `?v=` bumped together.
+- `ADDON_PLAN.md` moved to `addon/`; feature plans and handoffs moved to `docs/plans/`; references updated. `README.md` gained a "Where things live" folder map.
+- `.gitignore`'s `reviews/` (browser-review output) is now `/reviews/`: it was also hiding new files in `docs/reviews/`, so the two outside reviews of 2026-12-09 are now in the repo.
+
 ## 2026-12-10 (site and addon 0.97.0: one macro per spell, every macro has an icon)
 - No modifier keys in macros (owner's rule): `macro_merge._unmod` with `tools/nomod.py` splits every Shift/Ctrl/Alt macro into one macro per spell at build time; a Shift-for-mouseover becomes one mouseover-first macro; splits that repeat an existing macro are left out. Kept: Warrior stance toggle and Druid Cat/Bear form key. Rule in `docs/macro-rules.md`.
 - Every class macro on `macros.html` has a spell icon: `tools/macro-icons.json` (icons from Wowhead Forever's tooltips; Blessing of Salvation, Blessing of Sanctuary and Enslave Demon use their Classic icons, Forever's data does not list them), and macros with their own icon (pet, UI) show it.
@@ -346,7 +352,7 @@ user-facing release notes.
 - Reader fix: nodes the game parks far off the grid (over 8 times the median coordinate: Hunter's second Lightning Reflexes at x 102800 and Improved Serpent Sting at y 39300) are skipped; before, `ReadTrees` returned nil for the Hunter. Findings: `docs/talent-audit-hunter-2026-11-13.md`. Tests: `test_talent_check` (stub now reports prerequisite edges).
 
 ## 2026-11-13 (addon 0.87.1: talent dump, Track B step 1)
-- `/r2f debug talentdump` (`Diagnostics.lua`): read-only copy of the live C_Traits tree into `R2FDB.talentDump[CLASS]` plus the field names the game exposes. First step of the in-game talent audit (`docs/claude-code-wclbox-handoff.md`); the owner runs it per class (`addon/dev/TESTING.md` 5.82), then `/r2f talentcheck` is built on the fields that exist. Tests: `test_talent_dump`.
+- `/r2f debug talentdump` (`Diagnostics.lua`): read-only copy of the live C_Traits tree into `R2FDB.talentDump[CLASS]` plus the field names the game exposes. First step of the in-game talent audit (`docs/plans/claude-code-wclbox-handoff.md`); the owner runs it per class (`addon/dev/TESTING.md` 5.82), then `/r2f talentcheck` is built on the fields that exist. Tests: `test_talent_dump`.
 
 ## 2026-11-13 (item data moved from Wowhead to WCLBox)
 - `bis/items.json` is now built from WCLBox's open item API: 11,622 live weapons and armor at build 1.60.1.70888 (was 12,684 beta-era ids, 19% of which no longer exist). New tools: `bis/tools/wclbox_pull.py` (resumable, ~1 request/s, no retries, skips a failed item and stops after 5 in a row, `--keep-cache` finishes the cached build), `wcl_parse.py` (tooltip -> record, WCLBox's Equip wording), `wclbox_diff.py` (`bis/own/wclbox-diff.md`). `items_build.py` rewritten (`src: "wcl"`) and also writes `bis/quality.json`.

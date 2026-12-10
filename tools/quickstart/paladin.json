@@ -10,19 +10,19 @@
    "spec": "paladin-holy",
    "name": "Holy",
    "small": "Healer: Flash of Light, Holy Shock",
-   "href": "paladin-holy.html"
+   "href": "guides/paladin-holy.html"
   },
   {
    "spec": "paladin-protection",
    "name": "Protection",
    "small": "Tank: Seal of Fury, Holy Shield",
-   "href": "paladin-protection.html"
+   "href": "guides/paladin-protection.html"
   },
   {
    "spec": "paladin-retribution",
    "name": "Retribution",
    "small": "Melee damage: seals and Holy Strike",
-   "href": "paladin-retribution.html"
+   "href": "guides/paladin-retribution.html"
   }
  ],
  "cards": [

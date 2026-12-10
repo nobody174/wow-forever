@@ -480,7 +480,7 @@
         else if (act.dataset.tcAct === "reset") { ranks = compact ? JSON.parse(initial) : {}; update(true); }
         else if (act.dataset.tcAct === "perk") { setTalented(!talented); }
         else if (act.dataset.tcAct === "copy") {
-          var url = new URL("talents.html#" + self.link(), location.href).href;
+          var url = new URL("talents.html#" + self.link(), document.baseURI).href;
           var done = function () { act.textContent = "Copied!"; setTimeout(function () { act.textContent = "Copy link"; }, 1500); };
           if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copy this link:", url); });
           else window.prompt("Copy this link:", url);

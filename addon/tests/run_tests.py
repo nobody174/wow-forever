@@ -9965,7 +9965,7 @@ def install_item_stubs(lua):
 
 def test_bizme_fmb():
     """BiZMe! Phase 1: the ForeverMyBIS adapter (detect, version gate, guarded reads, read only) and the effort
-    ranking (docs/bizme-tab-plan.md), against tests/fmb_sample.lua (FMB 0.2.75's shapes)."""
+    ranking (docs/plans/bizme-tab-plan.md), against tests/fmb_sample.lua (FMB 0.2.75's shapes)."""
     sample = os.path.join(HERE, "fmb_sample.lua").replace("\\", "/")
     lua = new_runtime(True)
     lua.execute("TEST.reset()")

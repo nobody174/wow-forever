@@ -10,19 +10,19 @@
    "spec": "priest-discipline",
    "name": "Discipline",
    "small": "Healer: shields and Penance",
-   "href": "priest-discipline.html"
+   "href": "guides/priest-discipline.html"
   },
   {
    "spec": "priest-holy",
    "name": "Holy",
    "small": "Healer: Renew, Greater Heal, Prayer of Mending",
-   "href": "priest-holy.html"
+   "href": "guides/priest-holy.html"
   },
   {
    "spec": "priest-shadow",
    "name": "Shadow",
    "small": "Damage: Mind Blast, Mind Flay, dots",
-   "href": "priest-shadow.html"
+   "href": "guides/priest-shadow.html"
   }
  ],
  "cards": [

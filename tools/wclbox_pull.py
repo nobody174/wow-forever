@@ -12,7 +12,7 @@ reach WCLBox).
 
 Their rules (docs, "usage conventions", read 2026-11-13): 5 requests per second per IP with a burst of 20 (this script uses about 3 per
 second), page the full data with limit=100, cache 5 minutes, credit the source on the page that shows the data. Part of
-docs/wclbox-migration-plan.md, phase 1.
+docs/plans/wclbox-migration-plan.md, phase 1.
 """
 import argparse
 import json

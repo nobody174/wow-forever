@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protection Warrior quick start — WoW Forever</title>
+<meta name="description" content="Protection Warrior quick start for WoW Forever: what to press, talents and macros to copy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Road to Forever">
+<meta property="og:title" content="Protection Warrior quick start — Road to Forever">
+<meta property="og:description" content="Protection Warrior quick start for WoW Forever: what to press, talents and macros to copy.">
+<meta property="og:url" content="https://nobody174.github.io/wow-forever/guides/warrior-protection.html">
+<meta property="og:image" content="https://nobody174.github.io/wow-forever/assets/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Road to Forever">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* topbar:begin */
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600) 0%,var(--leather-800) 100%);
+  border-bottom:2px solid var(--bronze-500);box-shadow:inset 0 -8px 12px -8px rgba(var(--abyss-rgb),.8),0 1px 0 rgba(var(--gold-rgb),.3),0 4px 14px rgba(var(--abyss-rgb),.6);
+  transition:background-color .25s ease,border-color .25s ease}
+.topbar .site-title{display:flex;align-items:center;min-height:44px;font:400 21px/1.1 var(--serif);color:var(--gold-300);text-decoration:none;letter-spacing:.04em;justify-self:start}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;justify-self:center}
+@media (max-width:1250px){
+  .topbar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2px}
+  .topbar .site-title{justify-self:center;min-height:32px}
+}
+/* links: small capitals on the leather, no boxes; a glowing diamond marks the page, a gold line grows under the pointer */
+.topbar nav a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;
+  font:400 15px/1.1 var(--serif);letter-spacing:.12em;color:var(--vellum-dim);text-decoration:none;text-shadow:0 1px 2px var(--abyss);
+  background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
+.topbar nav a:hover{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
+.topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+/* the main tool carries a small gem */
+@media (min-width:701px){
+  .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
+}
+.topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
+.topbar .nav-more,.topbar .nav-home{display:none}
+@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
+@media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
+@media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
+/* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
+@media (max-width:700px){
+  .topbar{display:flex;align-items:center;justify-items:initial;text-align:left;gap:8px;padding:6px 8px 6px 14px}
+  .topbar.menu-open{z-index:100}
+  .topbar .site-title{flex:1 1 auto;min-width:0;min-height:44px;text-align:left;justify-self:start;font-size:16px;white-space:nowrap}
+  .topbar .menu-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;
+    background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .menu-btn span{display:block;width:20px;height:2px;background:var(--gold-300)}
+  .topbar nav{position:fixed;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0;
+    width:min(320px,86vw);height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px));
+    background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
+    border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
+    transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
+  .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
+    font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+  .topbar .nav-group{display:block;flex:none;margin:12px 20px 4px;padding-bottom:6px;border-bottom:1px solid var(--bronze-500);
+    font:400 13px/1 var(--serif);letter-spacing:.16em;color:var(--vellum-dim)}
+  .topbar nav a,.topbar nav a:hover,.topbar nav a:active,.topbar nav a[aria-current="page"]{
+    flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
+    color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
+  .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
+  .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
+  .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
+  .topbar nav a[aria-current="page"]::after{display:none}
+  .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+  .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.topbar nav,.topbar .menu-shade{transition:none}}
+html.menu-lock,html.menu-lock body{overflow:hidden}
+/* topbar:end */
+</style>
+<link rel="stylesheet" href="quickstart.css?v=20261210b">
+<link rel="stylesheet" href="talentcalc.css?v=20261210">
+<link rel="stylesheet" href="specs.css?v=2">
+<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="pages.css?v=22">
+</head>
+<body class="pg-shq">
+<div class="topbar">
+  <a class="site-title" href="index.html">Road to Forever</a>
+  <nav id="site-nav" aria-label="Site">
+    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
+    <a class="nav-home" href="index.html">Home</a>
+    <span class="nav-group">Character</span>
+    <a href="builds.html">Builds</a>
+    <a href="talents.html">Talent / Legacy Calc</a>
+    <a href="professions.html">Professions</a>
+    <a href="auction-house.html">Auction House</a>
+    <span class="nav-group">Interface</span>
+    <a href="macros.html">Macros</a>
+    <a href="addons.html">Addons</a>
+    <span class="nav-group nav-more">More</span>
+    <a class="nav-more" href="library-books.html">Library Books</a>
+    <a class="nav-more" href="news.html">News</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="menu-shade"></div>
+</div>
+<script src="nav.js?v=12" defer></script>
+<main class="wrap" style="--c:#C79C6E">
+  <header class="banner" style="--c:#C79C6E">
+    <div class="banner-art" aria-hidden="true"><i data-spec="warrior-protection"></i><i data-spec="warrior-protection"></i><i data-spec="warrior-protection"></i></div>
+    <div class="banner-text"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_warrior.jpg" alt="" width="64" height="64"><div><h1>Protection Warrior</h1><p>Quick start: hold the enemy and take the hits.</p></div></div>
+  </header>
+  <div id="provenance"></div>
+
+  <section class="pn" aria-labelledby="h-press">
+    <h2 id="h-press">What do I press?</h2>
+    <p class="sub">You are the tank: stay in Defensive Stance with a shield, keep enemies on you. Left to right: press the first button that is ready.</p>
+    <div class="sit"><span class="lab">One enemy</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_defend.jpg" width="56" height="56" alt="" loading="lazy"><b>Shield Block</b><span class="cap">not on the global cooldown</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_revenge.jpg" width="56" height="56" alt="" loading="lazy"><b>Revenge</b><span class="cap">when it is ready</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_shield_05.jpg" width="56" height="56" alt="" loading="lazy"><b>Shield Slam</b><span class="cap">talent</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_sunder.jpg" width="56" height="56" alt="" loading="lazy"><b>Sunder Armor</b><span class="cap">up to 5 stacks</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_thunderclap.jpg" width="56" height="56" alt="" loading="lazy"><b>Thunder Clap</b><span class="cap">keep it on</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_rogue_ambush.jpg" width="56" height="56" alt="" loading="lazy"><b>Heroic Strike</b><span class="cap">above 30 Rage</span></span></div></div><div class="sit"><span class="lab">Several enemies</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_thunderclap.jpg" width="56" height="56" alt="" loading="lazy"><b>Thunder Clap</b><span class="cap">first</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_defend.jpg" width="56" height="56" alt="" loading="lazy"><b>Shield Block</b><span class="cap">not on the global cooldown</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_revenge.jpg" width="56" height="56" alt="" loading="lazy"><b>Revenge</b><span class="cap">when it is ready</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_shield_05.jpg" width="56" height="56" alt="" loading="lazy"><b>Shield Slam</b><span class="cap">talent</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_cleave.jpg" width="56" height="56" alt="" loading="lazy"><b>Cleave</b><span class="cap">above 30 Rage</span></span></div></div><div class="sit"><span class="lab">Enemy is hitting someone else</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_reincarnation.jpg" width="56" height="56" alt="" loading="lazy"><b>Taunt</b><span class="cap">takes the enemy</span></span><span class="ar" aria-hidden="true">&rarr;</span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_punishingblow.jpg" width="56" height="56" alt="" loading="lazy"><b>Mocking Blow</b><span class="cap">backup, Battle Stance</span></span></div></div><div class="sit"><span class="lab">Group is in trouble</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_bullrush.jpg" width="56" height="56" alt="" loading="lazy"><b>Challenging Shout</b><span class="cap">all nearby enemies hit you</span></span></div></div><div class="sit"><span class="lab">Enemy is casting</span><div class="seq"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_shieldbash.jpg" width="56" height="56" alt="" loading="lazy"><b>Shield Bash</b><span class="cap">interrupts it</span></span></div></div>
+    <p class="sub" style="margin:12px 0 0">From Wowhead&rsquo;s Protection priority: use it loosely, a tank reacts to what is happening. If you are the only Warrior in the group, also keep Battle Shout, Sunder Armor, Thunder Clap and Demoralizing Shout up. Sunder Armor is the biggest raid damage button you can press.</p>
+  </section>
+
+  <section class="pn" aria-labelledby="h-pull">
+    <h2 id="h-pull">Before the pull</h2>
+    <p class="sub">Defensive Stance, shield on, buff the group. Open with Sunder Armor and Thunder Clap.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_defensivestance.jpg" width="56" height="56" alt="" loading="lazy"><b>Defensive Stance</b><span class="cap">10% less damage taken, +80% threat</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_battleshout.jpg" width="56" height="56" alt="" loading="lazy"><b>Battle Shout</b><span class="cap">+140 attack power for the group, 3 min</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_racial_bloodrage.jpg" width="56" height="56" alt="" loading="lazy"><b>Bloodrage</b><span class="cap">Rage for health</span></span></div>
+    <div class="row" style="margin-top:14px"><div><span class="tag">Stances</span><div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_offensivestance.jpg" width="56" height="56" alt="" loading="lazy"><b>Battle Stance</b><span class="cap">Charge, Rend, Overpower</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_defensivestance.jpg" width="56" height="56" alt="" loading="lazy"><b>Defensive Stance</b><span class="cap">tanking</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_racial_avatar.jpg" width="56" height="56" alt="" loading="lazy"><b>Berserker Stance</b><span class="cap">Whirlwind, Pummel</span></span></div></div></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-cd">
+    <h2 id="h-cd">Your big buttons</h2>
+    <p class="sub">Shield Wall: 60% less damage for 12 s. Use it before a big hit, not after. Last Stand (talent): 30% more health for 20 s. Retaliation needs Battle Stance and is best against several enemies.</p>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_shieldwall.jpg" width="56" height="56" alt="" loading="lazy"><b>Shield Wall</b><span class="cap">15 minute cooldown, 4 with the talent</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_holy_ashestoashes.jpg" width="56" height="56" alt="" loading="lazy"><b>Last Stand</b><span class="cap">3 minute cooldown (talent)</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_challange.jpg" width="56" height="56" alt="" loading="lazy"><b>Retaliation</b><span class="cap">15 minute cooldown</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-util">
+    <h2 id="h-util">Other buttons</h2>
+    <div class="row"><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_reincarnation.jpg" width="56" height="56" alt="" loading="lazy"><b>Taunt</b><span class="cap">pull one enemy back</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_punishingblow.jpg" width="56" height="56" alt="" loading="lazy"><b>Mocking Blow</b><span class="cap">backup taunt</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_bullrush.jpg" width="56" height="56" alt="" loading="lazy"><b>Challenging Shout</b><span class="cap">pull all nearby enemies</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_shieldbash.jpg" width="56" height="56" alt="" loading="lazy"><b>Shield Bash</b><span class="cap">interrupt</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_disarm.jpg" width="56" height="56" alt="" loading="lazy"><b>Disarm</b><span class="cap">enemy hits softer</span></span><span class="ab"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_thunderbolt.jpg" width="56" height="56" alt="" loading="lazy"><b>Concussion Blow</b><span class="cap">stun 5 s (talent)</span></span></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-talents">
+    <h2 id="h-talents">Talents</h2>
+    <p class="sub">The standard raid build (4 / 15 / 32): deep Protection, with a little Fury.</p>
+    <div id="calc" class="calc">Loading talents&hellip;</div>
+    <div class="more"><a href="builds.html?class=Warrior">More builds</a></div>
+  </section>
+
+  <section class="pn" aria-labelledby="h-macros">
+    <h2 id="h-macros">Macros to copy</h2>
+    <p class="sub">Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar.</p>
+    <div class="macs"><article class="mac" data-name="Shield Block + Revenge"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_defend.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Shield Block + Revenge</h3><p>Starts your swings and casts Shield Block then Revenge.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Shield Slam"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_shield_05.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Shield Slam</h3><p>Starts your swings and casts Shield Slam.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Sunder Armor: mouseover"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_sunder.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Sunder Armor: mouseover</h3><p>Tab-less threat on extra mobs.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Thunder Clap, stance-aware"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_thunderclap.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Thunder Clap, stance-aware</h3><p>Clap from any stance but Berserker.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Taunt (mouseover)"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_reincarnation.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Taunt (mouseover)</h3><p>Taunt what you hover.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Shield Wall"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/ability_warrior_shieldwall.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Shield Wall</h3><p>Needs a shield for Shield Wall.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article></div>
+    <div class="more"><a href="macros.html">All Warrior macros</a></div>
+  </section>
+  <p class="foot">Numbers from Wowhead&rsquo;s WoW: Forever data (patch 1.60.1). Not all of it is tested in game yet: your tooltip wins.</p>
+</main>
+<script src="talentcalc.js?v=20261210"></script>
+<script src="class-macros.js?v=3"></script>
+<script>window.QS={"cls":"warrior","clsName":"Warrior","key":"protection","build":{"code":"04-05050005-050530120301021351","order":"2b2b2b2b2b2e2e2e2d2d2h2h2g2k2k2k2n2d2d2d2q2q2r2s2s2t2t2t2t2t2v1b1b1b1b1b1d1d1d1d1d1h1h1h1h1h0b0b0b0b2s","order_url":"https://www.wowhead.com/forever/guide/classes/warrior/protection/talent-builds-pve-tank"}};</script>
+<script src="quickstart.js?v=20261210b"></script>
+<script src="footer.js" defer></script>
+<script src="provenance.js" defer></script>
+</body>
+</html>

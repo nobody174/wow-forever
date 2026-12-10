@@ -36,5 +36,5 @@ A browser from a Claude session: a `claude -p --allowedTools "mcp__claude-in-chr
 - Reload from our own button is blocked by the game; the Setup puts `/reload` in the chat line instead.
 
 ## Where to look
-`CLAUDE.md` (rules and the doc table) -> `docs/` (per area) -> `addon/ARCHITECTURE.md` (the addon in one page) -> `ADDON_PLAN.md` (design history, read by section) -> `BACKLOG.md` / `CHANGELOG.md`.
+`CLAUDE.md` (rules and the doc table) -> `docs/` (per area) -> `addon/ARCHITECTURE.md` (the addon in one page) -> `addon/ADDON_PLAN.md` (design history, read by section) -> `BACKLOG.md` / `CHANGELOG.md`.
 Reviews: `docs/reviews/`.

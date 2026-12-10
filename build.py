@@ -15,7 +15,7 @@ def sort_groups(groups):
 # =============================================================================
 # Addon data checks: assign stable ids (<CLASS>/<short>, ANY for Universal)
 # and fail the build with a clear message on bad short names.
-# See ADDON_PLAN.md section 3.2.
+# See addon/ADDON_PLAN.md section 3.2.
 # =============================================================================
 
 def class_token(name):

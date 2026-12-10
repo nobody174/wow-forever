@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found — Road to Forever</title>
+<script>
+/* GitHub Pages serves this file for any missing path. The class guides moved from the site root into guides/
+   (2026-12-10); an old link such as /wow-forever/druid-balance.html is sent on to /wow-forever/guides/druid-balance.html,
+   keeping its #anchor and ?query. */
+(function () {
+  var m = location.pathname.match(/^(.*\/)((?:druid|hunter|mage|paladin|priest|rogue|shaman|warlock|warrior)(?:-[a-z-]+)?\.html)$/);
+  if (m && !/\/guides\/$/.test(m[1])) location.replace(m[1] + "guides/" + m[2] + location.search + location.hash);
+})();
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0F0E0D;color:#E8DFC8;font:16px/1.5 "Alegreya Sans",Georgia,serif;text-align:center}
+  a{color:#D9B46A}
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>This page does not exist (any more). <a href="https://nobody174.github.io/wow-forever/">Back to Road to Forever</a></p>
+</main>
+</body>
+</html>

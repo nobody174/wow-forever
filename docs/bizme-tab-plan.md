@@ -8,7 +8,10 @@ de-duplication; tests `test_bizme_route`; in-game test 5.171.
 Phase 4 built (2026-12-10): `tools/build_bizme_prices.py` -> `PriceData.lua` (AHledger, 3637 FMB BoE items, about
 3100-3300 priced per market, EU and US Normal for both factions, 171 KB), market by `GetCurrentRegion` + faction, the two
 caps as sliders on the tab (`R2FDB.settings.bizmeAhCap` gold 1-100, `bizmeAhShare` 5-100%), price line with market and
-date ("old" after 30 days); tests `test_bizme_prices`; in-game test 5.172. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
+date ("old" after 30 days); tests `test_bizme_prices`; in-game test 5.172.
+Phase 5 done (2026-12-10): ForeverMyBIS card on `addons.html` (Dungeons & combat, credit and what BiZMe! needs it for),
+BiZMe! and its credits in the addon README. No tooltip line: FMB's own `Tooltip.lua` already adds one. CharMarks /
+WishTracker revival not done (optional; only if the owner asks). Next: in-game tests 5.169-5.172, then a release. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
 (data build 1.60.1.71346, exported 2026-12-10).
 
 ## TL;DR

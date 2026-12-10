@@ -26,6 +26,10 @@ Open it with `/r2f` (or the minimap button). It has these pages:
   folded until you open it. It is filled from a list that ships with the addon, so it works before your first trainer
   visit (prices marked ~ are estimates until you visit the trainer). Hover for the game's own spell tooltip. A spell you do not
   want can be hidden (the small x); it then leaves Home and the minimap line too, and "Show hidden" brings it back.
+- **BiZMe!** (needs the ForeverMyBIS addon): for your character and spec, the easiest upgrade per slot right now,
+  from ForeverMyBIS's lists: an item in your bags, a quest on your route, a dungeon, or a cheap auction house item
+  (under a gold cap and a share of the gold you carry, both sliders). Each row shows how to get it, FMB's best for the
+  slot, and a Pin button for the waypoint arrow. Raid and reputation gear are left out. `/r2f bizme`.
 - **Macros**: every macro on the site, built into the addon: the class buttons on top, a tab per section (Universal,
   General, your specs), 18 macros a page, and a footer with the slot meters and the page arrows (the mouse wheel turns
   pages too). Drag
@@ -126,6 +130,10 @@ your report. `/r2f copychat` is handy for copying Lua errors out of chat.
 
 Many macros are community macros from [ForeverDB](https://foreverdb.net/),
 [60.tools](https://www.60.tools/) and [foreverwow](https://foreverwow.com/).
+
+BiZMe! reads [ForeverMyBIS](https://www.curseforge.com/wow/addons/forevermybis-fmb) by Emerge
+([forevermybis.com](https://forevermybis.com), MIT) from your installed copy; FMB compiles its sources from AllTheThings,
+Efficient Games, Drop Tables, the Warcraft Wiki and wowsims. Auction house prices: [AHledger](https://ahledger.com).
 
 The Codex look uses three free font families bundled with the addon under the SIL Open Font License (licence files in
 `media/fonts`): Cinzel, Marcellus SC and Alegreya Sans. Its textures are drawn by our own script (`addon/art/make_codex.py`).

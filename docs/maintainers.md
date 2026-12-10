@@ -9,7 +9,7 @@ Everything here also lives in more detail elsewhere (`CLAUDE.md`, `docs/pipeline
 4. Commit and push to `main`. Pages redeploys in about a minute.
 
 ## Addon release
-Bump `RoadToForever.toc`, `addon/RoadToForever/CHANGELOG.md` (two plain sentences per release), root `CHANGELOG.md`, add a `news.json` entry, tests green,
+Refresh the BiZMe! prices first (`python tools/build_bizme_prices.py --fmb <ForeverMyBis folder>`, needs internet; the tab calls prices older than 30 days old). Bump `RoadToForever.toc`, `addon/RoadToForever/CHANGELOG.md` (two plain sentences per release), root `CHANGELOG.md`, add a `news.json` entry, tests green,
 commit, `git pull --rebase`, push. **Wait for the `ci.yml` run on that exact commit** (tests + luacheck + release-tree check; luacheck only runs
 there). Then `git tag r2f-vX.Y.Z` and push the tag (one or two tags at a time). The release job runs by itself once the checks are green (the approval step was removed on 2026-12-10 at the owner's request; the `release` environment in the repo settings is no longer used). Check the Release workflow and that `RoadToForever-X.Y.Z.zip` is attached. Then refresh the written-in fallback version on `addons.html` (link, tag, version line, zip name) and on `index.html` (the "Latest addon" line, `#addon-ver` and `#addon-date`); both pages ask GitHub for the newest `r2f-v` release themselves, and the Home page glows a "New" pill until a visitor has opened the addons page for that version.
 

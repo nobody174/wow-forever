@@ -20,6 +20,7 @@ there). Then `git tag r2f-vX.Y.Z` and push the tag (one or two tags at a time). 
 | Recommended builds | `python addon/tools/builds_from_rankedboost.py` then `--apply` | no |
 | Trainer list | console snippet in `gen_training_data.py`'s docstring saves `wh_all.json`, then run the script | **yes** (Wowhead blocks plain downloads) |
 | Professions enchants / prices | `docs/professions-bis.md` (ForeverChanges lists, Wowhead Forever spell pages, `prices.json`) | **yes** |
+| BiZMe! AH prices (`PriceData.lua`) | `python tools/build_bizme_prices.py --fmb <installed ForeverMyBis folder>` (AHledger API, Normal EU/US both factions; it backs off on 429). Rerun about monthly and after FMB updates; the tab says "old" after 30 days | no (needs an installed FMB and lupa) |
 | Flight times (`FlightData.lua`) | copy `flightTimes` from the account file `WTF/Account/<name>/SavedVariables/RoadToForever.lua` (all characters share it), regenerate the Lua table, release | no |
 | Addon versions on addons.html | `docs/addons-page.md` (CurseForge check; blocked from the sandbox) | **yes** |
 A browser from a Claude session: a `claude -p --allowedTools "mcp__claude-in-chrome__*"` subprocess (see the project memory note).

@@ -61,6 +61,7 @@ GameplayChat.lua
 Bags.lua
 Waypoint.lua
 Nav.lua
+PriceData.lua
 FmbAdapter.lua
 BiZMe.lua
 TrainingData.lua

@@ -29,7 +29,7 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 
 ## Hard rules
 1. **Never hand-edit generated files**: `macros.html`, `wow-forever-macros.md`, and the addon's
-   `MacroData.lua`, `TalentData.lua`. Edit the source, run `python build.py`. Addon tests fail if generated files are stale.
+   `MacroData.lua`, `TalentData.lua`, `PriceData.lua` (from `tools/build_bizme_prices.py`). Edit the source, run `python build.py`. Addon tests fail if generated files are stale.
 2. Macros: edit `data.py` only. Every macro <= 255 characters, no ranks, `/targetmarker` never `/tm`.
 3. The top bar CSS must stay identical on every page (hand-written pages each carry a copy between `/* topbar:begin */`
    and `/* topbar:end */`; `macros.html` gets it from `template.html`). Edit the CSS in `tools/sync_topbar.py`, run it, then

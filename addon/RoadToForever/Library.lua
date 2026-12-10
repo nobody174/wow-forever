@@ -319,6 +319,11 @@ function Library.Init()
   end
   if type(s.combatClose) ~= "boolean" then s.combatClose = true end
   if type(s.combatReopen) ~= "boolean" then s.combatReopen = false end
+  -- BiZMe!: cheap AH caps (gold, and the share of the gold you carry in percent).
+  if type(s.bizmeAhCap) ~= "number" then s.bizmeAhCap = 10 end
+  if type(s.bizmeAhShare) ~= "number" then s.bizmeAhShare = 25 end
+  s.bizmeAhCap = math.max(1, math.min(100, math.floor(s.bizmeAhCap + 0.5)))
+  s.bizmeAhShare = math.max(5, math.min(100, math.floor(s.bizmeAhShare / 5 + 0.5) * 5))
   -- Main window size and opacity (behind the cog).
   -- Size 70 to 130 %, background opacity 70 to 100 %. A choice saved under the older, wider ranges moves to the
   -- nearest end of the new one.

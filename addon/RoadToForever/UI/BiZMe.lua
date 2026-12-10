@@ -14,7 +14,7 @@ local Tab = {}
 R2F.BiZMeTab = Tab
 
 local ROW_H = 50
-local VIEW_W, VIEW_H = 622, 372
+local VIEW_W, VIEW_H = 622, 326
 local ICON_FALLBACK = "Interface\\Icons\\INV_Misc_QuestionMark"
 local CHIP = { [0] = "BIZME_CHIP_BAGS", "BIZME_CHIP_ROUTE", "BIZME_CHIP_GROUP", "BIZME_CHIP_DUNGEON", "BIZME_CHIP_AH",
   "BIZME_CHIP_OTHER" }
@@ -22,7 +22,8 @@ local STATUS = { missing = "BIZME_MISSING", disabled = "BIZME_DISABLED", unsuppo
   combat = "BIZME_COMBAT" }
 local FILTERS = { "quest", "dungeon", "ah" }
 
-local page, scroll, content, status, headLeft, headRight, credit
+local page, scroll, content, status, headLeft, headRight, credit, capRow
+local sliders = {}
 local rows, boxes = {}, {}
 local filters = { quest = true, dungeon = true, ah = true } -- this session only
 local last -- the last BiZMe.Build() result
@@ -181,6 +182,15 @@ function Tab.Refresh()
   last = R2F.BiZMe.Build()
   local ok = last.status == "ok"
   scroll:SetShown(ok)
+  capRow:SetShown(ok)
+  local st = R2F.Library.db.settings
+  for _, sl in ipairs(sliders) do
+    sl:SetValue(st[sl.r2fSetting])
+    sl.r2fLabel:SetText(L[sl.r2fCaption]:format(st[sl.r2fSetting]))
+  end
+  local pi = R2F.BiZMe.PriceInfo()
+  local priceLine = pi and L[pi.stale and "BIZME_PRICES_OLD" or "BIZME_PRICES"]:format(pi.label, pi.date) or L.BIZME_PRICES_NONE
+  credit:SetText(L.BIZME_CREDIT .. " " .. priceLine)
   for _, key in ipairs(FILTERS) do
     boxes[key]:SetShown(ok)
     if boxes[key].SetChecked then boxes[key]:SetChecked(filters[key]) end
@@ -274,11 +284,47 @@ function Tab.Build(f)
   status:SetJustifyH("LEFT")
   status:Hide()
 
+  -- Cheap AH: the two caps (R2FDB.settings.bizmeAhCap in gold, bizmeAhShare in percent of the gold you carry).
+  capRow = CreateFrame("Frame", nil, f)
+  capRow:SetPoint("TOPLEFT", f, "TOPLEFT", 6, -404)
+  capRow:SetSize(VIEW_W, 40)
+  local function slider(key, x, min, max, step, caption)
+    local sl = UI.TryTemplate("Slider", nil, capRow, "OptionsSliderTemplate", function(s) return s.SetMinMaxValues ~= nil end)
+      or CreateFrame("Slider", nil, capRow)
+    sl:SetPoint("TOPLEFT", capRow, "TOPLEFT", x, -18)
+    sl:SetSize(200, 16)
+    sl:SetMinMaxValues(min, max)
+    if sl.SetValueStep then sl:SetValueStep(step) end
+    if sl.SetObeyStepOnDrag then sl:SetObeyStepOnDrag(true) end
+    for _, part in ipairs({ "Low", "High", "Text" }) do
+      local fs = sl[part] or (sl.GetName and sl:GetName() and _G[sl:GetName() .. part])
+      if fs and fs.SetText then fs:SetText("") end
+    end
+    local label = capRow:CreateFontString(nil, "ARTWORK", "R2FBodySmall")
+    label:SetPoint("BOTTOMLEFT", sl, "TOPLEFT", 0, 2)
+    label:SetWidth(260)
+    label:SetJustifyH("LEFT")
+    sl.r2fLabel, sl.r2fCaption, sl.r2fSetting = label, caption, key
+    sl:SetScript("OnValueChanged", function(self, v)
+      v = math.floor(v / step + 0.5) * step
+      label:SetText(L[caption]:format(v))
+      local st = R2F.Library.db.settings
+      if st[key] ~= v then
+        st[key] = v
+        request()
+      end
+    end)
+    UI.Slider(sl)
+    sliders[#sliders + 1] = sl
+    return sl
+  end
+  slider("bizmeAhCap", 6, 1, 100, 1, "BIZME_AH_CAP")
+  slider("bizmeAhShare", 316, 5, 100, 5, "BIZME_AH_SHARE")
+
   credit = f:CreateFontString(nil, "ARTWORK", "R2FDimSmall")
   credit:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 10, 10)
   credit:SetWidth(VIEW_W)
   credit:SetJustifyH("LEFT")
-  credit:SetText(L.BIZME_CREDIT)
 
   local ev = CreateFrame("Frame")
   for _, e in ipairs({ "PLAYER_EQUIPMENT_CHANGED", "BAG_UPDATE_DELAYED", "QUEST_LOG_UPDATE", "PLAYER_MONEY",

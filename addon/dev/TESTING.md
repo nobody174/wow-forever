@@ -7,6 +7,8 @@ Checked against release 0.84.2 on 2026-11-09 (labels updated). Round of 2026-11-
 **Setup:** newest release zip in AddOns, `/console scriptErrors 1`. Taint check: `/console taintLog 1`, play, `/reload`, search `Logs\taint.log` for `RoadToForever`.
 
 ## To test
+- **5.172 BiZMe! auction house prices (unreleased, 2026-12-10, after 5.170):** the line at the bottom of the tab says "Prices from AHledger (Normal Alliance EU, <date>)" (or Horde, or US). A bind-on-equip upgrade under both caps shows the chip "Auction house" and "Auction house, about Xg"; compare the price with the auction house. Move the gold slider below that price: the row changes. With little gold on you, an affordable-by-cap item shows greyed (icon grey, "more than you should spend now"). Reload: both sliders keep their values.
+
 - **5.171 BiZMe! route details (unreleased, 2026-12-10, after 5.170):** accept a quest that FMB lists a reward for: its row's chip says "In your quest log". Stand in the zone of a quest giver FMB lists: "On your route". A row whose source line ends "(FMB replaces it by level N)" is one FMB drops soon; among equally easy items it comes last. With two empty ring or trinket slots (or two equal choices), the two rows never suggest the same item.
 
 - **5.169 BiZMe! tab without ForeverMyBIS (unreleased, 2026-12-10):** with FMB not installed, open `/r2f bizme`. The tab strip shows seven tabs (BiZMe! between Training and PvP, all labels readable), and the page says "Install ForeverMyBIS to use this tab" with no Lua error. Then install FMB but untick it at character select: the page says it is turned off.

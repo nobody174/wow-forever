@@ -8794,6 +8794,7 @@ def main():
     test_bizme_fmb()
     test_bizme_tab()
     test_bizme_route()
+    test_bizme_prices()
     print("%d checks passed, %d failed" % (PASSES, len(FAILS)))
     sys.exit(1 if FAILS else 0)
 
@@ -10150,6 +10151,69 @@ def test_bizme_route():
     check(ids.split(",").count("90008") == 1 and "744" in ids.split(","), "bizme pairs: one bag trinket, the other slot shows the next item (%s)" % ids)
     find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.BIZME_CHIP_ROUTE", "CHIPS")
     check(lua.eval("#CHIPS") == 1, "bizme route: the chip says On your route")
+
+
+
+def test_bizme_prices():
+    """BiZMe! Phase 4: the dated AHledger price table (PriceData.lua), the market by region and faction, the two caps
+    as settings, the price line on the tab (AHledger credit)."""
+    sample = os.path.join(HERE, "fmb_sample.lua").replace("\\", "/")
+    lua = new_runtime(True)
+    lua.execute("TEST.reset()")
+    lua.execute('assert(loadfile("%s"))()' % sample)
+    T = lua.eval("TEST")
+    T.fire("ADDON_LOADED", "RoadToForever")
+    T.fire("PLAYER_LOGIN")
+    shipped = lua.eval("type(R2F.PriceData) == 'table' and type(R2F.PriceData.markets) == 'table' and type(R2F.PriceData.date) == 'string'")
+    check(shipped is True, "bizme prices: PriceData.lua ships a dated table")
+    check(lua.eval("R2F.PriceData.markets['eu.alliance'] ~= nil and R2F.PriceData.markets['us.horde'] ~= nil") is True,
+          "bizme prices: EU and US markets for both factions")
+    check(lua.eval("R2F.BiZMe.MarketKey(3, 'alliance')") == "eu.alliance" and lua.eval("R2F.BiZMe.MarketKey(1, 'horde')") == "us.horde"
+          and lua.eval("R2F.BiZMe.MarketKey(2, 'horde')") is None, "bizme prices: market key from region and faction")
+    check(lua.eval("R2FDB.settings.bizmeAhCap") == 10 and lua.eval("R2FDB.settings.bizmeAhShare") == 25,
+          "bizme prices: caps default to 10 gold and 25%")
+    lua.execute("""
+      FMB_SAMPLE()
+      C_Map = C_Map or {}; C_Map.GetBestMapForUnit = function() return 1435 end
+      C_QuestLog = C_QuestLog or {}; C_QuestLog.IsQuestFlaggedCompleted = function() return false end
+      GetMoney = function() return 1000000 end
+      GetCurrentRegion = function() return 3 end
+      UnitFactionGroup = function() return 'Alliance', 'Alliance' end
+      R2F.PriceData = { date = '2026-12-10', markets = {
+        ['eu.alliance'] = { label = 'Normal Alliance EU', p = { [90007] = 50000 } },
+        ['eu.horde'] = { label = 'Normal Horde EU', p = { [90007] = 999 } } } }
+    """)
+    check(lua.eval("R2F.BiZMe.Price(90007)") == 50000, "bizme prices: my region and faction's price")
+    lua.execute("UnitFactionGroup = function() return 'Horde', 'Horde' end")
+    check(lua.eval("R2F.BiZMe.Price(90007)") == 999, "bizme prices: the other faction reads its own market")
+    lua.execute("UnitFactionGroup = function() return 'Alliance', 'Alliance' end; GetCurrentRegion = function() return 2 end")
+    check(lua.eval("R2F.BiZMe.Price(90007)") is None and lua.eval("R2F.BiZMe.PriceInfo()") is None,
+          "bizme prices: no market for other regions")
+    lua.execute("GetCurrentRegion = function() return 3 end")
+    lua.execute("R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[4].suggestion.id") == 90007 and lua.eval("R.slots[4].suggestion.tier") == 4,
+          "bizme prices: a 5g BoE from the table is cheap AH")
+    lua.execute("R2FDB.settings.bizmeAhCap = 4; R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[4].suggestion.tier") == 5, "bizme prices: over the gold cap -> not AH")
+    lua.execute("R2FDB.settings.bizmeAhCap = 10; GetMoney = function() return 100000 end; R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[4].suggestion.src.unaffordable") is True, "bizme prices: over 25% of 10g carried -> greyed")
+    lua.execute("R2FDB.settings.bizmeAhShare = 50; R = R2F.BiZMe.Build()")
+    check(lua.eval("R.slots[4].suggestion.src.unaffordable") is False, "bizme prices: share 50% -> 5g of 10g is fine")
+    check(lua.eval("R2F.BiZMe.DaysBetween('2026-11-01', '2026-12-10')") == 39, "bizme prices: day count")
+    lua.execute("date = date or os.date; R2F.PriceData.date = '2026-01-01'")
+    check(lua.eval("R2F.BiZMe.PriceInfo().stale") is True, "bizme prices: a table older than 30 days is stale")
+    lua.execute("R2F.PriceData.date = date('%Y-%m-%d')")
+    check(lua.eval("R2F.BiZMe.PriceInfo().stale") is False and lua.eval("R2F.BiZMe.PriceInfo().label") == "Normal Alliance EU",
+          "bizme prices: today's table is fresh, with its market label")
+    lua.execute("R2F.MainWindow.Show('bizme'); R2F.BiZMeTab.Refresh()")
+    find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:find('Prices from AHledger')", "AHL")
+    check(lua.eval("#AHL") == 1, "bizme prices: the tab credits AHledger with market and date")
+    find_frames(lua, "f.__kind == 'FontString' and type(f.__text) == 'string' and f.__text:find('at most 10 gold')", "CAP")
+    check(lua.eval("#CAP") == 1, "bizme prices: the gold cap slider says its value")
+    # settings are clamped on load
+    lua.execute("R2FDB.settings.bizmeAhCap = 5000; R2FDB.settings.bizmeAhShare = 2; R2F.Library.Init()")
+    check(lua.eval("R2FDB.settings.bizmeAhCap") == 100 and lua.eval("R2FDB.settings.bizmeAhShare") == 5,
+          "bizme prices: caps clamped to 1-100 gold and 5-100%")
 
 
 if __name__ == "__main__":

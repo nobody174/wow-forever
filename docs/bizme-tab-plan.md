@@ -4,7 +4,11 @@ Status: Phase 0 done, Phase 1 built (2026-12-10): `addon/RoadToForever/FmbAdapte
 `test_bizme_fmb` on `addon/tests/fmb_sample.lua`. Phase 2 built (2026-12-10): `UI/BiZMe.lua`, tab between Training and PvP, `/r2f bizme` / `/r2f biz`,
 tests `test_bizme_tab`, layout preview pages `bizme` and `bizme-fmb`. In-game tests: TESTING 5.169, 5.170.
 Phase 3 built (2026-12-10): quest-on-route says why (in your log / giver in your zone), carry rule, ring/trinket
-de-duplication; tests `test_bizme_route`; in-game test 5.171. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
+de-duplication; tests `test_bizme_route`; in-game test 5.171.
+Phase 4 built (2026-12-10): `tools/build_bizme_prices.py` -> `PriceData.lua` (AHledger, 3637 FMB BoE items, about
+3100-3300 priced per market, EU and US Normal for both factions, 171 KB), market by `GetCurrentRegion` + faction, the two
+caps as sliders on the tab (`R2FDB.settings.bizmeAhCap` gold 1-100, `bizmeAhShare` 5-100%), price line with market and
+date ("old" after 30 days); tests `test_bizme_prices`; in-game test 5.172. Read against R2F 0.97.0 and ForeverMyBIS 0.2.75
 (data build 1.60.1.71346, exported 2026-12-10).
 
 ## TL;DR
@@ -193,7 +197,8 @@ price table (generated, dated) ─► BiZMe.Price(id)
    trip), so demoting them across tiers put world drops ahead of easy dungeon and quest items. Now a short-lived item
    only sorts after the others **of its own tier** and its row says "FMB replaces it by level N". Original scope: quest-in-log and giver-in-zone detection. Tests: stubbed `C_QuestLog`, completed quests skipped,
    level window.
-4. **Cheap AH**: price build step (AHledger, browser/WebFetch, dated, per market), generated Lua (never hand-edited, in
+4. **Cheap AH** - **built 2026-12-10** (sliders on the tab, not behind the cog; PvP and RP realm markets not shipped,
+   the Normal market stands in, labelled). Original scope: price build step (AHledger, browser/WebFetch, dated, per market), generated Lua (never hand-edited, in
    `build.py`), two caps and settings, greyed unaffordable rows with price, "Prices from AHledger (date)". Tests: cap
    math, stale-date label, missing price = not AH tier.
 5. **Polish**: optional CharMarks / WishTracker revival, tooltip line only if it does not duplicate FMB's own;

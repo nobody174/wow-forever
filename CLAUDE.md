@@ -27,7 +27,7 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
 | `docs/reviews/` | `2026-12-visual-identity.md` = design bible for the visual overhaul (phased, Part 12) |
 | `docs/plans/bizme-tab-plan.md`, `docs/plans/class-quickstarts-plan.md` | the BiZMe! addon tab (FMB), the class quick-start pages |
 | `docs/plans/wclbox-migration-plan.md`, `docs/plans/claude-code-wclbox-handoff.md` | moving item data from Wowhead to WCLBox, talent audit (in progress) |
-| `BACKLOG.md` / `ROADMAP.md` / `CHANGELOG.md` | todo / someday / shipped |
+| `BACKLOG.md` / `ROADMAP.md` / `CHANGELOG.md` | todo / someday / shipped (before 2026-11: `docs/history/`) |
 
 ## Hard rules
 1. **Never hand-edit generated files**: `macros.html`, `wow-forever-macros.md`, and the addon's

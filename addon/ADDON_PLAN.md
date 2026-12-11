@@ -7,7 +7,7 @@ v0.4.0), 7 (release zip on GitHub Releases, v0.5.0), 8 (talent export + the site
 `~hash`, v0.6.0), 9 (talent import preview, v0.7.0), 10 (talent learning, v0.8.0)
 and Quick settings (Home tab, v0.9.0, 12.4.1) shipped. No addon version has been
 tested in the game when this header was written (2026-10-02); since then the owner has tested in game, and what is left is in
-`addon/dev/TESTING.md`; see `the root CHANGELOG.md (addon section)`.
+`addon/dev/TESTING.md`; see the root `CHANGELOG.md` (before 2026-11: `docs/history/changelog-2026-10.md`).
 Target: usable before the Nov 4 launch.
 
 | | |
@@ -1261,7 +1261,7 @@ Body keeps its real newlines. Empty icon = `""`.
 
 **How to release a version:** bump `## Version:` in `RoadToForever.toc`, add the
 `## <version> (date): ...` section to `addon/RoadToForever/CHANGELOG.md` (the short player
-changelog; the detailed history is `the root CHANGELOG.md (addon section)`), commit,
+changelog; the detailed history is the root `CHANGELOG.md` (before 2026-11: `docs/history/changelog-2026-10.md`)), commit,
 then `git tag r2f-v<version>` and `git push origin main r2f-v<version>`. The run
 shows under the repo's Actions tab.
 

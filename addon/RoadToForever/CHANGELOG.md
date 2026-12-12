@@ -1,5 +1,9 @@
 # Road to Forever changelog
 
+## 0.98.0 (2026-12-12)
+- New BiZMe! tab (needs ForeverMyBIS): for every gear slot it shows an upgrade FMB suggests, how to get it and how hard that is, with auction house prices from AHledger for bind-on-equip items. Shift-click a row to link the item in chat, Ctrl-click to try it on in the dressing room.
+- The list stays on screen during a fight and refreshes afterwards. Only your own region's and faction's prices are kept in memory.
+
 ## 0.97.0 (2026-12-10)
 - Macros: no more Shift, Ctrl or Alt choices. Each spell has its own macro now (Lightning Bolt and Chain Lightning, Magma Totem and Fire Nova, every curse, every seal, ...). Only Warrior stance swapping and Druid form swapping keep their modifier keys.
 

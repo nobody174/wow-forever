@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-12 (addons page: WoWSims Exporter)
+- New card in Dungeons & combat: WoWSims Exporter (CurseForge) with a link to the simulator at wowsims.com/forever (pick class and spec there).
+
 ## 2026-12-12 (Hide the bag bar, unreleased)
 - New Gameplay option "Hide the bag bar" (Tweaks): hides the row of bag buttons (`BagsBar`, or the classic bag buttons); B still opens the bags. Plain Hide/Show with a Show hook, never in combat. Test 5.176.
 

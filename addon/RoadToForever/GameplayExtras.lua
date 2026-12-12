@@ -296,9 +296,14 @@ local function bagBarApply()
       if bagBarWanted then
         if not bagBarHooked[f] then
           bagBarHooked[f] = true
-          hooksecurefunc(f, "Show", function()
+          local function keepHidden()
             if bagBarWanted and not InCombatLockdown() then pcall(f.Hide, f) end
-          end)
+          end
+          hooksecurefunc(f, "Show", keepHidden)
+          -- The layout code often shows a bar with SetShown(true) instead.
+          if type(f.SetShown) == "function" then
+            hooksecurefunc(f, "SetShown", function(_, shown) if shown then keepHidden() end end)
+          end
         end
         if f:IsShown() then bagBarHidden[f] = true pcall(f.Hide, f) end
       elseif bagBarHidden[f] then
@@ -313,8 +318,13 @@ Gameplay.Register({
   key = "hidebagbar", group = "screen", title = "GP_HIDEBAGBAR", tip = "GP_HIDEBAGBAR_TIP", noCombat = true,
   available = function() return _G.BagsBar ~= nil or _G.MainMenuBarBackpackButton ~= nil end,
   events = {
-    PLAYER_ENTERING_WORLD = bagBarApply,
+    PLAYER_ENTERING_WORLD = function()
+      bagBarApply()
+      -- The bar can be built or laid out a moment after the world loads.
+      if C_Timer and C_Timer.After then C_Timer.After(2, bagBarApply) end
+    end,
     PLAYER_REGEN_ENABLED = bagBarApply,
+    EDIT_MODE_LAYOUTS_UPDATED = bagBarApply,
   },
   onToggle = function(on)
     bagBarWanted = on and true or false

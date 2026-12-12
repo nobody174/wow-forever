@@ -5,7 +5,9 @@
 --
 -- Read-only: your own aura list, no protected calls. The aura is matched by its English name. If the game hides it
 -- (secret values) nothing is shown rather than guessed.
--- Settings live in R2FDB.maelstrom: shown, lock, sound, scale, x, y. Changed from the Tweaks tab or /r2f maelstrom [lock].
+-- While the stacks build (1 to 4) the icon shows a small count such as "3/5", if the game lets the addon read them and the
+-- option is on; the cast-time stand-in cannot count, so it stays quiet below 5.
+-- Settings live in R2FDB.maelstrom: shown, lock, sound, count, scale, x, y. Changed from the Tweaks tab or /r2f maelstrom [lock].
 
 local _, R2F = ...
 local L = R2F.L
@@ -106,6 +108,7 @@ end
 -- The game hides your buffs in combat, but not spell data: at 5 stacks Lightning Bolt (or Chain Lightning, Healing Wave)
 -- is instant. Gives STACKS when it is instant, 0 when it has a cast time, nil when it cannot be read. It cannot tell
 -- the stacks apart below 5, and Nature's Swiftness looks the same, which is fine for a "ready" warning.
+-- That 0 is not a count, so this reader is marked inexact below.
 local CAST_SPELLS = { "Lightning Bolt", "Chain Lightning", "Healing Wave" }
 
 local function castTimeOf(name)
@@ -132,14 +135,15 @@ local function stacksByCastTime()
   return nil
 end
 
-local READERS = { { "list", stacksFromList }, { "index", stacksByIndex }, { "name", stacksByName },
-                  { "spell id", stacksBySpellId },
-                  { "cast time", stacksByCastTime } }
+local READERS = { { "list", stacksFromList, true }, { "index", stacksByIndex, true }, { "name", stacksByName, true },
+                  { "spell id", stacksBySpellId, true },
+                  { "cast time", stacksByCastTime, false } }
 
+-- The stacks, and whether the number is a real count (the aura readers) or only "5 or not" (the cast-time stand-in).
 function Maelstrom.Stacks()
   for _, r in ipairs(READERS) do
     local n = r[2]()
-    if n ~= nil then return n end
+    if n ~= nil then return n, r[3] end
   end
   return nil
 end
@@ -161,17 +165,19 @@ function Maelstrom.Update()
   if not ticker and C_Timer and C_Timer.NewTicker then
     ticker = C_Timer.NewTicker(0.25, function() Maelstrom.Update() end)
   end
-  local stacks = Maelstrom.Stacks()
+  local stacks, exact = Maelstrom.Stacks()
   local ready = stacks ~= nil and stacks >= Maelstrom.STACKS
+  local counting = d.count and exact and stacks ~= nil and stacks >= 1 and not ready
   if ready and not wasReady and d.shown and d.sound then playWarning() end
   -- Unreadable (nil) is not "gone": no second sound when the game shows the buff again.
   if stacks ~= nil then wasReady = ready end
-  local show = d.shown and (ready or not d.lock)
+  local show = d.shown and (ready or counting or not d.lock)
   frame:SetShown(show)
   if not show then return end
   R2F.Reminders.SetState(frame, ready and "ready" or "idle")
   frame.icon:SetTexture(ICON)
-  frame.count:SetText(ready and L.MAELSTROM_READY:format(stacks) or "-")
+  frame.count:SetText(ready and L.MAELSTROM_READY:format(stacks)
+    or counting and L.MAELSTROM_COUNT:format(stacks, Maelstrom.STACKS) or "-")
   if ready then frame.count:SetTextColor(0.3, 0.8, 1) else frame.count:SetTextColor(1, 1, 1) end
   frame:EnableMouse(not d.lock)
 end
@@ -223,6 +229,11 @@ function Maelstrom.SetLock(on)
   Maelstrom.Apply()
 end
 
+function Maelstrom.SetCount(on)
+  db().count = on and true or false
+  Maelstrom.Apply()
+end
+
 function Maelstrom.SetScale(v)
   db().scale = R2F.Reminders.ClampScale(v)
   Maelstrom.Apply()
@@ -250,5 +261,7 @@ R2F.Reminders.Register({
   key = "maelstrom", class = "SHAMAN", module = Maelstrom,
   title = "REM_MAELSTROM_TITLE", show = "MAELSTROM_SHOW", lock = "MAELSTROM_LOCK", size = "MAELSTROM_SIZE",
   checks = { { label = "MAELSTROM_SOUND", get = function() return db().sound end,
-               set = function(on) Maelstrom.SetSound(on) end } },
+               set = function(on) Maelstrom.SetSound(on) end },
+             { label = "MAELSTROM_COUNTUP", get = function() return db().count end,
+               set = function(on) Maelstrom.SetCount(on) end } },
 })

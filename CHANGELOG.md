@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-12 (Maelstrom Weapon count, unreleased)
+- The Maelstrom Weapon warning also counts the stacks up (1/5 to 4/5) under the icon when the game lets the addon read them; option "Count the stacks up to 5" (on by default). When the stacks are hidden in combat the stand-in reader cannot count, so only the 5-stack warning shows, as before. Test 5.175.
+
 ## 2026-12-12 (addon 0.98.0: BiZMe! tab)
 - Addon 0.98.0 releases the BiZMe! tab (FMB adapter, effort chips, route details, AHledger prices refreshed 2026-12-12 from FMB 0.2.78, Shift-click link and Ctrl-click try-on), the combat keep-the-list fix and the own-market price pruning. Owner-tested in game: the tab, chat link and tooltip. Auction chips, route details and the combat check (5.171, 5.172, 5.174) are still open for a low-level character.
 

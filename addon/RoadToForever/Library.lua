@@ -261,6 +261,7 @@ function Library.Init()
   if type(mw.shown) ~= "boolean" then mw.shown = false end
   if type(mw.lock) ~= "boolean" then mw.lock = true end
   if type(mw.sound) ~= "boolean" then mw.sound = false end
+  if type(mw.count) ~= "boolean" then mw.count = true end
   if type(mw.scale) ~= "number" or mw.scale < 0.5 or mw.scale > 3 then mw.scale = 1.5 end
   if type(mw.x) ~= "number" then mw.x = 0 end
   if type(mw.y) ~= "number" then mw.y = 150 end

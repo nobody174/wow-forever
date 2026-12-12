@@ -9681,9 +9681,27 @@ def test_shaman_maelstrom():
     check(lua.eval(shown), "maelstrom: unlocked -> shown so it can be moved")
     lua.execute("R2F.Maelstrom.SetLock(true)")
     # The cast-time stand-in cannot count: a 0 from it must never show as a count.
-    lua.execute("C_UnitAuras = nil UnitBuff = nil AuraUtil = nil C_Spell = { GetSpellInfo = function() return { castTime = 1500 } end }")
-    n, exact = lua.eval("(R2F.Maelstrom.Stacks())"), lua.eval("select(2, R2F.Maelstrom.Stacks())")
+    lua.execute("C_UnitAuras = nil UnitBuff = nil AuraUtil = nil C_Spell = { GetSpellInfo = function() return { castTime = 1500 } end } R2FDB.maelstrom.base = nil")
+    n, exact = lua.eval("(R2F.Maelstrom.Stacks())"), lua.eval("(select(2, R2F.Maelstrom.Stacks()))")
     check(n == 0 and not exact and not lua.eval(shown), "maelstrom: cast-time stand-in is not a count -> quiet below 5")
+    # Combat: the aura is hidden, the cast time still says the count (base learned out of combat).
+    lua.execute("""InCombatLockdown = function() return false end
+      TEST.ct = 1500 C_Spell.GetSpellInfo = function() return { castTime = TEST.ct } end
+      R2FDB.maelstrom.base = nil R2FDB.maelstrom.curve = nil
+      C_UnitAuras = { GetUnitAuras = function() return {} end }
+      R2F.Maelstrom.Update()""")
+    check(lua.eval("R2FDB.maelstrom.base") == 1500, "maelstrom: base cast time learned out of combat at 0 stacks")
+    lua.execute("""C_UnitAuras = nil InCombatLockdown = function() return true end TEST.ct = 900""")
+    check(lua.eval(shown) and lua.eval("R2FMaelstromFrame.count:GetText()") == "2/5", "maelstrom: in combat, a 40% shorter cast = 2/5")
+    lua.execute("TEST.ct = 1500")
+    check(not lua.eval(shown), "maelstrom: in combat, the normal cast time = no stacks, quiet")
+    lua.execute("TEST.ct = 1000")
+    check(not lua.eval(shown), "maelstrom: a cast time that fits no stack count is not guessed")
+    lua.execute("R2FDB.maelstrom.curve = { [2] = 0.5 } TEST.ct = 750")
+    check(lua.eval(shown) and lua.eval("R2FMaelstromFrame.count:GetText()") == "2/5", "maelstrom: a learned ratio replaces the 20% guess")
+    lua.execute("R2FDB.maelstrom.base = nil TEST.ct = 900")
+    check(not lua.eval(shown), "maelstrom: no known base -> nothing guessed in combat")
+    lua.execute("InCombatLockdown = function() return false end")
     lua.execute("C_Spell.GetSpellInfo = function() return { castTime = 0 } end")
     check(lua.eval(shown) and lua.eval("R2FMaelstromFrame.count:GetText()"), "maelstrom: stand-in still warns at 5")
     lua2, _ = reminder_runtime("MAGE")

@@ -135,15 +135,65 @@ local function stacksByCastTime()
   return nil
 end
 
+-- Counting in combat. The aura is hidden then, but the spell data is not, and each stack shortens Lightning Bolt's cast
+-- time (about 20% per stack; the stand-in above relies on it being instant at 5). So the cast time, compared with the
+-- cast time seen with no stacks out of combat, tells the stack count. The base is remembered (R2FDB.maelstrom.base,
+-- with the spell name), and every readable count out of combat also teaches the real ratio (R2FDB.maelstrom.curve), so
+-- a different step than 20% corrects itself. If no base is known yet, nothing is guessed.
+local STEP = 0.2
+local TOLERANCE = 0.05
+
+local function firstCastTime()
+  for _, name in ipairs(CAST_SPELLS) do
+    local ct = castTimeOf(name)
+    if type(ct) == "number" and not isSecret(ct) then return name, ct end
+  end
+  return nil
+end
+
+local function inCombat()
+  return InCombatLockdown and InCombatLockdown() or false
+end
+
+-- Out of combat with a readable count: remember what the cast time looked like at this count.
+local function learn(stacks)
+  if inCombat() or type(stacks) ~= "number" or stacks > Maelstrom.STACKS then return end
+  local d = db()
+  local name, ct = firstCastTime()
+  if not name or ct <= 0 then return end
+  if stacks == 0 then
+    d.base, d.baseSpell = ct, name
+  elseif d.base and d.baseSpell == name and stacks < Maelstrom.STACKS then
+    if type(d.curve) ~= "table" then d.curve = {} end
+    d.curve[stacks] = ct / d.base
+  end
+end
+
+local function stacksByCastTimeCurve()
+  local d = db()
+  if type(d.base) ~= "number" or d.base <= 0 then return nil end
+  local name, ct = firstCastTime()
+  if not name or name ~= d.baseSpell or ct <= 0 then return nil end   -- instant is the 5-stack reader's job
+  local ratio = ct / d.base
+  local curve = type(d.curve) == "table" and d.curve or {}
+  for s = 0, Maelstrom.STACKS - 1 do
+    local expect = s == 0 and 1 or curve[s] or (1 - STEP * s)
+    if type(expect) == "number" and math.abs(ratio - expect) <= TOLERANCE then return s end
+  end
+  return nil
+end
+
 local READERS = { { "list", stacksFromList, true }, { "index", stacksByIndex, true }, { "name", stacksByName, true },
                   { "spell id", stacksBySpellId, true },
+                  { "cast time curve", stacksByCastTimeCurve, true },
                   { "cast time", stacksByCastTime, false } }
 
--- The stacks, and whether the number is a real count (the aura readers) or only "5 or not" (the cast-time stand-in).
+-- The stacks, whether the number is a real count (aura readers and the cast-time curve) or only "5 or not" (the plain
+-- cast-time stand-in), and which reader answered.
 function Maelstrom.Stacks()
   for _, r in ipairs(READERS) do
     local n = r[2]()
-    if n ~= nil then return n, r[3] end
+    if n ~= nil then return n, r[3], r[1] end
   end
   return nil
 end
@@ -165,7 +215,9 @@ function Maelstrom.Update()
   if not ticker and C_Timer and C_Timer.NewTicker then
     ticker = C_Timer.NewTicker(0.25, function() Maelstrom.Update() end)
   end
-  local stacks, exact = Maelstrom.Stacks()
+  local stacks, exact, source = Maelstrom.Stacks()
+  -- Only a real aura reading teaches the cast-time curve, never the curve's own answer.
+  if exact and stacks and source ~= "cast time curve" and not inCombat() then learn(stacks) end
   local ready = stacks ~= nil and stacks >= Maelstrom.STACKS
   local counting = d.count and exact and stacks ~= nil and stacks >= 1 and not ready
   if ready and not wasReady and d.shown and d.sound then playWarning() end
@@ -186,6 +238,8 @@ end
 function Maelstrom.Debug()
   R2F.Print(L.MAELSTROM_DEBUG:format(tostring(InCombatLockdown and InCombatLockdown() or false),
     tostring(Maelstrom.Stacks() or L.MAELSTROM_UNREADABLE)))
+  local name, ct = firstCastTime()
+  R2F.Print("  cast time: " .. tostring(name) .. " " .. tostring(ct) .. ", base " .. tostring(db().base))
   for _, r in ipairs(READERS) do
     local ok, n = pcall(r[2])
     R2F.Print("  " .. r[1] .. ": " .. (ok and (n ~= nil and tostring(n) or L.MAELSTROM_UNREADABLE) or "error"))

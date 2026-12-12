@@ -4,6 +4,14 @@ The record of what the owner has tested and confirmed. Open tasks are in `TESTIN
 confirmed it is deleted from that file and added here in the same pass (newest round first). Numbers are the
 `section.item` numbers of TESTING.md at the time.
 
+## 2026-12-12 (owner)
+
+- *5.175 (0.98.0+):* Maelstrom Weapon count works in a fight (1/5 to 4/5, then the 5-stack warning).
+- *5.174 (0.98.0+):* BiZMe! in a fight: the list stays; the window's red "changes are paused" bar is the normal combat notice and goes when the fight ends.
+- *5.173 (0.98.0+):* BiZMe! item links: Shift-click links in chat, Ctrl-click try-on, tooltip.
+- *5.170 (0.98.0+):* BiZMe! with ForeverMyBIS: header shows spec, level and FMB version (Discipline from talents, level 20, FMB 0.2.82).
+- *5.169 (0.98.0+):* BiZMe! with ForeverMyBIS installed but turned off: the page says so, no error (the not-installed case is covered by tests).
+
 ## 2026-12-09 (owner)
 
 - *5.167 (0.96.0):* auto turn-in stops only for quests that cost gold; item hand-ins and ordinary quests complete by themselves.

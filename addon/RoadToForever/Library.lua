@@ -165,7 +165,7 @@ function Library.Init()
   -- never that the player chose it. Keys already saved are never touched.
   -- Gameplay features (Gameplay.lua): one true / false per feature, all OFF until ticked.
   if type(db.gameplay) ~= "table" then db.gameplay = {} end
-  for _, key in ipairs({ "repair", "sellgray", "duels", "errorfilter", "xpbar", "mailalts", "bagslots", "bagsort", "fastloot",
+  for _, key in ipairs({ "repair", "sellgray", "duels", "errorfilter", "xpbar", "mailalts", "bagslots", "hidebagbar", "bagsort", "fastloot",
     "questaccept", "questturnin", "rewardvalue", "copychat", "questzone", "reactalert", "reactlock",
     "reactblizz", "gossipshop", "flighttimer", "rarefinder" }) do
     if type(db.gameplay[key]) ~= "boolean" then db.gameplay[key] = false end

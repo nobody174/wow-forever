@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-12 (Hide the bag bar, unreleased)
+- New Gameplay option "Hide the bag bar" (Tweaks): hides the row of bag buttons (`BagsBar`, or the classic bag buttons); B still opens the bags. Plain Hide/Show with a Show hook, never in combat. Test 5.176.
+
 ## 2026-12-12 (Maelstrom Weapon count, unreleased)
 - The Maelstrom Weapon warning also counts the stacks up (1/5 to 4/5) under the icon when the game lets the addon read them; option "Count the stacks up to 5" (on by default). In combat the buff is hidden, so the count is worked out from the Lightning Bolt cast time (about 20% shorter per stack, relative to the cast time seen with no stacks out of combat; the real ratios are learned whenever the stacks are readable); with no known base nothing is guessed and only the 5-stack warning shows. `/r2f debug maelstrom` prints the cast time and base. Test 5.175.
 

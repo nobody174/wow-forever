@@ -2847,6 +2847,18 @@ def test_gameplay_extras():
     lua3, T3 = gameplay2_runtime(backpack=False)
     check(lua3.eval("R2F.Gameplay.SetOn('bagslots', true)") is False and lua3.eval("R2FDB.gameplay.bagslots") is False,
           "17.2 no backpack button on this client: can't be switched on")
+    # --- Hide the bag bar -------------------------------------------------------------------------------------------
+    lua.execute("""BAR = CreateFrame('Frame', 'BagsBar') BAR:Show()
+      HOOKS = {}
+      hooksecurefunc = function(f, name, fn) local orig = f[name] f[name] = function(...) orig(...) fn(...) end end""")
+    lua.execute("R2F.Gameplay.SetOn('hidebagbar', true)")
+    check(lua.eval("BAR:IsShown()") is False, "hidebagbar: the bag bar is hidden")
+    lua.execute("BAR:Show()")
+    check(lua.eval("BAR:IsShown()") is False, "hidebagbar: the game showing it again hides it again")
+    lua.execute("R2F.Gameplay.SetOn('hidebagbar', false)")
+    check(lua.eval("BAR:IsShown()") is True, "hidebagbar: untick brings the bar back")
+    lua.execute("BAR:Hide() R2F.Gameplay.SetOn('hidebagbar', true) R2F.Gameplay.SetOn('hidebagbar', false)")
+    check(lua.eval("BAR:IsShown()") is False, "hidebagbar: a bar the game had hidden itself stays hidden")
     # --- Sort button -----------------------------------------------------------------------------------------------
     lua.execute("SORTED = 0 C_Container.SortBags = function() SORTED = SORTED + 1 end ContainerFrame1 = CreateFrame('Frame', nil, UIParent) ContainerFrame1.GetID = function() return 0 end ContainerFrame2 = CreateFrame('Frame', nil, UIParent) ContainerFrame2.GetID = function() return 1 end")
     btn = "(function() for _, f in ipairs(TEST.allFrames) do if f.__kind == 'Button' and f.__text == R2F.L.GP_SORT_BUTTON and f.__parent == %s then return f end end end)()"

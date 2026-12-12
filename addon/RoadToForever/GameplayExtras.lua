@@ -275,6 +275,54 @@ Gameplay.Register({
 })
 
 -- ---------------------------------------------------------------------------
+-- Hide the bag bar
+-- ---------------------------------------------------------------------------
+-- The bags still open with B (or Shift-B): only the row of bag buttons goes away. Plain Hide and Show calls, never
+-- writes into the game's frames; a hook on Show keeps the bar away when the game puts it back (layout change, login).
+-- Not touched in combat (the bar may be protected then): the switch is refused in a fight, and a bar the game shows
+-- during one is hidden again when it ends.
+
+local BAG_BAR_FRAMES = { "BagsBar", "MainMenuBarBackpackButton", "CharacterBag0Slot", "CharacterBag1Slot",
+  "CharacterBag2Slot", "CharacterBag3Slot", "CharacterReagentBag0Slot", "KeyRingButton" }
+local bagBarWanted = false
+local bagBarHidden = {}      -- frame -> true: hidden by us, so only those are shown again
+local bagBarHooked = {}      -- frame -> true: the Show hook is in
+
+local function bagBarApply()
+  if InCombatLockdown() then return end
+  for _, name in ipairs(BAG_BAR_FRAMES) do
+    local f = _G[name]
+    if f and type(f.Hide) == "function" then
+      if bagBarWanted then
+        if not bagBarHooked[f] then
+          bagBarHooked[f] = true
+          hooksecurefunc(f, "Show", function()
+            if bagBarWanted and not InCombatLockdown() then pcall(f.Hide, f) end
+          end)
+        end
+        if f:IsShown() then bagBarHidden[f] = true pcall(f.Hide, f) end
+      elseif bagBarHidden[f] then
+        bagBarHidden[f] = nil
+        pcall(f.Show, f)
+      end
+    end
+  end
+end
+
+Gameplay.Register({
+  key = "hidebagbar", group = "screen", title = "GP_HIDEBAGBAR", tip = "GP_HIDEBAGBAR_TIP", noCombat = true,
+  available = function() return _G.BagsBar ~= nil or _G.MainMenuBarBackpackButton ~= nil end,
+  events = {
+    PLAYER_ENTERING_WORLD = bagBarApply,
+    PLAYER_REGEN_ENABLED = bagBarApply,
+  },
+  onToggle = function(on)
+    bagBarWanted = on and true or false
+    bagBarApply()   -- in combat at login this waits for PLAYER_REGEN_ENABLED
+  end,
+})
+
+-- ---------------------------------------------------------------------------
 -- Sort button on the bags
 -- ---------------------------------------------------------------------------
 

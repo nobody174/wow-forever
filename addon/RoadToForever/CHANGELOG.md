@@ -1,5 +1,9 @@
 # Road to Forever changelog
 
+## 0.99.0 (2026-12-13)
+- Shaman: the Maelstrom Weapon warning now counts your stacks (1/5 to 4/5) under the icon, also in a fight, where the count is worked out from your Lightning Bolt cast time. The box "Count the stacks up to 5" turns it off.
+- New on the Bags page: "Hide the bag bar". The row of bag buttons goes away and B still opens your bags.
+
 ## 0.98.0 (2026-12-12)
 - New BiZMe! tab (needs ForeverMyBIS): for every gear slot it shows an upgrade FMB suggests, how to get it and how hard that is, with auction house prices from AHledger for bind-on-equip items. Shift-click a row to link the item in chat, Ctrl-click to try it on in the dressing room.
 - The list stays on screen during a fight and refreshes afterwards. Only your own region's and faction's prices are kept in memory.

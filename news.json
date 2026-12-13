@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-13", "title": "Road to Forever 0.99.0: Maelstrom count and a hidden bag bar", "text": "Shamans see their Maelstrom Weapon stacks count up to five, also in a fight, and anyone can hide the bag bar (B still opens the bags). The addons page now also lists WoWSims Exporter.", "link": "addons.html"},
     {"date": "2026-12-12", "title": "Road to Forever 0.98.0: the BiZMe! tab", "text": "A new tab in the addon: with ForeverMyBIS installed, it lists a better item for every gear slot, how to get it, and the auction house price for bind-on-equip pieces. Shift-click a row to put the item in chat.", "link": "addons.html"},
     {"date": "2026-12-10", "title": "One macro per spell, and Road to Forever 0.97.0", "text": "No more Shift or Ctrl choices in macros: Lightning Bolt and Chain Lightning, Magma Totem and Fire Nova and the rest each get their own macro. Only Warrior stances and Druid forms keep a modifier key. Every macro on the Macros page now has its spell icon.", "link": "macros.html"},
     {"date": "2026-12-10", "title": "Quick starts for every class", "text": "Every class now has a short visual page per spec: what to press, your talent tree with a level-by-level slider, and macros to copy. Click your class crest on the home page to find them.", "link": "index.html#calling"},

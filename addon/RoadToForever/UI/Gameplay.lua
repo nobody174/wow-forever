@@ -52,7 +52,7 @@ Tab.PAGES = {
   { key = "vendors", label = "GP_PAGE_VENDORS",
     features = { "repair", "sellgray", "fastloot", "mailalts" } },
   { key = "screen", label = "GP_PAGE_SCREEN", features = { "errorfilter", "xpbar", "copychat", "duels" } },
-  { key = "bags", label = "GP_PAGE_BAGS", features = { "bagslots", "bagsort" } },
+  { key = "bags", label = "GP_PAGE_BAGS", features = { "bagslots", "hidebagbar", "bagsort" } },
   { key = "alerts", label = "GP_PAGE_ALERTS",
     features = { "reactalert", "reactlock", "reactblizz", "training", "flighttimer", "rarefinder", "avcount" } },
   { key = "arrow", label = "GP_PAGE_ARROW", features = { "corpsearrow", "tomtomshim" } },

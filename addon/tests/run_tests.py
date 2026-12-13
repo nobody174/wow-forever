@@ -2851,6 +2851,13 @@ def test_gameplay_extras():
     lua.execute("""BAR = CreateFrame('Frame', 'BagsBar') BAR:Show()
       HOOKS = {}
       hooksecurefunc = function(f, name, fn) local orig = f[name] f[name] = function(...) orig(...) fn(...) end end""")
+    # Every switch must have a box on some Tweaks page, or nobody can reach it.
+    missing = lua.eval("""(function()
+      local listed, out = {}, {}
+      for _, pg in ipairs(R2F.GameplayTab.PAGES) do for _, k in ipairs(pg.features) do listed[k] = true end end
+      for _, def in ipairs(R2F.Gameplay.FEATURES) do if not listed[def.key] then out[#out + 1] = def.key end end
+      return table.concat(out, ",") end)()""")
+    check(missing == "arrow3d", "every gameplay switch has a box on a Tweaks page (arrow3d is set by the arrow style buttons): " + missing)
     lua.execute("R2F.Gameplay.SetOn('hidebagbar', true)")
     check(lua.eval("BAR:IsShown()") is False, "hidebagbar: the bag bar is hidden")
     lua.execute("BAR:Show()")

@@ -66,7 +66,7 @@ read_globals = {
   -- Recorder: the loot, vendor and quest windows (read only)
   "GetActionBarToggles", "SetActionBarToggles", "PlaceAction", "PickupAction", "GetCursorInfo", "ClearCursor", "GetBindingKey",
   "EditModeManagerFrame", "C_EditMode",
-  "GetLootSlotLink", "GetLootSourceInfo", "GetMerchantNumItems", "GetMerchantItemLink", "GetMerchantItemInfo",
+  "GetLootSlotLink", "GetLootSourceInfo", "GetMerchantNumItems", "GetMerchantItemID", "BuyMerchantItem", "C_MerchantFrame", "GetMerchantItemLink", "GetMerchantItemInfo",
   "GetNumQuestRewards", "GetQuestID", "GetTitleText",
   -- What to train next: the class trainer window (read only)
   "GetNumTrainerServices", "GetTrainerServiceInfo", "GetTrainerServiceLevelReq", "GetTrainerServiceIcon", "C_Texture", "UnitAffectingCombat", "UnitCanAttack", "UnitIsUnit", "UnitHealth", "date", "GetTrainerServiceCost",

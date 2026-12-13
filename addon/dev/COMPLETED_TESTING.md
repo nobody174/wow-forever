@@ -6,6 +6,7 @@ confirmed it is deleted from that file and added here in the same pass (newest r
 
 ## 2026-12-12 (owner)
 
+- *5.176 (0.98.0+):* Hide the bag bar hides the bar; B still opens the bags.
 - *5.175 (0.98.0+):* Maelstrom Weapon count works in a fight (1/5 to 4/5, then the 5-stack warning).
 - *5.174 (0.98.0+):* BiZMe! in a fight: the list stays; the window's red "changes are paused" bar is the normal combat notice and goes when the fight ends.
 - *5.173 (0.98.0+):* BiZMe! item links: Shift-click links in chat, Ctrl-click try-on, tooltip.

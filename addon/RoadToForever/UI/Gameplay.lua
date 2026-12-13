@@ -50,7 +50,7 @@ Tab.PAGES = {
   { key = "quests", label = "GP_PAGE_QUESTS",
     features = { "questaccept", "questturnin", "gossipshop", "rewardvalue", "questzone" } },
   { key = "vendors", label = "GP_PAGE_VENDORS",
-    features = { "repair", "sellgray", "fastloot", "mailalts" } },
+    features = { "repair", "sellgray", "ankhs", "fastloot", "mailalts" } },
   { key = "screen", label = "GP_PAGE_SCREEN", features = { "errorfilter", "xpbar", "copychat", "duels" } },
   { key = "bags", label = "GP_PAGE_BAGS", features = { "bagslots", "hidebagbar", "bagsort" } },
   { key = "alerts", label = "GP_PAGE_ALERTS",

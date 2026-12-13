@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-13 (Keep 5 Ankhs, unreleased)
+- New Gameplay option (Vendors page): a Shaman who knows Reincarnation gets Ankhs topped up to 5 at any vendor that sells them, as far as the gold reaches. Off until ticked. Test 5.177.
+
 ## 2026-12-13 (addon 0.99.0)
 - Releases the Maelstrom Weapon stack count (also in combat) and "Hide the bag bar" (its box was missing from the Bags page at first; a test now checks every switch has one). Owner-tested in game: both. Prices refreshed.
 

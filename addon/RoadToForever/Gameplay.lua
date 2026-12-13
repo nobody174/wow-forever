@@ -204,6 +204,66 @@ local function sellGray()
   step()
 end
 
+-- Shamans with Reincarnation: keep a stack of Ankhs, bought from any vendor that sells them.
+local ANKH, ANKH_WANT, REINCARNATION = 17030, 5, 20608
+
+local function knowsReincarnation()
+  local known = _G.IsPlayerSpell or _G.IsSpellKnown
+  if not known then return false end
+  local ok, yes = pcall(known, REINCARNATION)
+  return ok and yes and true or false
+end
+
+local function ankhCount()
+  local get = (C_Item and C_Item.GetItemCount) or _G.GetItemCount
+  return get and tonumber(get(ANKH)) or nil
+end
+
+-- Price for one purchase, how many items that gives, and how many the vendor has left (-1: no limit).
+local function merchantInfo(i)
+  if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
+    local info = C_MerchantFrame.GetItemInfo(i)
+    if info then return info.price, info.stackCount, info.numAvailable end
+  elseif GetMerchantItemInfo then
+    local _, _, price, stack, available = GetMerchantItemInfo(i)
+    return price, stack, available
+  end
+end
+
+local function buyAnkhs()
+  if R2F.playerClass ~= "SHAMAN" or not knowsReincarnation() then return end
+  if not (GetMerchantNumItems and GetMerchantItemID and BuyMerchantItem) then return end
+  local have = ankhCount()
+  if not have or have >= ANKH_WANT then return end
+  for i = 1, GetMerchantNumItems() or 0 do
+    if GetMerchantItemID(i) == ANKH then
+      local price, stack, available = merchantInfo(i)
+      if not price or price <= 0 then return end
+      stack = (stack and stack > 0) and stack or 1
+      local want = ANKH_WANT - have
+      if available and available >= 0 then want = math.min(want, available * stack) end
+      local afford = math.floor(GetMoney() * stack / price)
+      if afford < 1 then
+        R2F.Print(L.GP_ANKH_POOR)
+        return
+      end
+      want = math.min(want, afford)
+      if want < 1 then return end
+      BuyMerchantItem(i, want)
+      R2F.Print(L.GP_ANKH_BOUGHT:format(want, Gameplay.Money(math.ceil(price * want / stack))))
+      return
+    end
+  end
+end
+
+Gameplay.Register({
+  key = "ankhs", group = "auto", title = "GP_ANKH", tip = "GP_ANKH_TIP",
+  available = function() return R2F.playerClass == "SHAMAN" end,
+  events = {
+    MERCHANT_SHOW = buyAnkhs,
+  },
+})
+
 Gameplay.Register({
   key = "repair", group = "auto", title = "GP_REPAIR", tip = "GP_REPAIR_TIP",
   events = {

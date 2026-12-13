@@ -2847,6 +2847,30 @@ def test_gameplay_extras():
     lua3, T3 = gameplay2_runtime(backpack=False)
     check(lua3.eval("R2F.Gameplay.SetOn('bagslots', true)") is False and lua3.eval("R2FDB.gameplay.bagslots") is False,
           "17.2 no backpack button on this client: can't be switched on")
+    # --- Keep 5 Ankhs -----------------------------------------------------------------------------------------------
+    lua.execute("""BOUGHT = {} ANKHS = 2 MONEY = 100000
+      R2F.playerClass = 'SHAMAN' IsPlayerSpell = function(id) return id == 20608 end
+      C_Item = C_Item or {} C_Item.GetItemCount = function() return ANKHS end
+      GetMoney = function() return MONEY end
+      GetMerchantNumItems = function() return 2 end
+      GetMerchantItemID = function(i) return i == 2 and 17030 or 1 end
+      C_MerchantFrame = { GetItemInfo = function() return { price = 2000, stackCount = 1, numAvailable = -1 } end }
+      BuyMerchantItem = function(i, n) BOUGHT[#BOUGHT + 1] = i .. ':' .. n end""")
+    T.fire("MERCHANT_SHOW")
+    check(lua.eval("#BOUGHT") == 0, "ankhs: nothing bought while the switch is off")
+    lua.execute("R2F.Gameplay.SetOn('ankhs', true)")
+    T.fire("MERCHANT_SHOW")
+    check(lua.eval("table.concat(BOUGHT, ',')") == "2:3", "ankhs: tops 2 up to 5 from the vendor's Ankh row")
+    lua.execute("BOUGHT = {} ANKHS = 5")
+    T.fire("MERCHANT_SHOW")
+    check(lua.eval("#BOUGHT") == 0, "ankhs: already 5, nothing bought")
+    lua.execute("ANKHS = 0 MONEY = 4500")
+    T.fire("MERCHANT_SHOW")
+    check(lua.eval("table.concat(BOUGHT, ',')") == "2:2", "ankhs: only as many as the gold covers")
+    lua.execute("BOUGHT = {} IsPlayerSpell = function() return false end")
+    T.fire("MERCHANT_SHOW")
+    check(lua.eval("#BOUGHT") == 0, "ankhs: no Reincarnation, nothing bought")
+    lua.execute("R2F.Gameplay.SetOn('ankhs', false)")
     # --- Hide the bag bar -------------------------------------------------------------------------------------------
     lua.execute("""BAR = CreateFrame('Frame', 'BagsBar') BAR:Show()
       HOOKS = {}

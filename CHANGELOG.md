@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-13 (home page: site icons under Fellow travellers)
+- WoWSims added to the list. Eight links show the linked site's own favicon, stored in `assets/links/` (48px PNG, nothing loaded from the other sites). Icy Veins, Server Status and the DPS tier list keep our drawn icons (no icon could be fetched).
+
 ## 2026-12-13 (Keep 5 Ankhs, unreleased)
 - New Gameplay option (Vendors page): a Shaman who knows Reincarnation gets Ankhs topped up to 5 at any vendor that sells them, as far as the gold reaches. Off until ticked. Test 5.177.
 

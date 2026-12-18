@@ -23,7 +23,6 @@
     var t = el("div", "pvp-tip pvp-" + it.quality);
     var h = el("div", "h"), im = el("img"); im.src = iconFor(it); im.width = 44; im.height = 44; im.loading = "lazy"; im.alt = it.name + " icon";
     var hd = el("div"); hd.appendChild(el("div", "nm", it.name));
-    hd.appendChild(el("div", "sub", (it.quality === "epic" ? "Epic " : "Rare ") + it.slot + " Mail"));
     h.appendChild(im); h.appendChild(hd); t.appendChild(h);
     t.appendChild(el("div", "sub", "Binds when picked up"));
     var r = el("div", "r"); r.appendChild(el("span", "", it.slot)); r.appendChild(el("span", "", "Mail")); t.appendChild(r);

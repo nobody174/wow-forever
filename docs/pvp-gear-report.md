@@ -46,7 +46,7 @@ Then the `#0F0E0D` gradient overlay on top. No 404 flicker.
 3. Totals on screen: 59,200 Honor + 95 Marks, 16,650, 75,850, cap 25,000. Ticking Head (9,000) + epic Helm (2,650) gives 64,200 remaining and 80 Marks; 5 Marks in Warsong Gulch gives 75. Reload keeps all of it. With localStorage throwing, the page renders 16 cards, ticking still updates totals, no errors.
 4. Links: 32 unique link targets built. zamimg slot icons return 200. Metaforge returns 403 to every automated request from here, so those links are NOT verified.
 5. 375px: no horizontal overflow, screenshot checked at the top of the page only.
-6. Reference screenshot comparison NOT done: I do not have the screenshot. The card text order follows the spec's description. Subtitle is "Rare Head Mail" plus a separate "Head / Mail" row as the spec lists both; drop one if the screenshot shows only one.
+6. Reference screenshot comparison NOT done: I do not have the screenshot. The card text order follows the spec's description. The duplicate "Rare Head Mail" subtitle was dropped; the card keeps the "Head / Mail" row.
 Also: `python build.py` ok, `addon/tests/run_tests.py` 39208 passed, 0 failed.
 
 ## Open items

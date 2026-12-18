@@ -141,23 +141,24 @@
     });
     m.appendChild(bgs); root.appendChild(m);
 
-    var s1p = panel("Step 1: blue set", D.blueSet.name + ". Honor plus Marks. " + D.blueSet.note + ".");
+    var extras = blue.filter(function (i) { return SET_SLOTS.indexOf(i.slot) < 0; });
+    var exNote = extras.length ? " The totals above include " + extras.map(function (i) { return i.slot.toLowerCase(); }).join(" and ") + " (" + sum(extras, function (i) { return i.marks; }) + " Marks, " + num(sum(extras, function (i) { return i.honor; })) + " Honor): not set pieces, buy them only if you want them." : "";
+    var s1p = panel("Step 1: blue set", D.blueSet.name + ". Honor plus Marks. " + D.blueSet.note + "." + exNote);
     var g1 = el("div", "pvp-grid"); blue.forEach(function (i) { g1.appendChild(card(i, D.blueSet)); }); s1p.appendChild(g1); root.appendChild(s1p);
     var s2p = panel("Step 2: epic set", D.epicSet.name + ". Honor plus PvP rank. " + D.epicSet.note + ".");
     var g2 = el("div", "pvp-grid"); epic.forEach(function (i) { g2.appendChild(card(i, D.epicSet)); }); s2p.appendChild(g2); root.appendChild(s2p);
 
-    var cp = panel("Set bonuses", "Blue set against epic set.");
+    var cp = panel("Set bonuses", "What each set gives at 2, 3, 4 and 6 pieces worn. Wrist and waist do not count.");
     var tw = el("div", "pvp-tablewrap"), tb = el("table", "pvp-cmp"), tr = el("tr");
-    ["Pieces", D.blueSet.name, D.epicSet.name].forEach(function (h) { var th = el("th", "", h); th.scope = "col"; tr.appendChild(th); });
+    [D.blueSet.name, D.epicSet.name].forEach(function (h) { var th = el("th", "", h); th.scope = "col"; tr.appendChild(th); });
     var th0 = el("thead"); th0.appendChild(tr); tb.appendChild(th0);
-    var body = el("tbody"), pcs = [];
-    D.blueSet.bonuses.concat(D.epicSet.bonuses).forEach(function (b) { if (pcs.indexOf(b.pieces) < 0) pcs.push(b.pieces); });
-    pcs.sort(function (a, b) { return a - b; }).forEach(function (n) {
-      var r = el("tr"); r.appendChild(el("td", "", String(n)));
-      [D.blueSet, D.epicSet].forEach(function (s) { var b = s.bonuses.filter(function (x) { return x.pieces === n; })[0]; r.appendChild(el("td", "", b ? b.text : "-")); });
-      body.appendChild(r);
+    var body = el("tbody"), row = el("tr");
+    [D.blueSet, D.epicSet].forEach(function (st) {
+      var td = el("td"), ul = el("ul", "pvp-bl");
+      st.bonuses.forEach(function (b) { var li = el("li"); li.appendChild(el("b", "", b.pieces + " pieces: ")); li.appendChild(document.createTextNode(b.text)); ul.appendChild(li); });
+      td.appendChild(ul); row.appendChild(td);
     });
-    tb.appendChild(body); tw.appendChild(tb); cp.appendChild(tw); root.appendChild(cp);
+    body.appendChild(row); tb.appendChild(body); tw.appendChild(tb); cp.appendChild(tw); root.appendChild(cp);
 
     var ft = el("p", "foot", "Data checked " + D.dataCheckedAt + " against the Metaforge Forever database. Stats and item levels can change with Blizzard patches: verify in game.");
     root.appendChild(ft);

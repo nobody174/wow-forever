@@ -93,6 +93,10 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
     background:var(--noise),linear-gradient(90deg,var(--leather-800),var(--leather-600) 70%,var(--leather-800));
     border-right:2px solid var(--bronze-500);box-shadow:8px 0 30px rgba(var(--abyss-rgb),.8);
     transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .topbar nav{scrollbar-width:thin;scrollbar-color:var(--bronze-500) transparent}
+  .topbar nav::-webkit-scrollbar{width:8px}
+  .topbar nav::-webkit-scrollbar-thumb{background:var(--bronze-500);border-radius:var(--radius)}
+  .topbar nav::-webkit-scrollbar-track{background:transparent}
   .topbar.menu-open nav{transform:none;visibility:visible;transition:transform .22s ease}
   .topbar .menu-close{display:flex;align-self:flex-end;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0 10px 4px 0;
     font:400 28px/1 var(--sans);color:var(--vellum);background:transparent;border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
@@ -316,7 +320,7 @@ body .copy.done{color:var(--gold-300);background:radial-gradient(circle at 36% 3
 .tabgroup .panel .top.bare + pre::before{content:"";float:right;width:36px;height:18px}
 </style>
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=23">
+<link rel="stylesheet" href="pages.css?v=24">
 </head>
 <body class="pg-macros">
 <div class="topbar">

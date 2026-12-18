@@ -50,8 +50,8 @@ Then the `#0F0E0D` gradient overlay on top. No 404 flicker.
 Also: `python build.py` ok, `addon/tests/run_tests.py` 39208 passed, 0 failed.
 
 ## Open items
-- **Blue Shoulders and Blue Girdle:** Metaforge (and the fetch tool) returned 403. Stats and itemId stay null; cards show "Stats not available yet". Need a browser fetch.
-- **Item icons:** could not be resolved (Metaforge, Wowhead blocked). All cards use generic slot icons from `slotIcons`; set `"icon"` per item in the JSON when known.
+- **Blue Shoulders (274181) and Girdle (274214):** stats, IDs and icons were read in a real browser from Metaforge on 2026-12-18 and added. The Girdle shows no Equip line.
+- **Item icons:** could not be resolved (Metaforge, Wowhead blocked). Only the Headguard (inv_helmet_09), Shoulders and Girdle have real icons; the other 13 use generic slot icons from `slotIcons`; set `"icon"` per item in the JSON when known.
 - Headguard/Hauberk "Equip" text is the data's "(listed)" wording, shown as is.
 - No background art yet: generate `assets/bg/pvp-shaman.webp` / `pvp-default.webp` from `docs/pvp-background-prompts.md`; the page picks them up automatically.
 - Not done: CHANGELOG / news.json entry (do when it ships), browser-review skill (no DESIGN-BRIEF.md run requested here), desktop screenshot of the card grid.

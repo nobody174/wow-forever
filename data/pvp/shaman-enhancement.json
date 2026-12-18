@@ -38,7 +38,7 @@
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_helmet_09"
    },
    {
     "slot": "Shoulders",
@@ -48,15 +48,15 @@
     "marks": 10,
     "battleground": "Arathi Basin",
     "armor": 266,
-    "stamina": null,
-    "intellect": null,
-    "strength": null,
-    "equip": "?",
-    "itemId": null,
+    "stamina": 19,
+    "intellect": 6,
+    "strength": 10,
+    "equip": "+7 spell damage/healing",
+    "itemId": 274181,
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_shoulder_04"
    },
    {
     "slot": "Chest",
@@ -120,15 +120,15 @@
     "marks": 10,
     "battleground": "Arathi Basin",
     "armor": 199,
-    "stamina": null,
-    "intellect": null,
-    "strength": null,
-    "equip": "?",
-    "itemId": null,
+    "stamina": 19,
+    "intellect": 8,
+    "strength": 12,
+    "equip": null,
+    "itemId": 274214,
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_belt_14"
    },
    {
     "slot": "Legs",

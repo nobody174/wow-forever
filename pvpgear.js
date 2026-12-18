@@ -21,7 +21,8 @@
 
   function tooltip(it, set, tier) {
     var t = el("div", "pvp-tip pvp-" + it.quality);
-    var h = el("div", "h"), im = el("img"); im.src = iconFor(it); im.width = 44; im.height = 44; im.loading = "lazy"; im.alt = it.name + " icon";
+    var h = el("div", "h"), im = el("img"); im.src = iconFor(it); im.width = 44; im.height = 44; im.loading = "eager"; im.alt = it.name + " icon";
+    im.onerror = function () { var f = ICON + (D.slotIcons[it.slot] || "inv_misc_questionmark") + ".jpg"; im.onerror = null; if (im.src !== f) im.src = f; };
     var hd = el("div"); hd.appendChild(el("div", "nm", it.name));
     h.appendChild(im); h.appendChild(hd); t.appendChild(h);
     t.appendChild(el("div", "sub", "Binds when picked up"));

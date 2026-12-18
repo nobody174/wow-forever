@@ -49,6 +49,37 @@
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   window.addEventListener("scroll", solid, { passive: true });
+  // Classes menu: a button that opens the nine class hubs with their specs (plain links, so it also works without this script).
+  var cm = bar.querySelector(".nav-classes"), cbtn = cm && cm.querySelector(".nav-classes-btn");
+  function menuLinks() { return cm ? Array.prototype.slice.call(cm.querySelectorAll(".classes-menu a")) : []; }
+  function menuOpen() { return cm && cm.classList.contains("open"); }
+  function setMenu(open, focusBtn) {
+    if (!cm || open === menuOpen()) return;
+    cm.classList.toggle("open", open);
+    cbtn.setAttribute("aria-expanded", String(open));
+    if (!open && focusBtn) cbtn.focus({ preventScroll: true });
+  }
+  if (cm && cbtn) {
+    var here = location.pathname.replace(/^.*\/wow-forever\//, "/").replace(/\/+$/, "");
+    menuLinks().forEach(function (a) {
+      if (a.pathname.replace(/^.*\/wow-forever\//, "/") === here) { a.setAttribute("aria-current", "page"); cbtn.classList.add("here"); }
+    });
+    if (/\/guides\//.test(location.pathname)) cbtn.classList.add("here");
+    cbtn.addEventListener("click", function () { setMenu(!menuOpen(), false); });
+    cm.addEventListener("keydown", function (e) {
+      var links = menuLinks(), i = links.indexOf(document.activeElement);
+      if (e.target === cbtn && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); setMenu(true, false); (e.key === "ArrowDown" ? links[0] : links[links.length - 1]).focus(); return; }
+      if (i < 0) return;
+      var next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: links.length - 1 }[e.key];
+      if (next == null) return;
+      e.preventDefault();
+      if (next < 0) { cbtn.focus(); return; }
+      if (links[next]) links[next].focus();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuOpen()) { e.preventDefault(); setMenu(false, cm.contains(document.activeElement)); } });
+    document.addEventListener("click", function (e) { if (menuOpen() && !cm.contains(e.target)) setMenu(false, false); });
+    cm.addEventListener("focusout", function (e) { if (menuOpen() && e.relatedTarget && !cm.contains(e.relatedTarget)) setMenu(false, false); });
+  }
   if (!btn || !close) return;
   function isOpen() { return bar.classList.contains("menu-open"); }
   function set(open, giveFocusBack) {
@@ -62,11 +93,11 @@
     else if (giveFocusBack) btn.focus({ preventScroll: true });
   }
   btn.addEventListener("click", function () { set(!isOpen(), true); });
-  close.addEventListener("click", function () { set(false, true); });
+  close.addEventListener("click", function () { setMenu(false, false); set(false, true); });
   bar.querySelector(".menu-shade").addEventListener("click", function () { set(false, true); });
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false, false); });
   document.addEventListener("keydown", function (e) {
-    if (!isOpen()) return;
+    if (e.defaultPrevented || !isOpen()) return;
     if (e.key === "Escape") { e.preventDefault(); set(false, true); return; }
     if (e.key !== "Tab") return;
     // Tab stays inside the drawer while it is open.

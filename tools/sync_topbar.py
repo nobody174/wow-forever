@@ -40,6 +40,29 @@ CSS = BEGIN + r"""
 .topbar nav a:hover{color:var(--vellum);background-size:calc(100% - 28px) 1px}
 .topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
 .topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
+/* Classes menu: a button that opens a panel of the nine classes with their specs, centred under the bar */
+.topbar .nav-classes{display:contents}
+.topbar .nav-classes-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;cursor:pointer;
+  font:400 15px/1.1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--vellum-dim);text-shadow:0 1px 2px var(--abyss);background:transparent;border:0;border-radius:0;
+  background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
+.topbar .nav-classes-btn::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s ease}
+.topbar .nav-classes.open .nav-classes-btn::after{margin-top:3px;transform:rotate(225deg)}
+.topbar .nav-classes-btn:hover,.topbar .nav-classes.open .nav-classes-btn{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar .nav-classes-btn.here{color:var(--gold-300)}
+.topbar .classes-menu{display:none;position:absolute;left:50%;top:100%;z-index:30;width:min(860px,96vw);transform:translateX(-50%);
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;padding:14px 18px 16px;text-align:left;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600),var(--leather-800));border:1px solid var(--bronze-500);border-top:0;border-radius:0 0 var(--radius) var(--radius);
+  box-shadow:0 14px 30px rgba(var(--abyss-rgb),.75)}
+.topbar .nav-classes.open .classes-menu{display:grid}
+.topbar .cm-class{display:flex;flex-direction:column;padding:6px 0 8px;border-bottom:1px solid rgba(var(--abyss-rgb),.5)}
+.topbar .classes-menu a{min-height:36px;padding:2px 8px;gap:8px;font:400 15px/1.2 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--vellum-dim);background:none}
+.topbar .classes-menu a:hover,.topbar .classes-menu a:focus-visible{color:var(--vellum);background:rgba(var(--abyss-rgb),.4)}
+.topbar .classes-menu a[aria-current="page"]{color:var(--gold-300)}
+.topbar .classes-menu a[aria-current="page"]::after{display:none}
+.topbar .classes-menu a.cm-hub{min-height:40px;font:400 16px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--own,var(--gold-300));border-bottom:1px solid var(--bronze-500)}
+.topbar .classes-menu a.cm-hub img{width:24px;height:24px;border:1px solid var(--own,var(--bronze-500));border-radius:50%}
+.topbar .cm-spec{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.topbar .classes-menu a.cm-pvp{min-height:28px;margin-right:2px;padding:0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-300);border:1px solid var(--bronze-500);border-radius:var(--radius)}
 /* the main tool carries a small gem */
 @media (min-width:701px){
   .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
@@ -76,6 +99,20 @@ CSS = BEGIN + r"""
   .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
   .topbar nav a[aria-current="page"]::after{display:none}
   .topbar nav a[aria-current="page"]::before{background:var(--gold-300);border-color:var(--gold-300);box-shadow:0 0 10px var(--gold-300)}
+  .topbar .nav-group.nav-classes-group{display:none}
+  .topbar .nav-classes{display:block;flex:none}
+  .topbar .nav-classes-btn{width:100%;min-height:52px;padding:0 20px;gap:14px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum);
+    background:transparent;border-bottom:1px solid rgba(var(--abyss-rgb),.45);justify-content:space-between;text-shadow:none}
+  .topbar .nav-classes-btn.here{color:var(--gold-300)}
+  .topbar .classes-menu{position:static;display:none;width:auto;transform:none;grid-template-columns:1fr;gap:0;padding:0;border:0;border-radius:0;
+    background:rgba(var(--abyss-rgb),.35);box-shadow:none}
+  .topbar .nav-classes.open .classes-menu{display:block}
+  .topbar .cm-class{padding:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45)}
+  .topbar nav .classes-menu a,.topbar nav .classes-menu a:hover{min-height:44px;padding:0 20px 0 34px;font:400 16px/1.2 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--vellum-dim);border:0;background:transparent}
+  .topbar nav .classes-menu a::before{display:none}
+  .topbar nav .classes-menu a.cm-hub{min-height:48px;padding-left:20px;font:400 17px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--own,var(--gold-300))}
+  .topbar nav .classes-menu a.cm-pvp{min-height:44px;margin:0;padding:0 20px;border:0;font-size:13px}
+  .topbar .cm-spec{display:flex;justify-content:space-between}
   .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
   .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
 }

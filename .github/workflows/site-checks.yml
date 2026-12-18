@@ -1,5 +1,6 @@
 # Site-only checks: the shared top bar CSS must be identical on every page (CLAUDE.md hard rule 3).
 # Fix a failure with: python tools/sync_topbar.py (and python build.py so macros.html follows template.html).
+# Nav links, Classes menu and class tab strips: python tools/sync_nav.py rewrites them (then python tools/gen_quickstart.py).
 # Quick starts: python tools/gen_quickstart.py regenerates the pages; python tools/check_quickstart.py names the problem.
 # Links: python tools/check_links.py names the broken link and the page it is on.
 name: Site checks
@@ -11,6 +12,7 @@ on:
       - "*.html"
       - "guides/*.html"
       - "tools/sync_topbar.py"
+      - "tools/sync_nav.py"
       - "tools/check_links.py"
       - "tools/gen_quickstart.py"
       - "tools/check_quickstart.py"
@@ -27,6 +29,7 @@ on:
       - "*.html"
       - "guides/*.html"
       - "tools/sync_topbar.py"
+      - "tools/sync_nav.py"
       - "tools/check_links.py"
       - "tools/gen_quickstart.py"
       - "tools/check_quickstart.py"
@@ -52,6 +55,8 @@ jobs:
           python-version: "3.12"
       - name: Top bar identical on every page
         run: python tools/sync_topbar.py --check
+      - name: Nav links and class tabs
+        run: python tools/sync_nav.py --check
       - name: Data date matches the content
         run: python build.py --check-data-version
       - name: Internal links and anchors resolve

@@ -173,6 +173,7 @@ first one in which the code is a legal build is the right one.
 
 ## Shared chrome
 - Top bar: CSS from `tools/sync_topbar.py`; markup (nav groups, menu button, shade) is in every page. `nav.js` runs the phone drawer, sets `--topbar-h` and adds `.scrolled` (homepage see-through). Bump its `?v=` when it changes.
+- Nav links, the Classes menu and the class tab strip (Overview, specs, PvP gear on every class page) are written by `tools/sync_nav.py` into all pages (`--check` in CI); run `python tools/gen_quickstart.py` after it. Menu and tabs read `tools/quickstart/*.json` and `data/pvp/*.json`. Menu behaviour is in `nav.js`, its CSS in `tools/sync_topbar.py`, the tab CSS at the end of `pages.css`. A new PvP page `guides/<spec>-pvp.html` appears in both automatically.
 - Footer: injected by `footer.js` (stone plinth).
 - talents.html: the Talented switch lives in the "Rites" popover.
 - Spec sigils: `specs.css` (`<i class="sig" data-spec="class-spec">`); `TalentCalc.specOf(class, code)` picks the spec of a share code.

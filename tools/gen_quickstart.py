@@ -18,13 +18,14 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from sync_topbar import CSS as TOPBAR_CSS  # noqa: E402
+import sync_nav  # noqa: E402
 
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"   # one place to change if icons are ever cached locally
 QS_VERSION = "20261210b"          # ?v= of quickstart.css and quickstart.js; every generated page gets the same one (bump here, regenerate)
 # quickstart.css comes first on purpose: its rules used to be inline in <style>, i.e. before every linked sheet
 LINKS = ('<link rel="stylesheet" href="quickstart.css?v=%s">\n<link rel="stylesheet" href="talentcalc.css?v=20261210b">\n'
          '<link rel="stylesheet" href="specs.css?v=2">\n<link rel="stylesheet" href="theme.css?v=4">\n'
-         '<link rel="stylesheet" href="pages.css?v=22">') % QS_VERSION
+         '<link rel="stylesheet" href="pages.css?v=23">') % QS_VERSION
 SCRIPTS = ["talentcalc.js?v=20261210b", "class-macros.js?v=3"]
 ARROW = '<span class="ar" aria-hidden="true">&rarr;</span>'
 
@@ -76,27 +77,11 @@ HEAD = """<!DOCTYPE html>
 @TOPBAR@
 """
 
-TOPBAR = r"""<div class="topbar">
-  <a class="site-title" href="index.html">Road to Forever</a>
-  <nav id="site-nav" aria-label="Site">
-    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>
-    <a class="nav-home" href="index.html">Home</a>
-    <span class="nav-group">Character</span>
-    <a href="builds.html">Builds</a>
-    <a href="talents.html">Talent / Legacy Calc</a>
-    <a href="professions.html">Professions</a>
-    <a href="auction-house.html">Auction House</a>
-    <span class="nav-group">Interface</span>
-    <a href="macros.html">Macros</a>
-    <a href="addons.html">Addons</a>
-    <span class="nav-group nav-more">More</span>
-    <a class="nav-more" href="library-books.html">Library Books</a>
-    <a class="nav-more" href="news.html">News</a>
-  </nav>
+TOPBAR = ('<div class="topbar">\n  <a class="site-title" href="index.html">Road to Forever</a>\n' + sync_nav.nav_html() + """
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <div class="menu-shade"></div>
 </div>
-<script src="nav.js?v=12" defer></script>"""
+<script src="nav.js?v=%d" defer></script>""" % sync_nav.NAV_JS_V)
 
 
 
@@ -252,7 +237,7 @@ def main():
     for path in sorted(glob.glob(os.path.join(ROOT, "tools", "quickstart", "*.json"))):
         d = json.load(open(path, encoding="utf-8"))
         file = os.path.splitext(os.path.basename(path))[0]
-        new = page(d, file, colors[d["class"]])
+        new = sync_nav.sync_text(page(d, file, colors[d["class"]]), "guides/" + file + ".html")   # adds the class tab strip
         target = os.path.join(ROOT, "guides", file + ".html")
         old = open(target, encoding="utf-8", newline="").read() if os.path.exists(target) else None
         if old != new:

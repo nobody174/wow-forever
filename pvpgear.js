@@ -122,7 +122,7 @@
     p.appendChild(el("h2", "", "Totals")); p.appendChild(el("p", "sub", "Tick Bought on a card and the remaining numbers update."));
     var g = el("div", "pvp-sums");
     g.appendChild(sumBox("sum-blue", "Blue set (Step 1)")); g.appendChild(sumBox("sum-seal", "Epic set (Step 2)")); g.appendChild(sumBox("sum-all", "Grand total"));
-    g.appendChild(sumBox("sum-cap", "Honor cap")); g.appendChild(sumBox("sum-rem", "Honor still to spend", true)); g.appendChild(sumBox("sum-marks", "Marks still to farm", true));
+    g.appendChild(sumBox("sum-cap", "Honor cap: the most you can hold at once")); g.appendChild(sumBox("sum-rem", "Honor still to spend", true)); g.appendChild(sumBox("sum-marks", "Marks still to farm", true));
     p.appendChild(g); root.appendChild(p);
 
     var m = panel("Marks to farm", "Marks are per battleground. Type how many you hold in each.");
@@ -158,7 +158,7 @@
     });
     tb.appendChild(body); tw.appendChild(tb); cp.appendChild(tw); root.appendChild(cp);
 
-    var ft = el("p", "foot", "Data checked " + D.dataCheckedAt + ". Stats and item levels can change with Blizzard patches: verify in game. Source: " + D.verifiedAgainst);
+    var ft = el("p", "foot", "Data checked " + D.dataCheckedAt + " against the Metaforge Forever database. Stats and item levels can change with Blizzard patches: verify in game.");
     root.appendChild(ft);
     update();
   }

@@ -19,7 +19,7 @@
 .pvp-bar{height:6px;margin-top:8px;background:var(--abyss);border:1px solid var(--edge)}
 .pvp-bar i{display:block;height:100%;width:0;background:var(--gold-400)}
 .pvp-have{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
-.pvp-have input{width:90px;padding:6px 8px;font:15px var(--sans);color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius)}
+.pvp-have input{width:90px;min-height:44px;padding:6px 8px;font:15px var(--sans);color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius)}
 .pvp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .pvp-item{display:flex;flex-direction:column;gap:8px;min-width:0}
 .pvp-item.got{opacity:.55}
@@ -41,7 +41,8 @@
 .pvp-rank{padding:0 7px;border:1px solid var(--q-epic);border-radius:var(--radius);color:#d9a8ff}
 .pvp-lk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .pvp-lk a{color:var(--gold-300)}
-.pvp-bought{display:flex;align-items:center;gap:8px;font-size:14px;min-height:32px}
+.pvp-bought{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;cursor:pointer}
+.pvp-bought input{width:24px;height:24px;margin:0;flex:none}
 .pvp-cmp{width:100%;border-collapse:collapse;font-size:14px}
 .pvp-cmp th,.pvp-cmp td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
 .pvp-cmp th{font:400 13px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}

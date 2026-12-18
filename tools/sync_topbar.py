@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["addons", "builds", "guides/hunter", "guides/shaman-resto-guide", "index", "library-books", "news", "professions", "auction-house", "talents",
+PAGES = ["addons", "builds", "guides/hunter", "guides/shaman-resto-guide", "guides/shaman-enhancement-pvp", "index", "library-books", "news", "professions", "auction-house", "talents",
          "template", "macros"]  # macros.html is generated from template.html; kept in step here so a stale build shows up
 import glob  # noqa: E402
 PAGES += sorted("guides/" + os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ROOT, "tools", "quickstart", "*.json")))  # generated quick starts and hubs

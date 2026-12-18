@@ -1,0 +1,50 @@
+/* PvP gear pages (pvpgear.js). Item-quality colours are game colours, scoped here on purpose. */
+.pvp{--q-rare:#4a9dff;--q-epic:#a335ee;--q-equip:#1eff00;--q-set:#ffd100}
+.pvp-bg{position:relative}
+.pvp .banner-art i{background-image:var(--pvp-art,var(--spec-art))}
+.pvp .banner::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(15,14,13,.7),rgba(15,14,13,.85))}
+.pvp-crumbs{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.pvp-crumbs a,.pvp-sib a{color:var(--gold-300)}
+.pvp-sib{margin:8px 0 14px;font-size:14px;color:var(--muted)}
+.pvp-note{margin:6px 0 0;font-size:14px;color:var(--vellum-dim)}
+.pvp-sums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pvp-sum{padding:10px 12px;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
+.pvp-sum b{display:block;font:400 20px/1.2 var(--serif);color:var(--gold-300);white-space:nowrap}
+.pvp-sum span{font-size:13px;color:var(--muted)}
+.pvp-sum.warn b{color:#ffb454}
+.pvp-bgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.pvp-bgc{padding:10px 12px;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
+.pvp-bgc b{font:400 15px var(--serif);color:var(--gold-300)}
+.pvp-bgc small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pvp-bar{height:6px;margin-top:8px;background:var(--abyss);border:1px solid var(--edge)}
+.pvp-bar i{display:block;height:100%;width:0;background:var(--gold-400)}
+.pvp-have{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.pvp-have input{width:90px;min-height:44px;padding:6px 8px;font:15px var(--sans);color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius)}
+.pvp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.pvp-item{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pvp-item.got{opacity:.55}
+.pvp-tip{padding:10px 12px;background:rgba(10,10,18,.94);border:1px solid #3a3a46;border-radius:var(--radius);font:14px/1.45 var(--sans);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.pvp-tip .h{display:flex;gap:10px;align-items:flex-start}
+.pvp-tip img{flex:none;width:44px;height:44px;border:2px solid var(--q);border-radius:var(--radius);background:var(--stone-900)}
+.pvp-tip .nm{font:700 15px/1.25 var(--sans);color:var(--q)}
+.pvp-tip .sub{margin:1px 0 0;font-size:13px;color:#fff}
+.pvp-tip .r{display:flex;justify-content:space-between;gap:8px}
+.pvp-tip .eq{color:var(--q-equip)}
+.pvp-tip .set{color:var(--q-set);margin-top:8px}
+.pvp-tip .gr{color:#8d8d93}
+.pvp-tip .none{color:#ffb454}
+.pvp-tip ul{list-style:none;margin:0;padding:0}
+.pvp-tip .sb{margin-top:6px}
+.pvp-rare{--q:var(--q-rare)}.pvp-epic{--q:var(--q-epic)}
+.pvp-cost{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--vellum-dim)}
+.pvp-cost b{color:var(--gold-300);font-weight:400}
+.pvp-rank{padding:0 7px;border:1px solid var(--q-epic);border-radius:var(--radius);color:#d9a8ff}
+.pvp-lk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.pvp-lk a{color:var(--gold-300)}
+.pvp-bought{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;cursor:pointer}
+.pvp-bought input{width:24px;height:24px;margin:0;flex:none}
+.pvp-cmp{width:100%;border-collapse:collapse;font-size:14px}
+.pvp-cmp th,.pvp-cmp td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
+.pvp-cmp th{font:400 13px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pvp-tablewrap{overflow-x:auto}
+@media (max-width:600px){.pvp-sums{grid-template-columns:repeat(2,minmax(0,1fr))}.pvp-sums .pvp-sum:first-child,.pvp-sums .pvp-sum:nth-child(4){grid-column:1/-1}.pvp-sum b{font-size:17px}}

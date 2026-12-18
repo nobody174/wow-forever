@@ -1,0 +1,177 @@
+/* PvP gear page: builds everything from the JSON named in #pvp[data-src]. New class = new JSON file + a page with the same shell. */
+(function () {
+  "use strict";
+  var ICON = "https://wow.zamimg.com/images/wow/icons/large/";
+  var root = document.getElementById("pvp");
+  if (!root) return;
+  var store = { get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage blocked: page still works */ } } };
+  var D, KEY, S = { bought: {}, marks: {} };
+  var SET_SLOTS = ["Head", "Shoulders", "Chest", "Hands", "Legs", "Feet"];
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function num(n) { return Number(n).toLocaleString("en-US"); }
+  function id(it) { return it.metaforgeSlug; }
+  function load() {
+    try { var o = JSON.parse(store.get(KEY) || "{}"); if (o && typeof o === "object") { S.bought = o.bought || {}; S.marks = o.marks || {}; } } catch (e) { /* ignore */ }
+  }
+  function save() { store.set(KEY, JSON.stringify(S)); }
+
+  function iconFor(it) { return ICON + (it.icon || D.slotIcons[it.slot] || "inv_misc_questionmark") + ".jpg"; }
+
+  function tooltip(it, set, tier) {
+    var t = el("div", "pvp-tip pvp-" + it.quality);
+    var h = el("div", "h"), im = el("img"); im.src = iconFor(it); im.width = 44; im.height = 44; im.loading = "eager"; im.alt = it.name + " icon";
+    im.onerror = function () { var f = ICON + (D.slotIcons[it.slot] || "inv_misc_questionmark") + ".jpg"; im.onerror = null; if (im.src !== f) im.src = f; };
+    var hd = el("div"); hd.appendChild(el("div", "nm", it.name));
+    h.appendChild(im); h.appendChild(hd); t.appendChild(h);
+    t.appendChild(el("div", "sub", "Binds when picked up"));
+    var r = el("div", "r"); r.appendChild(el("span", "", it.slot)); r.appendChild(el("span", "", "Mail")); t.appendChild(r);
+    if (it.stamina == null && it.armor != null) {
+      t.appendChild(el("div", "", num(it.armor) + " Armor"));
+      t.appendChild(el("div", "none", "Stats not available yet"));
+    } else {
+      if (it.armor != null) t.appendChild(el("div", "", num(it.armor) + " Armor"));
+      if (it.strength) t.appendChild(el("div", "", "+" + it.strength + " Strength"));
+      if (it.stamina) t.appendChild(el("div", "", "+" + it.stamina + " Stamina"));
+      if (it.intellect) t.appendChild(el("div", "", "+" + it.intellect + " Intellect"));
+      if (it.equip && it.equip !== "?") t.appendChild(el("div", "eq", "Equip: " + it.equip));
+    }
+    if (SET_SLOTS.indexOf(it.slot) >= 0) {
+      t.appendChild(el("div", "set", set.name + " (0/" + SET_SLOTS.length + ")"));
+      var ul = el("ul", "gr");
+      set.pieces.forEach(function (p) { if (SET_SLOTS.indexOf(p.slot) >= 0) ul.appendChild(el("li", "", p.name)); });
+      t.appendChild(ul);
+      var sb = el("div", "sb gr");
+      set.bonuses.forEach(function (b) { sb.appendChild(el("div", "", "(" + b.pieces + ") Set: " + b.text)); });
+      t.appendChild(sb);
+    }
+    t.appendChild(el("div", "", "Classes: " + D.class));
+    t.appendChild(el("div", "", "Requires Level " + it.requiredLevel));
+    return t;
+  }
+
+  function card(it, set) {
+    var w = el("article", "pvp-item"); w.setAttribute("data-id", id(it));
+    w.appendChild(tooltip(it, set));
+    var c = el("div", "pvp-cost");
+    if (it.quality === "epic") {
+      var a = el("span"); a.appendChild(el("b", "", num(it.honor))); a.appendChild(document.createTextNode(" Honor")); c.appendChild(a);
+      c.appendChild(el("span", "pvp-rank", "Rank " + it.rank));
+    } else {
+      var b1 = el("span"); b1.appendChild(el("b", "", num(it.honor))); b1.appendChild(document.createTextNode(" Honor")); c.appendChild(b1);
+      var b2 = el("span"); b2.appendChild(el("b", "", it.marks)); b2.appendChild(document.createTextNode(" Marks, " + it.battleground)); c.appendChild(b2);
+    }
+    w.appendChild(c);
+    var lk = el("div", "pvp-lk");
+    var m = el("a", "", "View on Metaforge"); m.href = "https://metaforge.app/wow-forever/database/armor/" + it.metaforgeSlug;
+    var q = el("a", "", "Wowhead search"); q.href = "https://www.wowhead.com/search?q=" + encodeURIComponent(it.name);
+    [m, q].forEach(function (a2) { a2.target = "_blank"; a2.rel = "noopener"; lk.appendChild(a2); });
+    w.appendChild(lk);
+    var lab = el("label", "pvp-bought"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.bought[id(it)];
+    cb.addEventListener("change", function () { if (cb.checked) S.bought[id(it)] = 1; else delete S.bought[id(it)]; save(); update(); });
+    lab.appendChild(cb); lab.appendChild(document.createTextNode("Bought")); w.appendChild(lab);
+    if (cb.checked) w.classList.add("got");
+    return w;
+  }
+
+  function sum(a, f) { return a.reduce(function (n, x) { return n + f(x); }, 0); }
+  var blue, epic, bgNames;
+
+  function update() {
+    var all = blue.concat(epic);
+    document.querySelectorAll(".pvp-item").forEach(function (n) { n.classList.toggle("got", !!S.bought[n.getAttribute("data-id")]); });
+    var left = function (a) { return a.filter(function (i) { return !S.bought[id(i)]; }); };
+    var bH = sum(blue, function (i) { return i.honor; }), eH = sum(epic, function (i) { return i.honor; });
+    var rem = sum(left(all), function (i) { return i.honor; });
+    set("sum-blue", num(bH) + " Honor + " + sum(blue, function (i) { return i.marks; }) + " Marks");
+    set("sum-seal", num(eH) + " Honor");
+    set("sum-all", num(bH + eH) + " Honor");
+    set("sum-cap", num(D.honorCap) + " Honor");
+    set("sum-rem", num(rem) + " Honor");
+    var farm = 0;
+    bgNames.forEach(function (bg, k) {
+      var need = sum(left(blue).filter(function (i) { return i.battleground === bg; }), function (i) { return i.marks; });
+      var tot = sum(blue.filter(function (i) { return i.battleground === bg; }), function (i) { return i.marks; });
+      var have = Math.max(0, parseInt(S.marks[bg], 10) || 0), more = Math.max(0, need - have);
+      farm += more;
+      var slots = left(blue).filter(function (i) { return i.battleground === bg; }).map(function (i) { return i.slot; });
+      set("bg-need-" + k, need ? more + " more Marks (" + slots.join(", ") + ")" : "Nothing left to buy here");
+      var bar = document.getElementById("bg-bar-" + k);
+      if (bar) bar.style.width = (need ? Math.min(100, have / need * 100) : 100) + "%";
+      set("bg-tot-" + k, tot + " Marks for the full set");
+    });
+    set("sum-marks", farm + " Marks");
+  }
+  function set(i, t) { var e = document.getElementById(i); if (e) e.textContent = t; }
+
+  function panel(title, subText) {
+    var s = el("section", "pn"); s.style.setProperty("--c", D.color);
+    s.appendChild(el("h2", "", title)); if (subText) s.appendChild(el("p", "sub", subText)); return s;
+  }
+  function sumBox(idv, label, warn) { var d = el("div", "pvp-sum" + (warn ? " warn" : "")); var b = el("b", "", "-"); b.id = idv; d.appendChild(b); d.appendChild(el("span", "", label)); return d; }
+
+  function build() {
+    document.title = D.title + " — WoW Forever";
+    document.getElementById("pvp-h1").textContent = D.title;
+    document.getElementById("pvp-tag").textContent = D.tagline;
+    var hn = document.getElementById("pvp-horde"); if (hn) hn.textContent = D.hordeNote + " (" + D.setName + ", " + D.faction + ")";
+    blue = D.blueSet.pieces; epic = D.epicSet.pieces;
+    bgNames = []; blue.forEach(function (i) { if (bgNames.indexOf(i.battleground) < 0) bgNames.push(i.battleground); });
+    bgNames.sort(function (a, b) { return sum(blue.filter(function (i) { return i.battleground === a; }), function (i) { return i.marks; }) < sum(blue.filter(function (i) { return i.battleground === b; }), function (i) { return i.marks; }) ? 1 : -1; });
+    var p = el("section", "pn"); p.style.setProperty("--c", D.color);
+    p.appendChild(el("h2", "", "Totals")); p.appendChild(el("p", "sub", "Tick Bought on a card and the remaining numbers update."));
+    var g = el("div", "pvp-sums");
+    g.appendChild(sumBox("sum-blue", "Blue set (Step 1)")); g.appendChild(sumBox("sum-seal", "Epic set (Step 2)")); g.appendChild(sumBox("sum-all", "Grand total"));
+    g.appendChild(sumBox("sum-cap", "Honor cap: the most you can hold at once")); g.appendChild(sumBox("sum-rem", "Honor still to spend", true)); g.appendChild(sumBox("sum-marks", "Marks still to farm", true));
+    p.appendChild(g); root.appendChild(p);
+
+    var m = panel("Marks to farm", "Marks are per battleground. Type how many you hold in each.");
+    var bgs = el("div", "pvp-bgs");
+    bgNames.forEach(function (bg, k) {
+      var c = el("div", "pvp-bgc"); c.appendChild(el("b", "", bg));
+      var s1 = el("small"); s1.id = "bg-tot-" + k; c.appendChild(s1);
+      var hv = el("label", "pvp-have"); hv.appendChild(document.createTextNode("I have "));
+      var inp = el("input"); inp.type = "number"; inp.min = "0"; inp.inputMode = "numeric"; inp.setAttribute("aria-label", "Marks I have, " + bg);
+      inp.value = S.marks[bg] || ""; inp.placeholder = "0";
+      inp.addEventListener("input", function () { S.marks[bg] = inp.value; save(); update(); });
+      hv.appendChild(inp); c.appendChild(hv);
+      var bar = el("div", "pvp-bar"), fill = el("i"); fill.id = "bg-bar-" + k; bar.appendChild(fill); c.appendChild(bar);
+      var s2 = el("small"); s2.id = "bg-need-" + k; c.appendChild(s2); bgs.appendChild(c);
+    });
+    m.appendChild(bgs); root.appendChild(m);
+
+    var s1p = panel("Step 1: blue set", D.blueSet.name + ". Honor plus Marks. " + D.blueSet.note + ".");
+    var g1 = el("div", "pvp-grid"); blue.forEach(function (i) { g1.appendChild(card(i, D.blueSet)); }); s1p.appendChild(g1); root.appendChild(s1p);
+    var s2p = panel("Step 2: epic set", D.epicSet.name + ". Honor plus PvP rank. " + D.epicSet.note + ".");
+    var g2 = el("div", "pvp-grid"); epic.forEach(function (i) { g2.appendChild(card(i, D.epicSet)); }); s2p.appendChild(g2); root.appendChild(s2p);
+
+    var cp = panel("Set bonuses", "Blue set against epic set.");
+    var tw = el("div", "pvp-tablewrap"), tb = el("table", "pvp-cmp"), tr = el("tr");
+    ["Pieces", D.blueSet.name, D.epicSet.name].forEach(function (h) { var th = el("th", "", h); th.scope = "col"; tr.appendChild(th); });
+    var th0 = el("thead"); th0.appendChild(tr); tb.appendChild(th0);
+    var body = el("tbody"), pcs = [];
+    D.blueSet.bonuses.concat(D.epicSet.bonuses).forEach(function (b) { if (pcs.indexOf(b.pieces) < 0) pcs.push(b.pieces); });
+    pcs.sort(function (a, b) { return a - b; }).forEach(function (n) {
+      var r = el("tr"); r.appendChild(el("td", "", String(n)));
+      [D.blueSet, D.epicSet].forEach(function (s) { var b = s.bonuses.filter(function (x) { return x.pieces === n; })[0]; r.appendChild(el("td", "", b ? b.text : "-")); });
+      body.appendChild(r);
+    });
+    tb.appendChild(body); tw.appendChild(tb); cp.appendChild(tw); root.appendChild(cp);
+
+    var ft = el("p", "foot", "Data checked " + D.dataCheckedAt + " against the Metaforge Forever database. Stats and item levels can change with Blizzard patches: verify in game.");
+    root.appendChild(ft);
+    update();
+  }
+
+  function background(cls) {
+    var banner = document.querySelector(".pvp .banner"); if (!banner) return;
+    [ "assets/bg/pvp-" + cls + ".webp", "assets/bg/pvp-default.webp" ].reduce(function (next, url) {
+      return function () { var im = new Image(); im.onload = function () { banner.style.setProperty("--pvp-art", 'url("' + url + '")'); }; im.onerror = next; im.src = url; };
+    }, function () { /* no pvp art: the spec art stays */ })();
+  }
+
+  fetch(root.getAttribute("data-src")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+    D = j; KEY = "wf-pvp-" + D.specKey + "-v1"; load(); root.textContent = ""; build(); background(D.classKey);
+  }).catch(function () { root.textContent = "Could not load the gear data. Reload the page."; });
+})();

@@ -32,10 +32,10 @@
       t.appendChild(el("div", "none", "Stats not available yet"));
     } else {
       if (it.armor != null) t.appendChild(el("div", "", num(it.armor) + " Armor"));
-      if (it.strength) t.appendChild(el("div", "", "+" + it.strength + " Strength"));
       if (it.stamina) t.appendChild(el("div", "", "+" + it.stamina + " Stamina"));
       if (it.intellect) t.appendChild(el("div", "", "+" + it.intellect + " Intellect"));
-      if (it.equip && it.equip !== "?") t.appendChild(el("div", "eq", "Equip: " + it.equip));
+      if (it.strength) t.appendChild(el("div", "", "+" + it.strength + " Strength"));
+      [].concat(it.equip || []).forEach(function (line) { t.appendChild(el("div", "eq", "Equip: " + line)); });
     }
     if (SET_SLOTS.indexOf(it.slot) >= 0) {
       t.appendChild(el("div", "set", set.name + " (0/" + SET_SLOTS.length + ")"));
@@ -70,7 +70,7 @@
     w.appendChild(lk);
     var lab = el("label", "pvp-bought"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.bought[id(it)];
     cb.addEventListener("change", function () { if (cb.checked) S.bought[id(it)] = 1; else delete S.bought[id(it)]; save(); update(); });
-    lab.appendChild(cb); lab.appendChild(document.createTextNode("Bought")); w.appendChild(lab);
+    lab.appendChild(cb); lab.appendChild(el("span", "pvp-bt", "Bought")); w.appendChild(lab);
     if (cb.checked) w.classList.add("got");
     return w;
   }

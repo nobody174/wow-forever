@@ -33,7 +33,9 @@
     "stamina": 25,
     "intellect": 10,
     "strength": 12,
-    "equip": "+0.7% crit (listed)",
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
     "itemId": 274196,
     "itemLevel": 60,
     "requiredLevel": 55,
@@ -51,7 +53,9 @@
     "stamina": 19,
     "intellect": 6,
     "strength": 10,
-    "equip": "+7 spell damage/healing",
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
     "itemId": 274181,
     "itemLevel": 60,
     "requiredLevel": 55,
@@ -69,7 +73,9 @@
     "stamina": 25,
     "intellect": 10,
     "strength": 11,
-    "equip": "+0.7% crit (listed)",
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
     "itemId": 274194,
     "itemLevel": 60,
     "requiredLevel": 55,
@@ -105,7 +111,9 @@
     "stamina": 19,
     "intellect": 8,
     "strength": 8,
-    "equip": "+8 spell damage/healing",
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 8."
+    ],
     "itemId": 274177,
     "itemLevel": 60,
     "requiredLevel": 55,
@@ -141,7 +149,9 @@
     "stamina": 25,
     "intellect": 8,
     "strength": 14,
-    "equip": "+0.6% dodge",
+    "equip": [
+     "Increases your chance to dodge an attack by 0.6%."
+    ],
     "itemId": 274180,
     "itemLevel": 60,
     "requiredLevel": 55,
@@ -159,7 +169,10 @@
     "stamina": 17,
     "intellect": 5,
     "strength": 8,
-    "equip": "+7 spell dmg, Ghost Wolf +15% speed",
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7.",
+     "Increases the speed of your Ghost Wolf ability by 15%."
+    ],
     "itemId": 274192,
     "itemLevel": 60,
     "requiredLevel": 55,
@@ -195,7 +208,9 @@
     "stamina": 35,
     "intellect": 11,
     "strength": 16,
-    "equip": "+1.4% crit (listed)",
+    "equip": [
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
     "itemLevel": 68,
     "itemId": 274188,
     "requiredLevel": 60,
@@ -212,7 +227,9 @@
     "stamina": 27,
     "intellect": 8,
     "strength": 12,
-    "equip": "+14 spell damage/healing",
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 14."
+    ],
     "itemLevel": 68,
     "itemId": 274190,
     "requiredLevel": 60,
@@ -229,7 +246,9 @@
     "stamina": 35,
     "intellect": 11,
     "strength": 17,
-    "equip": "+1.5% crit (listed)",
+    "equip": [
+     "Improves your chance to get a critical strike by 1.5%."
+    ],
     "itemLevel": 70,
     "itemId": 274187,
     "requiredLevel": 60,
@@ -263,7 +282,9 @@
     "stamina": 27,
     "intellect": 10,
     "strength": 11,
-    "equip": "+14 spell damage/healing",
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 14."
+    ],
     "itemLevel": 68,
     "itemId": 274184,
     "requiredLevel": 60,
@@ -297,7 +318,9 @@
     "stamina": 35,
     "intellect": 10,
     "strength": 19,
-    "equip": "+1.3% dodge",
+    "equip": [
+     "Increases your chance to dodge an attack by 1.3%."
+    ],
     "itemLevel": 70,
     "itemId": 274189,
     "requiredLevel": 60,
@@ -314,7 +337,10 @@
     "stamina": 22,
     "intellect": 10,
     "strength": 13,
-    "equip": "+12 spell dmg, Ghost Wolf +15% speed",
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 12.",
+     "Increases the speed of your Ghost Wolf ability by 15%."
+    ],
     "itemLevel": 68,
     "itemId": 274183,
     "requiredLevel": 60,

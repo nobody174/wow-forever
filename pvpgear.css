@@ -7,9 +7,9 @@
 .pvp-crumbs a,.pvp-sib a{color:var(--gold-300)}
 .pvp-sib{margin:8px 0 14px;font-size:14px;color:var(--muted)}
 .pvp-note{margin:6px 0 0;font-size:14px;color:var(--vellum-dim)}
-.pvp-sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pvp-sums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pvp-sum{padding:10px 12px;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
-.pvp-sum b{display:block;font:400 22px/1.2 var(--serif);color:var(--gold-300)}
+.pvp-sum b{display:block;font:400 20px/1.2 var(--serif);color:var(--gold-300);white-space:nowrap}
 .pvp-sum span{font-size:13px;color:var(--muted)}
 .pvp-sum.warn b{color:#ffb454}
 .pvp-bgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
@@ -47,4 +47,4 @@
 .pvp-cmp th,.pvp-cmp td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
 .pvp-cmp th{font:400 13px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .pvp-tablewrap{overflow-x:auto}
-@media (max-width:480px){.pvp-sum b{font-size:19px}}
+@media (max-width:600px){.pvp-sums{grid-template-columns:repeat(2,minmax(0,1fr))}.pvp-sums .pvp-sum:first-child,.pvp-sums .pvp-sum:nth-child(4){grid-column:1/-1}.pvp-sum b{font-size:17px}}

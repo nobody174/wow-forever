@@ -74,7 +74,7 @@
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_chest_chain_16"
    },
    {
     "slot": "Wrist",
@@ -92,7 +92,7 @@
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_bracer_16"
    },
    {
     "slot": "Hands",
@@ -110,7 +110,7 @@
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_gauntlets_11"
    },
    {
     "slot": "Waist",
@@ -146,7 +146,7 @@
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_pants_09"
    },
    {
     "slot": "Feet",
@@ -164,7 +164,7 @@
     "itemLevel": 60,
     "requiredLevel": 55,
     "quality": "rare",
-    "icon": null
+    "icon": "inv_boots_07"
    }
   ]
  },
@@ -200,7 +200,7 @@
     "itemId": 274188,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_helmet_09"
    },
    {
     "slot": "Shoulders",
@@ -217,7 +217,7 @@
     "itemId": 274190,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_shoulder_29"
    },
    {
     "slot": "Chest",
@@ -234,7 +234,7 @@
     "itemId": 274187,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_chest_chain_11"
    },
    {
     "slot": "Wrist",
@@ -251,7 +251,7 @@
     "itemId": 274186,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_bracer_16"
    },
    {
     "slot": "Hands",
@@ -268,7 +268,7 @@
     "itemId": 274184,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_gauntlets_11"
    },
    {
     "slot": "Waist",
@@ -285,7 +285,7 @@
     "itemId": 274185,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_belt_14"
    },
    {
     "slot": "Legs",
@@ -302,7 +302,7 @@
     "itemId": 274189,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_pants_mail_15"
    },
    {
     "slot": "Feet",
@@ -319,7 +319,7 @@
     "itemId": 274183,
     "requiredLevel": 60,
     "quality": "epic",
-    "icon": null
+    "icon": "inv_boots_plate_06"
    }
   ],
   "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)"

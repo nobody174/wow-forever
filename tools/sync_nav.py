@@ -133,7 +133,7 @@ def tabs_html(page):
     return None
 
 
-CLASS_EXTRA = {"shaman": [("guides/shaman-resto-guide.html", "Restoration full guide")]}
+CLASS_EXTRA = {"shaman": [("guides/shaman-resto-guide.html", "Resto guide")]}
 
 
 def tabs_block(page):

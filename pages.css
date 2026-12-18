@@ -222,7 +222,7 @@ body.pg-library #trips .book input[type="checkbox"]:checked{background-image:url
 @media (max-width:1280px),(max-height:640px){body.fab-early .ts-fab,body.fab-early .list-fab{display:none}}
 /* class tab strip (tools/sync_nav.py): Overview, specs, PvP gear on every class page */
 .class-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0}
-.class-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:400 14px/1.1 var(--serif);letter-spacing:.1em;text-transform:uppercase;
+.class-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:400 14px/1.1 var(--serif);letter-spacing:.06em;text-transform:uppercase;
   color:var(--vellum-dim);text-decoration:none;background:var(--panel);border:1px solid var(--edge);border-bottom:2px solid var(--edge);border-radius:var(--radius)}
 .class-tabs a:hover{color:var(--vellum);border-bottom-color:var(--bronze-500)}
 .class-tabs a[aria-current="page"]{color:var(--gold-300);border-color:var(--bronze-500);border-bottom-color:var(--gold-400);background:var(--stone-900)}

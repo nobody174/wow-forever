@@ -17,7 +17,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["addons", "builds", "guides/hunter", "guides/shaman-resto-guide", "index", "library-books", "news", "professions", "auction-house", "talents",
-         "template", "macros"]  # macros.html is generated from template.html; kept in step here so a stale build shows up
+         "template", "macros", "guides/pvp-gear"]  # macros.html is generated from template.html; kept in step here so a stale build shows up
 import glob  # noqa: E402
 PAGES += sorted("guides/" + os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ROOT, "tools", "quickstart", "*.json")))  # generated quick starts and hubs
 import json  # noqa: E402
@@ -44,15 +44,15 @@ CSS = BEGIN + r"""
 .topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
 .topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
 /* Classes menu: a button that opens a panel of the nine classes with their specs, centred under the bar */
-.topbar .nav-classes{display:contents}
-.topbar .nav-classes-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;cursor:pointer;
+.topbar .nav-classes,.topbar .nav-moredrop{display:contents}
+.topbar .nav-classes-btn,.topbar .nav-more-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;cursor:pointer;
   font:400 15px/1.1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--vellum-dim);text-shadow:0 1px 2px var(--abyss);background:transparent;border:0;border-radius:0;
   background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
-.topbar .nav-classes-btn::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s ease}
-.topbar .nav-classes.open .nav-classes-btn::after{margin-top:3px;transform:rotate(225deg)}
-.topbar .nav-classes-btn:hover,.topbar .nav-classes.open .nav-classes-btn{color:var(--vellum);background-size:calc(100% - 28px) 1px}
-.topbar .nav-classes-btn.here{color:var(--gold-300)}
-.topbar .nav-classes-btn:focus-visible{outline:2px solid var(--bronze-500);outline-offset:2px}
+.topbar .nav-classes-btn::after,.topbar .nav-more-btn::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s ease}
+.topbar .nav-classes.open .nav-classes-btn::after,.topbar .nav-moredrop.open .nav-more-btn::after{margin-top:3px;transform:rotate(225deg)}
+.topbar .nav-classes-btn:hover,.topbar .nav-classes.open .nav-classes-btn,.topbar .nav-more-btn:hover,.topbar .nav-moredrop.open .nav-more-btn{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar .nav-classes-btn.here,.topbar .nav-more-btn.here{color:var(--gold-300)}
+.topbar .nav-classes-btn:focus-visible,.topbar .nav-more-btn:focus-visible{outline:2px solid var(--bronze-500);outline-offset:2px}
 .topbar .classes-menu{display:none;position:absolute;left:50%;top:100%;z-index:30;width:min(860px,96vw);transform:translateX(-50%);
   grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;padding:14px 18px 16px;text-align:left;
   background:var(--noise),linear-gradient(180deg,var(--leather-600),var(--leather-800));border:1px solid var(--bronze-500);border-top:0;border-radius:0 0 var(--radius) var(--radius);
@@ -67,13 +67,23 @@ CSS = BEGIN + r"""
 .topbar .classes-menu a.cm-hub img{width:24px;height:24px;border:1px solid var(--own,var(--bronze-500));border-radius:50%}
 .topbar .cm-spec{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .topbar .classes-menu a.cm-pvp{min-height:28px;margin-right:2px;padding:0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-300);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.topbar .cm-chips{display:flex;gap:6px;padding:4px 8px 2px}
+.topbar .classes-menu a.cm-chip{min-height:28px;padding:0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--vellum);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.topbar .classes-menu a.cm-all{grid-column:1/-1;justify-content:center;min-height:40px;margin-top:2px;font:400 14px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-300);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.topbar .more-menu{display:none;position:absolute;right:14px;top:100%;z-index:30;min-width:210px;padding:8px;text-align:left;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600),var(--leather-800));border:1px solid var(--bronze-500);border-top:0;border-radius:0 0 var(--radius) var(--radius);
+  box-shadow:0 14px 30px rgba(var(--abyss-rgb),.75)}
+.topbar .nav-moredrop.open .more-menu{display:block}
+.topbar .more-menu a{display:flex;align-items:center;min-height:44px;padding:2px 12px;font:400 15px/1.2 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--vellum-dim);background:none}
+.topbar .more-menu a:hover,.topbar .more-menu a:focus-visible{color:var(--vellum);background:rgba(var(--abyss-rgb),.4)}
+.topbar .more-menu a[aria-current="page"]{color:var(--gold-300)}
+.topbar .more-menu a[aria-current="page"]::after{display:none}
 /* the main tool carries a small gem */
 @media (min-width:701px){
   .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
 }
 .topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
 .topbar .nav-more,.topbar .nav-home{display:none}
-@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
 @media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
 @media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
 /* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
@@ -103,6 +113,7 @@ CSS = BEGIN + r"""
     flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
     color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
   .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
+  .topbar .nav-moredrop{display:none}
   .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
   .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
   .topbar nav a[aria-current="page"]::after{display:none}
@@ -120,6 +131,9 @@ CSS = BEGIN + r"""
   .topbar nav .classes-menu a::before{display:none}
   .topbar nav .classes-menu a.cm-hub{min-height:48px;padding-left:20px;font:400 17px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--own,var(--gold-300))}
   .topbar nav .classes-menu a.cm-pvp{min-height:44px;margin:0;padding:0 20px;border:0;font-size:13px}
+  .topbar .cm-chips{padding:0 20px 8px;gap:8px}
+  .topbar nav .classes-menu a.cm-chip{min-height:40px;padding:0 14px;border:1px solid var(--bronze-500);font-size:13px}
+  .topbar nav .classes-menu a.cm-all{min-height:48px;margin:8px 20px;padding:0 14px;justify-content:center;font:400 14px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300)}
   .topbar .cm-spec{display:flex;justify-content:space-between}
   .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
   .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}

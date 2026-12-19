@@ -14,6 +14,7 @@ on:
       - "tools/sync_topbar.py"
       - "tools/sync_nav.py"
       - "tools/make_pvp_page.py"
+      - "tools/make_pvp_index.py"
       - "tools/pvp_page_template.html"
       - "data/pvp/**"
       - "pvpgear.js"
@@ -35,6 +36,7 @@ on:
       - "tools/sync_topbar.py"
       - "tools/sync_nav.py"
       - "tools/make_pvp_page.py"
+      - "tools/make_pvp_index.py"
       - "tools/pvp_page_template.html"
       - "data/pvp/**"
       - "pvpgear.js"
@@ -67,6 +69,8 @@ jobs:
         run: python tools/sync_nav.py --check
       - name: PvP gear pages match their data
         run: python tools/make_pvp_page.py --check
+      - name: PvP index page matches its data
+        run: python tools/make_pvp_index.py --check
       - name: Data date matches the content
         run: python build.py --check-data-version
       - name: Internal links and anchors resolve

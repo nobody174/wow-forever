@@ -80,3 +80,17 @@ body .pvp-bought input[type="checkbox"]:not([data-k]){width:28px;height:28px}
 .pvp-fbtn[aria-pressed="true"]{color:#1a1208;font-weight:700;background:linear-gradient(180deg,var(--gold-300),var(--gold-400));border-color:var(--gold-300);box-shadow:0 0 8px rgba(var(--gold-rgb),.3)}
 .pvp-fbtn:disabled{opacity:.45;cursor:default}
 .pvp-fnote{font-size:14px;color:var(--muted)}
+/* PvP index (guides/pvp-gear.html, tools/make_pvp_index.py) */
+.pvp-idx-how ol{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.pvp-idx-how li{margin:6px 0}
+.pvp-idx-how b{color:var(--gold-300)}
+.pvp-idx-class{margin-top:14px}
+.pvp-idx-class h2{display:flex;align-items:center;gap:10px}
+.pvp-idx-class h2 img{border:1px solid var(--c);border-radius:50%}
+.pvp-idx-class h2 a{color:var(--c);text-decoration:none}
+.pvp-idx-sets{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.pvp-idx-link{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:12px 14px;text-decoration:none;color:var(--vellum);background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
+.pvp-idx-link:hover,.pvp-idx-link:focus-visible{border-color:var(--c)}
+.pvp-idx-link b{font:400 17px/1.25 var(--serif);color:var(--gold-300)}
+.pvp-idx-link span{font-size:14px;color:var(--muted)}
+.pvp-idx-names{color:var(--vellum-dim)}

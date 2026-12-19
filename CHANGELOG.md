@@ -8,11 +8,19 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (navigation pass after the first-visitor review)
+- **Classes in alphabetical order** on the site (Druid, Hunter, Mage, Paladin, Priest, Rogue, Shaman, Warlock, Warrior): Classes menu, tab strips, home picker, Builds, Talent Calc, Professions and the Macros page. The addon keeps its armor-type order. `?v=` of the four talent scripts bumped together.
+- **Classes menu**: each class has Builds and Macros chips (`builds.html?class=` and a new `macros.html?class=`), and an "All PvP gear" link at the bottom.
+- **More menu** in the desktop bar (News, Library Books); the phone drawer keeps its flat "More" group. `nav.js` v14 runs both menus.
+- **Home**: "Choose your calling" now comes right after the hero, with a "Playing a class? Pick it here" link under the buttons.
+- **PvP index page** `guides/pvp-gear.html` (`tools/make_pvp_index.py`, `--check` in CI): how the gear works, every class and set with Alliance and Horde names, linked from the Classes menu.
+- Count fix: there are 15 PvP gear pages (the entry below said 11).
+
 ## 2026-12-19 (PvP gear: first-visitor review fixes)
 - Class hub cards name the spec ("Holy PvP gear", "Retribution / Protection PvP gear", ...). PvP totals are split into "Whole set" and "Still to get", with the Honor cap and the wrist/waist note beside them, a "saved on this device" line and a Reset button. Faction buttons show the selected one filled, plus "Showing: Alliance set, <name>". Hero and Step panels say which spec a set is for; Step 2 explains Rank. Each card's set list folds on phones. Home pill says "Check server status". Source: the first-visitor review, see `docs/pvp-gear-report.md`.
 
 ## 2026-12-19 (PvP gear for every class)
-- **11 PvP gear pages, all nine classes**: Shaman (Enhancement, Elemental, Restoration), Paladin (Holy; Retribution/Protection), Priest (Holy/Discipline; Shadow), Druid (Feral, Balance, Restoration), and one page each for Warrior, Hunter, Rogue, Mage, Warlock (`guides/<specKey>-pvp.html`). Item data per set (Alliance and Horde, 16 items each) read from Metaforge item pages, set names, bonuses and prices cross-checked with Mobalytics. Armor type is the class standard (neither source states it). Specs that share a set link to the same page (`covers` in the data file).
+- **15 PvP gear pages, all nine classes**: Shaman (Enhancement, Elemental, Restoration), Paladin (Holy; Retribution/Protection), Priest (Holy/Discipline; Shadow), Druid (Feral, Balance, Restoration), and one page each for Warrior, Hunter, Rogue, Mage, Warlock (`guides/<specKey>-pvp.html`). Item data per set (Alliance and Horde, 16 items each) read from Metaforge item pages, set names, bonuses and prices cross-checked with Mobalytics. Armor type is the class standard (neither source states it). Specs that share a set link to the same page (`covers` in the data file).
 - **Shared prices** in `data/pvp/prices.json` (Honor, Marks, rank per slot, honor cap, the "Premier Emboldened Seal"); the pages no longer hold prices. Epic cards show "Upgrades: <blue piece> + Premier Emboldened Seal"; a warning explains that wrist and waist are not part of the set bonus.
 - **Alliance / Horde toggle** (remembered in `wf-pvp-faction`): Horde names, links, item ids, icons and set names; stats compared item by item (two real source differences kept: Warlock Horde boots Intellect 13, Feral Druid Horde helmet Strength 19).
 - **Page generator**: `tools/make_pvp_page.py` (+ `tools/pvp_page_template.html`; `--check` runs in CI) writes the pages from the data; `tools/link_pvp_pages.py` adds the links on hubs and spec quick starts; `tools/sync_nav.py` builds the Classes menu and tab strips from the same data (`covers`, `tabLabel`).

@@ -14,7 +14,7 @@ being worked on next.
 
 ## Locked design decisions
 
-- **Top bar:** since 2026-12-19 a "Classes" menu (nine hubs with their specs and PvP gear) sits in the bar; still no "More" menu and no Hunter Hub link of its own. Library Books and News show there only from 1600px wide, and are in the phone menu and on Home. Links and the menu come from `tools/sync_nav.py`.
+- **Top bar:** since 2026-12-19 a "Classes" menu (nine hubs in alphabetical order, each with Builds and Macros chips, its specs and PvP gear, and an "All PvP gear" link) and a "More" menu (News, Library Books) sit in the bar; the phone drawer lists the same links flat. No Hunter Hub link of its own. Class order on the site is alphabetical (the addon keeps its older order). Links and menus come from `tools/sync_nav.py`, the style from `tools/sync_topbar.py`, the behaviour from `nav.js`.
 
 - **Countdown target:** `2026-11-04T23:00:00Z`, fixed — confirmed correct as UTC,
   not a bug when it displays as Nov 5 in timezones ahead of UTC.

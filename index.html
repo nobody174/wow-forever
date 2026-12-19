@@ -48,15 +48,15 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 .topbar nav a[aria-current="page"]{color:var(--gold-300);background-image:linear-gradient(180deg,rgba(var(--gold-rgb),.16),transparent 70%);background-size:100% 100%;background-position:center}
 .topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
 /* Classes menu: a button that opens a panel of the nine classes with their specs, centred under the bar */
-.topbar .nav-classes{display:contents}
-.topbar .nav-classes-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;cursor:pointer;
+.topbar .nav-classes,.topbar .nav-moredrop{display:contents}
+.topbar .nav-classes-btn,.topbar .nav-more-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;cursor:pointer;
   font:400 15px/1.1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--vellum-dim);text-shadow:0 1px 2px var(--abyss);background:transparent;border:0;border-radius:0;
   background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
-.topbar .nav-classes-btn::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s ease}
-.topbar .nav-classes.open .nav-classes-btn::after{margin-top:3px;transform:rotate(225deg)}
-.topbar .nav-classes-btn:hover,.topbar .nav-classes.open .nav-classes-btn{color:var(--vellum);background-size:calc(100% - 28px) 1px}
-.topbar .nav-classes-btn.here{color:var(--gold-300)}
-.topbar .nav-classes-btn:focus-visible{outline:2px solid var(--bronze-500);outline-offset:2px}
+.topbar .nav-classes-btn::after,.topbar .nav-more-btn::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s ease}
+.topbar .nav-classes.open .nav-classes-btn::after,.topbar .nav-moredrop.open .nav-more-btn::after{margin-top:3px;transform:rotate(225deg)}
+.topbar .nav-classes-btn:hover,.topbar .nav-classes.open .nav-classes-btn,.topbar .nav-more-btn:hover,.topbar .nav-moredrop.open .nav-more-btn{color:var(--vellum);background-size:calc(100% - 28px) 1px}
+.topbar .nav-classes-btn.here,.topbar .nav-more-btn.here{color:var(--gold-300)}
+.topbar .nav-classes-btn:focus-visible,.topbar .nav-more-btn:focus-visible{outline:2px solid var(--bronze-500);outline-offset:2px}
 .topbar .classes-menu{display:none;position:absolute;left:50%;top:100%;z-index:30;width:min(860px,96vw);transform:translateX(-50%);
   grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;padding:14px 18px 16px;text-align:left;
   background:var(--noise),linear-gradient(180deg,var(--leather-600),var(--leather-800));border:1px solid var(--bronze-500);border-top:0;border-radius:0 0 var(--radius) var(--radius);
@@ -71,13 +71,23 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 .topbar .classes-menu a.cm-hub img{width:24px;height:24px;border:1px solid var(--own,var(--bronze-500));border-radius:50%}
 .topbar .cm-spec{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .topbar .classes-menu a.cm-pvp{min-height:28px;margin-right:2px;padding:0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-300);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.topbar .cm-chips{display:flex;gap:6px;padding:4px 8px 2px}
+.topbar .classes-menu a.cm-chip{min-height:28px;padding:0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--vellum);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.topbar .classes-menu a.cm-all{grid-column:1/-1;justify-content:center;min-height:40px;margin-top:2px;font:400 14px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-300);border:1px solid var(--bronze-500);border-radius:var(--radius)}
+.topbar .more-menu{display:none;position:absolute;right:14px;top:100%;z-index:30;min-width:210px;padding:8px;text-align:left;
+  background:var(--noise),linear-gradient(180deg,var(--leather-600),var(--leather-800));border:1px solid var(--bronze-500);border-top:0;border-radius:0 0 var(--radius) var(--radius);
+  box-shadow:0 14px 30px rgba(var(--abyss-rgb),.75)}
+.topbar .nav-moredrop.open .more-menu{display:block}
+.topbar .more-menu a{display:flex;align-items:center;min-height:44px;padding:2px 12px;font:400 15px/1.2 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--vellum-dim);background:none}
+.topbar .more-menu a:hover,.topbar .more-menu a:focus-visible{color:var(--vellum);background:rgba(var(--abyss-rgb),.4)}
+.topbar .more-menu a[aria-current="page"]{color:var(--gold-300)}
+.topbar .more-menu a[aria-current="page"]::after{display:none}
 /* the main tool carries a small gem */
 @media (min-width:701px){
   .topbar nav a[href="talents.html"]::before{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ice),var(--arcane) 55%,var(--bronze-700));border:1px solid var(--gold-400)}
 }
 .topbar .menu-btn,.topbar .menu-close,.topbar .menu-shade,.topbar .nav-group{display:none}
 .topbar .nav-more,.topbar .nav-home{display:none}
-@media (min-width:1600px){.topbar nav a.nav-more{display:inline-flex}}
 @media (min-width:701px) and (max-width:900px){.topbar nav{gap:0}.topbar nav a{padding:4px 8px 6px;font-size:13.5px;letter-spacing:.05em}}
 @media (min-width:701px) and (max-width:780px){.topbar nav a{padding:4px 6px 6px;font-size:13px;letter-spacing:.03em}}
 /* Phones: wordmark left, buttons right, the links in a leather drawer from the left (nav.js). */
@@ -107,6 +117,7 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
     flex:none;display:flex;align-items:center;gap:14px;min-height:52px;text-shadow:none;padding:0 20px;font:400 18px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;
     color:var(--vellum);background:transparent;border:0;border-bottom:1px solid rgba(var(--abyss-rgb),.45);border-radius:0;box-shadow:none;transform:none}
   .topbar nav a.nav-more,.topbar nav a.nav-home{display:flex}
+  .topbar .nav-moredrop{display:none}
   .topbar nav a::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--bronze-500)}
   .topbar nav a[aria-current="page"]{color:var(--gold-300);background:rgba(var(--abyss-rgb),.35)}
   .topbar nav a[aria-current="page"]::after{display:none}
@@ -124,6 +135,9 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
   .topbar nav .classes-menu a::before{display:none}
   .topbar nav .classes-menu a.cm-hub{min-height:48px;padding-left:20px;font:400 17px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--own,var(--gold-300))}
   .topbar nav .classes-menu a.cm-pvp{min-height:44px;margin:0;padding:0 20px;border:0;font-size:13px}
+  .topbar .cm-chips{padding:0 20px 8px;gap:8px}
+  .topbar nav .classes-menu a.cm-chip{min-height:40px;padding:0 14px;border:1px solid var(--bronze-500);font-size:13px}
+  .topbar nav .classes-menu a.cm-all{min-height:48px;margin:8px 20px;padding:0 14px;justify-content:center;font:400 14px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300)}
   .topbar .cm-spec{display:flex;justify-content:space-between}
   .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
   .topbar.menu-open .menu-shade{opacity:1;visibility:visible;transition:opacity .22s ease}
@@ -266,6 +280,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
       <div class="classes-menu" id="classes-menu">
         <div class="cm-class" style="--own:#FF7D0A">
           <a class="cm-hub" href="guides/druid.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_druid.jpg" alt="" width="24" height="24" loading="lazy">Druid</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Druid">Builds</a><a class="cm-chip" href="macros.html?class=Druid">Macros</a></span>
           <span class="cm-spec"><a href="guides/druid-balance.html">Balance</a><a class="cm-pvp" href="guides/druid-balance-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/druid-feral-dps.html">Feral (DPS)</a><a class="cm-pvp" href="guides/druid-feral-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/druid-feral-tank.html">Feral (Tank)</a><a class="cm-pvp" href="guides/druid-feral-pvp.html">PvP gear</a></span>
@@ -273,57 +288,73 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
         </div>
         <div class="cm-class" style="--own:#ABD473">
           <a class="cm-hub" href="guides/hunter.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg" alt="" width="24" height="24" loading="lazy">Hunter</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Hunter">Builds</a><a class="cm-chip" href="macros.html?class=Hunter">Macros</a></span>
           <span class="cm-spec"><a href="guides/hunter-beast-mastery.html">Beast Mastery</a><a class="cm-pvp" href="guides/hunter-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/hunter-marksmanship.html">Marksmanship</a><a class="cm-pvp" href="guides/hunter-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/hunter-survival.html">Survival</a><a class="cm-pvp" href="guides/hunter-pvp.html">PvP gear</a></span>
         </div>
         <div class="cm-class" style="--own:#69CCF0">
           <a class="cm-hub" href="guides/mage.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_mage.jpg" alt="" width="24" height="24" loading="lazy">Mage</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Mage">Builds</a><a class="cm-chip" href="macros.html?class=Mage">Macros</a></span>
           <span class="cm-spec"><a href="guides/mage-arcane.html">Arcane</a><a class="cm-pvp" href="guides/mage-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/mage-fire.html">Fire</a><a class="cm-pvp" href="guides/mage-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/mage-frost.html">Frost</a><a class="cm-pvp" href="guides/mage-pvp.html">PvP gear</a></span>
         </div>
         <div class="cm-class" style="--own:#F58CBA">
           <a class="cm-hub" href="guides/paladin.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_paladin.jpg" alt="" width="24" height="24" loading="lazy">Paladin</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Paladin">Builds</a><a class="cm-chip" href="macros.html?class=Paladin">Macros</a></span>
           <span class="cm-spec"><a href="guides/paladin-holy.html">Holy</a><a class="cm-pvp" href="guides/paladin-holy-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/paladin-protection.html">Protection</a><a class="cm-pvp" href="guides/paladin-retribution-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/paladin-retribution.html">Retribution</a><a class="cm-pvp" href="guides/paladin-retribution-pvp.html">PvP gear</a></span>
         </div>
         <div class="cm-class" style="--own:#E6E2D6">
           <a class="cm-hub" href="guides/priest.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_priest.jpg" alt="" width="24" height="24" loading="lazy">Priest</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Priest">Builds</a><a class="cm-chip" href="macros.html?class=Priest">Macros</a></span>
           <span class="cm-spec"><a href="guides/priest-discipline.html">Discipline</a><a class="cm-pvp" href="guides/priest-holy-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/priest-holy.html">Holy</a><a class="cm-pvp" href="guides/priest-holy-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/priest-shadow.html">Shadow</a><a class="cm-pvp" href="guides/priest-shadow-pvp.html">PvP gear</a></span>
         </div>
         <div class="cm-class" style="--own:#FFF569">
           <a class="cm-hub" href="guides/rogue.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_rogue.jpg" alt="" width="24" height="24" loading="lazy">Rogue</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Rogue">Builds</a><a class="cm-chip" href="macros.html?class=Rogue">Macros</a></span>
           <span class="cm-spec"><a href="guides/rogue-assassination.html">Assassination</a><a class="cm-pvp" href="guides/rogue-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/rogue-combat.html">Combat</a><a class="cm-pvp" href="guides/rogue-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/rogue-subtlety.html">Subtlety</a><a class="cm-pvp" href="guides/rogue-pvp.html">PvP gear</a></span>
         </div>
         <div class="cm-class" style="--own:#4C8BFF">
           <a class="cm-hub" href="guides/shaman.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg" alt="" width="24" height="24" loading="lazy">Shaman</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Shaman">Builds</a><a class="cm-chip" href="macros.html?class=Shaman">Macros</a></span>
           <span class="cm-spec"><a href="guides/shaman-elemental.html">Elemental</a><a class="cm-pvp" href="guides/shaman-elemental-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/shaman-enhancement.html">Enhancement</a><a class="cm-pvp" href="guides/shaman-enhancement-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/shaman-resto.html">Restoration</a><a class="cm-pvp" href="guides/shaman-restoration-pvp.html">PvP gear</a></span>
         </div>
         <div class="cm-class" style="--own:#9482C9">
           <a class="cm-hub" href="guides/warlock.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_warlock.jpg" alt="" width="24" height="24" loading="lazy">Warlock</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Warlock">Builds</a><a class="cm-chip" href="macros.html?class=Warlock">Macros</a></span>
           <span class="cm-spec"><a href="guides/warlock-affliction.html">Affliction</a><a class="cm-pvp" href="guides/warlock-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/warlock-demonology.html">Demonology</a><a class="cm-pvp" href="guides/warlock-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/warlock-destruction.html">Destruction</a><a class="cm-pvp" href="guides/warlock-pvp.html">PvP gear</a></span>
         </div>
         <div class="cm-class" style="--own:#C79C6E">
           <a class="cm-hub" href="guides/warrior.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_warrior.jpg" alt="" width="24" height="24" loading="lazy">Warrior</a>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Warrior">Builds</a><a class="cm-chip" href="macros.html?class=Warrior">Macros</a></span>
           <span class="cm-spec"><a href="guides/warrior-arms.html">Arms</a><a class="cm-pvp" href="guides/warrior-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/warrior-fury.html">Fury</a><a class="cm-pvp" href="guides/warrior-pvp.html">PvP gear</a></span>
           <span class="cm-spec"><a href="guides/warrior-protection.html">Protection</a><a class="cm-pvp" href="guides/warrior-pvp.html">PvP gear</a></span>
         </div>
+        <a class="cm-all" href="guides/pvp-gear.html">All PvP gear: every set at a glance</a>
       </div>
     </div>
     <span class="nav-group">Interface</span>
     <a href="macros.html">Macros</a>
     <a href="addons.html">Addons</a>
+    <div class="nav-moredrop">
+      <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="more-menu">More</button>
+      <div class="more-menu" id="more-menu">
+        <a href="news.html">News</a>
+        <a href="library-books.html">Library Books</a>
+      </div>
+    </div>
     <span class="nav-group nav-more">More</span>
     <a class="nav-more" href="library-books.html">Library Books</a>
     <a class="nav-more" href="news.html">News</a>
@@ -331,7 +362,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <div class="menu-shade"></div>
 </div>
-<script src="nav.js?v=13" defer></script>
+<script src="nav.js?v=14" defer></script>
 
 
 <main>
@@ -359,28 +390,14 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
     <p class="local-time" id="local-time"></p>
     <a class="status-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><span class="rune" aria-hidden="true"></span>Check server status ↗</a>
     <p class="cta"><a class="btn-primary" href="builds.html">Begin your build</a><a class="btn-secondary" href="addons.html" id="addon-cta">Install the addon<span class="new-pill" id="addon-new" hidden>New</span></a></p>
+    <p class="addon-latest"><a href="#calling">Playing a class? Pick it here &darr;</a></p>
     <p class="addon-latest"><a href="addons.html">Latest addon: <b id="addon-ver">v0.99.0</b> <span id="addon-date">Dec 13, 2026</span></a></p>
   </div>
-  <a class="cue" href="#crossroads" aria-label="Scroll down to the tools"><span></span></a>
+  <a class="cue" href="#calling" aria-label="Scroll down to pick your class"><span></span></a>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2zM8 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2h-9M11 9h5M11 13h5"/></symbol><symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M8 10h4M10 8v4"/></symbol><symbol id="i-frost" viewBox="0 0 24 24"><path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></symbol><symbol id="i-mug" viewBox="0 0 24 24"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 11h2a3 3 0 0 1 0 6h-2M8 11v7M12 11v7M6 8c-1-3 2-4 3.500-3 1-3 5-2 5 0 1.500 0 2 1.500 1.500 3"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 3v18h17M8 17v-5M12.500 17V7M17 17v-8"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19 9a8 8 0 0 0-14-1M5 3v5h5M5 15a8 8 0 0 0 14 1M19 21v-5h-5"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.500-7 4 14 2.500-7h5"/></symbol><symbol id="i-chest" viewBox="0 0 24 24"><path d="M3 11V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2M3 11h18v9H3zM10 11v4h4v-4"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16"/></symbol><symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3v18M12 9 6 15M12 9l6 6"/><rect x="10" y="2" width="4" height="4"/><rect x="4" y="15" width="4" height="4"/><rect x="16" y="15" width="4" height="4"/></symbol><symbol id="i-blades" viewBox="0 0 24 24"><path d="M4 4l11 11M20 4 9 15M5 19l4-4M19 19l-4-4M13 17l4-4M11 17l-4-4"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></symbol><symbol id="i-anvil" viewBox="0 0 24 24"><path d="M4 7h16c0 3-3 5-6 5v3l3 4H7l3-4v-3C7 12 4 10 4 7z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8l3 4-3 4-3-4z"/></symbol><symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4C12 5 8 10 6 18l-2 3M6 18c5 0 9-3 10-8M10 12h6"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 6-9 11-9-11zM3 10h18M9 10l3 10 3-10-3-6z"/></symbol><symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11c-3 0-5 4-5 6s2 3 5 2c3 1 5 0 5-2s-2-6-5-6z"/></symbol></svg>
 <div class="road">
-  <section class="fold" id="crossroads" aria-labelledby="h-cross">
-    <h2 id="h-cross">The crossroads</h2>
-    <ul class="portals">
-      <li><a class="portal" href="talents.html"><span class="art" style="--art:url(assets/art/specs/priest-shadow.webp);--art-pos:center 12%"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg></span><b>Talents</b><span class="say">Spend your points and share the build.</span></a></li>
-      <li><a class="portal" href="builds.html"><span class="art" style="--art:url(assets/art/specs/warrior-fury.webp);--art-pos:center 10%"><svg class="ico" aria-hidden="true"><use href="#i-blades"/></svg></span><b>Builds</b><span class="say">Talents, rotation and macros for your spec.</span></a></li>
-      <li><a class="portal" href="addons.html"><span class="art" style="--art:url(assets/hero/3-mountain-pass-640.webp);--art-pos:20% 40%"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></span><b>The addon</b><span class="say">The arrow, macros and reminders, in the game.</span></a></li>
-    </ul>
-    <ul class="shelf-row" aria-label="More tools">
-      <li><a class="tile-link" href="professions.html"><svg class="ico" aria-hidden="true"><use href="#i-anvil"/></svg>Professions</a></li>
-      <li><a class="tile-link" href="auction-house.html"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Auction House</a></li>
-      <li><a class="tile-link" href="macros.html"><svg class="ico" aria-hidden="true"><use href="#i-quill"/></svg>Macros</a></li>
-      <li><a class="tile-link" href="professions.html#bis"><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>BiS Enchants</a></li>
-    </ul>
-  </section>
-
   <section class="fold calling" id="calling" aria-labelledby="h-call">
     <h2 id="h-call">Choose your calling</h2>
     <ul class="crests">
@@ -396,6 +413,21 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
     </ul>
     <p class="quote" id="quote" aria-live="polite">Nine roads. Pick yours.</p>
   </section>
+  <section class="fold" id="crossroads" aria-labelledby="h-cross">
+    <h2 id="h-cross">The crossroads</h2>
+    <ul class="portals">
+      <li><a class="portal" href="talents.html"><span class="art" style="--art:url(assets/art/specs/priest-shadow.webp);--art-pos:center 12%"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg></span><b>Talents</b><span class="say">Spend your points and share the build.</span></a></li>
+      <li><a class="portal" href="builds.html"><span class="art" style="--art:url(assets/art/specs/warrior-fury.webp);--art-pos:center 10%"><svg class="ico" aria-hidden="true"><use href="#i-blades"/></svg></span><b>Builds</b><span class="say">Talents, rotation and macros for your spec.</span></a></li>
+      <li><a class="portal" href="addons.html"><span class="art" style="--art:url(assets/hero/3-mountain-pass-640.webp);--art-pos:20% 40%"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></span><b>The addon</b><span class="say">The arrow, macros and reminders, in the game.</span></a></li>
+    </ul>
+    <ul class="shelf-row" aria-label="More tools">
+      <li><a class="tile-link" href="professions.html"><svg class="ico" aria-hidden="true"><use href="#i-anvil"/></svg>Professions</a></li>
+      <li><a class="tile-link" href="auction-house.html"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>Auction House</a></li>
+      <li><a class="tile-link" href="macros.html"><svg class="ico" aria-hidden="true"><use href="#i-quill"/></svg>Macros</a></li>
+      <li><a class="tile-link" href="professions.html#bis"><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>BiS Enchants</a></li>
+    </ul>
+  </section>
+
 
   <div class="fold lower">
     <section aria-labelledby="h-new">

@@ -155,6 +155,8 @@ def main():
                 if not builds_link_ok(query, frag):
                     problems.append("%s: %s is not a class and spec that builds.html knows" % (page, where))
                 continue
+            if query and target == "macros.html" and query in ["class=" + c.capitalize() for c in CLASSES]:
+                continue   # macros.html reads ?class=<Class> (template.html)
             if query and target.endswith(".html"):
                 problems.append("%s: %s has a query string but %s does not read one" % (page, where, target))
             if frag and target.endswith(".html"):

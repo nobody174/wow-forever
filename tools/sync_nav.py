@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-NAV_JS_V = 13
+NAV_JS_V = 14
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"
 CLASS_ORDER = ["druid", "hunter", "mage", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"]  # alphabetical, same order everywhere on the site
 FIXED = ["index.html", "builds.html", "talents.html", "professions.html", "auction-house.html", "macros.html", "addons.html",
@@ -67,14 +67,28 @@ def menu_html():
         name = cls.capitalize()
         o.append('        <div class="cm-class" style="--own:%s">' % class_color(cls))
         o.append('          <a class="cm-hub" href="%s"><img src="%sclassicon_%s.jpg" alt="" width="24" height="24" loading="lazy">%s</a>' % (d["hub"], ICON_BASE, cls, name))
+        o.append('          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=%s">Builds</a><a class="cm-chip" href="macros.html?class=%s">Macros</a></span>' % (name, name))
         for s in d["specs"]:
             row = '<a href="%s">%s</a>' % (s["href"], esc(s["name"]))
             if s["pvp"]:
                 row += '<a class="cm-pvp" href="%s">PvP gear</a>' % s["pvp"]
             o.append('          <span class="cm-spec">%s</span>' % row)
         o.append("        </div>")
+    o.append('        <a class="cm-all" href="guides/pvp-gear.html">All PvP gear: every set at a glance</a>')
     o += ["      </div>", "    </div>"]
     return "\n".join(o)
+
+
+def more_html():
+    """Desktop "More" menu (News, Library Books). On phones the drawer shows the same links as a flat group instead."""
+    return "\n".join([
+        '    <div class="nav-moredrop">',
+        '      <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="more-menu">More</button>',
+        '      <div class="more-menu" id="more-menu">',
+        '        <a href="news.html">News</a>',
+        '        <a href="library-books.html">Library Books</a>',
+        '      </div>',
+        '    </div>'])
 
 
 def class_color(cls):
@@ -99,6 +113,7 @@ def nav_html(attrs=None):
         menu_html(),
         '    <span class="nav-group">Interface</span>',
         link("macros.html", "Macros"), link("addons.html", "Addons"),
+        more_html(),
         '    <span class="nav-group nav-more">More</span>',
         link("library-books.html", "Library Books", "nav-more"), link("news.html", "News", "nav-more"),
         "  </nav>"])

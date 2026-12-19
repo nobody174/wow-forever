@@ -5,8 +5,6 @@ import json
 import sys
 from data import *
 
-CLASSES.sort(key=lambda c: c["name"])   # alphabetical on the macros page and in the exports (data.py keeps its own order)
-
 # Group ordering used when rendering a spec's macro groups (both HTML and MD).
 ORDER = [DPS, HEAL, CLEAN, AUTO, BUFF, PANIC, TARGET, QOL, FOCUS, MISC]
 

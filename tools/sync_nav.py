@@ -28,6 +28,9 @@ def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
+LABELS = {}   # pvp page -> tab label, filled by classes()
+
+
 def classes():
     """{class: {"hub": href, "specs": [{"name", "href", "pvp": href or None}]}} from the quick start data."""
     pvp = {}
@@ -37,7 +40,10 @@ def classes():
             continue
         page = "guides/%s-pvp.html" % d["specKey"]
         if os.path.exists(os.path.join(ROOT, page)):
-            pvp[d["specKey"]] = page
+            # "covers": spec keys that share this set (default: just the spec itself); "tabLabel": tab text
+            for k in d.get("covers") or [d["specKey"]]:
+                pvp[k] = page
+            LABELS[page] = d.get("tabLabel") or d["specName"] + " PvP gear"
     out = {}
     for p in glob.glob(os.path.join(ROOT, "tools", "quickstart", "*.json")):
         d = json.load(open(p, encoding="utf-8"))
@@ -121,8 +127,8 @@ def tabs_html(page):
         extra = []
         for s in d["specs"]:
             names[s["href"]] = s["name"]
-            if s["pvp"]:
-                extra.append((s["pvp"], s["name"] + " PvP gear"))
+            if s["pvp"] and all(s["pvp"] != h for h, _ in extra):
+                extra.append((s["pvp"], LABELS.get(s["pvp"], s["name"] + " PvP gear")))
         extra.extend((h, t) for h, t in CLASS_EXTRA.get(cls, []))
         entries = [(h, t) for h, t in names.items()] + extra
         if any(h.endswith("/" + base) for h, _ in entries):

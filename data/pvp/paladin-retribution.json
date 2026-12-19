@@ -1,0 +1,624 @@
+{
+ "faction": "Alliance",
+ "class": "Paladin",
+ "classKey": "paladin",
+ "spec": "Retribution / Protection",
+ "specName": "Retribution / Protection",
+ "specKey": "paladin-retribution",
+ "color": "#F58CBA",
+ "setName": "Premier Chevalier",
+ "horde": {
+  "setName": "Premier Scaled"
+ },
+ "armorType": "Plate",
+ "classHub": "guides/paladin.html",
+ "specPage": "guides/paladin-retribution.html",
+ "title": "Retribution / Protection Paladin: PvP gear",
+ "tagline": "Premier Chevalier: the blue set from Marks, then the epic set from Honor and rank.",
+ "covers": [
+  "paladin-retribution",
+  "paladin-protection"
+ ],
+ "tabLabel": "Ret/Prot PvP gear",
+ "dataCheckedAt": "2026-12-19",
+ "verifiedAgainst": "Metaforge Forever database item pages (Alliance and Horde), set names and prices cross-checked with Mobalytics paladin-pvp-gear (updated 2026-12-17). Armor type is the class standard, not stated by either source.",
+ "slotIcons": {
+  "Head": "inv_helmet_01",
+  "Shoulders": "inv_shoulder_01",
+  "Chest": "inv_chest_plate04",
+  "Wrist": "inv_bracer_02",
+  "Hands": "inv_gauntlets_04",
+  "Waist": "inv_belt_03",
+  "Legs": "inv_pants_04",
+  "Feet": "inv_boots_01"
+ },
+ "setSlots": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Hands",
+  "Legs",
+  "Feet"
+ ],
+ "blueSet": {
+  "name": "Lieutenant Commander's Vindication",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "Increases damage and healing done by magical spells and effects by up to 23."
+   },
+   {
+    "pieces": 4,
+    "text": "Reduces the cooldown of your Hammer of Justice by 10 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Stamina."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Chevalier Headguard",
+    "metaforgeSlug": "premier-chevalier-headguard",
+    "armor": 509,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Strength",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7.",
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
+    "itemId": 272743,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_helmet_05",
+    "horde": {
+     "name": "Premier Scaled Headguard",
+     "metaforgeSlug": "premier-scaled-headguard",
+     "itemId": 274231,
+     "icon": "inv_helmet_05"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Chevalier Shoulders",
+    "metaforgeSlug": "premier-chevalier-shoulders",
+    "armor": 470,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      5
+     ],
+     [
+      "Strength",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 272745,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_shoulder_28",
+    "horde": {
+     "name": "Premier Scaled Shoulders",
+     "metaforgeSlug": "premier-scaled-shoulders",
+     "itemId": 274233,
+     "icon": "inv_shoulder_28"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Chevalier Breastplate",
+    "metaforgeSlug": "premier-chevalier-breastplate",
+    "armor": 627,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Intellect",
+      11
+     ],
+     [
+      "Strength",
+      11
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
+    "itemId": 272742,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_chest_plate03",
+    "horde": {
+     "name": "Premier Scaled Breastplate",
+     "metaforgeSlug": "premier-scaled-breastplate",
+     "itemId": 274230,
+     "icon": "inv_chest_plate03"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Chevalier Armsplints",
+    "metaforgeSlug": "premier-chevalier-armsplints",
+    "armor": 274,
+    "stats": [
+     [
+      "Stamina",
+      14
+     ],
+     [
+      "Intellect",
+      5
+     ],
+     [
+      "Strength",
+      9
+     ]
+    ],
+    "equip": null,
+    "itemId": 272721,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_bracer_18",
+    "horde": {
+     "name": "Premier Scaled Armsplints",
+     "metaforgeSlug": "premier-scaled-armsplints",
+     "itemId": 274229,
+     "icon": "inv_bracer_18"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Chevalier Gauntlets",
+    "metaforgeSlug": "premier-chevalier-gauntlets",
+    "armor": 392,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      5
+     ],
+     [
+      "Strength",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7.",
+     "Increases the duration of your Repentance by 1 sec."
+    ],
+    "itemId": 272719,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_gauntlets_29",
+    "horde": {
+     "name": "Premier Scaled Gauntlets",
+     "metaforgeSlug": "premier-scaled-gauntlets",
+     "itemId": 274227,
+     "icon": "inv_gauntlets_29"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Chevalier Cinch",
+    "metaforgeSlug": "premier-chevalier-cinch",
+    "armor": 353,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Strength",
+      12
+     ]
+    ],
+    "equip": null,
+    "itemId": 272720,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_belt_27",
+    "horde": {
+     "name": "Premier Scaled Cinch",
+     "metaforgeSlug": "premier-scaled-cinch",
+     "itemId": 274228,
+     "icon": "inv_belt_27"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Chevalier Leggings",
+    "metaforgeSlug": "premier-chevalier-leggings",
+    "armor": 548,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Strength",
+      13
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%.",
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 272744,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_pants_06",
+    "horde": {
+     "name": "Premier Scaled Leggings",
+     "metaforgeSlug": "premier-scaled-leggings",
+     "itemId": 274232,
+     "icon": "inv_pants_06"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Chevalier Sabatons",
+    "metaforgeSlug": "premier-chevalier-sabatons",
+    "armor": 431,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Strength",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 272718,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_boots_plate_03",
+    "horde": {
+     "name": "Premier Scaled Sabatons",
+     "metaforgeSlug": "premier-scaled-sabatons",
+     "itemId": 274226,
+     "icon": "inv_boots_plate_03"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Champion's Vindication"
+  }
+ },
+ "epicSet": {
+  "name": "Field Marshal's Vindication",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Stamina."
+   },
+   {
+    "pieces": 3,
+    "text": "Reduces the cooldown of your Hammer of Justice by 10 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "Increases damage and healing done by magical spells and effects by up to 23."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Field Marshal's Chevalier Faceguard",
+    "metaforgeSlug": "premier-field-marshals-chevalier-faceguard",
+    "armor": 626,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      8
+     ],
+     [
+      "Strength",
+      12
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 14.",
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272783,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_helmet_05",
+    "horde": {
+     "name": "Premier Warlord's Scaled Faceguard",
+     "metaforgeSlug": "premier-warlords-scaled-faceguard",
+     "itemId": 274239,
+     "icon": "inv_helmet_05"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Marshal's Chevalier Pauldrons",
+    "metaforgeSlug": "premier-marshals-chevalier-pauldrons",
+    "armor": 578,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      8
+     ],
+     [
+      "Strength",
+      12
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 14."
+    ],
+    "itemId": 272785,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_shoulder_20",
+    "horde": {
+     "name": "Premier General's Scaled Pauldrons",
+     "metaforgeSlug": "premier-generals-scaled-pauldrons",
+     "itemId": 274241,
+     "icon": "inv_shoulder_20"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Field Marshal's Chevalier Chestplate",
+    "metaforgeSlug": "premier-field-marshals-chevalier-chestplate",
+    "armor": 792,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      13
+     ],
+     [
+      "Strength",
+      16
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 1.5%."
+    ],
+    "itemId": 272782,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_chest_plate03",
+    "horde": {
+     "name": "Premier Warlord's Scaled Chestplate",
+     "metaforgeSlug": "premier-warlords-scaled-chestplate",
+     "itemId": 274238,
+     "icon": "inv_chest_plate03"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Knight-Captain's Chevalier Armguards",
+    "metaforgeSlug": "premier-knight-captains-chevalier-armguards",
+    "armor": 337,
+    "stats": [
+     [
+      "Stamina",
+      21
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Strength",
+      12
+     ]
+    ],
+    "equip": null,
+    "itemId": 272778,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_bracer_18",
+    "horde": {
+     "name": "Premier Legionnaire's Scaled Armguards",
+     "metaforgeSlug": "premier-legionnaires-scaled-armguards",
+     "itemId": 274234,
+     "icon": "inv_bracer_18"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lieutenant Commander's Chevalier Gloves",
+    "metaforgeSlug": "premier-lieutenant-commanders-chevalier-gloves",
+    "armor": 482,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Strength",
+      13
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7.",
+     "Improves your chance to get a critical strike by 0.7%.",
+     "Increases the duration of your Repentance by 1 sec."
+    ],
+    "itemId": 272780,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_gauntlets_29",
+    "horde": {
+     "name": "Premier Champion's Scaled Gloves",
+     "metaforgeSlug": "premier-champions-scaled-gloves",
+     "itemId": 274236,
+     "icon": "inv_gauntlets_29"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Knight-Captain's Chevalier Belt",
+    "metaforgeSlug": "premier-knight-captains-chevalier-belt",
+    "armor": 433,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      10
+     ],
+     [
+      "Strength",
+      17
+     ]
+    ],
+    "equip": null,
+    "itemId": 272779,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_belt_27",
+    "horde": {
+     "name": "Premier Legionnaire's Scaled Belt",
+     "metaforgeSlug": "premier-legionnaires-scaled-belt",
+     "itemId": 274235,
+     "icon": "inv_belt_27"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Marshal's Chevalier Legplates",
+    "metaforgeSlug": "premier-marshals-chevalier-legplates",
+    "armor": 693,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Strength",
+      16
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 15.",
+     "Improves your chance to get a critical strike by 1.5%."
+    ],
+    "itemId": 272784,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_pants_04",
+    "horde": {
+     "name": "Premier General's Scaled Legplates",
+     "metaforgeSlug": "premier-generals-scaled-legplates",
+     "itemId": 274240,
+     "icon": "inv_pants_04"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Knight-Champion's Chevalier Boots",
+    "metaforgeSlug": "premier-knight-champions-chevalier-boots",
+    "armor": 530,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      8
+     ],
+     [
+      "Strength",
+      12
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 14."
+    ],
+    "itemId": 272781,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_boots_plate_09",
+    "horde": {
+     "name": "Premier Centurion's Scaled Boots",
+     "metaforgeSlug": "premier-centurions-scaled-boots",
+     "itemId": 274237,
+     "icon": "inv_boots_plate_09"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Warlord's Vindication"
+  }
+ }
+}

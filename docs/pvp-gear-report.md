@@ -89,3 +89,12 @@ Also: `python build.py` ok, `addon/tests/run_tests.py` 39208 passed, 0 failed.
 
 ## Class backgrounds (2026-12-19)
 Nine Gemini images (1344x756, no frame) converted to WebP q80, 47-85 KB each: `assets/bg/pvp-<class>.webp` for shaman (wolf + lightning + totem), warrior (planted sword, drum, red banner), paladin (ruined cathedral, golden light, warhammer), hunter (ridge, bow, hawk, wolf), rogue (night rooftops, daggers, hooded cloak), priest (candle shrine, light shaft), mage (arcane vortex, crystals), warlock (green rune circle, horned skull), druid (moonlit forest, antlered stag, spiked wheel). Each class page uses its own file, others use `pvp-default.webp`; all listed in `data/pvp/backgrounds.json`. Matching was done by looking at each picture against the prompt table; no doubts. Rogue image shows a faceless hooded cloak; the druid image is busier in the centre than the rest, so check the banner crop on the druid page when it exists.
+
+## All classes, Phase 3 (2026-12-19, branch pvp-gear-all-classes)
+Discovery (Mobalytics `<class>-pvp-gear`, updated 2026-12-17): Paladin 2 sets (Holy; Retribution/Protection), Priest 2 (Holy/Discipline; Shadow), Druid 3 (Feral; Balance; Restoration), Warrior, Hunter, Rogue, Mage, Warlock 1 each. 11 pages. Item data per set from Metaforge item pages (Alliance and Horde, 16 items each), read in a browser. Tools: `tools/link_pvp_pages.py` adds the quick start links; `data/pvp/*.json` gained optional `covers` (specs that share the set) and `tabLabel`, used by `sync_nav.py`.
+Armor type is the class standard (neither source states it): Paladin/Warrior Plate, Hunter Mail, Rogue/Druid Leather, Priest/Mage/Warlock Cloth.
+
+### Paladin (2 pages)
+- `guides/paladin-holy-pvp.html`: Premier Luminous (Horde Premier Lamellar), blue "Lieutenant Commander's Aegis" / "Champion's Aegis". `guides/paladin-retribution-pvp.html`: Premier Chevalier (Horde Premier Scaled), "Vindication"; shared by Retribution and Protection (Mobalytics: Retribution/Protection tab), so the Protection spec page links to it.
+- Horde stats, armor and Equip lines compared item by item: identical to Alliance. Prices identical to prices.json.
+- Tests (local headless Chrome, both pages): 16 cards, 16 icons, no console errors, no failed requests, totals 59,200 + 95 / 16,650 / 75,850, two ticks -> 64,200 kept after reload, Horde toggle works and persists, 375px no overflow. Menu, tabs, breadcrumbs, hub and spec links added; check_links, check_quickstart, sync_nav, sync_topbar, make_pvp_page pass.

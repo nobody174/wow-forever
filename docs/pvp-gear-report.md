@@ -98,3 +98,14 @@ Armor type is the class standard (neither source states it): Paladin/Warrior Pla
 - `guides/paladin-holy-pvp.html`: Premier Luminous (Horde Premier Lamellar), blue "Lieutenant Commander's Aegis" / "Champion's Aegis". `guides/paladin-retribution-pvp.html`: Premier Chevalier (Horde Premier Scaled), "Vindication"; shared by Retribution and Protection (Mobalytics: Retribution/Protection tab), so the Protection spec page links to it.
 - Horde stats, armor and Equip lines compared item by item: identical to Alliance. Prices identical to prices.json.
 - Tests (local headless Chrome, both pages): 16 cards, 16 icons, no console errors, no failed requests, totals 59,200 + 95 / 16,650 / 75,850, two ticks -> 64,200 kept after reload, Horde toggle works and persists, 375px no overflow. Menu, tabs, breadcrumbs, hub and spec links added; check_links, check_quickstart, sync_nav, sync_topbar, make_pvp_page pass.
+
+### Warrior (1 page)
+- `guides/warrior-pvp.html`: Premier Plate (Horde Premier Mortarplate), blue "Lieutenant Commander's Battlegear" / "Champion's Battlegear", epic "Field Marshal's / Warlord's Battlegear". One set for Arms, Fury and Protection (Mobalytics shows one set); the three spec pages link to it. Horde stats, armor and Equip lines identical to Alliance (compared item by item). Tests as Paladin: all pass.
+
+### Hunter (1 page)
+- `guides/hunter-pvp.html`: Premier Chainmail (Horde Premier Chain), "Pursuit". One set for all three specs; the hand-written `guides/hunter.html` hub got a "Hunter PvP gear" link, the three spec quick starts link to it. Horde identical to Alliance. Tests: all pass.
+
+### Rogue (1 page)
+- `guides/rogue-pvp.html`: Premier Leather (Horde Premier Shadowhide), "Vestments". One set for Assassination, Combat, Subtlety. Horde identical to Alliance. Tests: all pass.
+- Breadcrumbs for one-set classes read Home > Class > PvP gear (no duplicate spec crumb).
+- Note: Warrior, Hunter and Rogue were built in one pass, so their per-class commits are followed by one shared commit with the regenerated menu and tab strips on every page.

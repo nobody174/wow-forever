@@ -29,7 +29,7 @@ def render(d):
     e = lambda x: html.escape(x, quote=True)  # noqa: E731
     desc = "%s for WoW Forever: the blue and epic %s sets with Honor, Marks and rank costs." % (d["title"], d["setName"])
     rep = {"@TITLE@": e(d["title"]), "@DESC@": e(desc), "@FILE@": d["specKey"] + "-pvp", "@COLOR@": d["color"], "@CLASSHUB@": d["classHub"],
-           "@CLASS@": e(d["class"]), "@SPECPAGE@": d["specPage"], "@SPEC@": e(d["specName"]), "@SPECKEY@": d["specKey"],
+           "@CLASS@": e(d["class"]), "@SPECPAGE@": d["specPage"], "@SPECCRUMB@": "" if d["specPage"] == d["classHub"] else ' &rsaquo; <a href="%s">%s</a>' % (d["specPage"], e(d["specName"])), "@SPEC@": e(d["specName"]), "@SPECKEY@": d["specKey"],
            "@CLASSKEY@": d["classKey"], "@JSV@": str(JS_V), "@CSSV@": str(CSS_V), "@TOPBARCSS@": TOPBAR_CSS.rstrip("\n")}
     for k, v in rep.items():
         t = t.replace(k, v)

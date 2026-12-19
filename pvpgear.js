@@ -111,12 +111,15 @@
       var have = Math.max(0, parseInt(S.marks[bg], 10) || 0), more = Math.max(0, need - have);
       farm += more;
       var slots = left(blue).filter(function (i) { return i.battleground === bg; }).map(function (i) { return i.slot; });
-      set("bg-need-" + k, need ? more + " more Marks (" + slots.join(", ") + ")" : "Nothing left to buy here");
+      set("bg-need-" + k, !need ? "Done: nothing left to buy here" : more ? more + " more Marks (" + slots.join(", ") + ")" : "Done: you have enough Marks here (" + have + " of " + need + ")");
       var bar = document.getElementById("bg-bar-" + k);
       if (bar) bar.style.width = (need ? Math.min(100, have / need * 100) : 100) + "%";
       set("bg-tot-" + k, tot + " Marks for the full set");
     });
     set("sum-marks", farm + " Marks");
+    var ticked = all.filter(function (i) { return S.bought[id(i)]; }).length;
+    var entered = bgNames.reduce(function (n, bg) { return n + Math.max(0, parseInt(S.marks[bg], 10) || 0); }, 0);
+    set("sum-state", ticked || entered ? "Counting " + ticked + " of " + all.length + " items as bought and " + entered + " Marks entered." : "Nothing ticked or entered yet, so these are the full-set numbers.");
   }
   function set(i, t) { var e = document.getElementById(i); if (e) e.textContent = t; }
 
@@ -158,13 +161,21 @@
     var g = el("div", "pvp-sums pvp-sums2");
     g.appendChild(sumBox("sum-rem", "Honor still to spend", true)); g.appendChild(sumBox("sum-marks", "Marks still to farm", true));
     p.appendChild(g);
+    var stn = el("p", "pvp-totnote"); stn.id = "sum-state"; p.appendChild(stn);
     var capn = el("p", "pvp-totnote"); capn.appendChild(document.createTextNode("Honor cap: you can hold at most ")); var cb2 = el("b", "", "-"); cb2.id = "sum-cap"; capn.appendChild(cb2); capn.appendChild(document.createTextNode(" at once, so spend it as you go. "));
     if (exNote) capn.appendChild(document.createTextNode(exNote.trim()));
     p.appendChild(capn);
     var sv = el("div", "pvp-saved"); sv.appendChild(el("span", "", "Your ticks and Marks are saved on this device only."));
     var rb = el("button", "pvp-reset", "Reset ticks and Marks"); rb.type = "button";
-    rb.addEventListener("click", function () { if (window.confirm("Clear all Bought ticks and Marks on this page?")) { S.bought = {}; S.marks = {}; save(); root.textContent = ""; build(); } });
-    sv.appendChild(rb); p.appendChild(sv);
+    var ask = el("span", "pvp-ask"); ask.hidden = true; ask.setAttribute("role", "group"); ask.setAttribute("aria-label", "Confirm reset");
+    ask.appendChild(el("span", "", "Clear all ticks and Marks on this page?"));
+    var yes = el("button", "pvp-reset pvp-yes", "Yes, clear"); yes.type = "button";
+    var no = el("button", "pvp-reset", "Keep them"); no.type = "button";
+    rb.addEventListener("click", function () { rb.hidden = true; ask.hidden = false; no.focus(); });
+    no.addEventListener("click", function () { ask.hidden = true; rb.hidden = false; rb.focus(); });
+    yes.addEventListener("click", function () { S.bought = {}; S.marks = {}; save(); root.textContent = ""; build(); });
+    ask.appendChild(yes); ask.appendChild(no);
+    sv.appendChild(rb); sv.appendChild(ask); p.appendChild(sv);
     root.appendChild(p);
 
     var m = panel("Marks to farm", "Marks are per battleground. Type how many you hold in each.");

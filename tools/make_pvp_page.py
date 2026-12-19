@@ -20,8 +20,20 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from sync_topbar import CSS as TOPBAR_CSS  # noqa: E402
 import sync_nav  # noqa: E402
 
-JS_V = 12   # ?v= of pvpgear.js; bump with a change to pvpgear.js (every generated page gets the same one)
-CSS_V = 13
+JS_V = 13   # ?v= of pvpgear.js; bump with a change to pvpgear.js (every generated page gets the same one)
+CSS_V = 14
+
+
+def banner_art(class_key):
+    """The class picture (or the default) if data/pvp/backgrounds.json lists it, written into the page so it is there on first paint."""
+    try:
+        have = json.load(open(os.path.join(ROOT, "data", "pvp", "backgrounds.json"), encoding="utf-8")).get("files", [])
+    except (OSError, ValueError):
+        have = []
+    for f in ("pvp-%s.webp" % class_key, "pvp-default.webp"):
+        if f in have and os.path.exists(os.path.join(ROOT, "assets", "bg", f)):
+            return f
+    return None
 
 
 def render(d):
@@ -31,6 +43,9 @@ def render(d):
     rep = {"@TITLE@": e(d["title"]), "@DESC@": e(desc), "@FILE@": d["specKey"] + "-pvp", "@COLOR@": d["color"], "@CLASSHUB@": d["classHub"],
            "@CLASS@": e(d["class"]), "@SPECPAGE@": d["specPage"], "@SPECCRUMB@": "" if d["specPage"] == d["classHub"] else ' &rsaquo; <a href="%s">%s</a>' % (d["specPage"], e(d["specName"])), "@SPEC@": e(d["specName"]), "@SPECKEY@": d["specKey"],
            "@CLASSKEY@": d["classKey"], "@JSV@": str(JS_V), "@CSSV@": str(CSS_V), "@TOPBARCSS@": TOPBAR_CSS.rstrip("\n")}
+    art = banner_art(d["classKey"])
+    rep["@BANNERCLS@"] = " pvp-art" if art else ""
+    rep["@BANNERVAR@"] = ";--pvp-art:url(assets/bg/%s)" % art if art else ""
     for k, v in rep.items():
         t = t.replace(k, v)
     return sync_nav.sync_text(t, "guides/%s-pvp.html" % d["specKey"])

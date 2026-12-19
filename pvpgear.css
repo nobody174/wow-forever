@@ -17,6 +17,10 @@
 .pvp-saved{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
 .pvp-reset{min-height:44px;padding:0 16px;font:400 13px/1 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--vellum);background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
 .pvp-reset:hover{border-color:var(--gold-400)}
+.pvp-ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--vellum)}
+.pvp-ask[hidden],.pvp-reset[hidden]{display:none}
+.pvp-yes{color:#1a1208;background:linear-gradient(180deg,var(--gold-300),var(--gold-400));border-color:var(--gold-300)}
+.pvp .banner-text p{text-shadow:0 1px 3px #000,0 0 10px #000}
 .pvp-setfold summary{cursor:pointer;list-style:none}
 .pvp-setfold summary::-webkit-details-marker{display:none}
 .pvp-setfold summary::after{content:" \25BE";color:var(--muted)}
@@ -69,7 +73,7 @@ body .pvp-bought input[type="checkbox"]:not([data-k]){width:28px;height:28px}
 .pvp-bl b{color:var(--gold-300);font-weight:400}
 .pvp-cmp td{width:50%}
 .pvp .banner-text h1{text-shadow:0 2px 0 #000,0 0 18px #000,0 0 6px #000}
-@media (max-width:600px){.pvp .banner::before{background:linear-gradient(180deg,rgba(15,14,13,.84),rgba(15,14,13,.93))}}
+@media (max-width:600px){.pvp .banner::before{background:linear-gradient(180deg,rgba(15,14,13,.9),rgba(15,14,13,.96))}}
 /* real PvP art: one picture across the banner, the banners and the tower stay on the right */
 .pvp .banner.pvp-art .banner-art{grid-template-columns:1fr}
 .pvp .banner.pvp-art .banner-art i:not(:first-child){display:none}

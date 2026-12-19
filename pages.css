@@ -86,7 +86,7 @@ body.pg-addons .frame-relic .card-head{flex-wrap:wrap;gap:10px}
 body.pg-addons .frame-relic .addon-btn{flex:1 1 100%;display:block;padding:0;background:none;border:0;box-shadow:none;font:700 clamp(20px,3vw,26px)/1.15 var(--display);letter-spacing:0;text-transform:none;white-space:normal;color:var(--gold-quest);text-shadow:0 2px 0 #000,0 0 22px rgba(255,180,0,.35)}
 body.pg-addons .frame-relic .ver-tag{margin:0 auto 0 0;font:700 14px/1 var(--mono);letter-spacing:.06em;color:var(--gold-300);padding:7px 12px;
   background:linear-gradient(180deg,#2A2016,#4A3820);border:1px solid var(--gold-400);text-shadow:0 -1px 0 #000,0 1px 0 rgba(255,230,170,.25);box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 0 0 3px var(--stone-900),0 0 0 4px var(--bronze-700)}
-body.pg-addons .frame-relic .dl-btn{min-height:38px;padding:0 20px;font:700 15px/1 var(--serif);letter-spacing:.1em;box-shadow:inset 0 1px 0 rgba(var(--gold-rgb),.45),0 0 16px var(--rune-glow)}
+body.pg-addons .frame-relic .dl-btn{min-height:44px;padding:0 20px;font:700 15px/1 var(--serif);letter-spacing:.1em;box-shadow:inset 0 1px 0 rgba(var(--gold-rgb),.45),0 0 16px var(--rune-glow)}
 body.pg-addons .frame-relic .ver{margin-top:8px;font-size:13px}
 @media (max-width:480px){body.pg-addons .dl-card.frame-relic{padding:18px 14px}body.pg-addons .frame-relic .dl-btn{flex:1 1 100%;justify-content:center}}
 body.pg-addons .addon-grid:not(:has(.frame-relic)){align-items:stretch}

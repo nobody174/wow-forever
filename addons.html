@@ -222,9 +222,11 @@ h3.group{font:400 17px/1.2 var(--serif);letter-spacing:.08em;color:var(--vellum-
 .card .ver.gone{color:var(--warn)}
 .card .unlinked{color:var(--muted);font-size:13px;font-style:italic}
 .ver a{color:var(--gold)}
+/* phones: every link is a 44px tap target */
+@media (max-width:700px){.card .addon-btn,.card .dl-btn,.card .ver a,.card .what + .ver a,.card .note a{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}.card-head .dl-btn{min-height:44px}}
 </style>
 <link rel="stylesheet" href="theme.css?v=4">
-<link rel="stylesheet" href="pages.css?v=25">
+<link rel="stylesheet" href="pages.css?v=26">
 </head>
 <body class="pg-addons">
 <div class="topbar">

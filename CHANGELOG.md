@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (shorter Classes menu)
+- The Classes menu rows are tighter on wide screens (about 670px tall instead of 830px), so all nine classes and the two "All" buttons show without scrolling on a laptop window. Phone sizes are unchanged.
+
 ## 2026-12-19 (menus on wide screens)
 - The More menu opens right under its button (it used to sit at the far right edge of the screen). The Classes menu scrolls inside the window when the screen is too short for all nine classes, and the "PvP gear: Protection + Retribution" lines line up with the spec names.
 

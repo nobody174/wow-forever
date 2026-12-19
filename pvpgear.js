@@ -13,6 +13,7 @@
   function V(x) { return horde() && x.horde ? Object.assign({}, x, x.horde) : x; }
   function nm(it) { return V(it).name; }
   function setName(st) { return V(st).name; }
+  function who() { return D.specName === D.class ? "all " + D.class + " specs" : D.specName; }   // "Holy / Discipline", "all Warrior specs"
   function hordeReady() { return D.blueSet.pieces.concat(D.epicSet.pieces).every(function (i) { return !!i.horde; }) && !!D.blueSet.horde && !!D.epicSet.horde; }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -45,13 +46,16 @@
       [].concat(it.equip || []).forEach(function (line) { t.appendChild(el("div", "eq", "Equip: " + line)); });
     }
     if (SET_SLOTS.indexOf(it.slot) >= 0) {
-      t.appendChild(el("div", "set", setName(set) + " (0/" + SET_SLOTS.length + ")"));
+      var fold = el("details", "pvp-setfold");   // open on wide screens, closed on phones (a card is otherwise taller than the screen)
+      if (window.matchMedia && window.matchMedia("(min-width: 601px)").matches) fold.open = true;
+      fold.appendChild(el("summary", "set", setName(set) + " (0/" + SET_SLOTS.length + ")"));
       var ul = el("ul", "gr");
       set0.pieces.forEach(function (p) { if (SET_SLOTS.indexOf(p.slot) >= 0) ul.appendChild(el("li", "", nm(p))); });
-      t.appendChild(ul);
+      fold.appendChild(ul);
       var sb = el("div", "sb gr");
       set.bonuses.forEach(function (b) { sb.appendChild(el("div", "", "(" + b.pieces + ") Set: " + b.text)); });
-      t.appendChild(sb);
+      fold.appendChild(sb);
+      t.appendChild(fold);
     }
     t.appendChild(el("div", "", "Classes: " + D.class));
     t.appendChild(el("div", "", "Requires Level " + it.requiredLevel));
@@ -126,7 +130,7 @@
     document.title = D.title + " — WoW Forever";
     document.getElementById("pvp-h1").textContent = D.title;
     document.getElementById("pvp-tag").textContent = D.tagline.split(D.setName).join(V(D).setName);
-    var hn = document.getElementById("pvp-horde"); if (hn) hn.textContent = FACTION + ": " + V(D).setName + " set. Prices are the same for both factions.";
+    var hn = document.getElementById("pvp-horde"); if (hn) hn.textContent = FACTION + ": " + V(D).setName + " set, for " + who() + ". Prices are the same for both factions.";
     if (D.setSlots) SET_SLOTS = D.setSlots;
     blue = D.blueSet.pieces; epic = D.epicSet.pieces;
     blue.forEach(function (i) { var x = P.blue[i.slot] || {}; i.honor = x.honor; i.marks = x.marks; i.battleground = x.battleground; });
@@ -140,14 +144,28 @@
       b.addEventListener("click", function () { if (FACTION === f) return; FACTION = f; store.set("wf-pvp-faction", f); root.textContent = ""; build(); });
       fb.appendChild(b);
     });
-    if (!hordeReady()) fb.appendChild(el("span", "pvp-fnote", "Horde data coming soon"));
+    fb.appendChild(el("span", "pvp-fnote", hordeReady() ? "Showing: " + FACTION + " set, " + V(D).setName : "Horde data coming soon"));
     root.appendChild(fb);
+    var extras = blue.filter(function (i) { return SET_SLOTS.indexOf(i.slot) < 0; });
+    var exNote = extras.length ? " The totals include " + extras.map(function (i) { return i.slot.toLowerCase(); }).join(" and ") + " (" + sum(extras, function (i) { return i.marks; }) + " Marks, " + num(sum(extras, function (i) { return i.honor; })) + " Honor): not set pieces, buy them only if you want them." : "";
     var p = el("section", "pn"); p.style.setProperty("--c", D.color);
-    p.appendChild(el("h2", "", "Totals")); p.appendChild(el("p", "sub", "Tick Bought on a card and the remaining numbers update."));
-    var g = el("div", "pvp-sums");
-    g.appendChild(sumBox("sum-blue", "Blue set (Step 1)")); g.appendChild(sumBox("sum-seal", "Epic set (Step 2)")); g.appendChild(sumBox("sum-all", "Grand total"));
-    g.appendChild(sumBox("sum-cap", "Honor cap: the most you can hold at once")); g.appendChild(sumBox("sum-rem", "Honor still to spend", true)); g.appendChild(sumBox("sum-marks", "Marks still to farm", true));
-    p.appendChild(g); root.appendChild(p);
+    p.appendChild(el("h2", "", "Totals"));
+    p.appendChild(el("h3", "pvp-sumh", "Whole set (does not change)"));
+    var g0 = el("div", "pvp-sums pvp-sums3");
+    g0.appendChild(sumBox("sum-blue", "Blue set (Step 1)")); g0.appendChild(sumBox("sum-seal", "Epic set (Step 2)")); g0.appendChild(sumBox("sum-all", "Grand total"));
+    p.appendChild(g0);
+    p.appendChild(el("h3", "pvp-sumh", "Still to get (updates as you tick Bought)"));
+    var g = el("div", "pvp-sums pvp-sums2");
+    g.appendChild(sumBox("sum-rem", "Honor still to spend", true)); g.appendChild(sumBox("sum-marks", "Marks still to farm", true));
+    p.appendChild(g);
+    var capn = el("p", "pvp-totnote"); capn.appendChild(document.createTextNode("Honor cap: you can hold at most ")); var cb2 = el("b", "", "-"); cb2.id = "sum-cap"; capn.appendChild(cb2); capn.appendChild(document.createTextNode(" at once, so spend it as you go. "));
+    if (exNote) capn.appendChild(document.createTextNode(exNote.trim()));
+    p.appendChild(capn);
+    var sv = el("div", "pvp-saved"); sv.appendChild(el("span", "", "Your ticks and Marks are saved on this device only."));
+    var rb = el("button", "pvp-reset", "Reset ticks and Marks"); rb.type = "button";
+    rb.addEventListener("click", function () { if (window.confirm("Clear all Bought ticks and Marks on this page?")) { S.bought = {}; S.marks = {}; save(); root.textContent = ""; build(); } });
+    sv.appendChild(rb); p.appendChild(sv);
+    root.appendChild(p);
 
     var m = panel("Marks to farm", "Marks are per battleground. Type how many you hold in each.");
     var bgs = el("div", "pvp-bgs");
@@ -164,11 +182,9 @@
     });
     m.appendChild(bgs); root.appendChild(m);
 
-    var extras = blue.filter(function (i) { return SET_SLOTS.indexOf(i.slot) < 0; });
-    var exNote = extras.length ? " The totals above include " + extras.map(function (i) { return i.slot.toLowerCase(); }).join(" and ") + " (" + sum(extras, function (i) { return i.marks; }) + " Marks, " + num(sum(extras, function (i) { return i.honor; })) + " Honor): not set pieces, buy them only if you want them." : "";
-    var s1p = panel("Step 1: blue set", setName(D.blueSet) + ". Honor plus Marks. " + D.blueSet.note + "." + exNote);
+    var s1p = panel("Step 1: blue set", setName(D.blueSet) + " (" + FACTION + ", for " + who() + "). Honor plus Marks. " + D.blueSet.note + ".");
     var g1 = el("div", "pvp-grid"); blue.forEach(function (i) { g1.appendChild(card(i, D.blueSet)); }); s1p.appendChild(g1); root.appendChild(s1p);
-    var s2p = panel("Step 2: epic set", setName(D.epicSet) + ". Honor plus PvP rank. " + D.epicSet.note + ".");
+    var s2p = panel("Step 2: epic set", setName(D.epicSet) + " (" + FACTION + ", for " + who() + "). Honor plus PvP rank: the rank is the PvP rank you must have reached before you can buy that piece. " + D.epicSet.note + ".");
     var g2 = el("div", "pvp-grid"); epic.forEach(function (i) { g2.appendChild(card(i, D.epicSet)); }); s2p.appendChild(g2); root.appendChild(s2p);
 
     var cp = panel("Set bonuses", "What each set gives at 2, 3, 4 and 6 pieces worn. Wrist and waist do not count.");

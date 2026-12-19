@@ -63,10 +63,11 @@ def main():
             out = t
             for d in ds:
                 href = "guides/%s-pvp.html" % d["specKey"]
-                if href in out:
+                title = (d["specName"] if len(ds) > 1 else d["class"]) + " PvP gear"   # several pages: name the spec(s) it is for
+                if href in out:   # keep the label right when a class gains a second page
+                    out = re.sub(r'("t": ")[^"]*(",\s*"small": "[^"]*",\s*"href": "%s")' % re.escape(href),
+                                 lambda m: m.group(1) + title + m.group(2), out, count=1)
                     continue
-                label = (d.get("tabLabel") or "PvP gear").replace("Ret/Prot", "Retribution / Protection").replace("Holy/Disc", "Holy / Discipline")
-                title = label if label != "PvP gear" else d["class"] + " PvP gear"
                 entry = '{\n     "t": "%s",\n     "small": "%s, blue and epic",\n     "href": "%s"\n    }' % (title, d["setName"], href)
                 out = re.sub(r'(\{\s*"t": "Professions and enchants",\s*"href": "professions.html#bis/%s"\s*\})' % cls,
                              lambda m: m.group(1) + ",\n    " + entry, out, count=1)

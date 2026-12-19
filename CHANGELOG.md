@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (menus on wide screens)
+- The More menu opens right under its button (it used to sit at the far right edge of the screen). The Classes menu scrolls inside the window when the screen is too short for all nine classes, and the "PvP gear: Protection + Retribution" lines line up with the spec names.
+
 ## 2026-12-19 (wording and menu fixes from the first-visit review)
 - Home: the "Latest addon" line has a dark backing, brighter text and a gap between label, version and date, and says "pre-release" like the Addons page (it follows the release flag). "What's new" is now "Site updates". Each "Fellow travellers" link has a one-line description.
 - Classes menu: a class whose specs share one PvP page shows a single PvP gear chip (Mage, Hunter, Rogue, Warlock, Warrior) or one line naming the specs ("PvP gear: Protection + Retribution"), so the menu no longer shows three links for two pages.

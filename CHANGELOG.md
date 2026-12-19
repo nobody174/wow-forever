@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (News and Crafters tap targets)
+- On phones, every news headline link and every recipe link on the Crafters tab is a 44px tall target, and so are the profession and sort buttons there and the shopping list close button. Desktop is unchanged.
+
 ## 2026-12-19 (Hunter hub tap targets)
 - On phones, the link buttons on the Hunter class page (Talent calculator, Professions and enchants, PvP gear, Pet Database, addon) are 44px tall (they were 39px). The other eight class pages already were.
 

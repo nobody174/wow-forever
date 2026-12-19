@@ -1,0 +1,570 @@
+{
+ "faction": "Alliance",
+ "class": "Druid",
+ "classKey": "druid",
+ "spec": "Balance",
+ "specName": "Balance",
+ "specKey": "druid-balance",
+ "color": "#FF7D0A",
+ "setName": "Premier Lunarhide",
+ "horde": {
+  "setName": "Premier Wyrmhide"
+ },
+ "armorType": "Leather",
+ "classHub": "guides/druid.html",
+ "specPage": "guides/druid-balance.html",
+ "title": "Balance Druid: PvP gear",
+ "tagline": "Premier Lunarhide: the blue set from Marks, then the epic set from Honor and rank.",
+ "dataCheckedAt": "2026-12-19",
+ "verifiedAgainst": "Metaforge Forever database item pages (Alliance and Horde), set names and prices cross-checked with Mobalytics druid-pvp-gear (updated 2026-12-17). Armor type is the class standard, not stated by either source.",
+ "slotIcons": {
+  "Head": "inv_helmet_01",
+  "Shoulders": "inv_shoulder_01",
+  "Chest": "inv_chest_plate04",
+  "Wrist": "inv_bracer_02",
+  "Hands": "inv_gauntlets_04",
+  "Waist": "inv_belt_03",
+  "Legs": "inv_pants_04",
+  "Feet": "inv_boots_01"
+ },
+ "setSlots": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Hands",
+  "Legs",
+  "Feet"
+ ],
+ "blueSet": {
+  "name": "Lieutenant Commander's Wildhide",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "Increases damage and healing done by magical spells and effects by up to 23."
+   },
+   {
+    "pieces": 4,
+    "text": "Increases your movement speed by 15% while in Bear, Cat, or Travel Form. Only active outdoors."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Stamina."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Lunarhide Headguard",
+    "metaforgeSlug": "premier-lunarhide-headguard",
+    "armor": 137,
+    "stats": [
+     [
+      "Stamina",
+      26
+     ],
+     [
+      "Intellect",
+      14
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 9."
+    ],
+    "itemId": 272669,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_helmet_09",
+    "horde": {
+     "name": "Premier Wyrmhide Headguard",
+     "metaforgeSlug": "premier-wyrmhide-headguard",
+     "itemId": 273386,
+     "icon": "inv_helmet_09"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Lunarhide Shoulders",
+    "metaforgeSlug": "premier-lunarhide-shoulders",
+    "armor": 127,
+    "stats": [
+     [
+      "Stamina",
+      20
+     ],
+     [
+      "Intellect",
+      8
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 272670,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_shoulder_07",
+    "horde": {
+     "name": "Premier Wyrmhide Shoulders",
+     "metaforgeSlug": "premier-wyrmhide-shoulders",
+     "itemId": 273387,
+     "icon": "inv_shoulder_07"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Lunarhide Tunic",
+    "metaforgeSlug": "premier-lunarhide-tunic",
+    "armor": 169,
+    "stats": [
+     [
+      "Stamina",
+      26
+     ],
+     [
+      "Intellect",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 9.",
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
+    "itemId": 273371,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_chest_leather_10",
+    "horde": {
+     "name": "Premier Wyrmhide Chestpiece",
+     "metaforgeSlug": "premier-wyrmhide-chestpiece",
+     "itemId": 273384,
+     "icon": "inv_chest_leather_07"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Lunarhide Armsplints",
+    "metaforgeSlug": "premier-lunarhide-armsplints",
+    "armor": 74,
+    "stats": [
+     [
+      "Stamina",
+      15
+     ],
+     [
+      "Intellect",
+      7
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 5."
+    ],
+    "itemId": 272835,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_bracer_03",
+    "horde": {
+     "name": "Premier Wyrmhide Armguards",
+     "metaforgeSlug": "premier-wyrmhide-armguards",
+     "itemId": 273381,
+     "icon": "inv_bracer_03"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lunarhide Gloves",
+    "metaforgeSlug": "premier-lunarhide-gloves",
+    "armor": 106,
+    "stats": [
+     [
+      "Stamina",
+      21
+     ],
+     [
+      "Intellect",
+      8
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7.",
+     "Increases your effective stealth detection level by 2."
+    ],
+    "itemId": 273368,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_gauntlets_26",
+    "horde": {
+     "name": "Premier Wyrmhide Gauntlets",
+     "metaforgeSlug": "premier-wyrmhide-gauntlets",
+     "itemId": 273382,
+     "icon": "inv_gauntlets_25"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Lunarhide Girdle",
+    "metaforgeSlug": "premier-lunarhide-girdle",
+    "armor": 95,
+    "stats": [
+     [
+      "Stamina",
+      20
+     ],
+     [
+      "Intellect",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 273369,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_belt_23",
+    "horde": {
+     "name": "Premier Wyrmhide Waistband",
+     "metaforgeSlug": "premier-wyrmhide-waistband",
+     "itemId": 273388,
+     "icon": "inv_belt_06"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Lunarhide Leggings",
+    "metaforgeSlug": "premier-lunarhide-leggings",
+    "armor": 148,
+    "stats": [
+     [
+      "Stamina",
+      26
+     ],
+     [
+      "Intellect",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 9.",
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
+    "itemId": 272656,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_pants_06",
+    "horde": {
+     "name": "Premier Wyrmhide Leggings",
+     "metaforgeSlug": "premier-wyrmhide-leggings",
+     "itemId": 273385,
+     "icon": "inv_pants_06"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Lunarhide Footwraps",
+    "metaforgeSlug": "premier-lunarhide-footwraps",
+    "armor": 116,
+    "stats": [
+     [
+      "Stamina",
+      20
+     ],
+     [
+      "Intellect",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 273370,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_boots_07",
+    "horde": {
+     "name": "Premier Wyrmhide Treads",
+     "metaforgeSlug": "premier-wyrmhide-treads",
+     "itemId": 273383,
+     "icon": "inv_boots_08"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Champion's Wildhide"
+  }
+ },
+ "epicSet": {
+  "name": "Field Marshal's Wildhide",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Stamina."
+   },
+   {
+    "pieces": 3,
+    "text": "Increases your movement speed by 15% while in Bear, Cat, or Travel Form. Only active outdoors."
+   },
+   {
+    "pieces": 6,
+    "text": "Increases damage and healing done by magical spells and effects by up to 23."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Field Marshal's Lunarhide Helmet",
+    "metaforgeSlug": "premier-field-marshals-lunarhide-helmet",
+    "armor": 167,
+    "stats": [
+     [
+      "Stamina",
+      38
+     ],
+     [
+      "Intellect",
+      18
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 13."
+    ],
+    "itemId": 273394,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_helmet_41",
+    "horde": {
+     "name": "Premier Warlord's Wyrmhide Helmet",
+     "metaforgeSlug": "premier-warlords-wyrmhide-helmet",
+     "itemId": 273406,
+     "icon": "inv_helmet_09"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Marshal's Lunarhide Spaulders",
+    "metaforgeSlug": "premier-marshals-lunarhide-spaulders",
+    "armor": 154,
+    "stats": [
+     [
+      "Stamina",
+      29
+     ],
+     [
+      "Intellect",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 11."
+    ],
+    "itemId": 273392,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_shoulder_23",
+    "horde": {
+     "name": "Premier General's Wyrmhide Epaulets",
+     "metaforgeSlug": "premier-generals-wyrmhide-epaulets",
+     "itemId": 273407,
+     "icon": "inv_shoulder_07"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Field Marshal's Lunarhide Breastplate",
+    "metaforgeSlug": "premier-field-marshals-lunarhide-breastplate",
+    "armor": 210,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      16
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 15.",
+     "Improves your chance to get a critical strike by 1.5%."
+    ],
+    "itemId": 273395,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_chest_cloth_07",
+    "horde": {
+     "name": "Premier Warlord's Wyrmhide Hauberk",
+     "metaforgeSlug": "premier-warlords-wyrmhide-hauberk",
+     "itemId": 273405,
+     "icon": "inv_chest_chain_16"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Knight-Captain's Lunarhide Bracers",
+    "metaforgeSlug": "premier-knight-captains-lunarhide-bracers",
+    "armor": 90,
+    "stats": [
+     [
+      "Stamina",
+      22
+     ],
+     [
+      "Intellect",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 273389,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_bracer_02",
+    "horde": {
+     "name": "Premier Legionnaire's Wyrmhide Bracers",
+     "metaforgeSlug": "premier-legionnaires-wyrmhide-bracers",
+     "itemId": 273409,
+     "icon": "inv_bracer_03"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lieutenant Commander's Lunarhide Gauntlets",
+    "metaforgeSlug": "premier-lieutenant-commanders-lunarhide-gauntlets",
+    "armor": 128,
+    "stats": [
+     [
+      "Stamina",
+      29
+     ],
+     [
+      "Intellect",
+      14
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 12.",
+     "Increases your effective stealth detection level by 2."
+    ],
+    "itemId": 273391,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_gauntlets_21",
+    "horde": {
+     "name": "Premier Champion's Wyrmhide Gloves",
+     "metaforgeSlug": "premier-champions-wyrmhide-gloves",
+     "itemId": 273411,
+     "icon": "inv_gauntlets_25"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Knight-Captain's Lunarhide Waistguard",
+    "metaforgeSlug": "premier-knight-captains-lunarhide-waistguard",
+    "armor": 115,
+    "stats": [
+     [
+      "Stamina",
+      29
+     ],
+     [
+      "Intellect",
+      14
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 11."
+    ],
+    "itemId": 273390,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_belt_23",
+    "horde": {
+     "name": "Premier Legionnaire's Wyrmhide Belt",
+     "metaforgeSlug": "premier-legionnaires-wyrmhide-belt",
+     "itemId": 273412,
+     "icon": "inv_belt_06"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Marshal's Lunarhide Legguards",
+    "metaforgeSlug": "premier-marshals-lunarhide-legguards",
+    "armor": 184,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      16
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 15.",
+     "Improves your chance to get a critical strike by 1.5%."
+    ],
+    "itemId": 273393,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_pants_06",
+    "horde": {
+     "name": "Premier General's Wyrmhide Leggings",
+     "metaforgeSlug": "premier-generals-wyrmhide-leggings",
+     "itemId": 273408,
+     "icon": "inv_pants_06"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Knight-Champion's Lunarhide Boots",
+    "metaforgeSlug": "premier-knight-champions-lunarhide-boots",
+    "armor": 141,
+    "stats": [
+     [
+      "Stamina",
+      29
+     ],
+     [
+      "Intellect",
+      14
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 11."
+    ],
+    "itemId": 273396,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_boots_08",
+    "horde": {
+     "name": "Premier Centurion's Wyrmhide Boots",
+     "metaforgeSlug": "premier-centurions-wyrmhide-boots",
+     "itemId": 273410,
+     "icon": "inv_boots_08"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Warlord's Wildhide"
+  }
+ }
+}

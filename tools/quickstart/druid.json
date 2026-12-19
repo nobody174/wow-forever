@@ -56,6 +56,21 @@
     {
      "t": "Professions and enchants",
      "href": "professions.html#bis/druid"
+    },
+    {
+     "t": "Druid PvP gear",
+     "small": "Premier Dreamhide, blue and epic",
+     "href": "guides/druid-restoration-pvp.html"
+    },
+    {
+     "t": "Feral PvP gear",
+     "small": "Premier Beasthide, blue and epic",
+     "href": "guides/druid-feral-pvp.html"
+    },
+    {
+     "t": "Druid PvP gear",
+     "small": "Premier Lunarhide, blue and epic",
+     "href": "guides/druid-balance-pvp.html"
     }
    ]
   },

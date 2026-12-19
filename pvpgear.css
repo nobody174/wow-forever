@@ -62,3 +62,8 @@
 .pvp .banner.pvp-art .banner-art i{background-position:right 55%;-webkit-mask:none;mask:none}
 .pvp-up{margin:0;font-size:14px;color:var(--vellum-dim)}
 .pvp-warn{margin:0 0 12px;padding:8px 12px;font-size:14px;color:#ffb454;background:var(--stone-900);border:1px solid var(--edge);border-left:3px solid #ffb454;border-radius:var(--radius)}
+.pvp-faction{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.pvp-fbtn{min-height:44px;padding:0 20px;font:400 14px/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--vellum);background:var(--btn-face);border:1px solid var(--bronze-500);border-radius:var(--radius);cursor:pointer}
+.pvp-fbtn[aria-pressed="true"]{color:var(--gold-300);border-color:var(--gold-400);box-shadow:0 0 8px rgba(var(--gold-rgb),.3)}
+.pvp-fbtn:disabled{opacity:.45;cursor:default}
+.pvp-fnote{font-size:14px;color:var(--muted)}

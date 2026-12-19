@@ -1,0 +1,82 @@
+{
+ "note": "Shared by every class and both factions (checked against Mobalytics and conquestcapped.com cost guides on 2026-12-19: only the Enhancement Shaman data has been verified against Metaforge so far). Per slot.",
+ "dataCheckedAt": "2026-12-18",
+ "honorCap": 25000,
+ "blue": {
+  "Head": {
+   "honor": 9000,
+   "marks": 15,
+   "battleground": "Alterac Valley"
+  },
+  "Shoulders": {
+   "honor": 6350,
+   "marks": 10,
+   "battleground": "Arathi Basin"
+  },
+  "Chest": {
+   "honor": 9350,
+   "marks": 15,
+   "battleground": "Arathi Basin"
+  },
+  "Wrist": {
+   "honor": 4500,
+   "marks": 10,
+   "battleground": "Warsong Gulch"
+  },
+  "Hands": {
+   "honor": 7500,
+   "marks": 10,
+   "battleground": "Warsong Gulch"
+  },
+  "Waist": {
+   "honor": 6000,
+   "marks": 10,
+   "battleground": "Arathi Basin"
+  },
+  "Legs": {
+   "honor": 9000,
+   "marks": 15,
+   "battleground": "Warsong Gulch"
+  },
+  "Feet": {
+   "honor": 7500,
+   "marks": 10,
+   "battleground": "Darkspear Islands"
+  }
+ },
+ "epic": {
+  "Head": {
+   "honor": 2650,
+   "rank": 13
+  },
+  "Shoulders": {
+   "honor": 2250,
+   "rank": 12
+  },
+  "Chest": {
+   "honor": 2650,
+   "rank": 13
+  },
+  "Wrist": {
+   "honor": 1200,
+   "rank": 8
+  },
+  "Hands": {
+   "honor": 2250,
+   "rank": 10
+  },
+  "Waist": {
+   "honor": 1500,
+   "rank": 8
+  },
+  "Legs": {
+   "honor": 2650,
+   "rank": 12
+  },
+  "Feet": {
+   "honor": 1500,
+   "rank": 9
+  }
+ },
+ "rank14Weapons": null
+}

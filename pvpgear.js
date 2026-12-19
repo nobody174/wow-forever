@@ -1,4 +1,4 @@
-/* PvP gear page: builds everything from the JSON named in #pvp[data-src]. New class = new JSON file + a page with the same shell. */
+/* PvP gear page: builds everything from the JSON named in #pvp[data-pvp], prices from data/pvp/prices.json. New class = new JSON file + tools/make_pvp_page.py. */
 (function () {
   "use strict";
   var ICON = "https://wow.zamimg.com/images/wow/icons/large/";
@@ -6,8 +6,12 @@
   if (!root) return;
   var store = { get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* storage blocked: page still works */ } } };
-  var D, KEY, S = { bought: {}, marks: {} };
-  var SET_SLOTS = ["Head", "Shoulders", "Chest", "Hands", "Legs", "Feet"];
+  var D, P, KEY, FACTION = "Alliance", S = { bought: {}, marks: {} };
+  var SET_SLOTS = ["Head", "Shoulders", "Chest", "Hands", "Legs", "Feet"];   // overridden by D.setSlots
+  var horde = function () { return FACTION === "Horde"; };
+  function nm(it) { return horde() && it.hordeName ? it.hordeName : it.name; }
+  function setName(st) { return horde() && st.hordeName ? st.hordeName : st.name; }
+  function hordeReady() { return D.blueSet.pieces.concat(D.epicSet.pieces).every(function (i) { return i.hordeName && i.hordeSlug; }) && !!D.blueSet.hordeName && !!D.epicSet.hordeName; }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function num(n) { return Number(n).toLocaleString("en-US"); }
@@ -21,13 +25,13 @@
 
   function tooltip(it, set, tier) {
     var t = el("div", "pvp-tip pvp-" + it.quality);
-    var h = el("div", "h"), im = el("img"); im.src = iconFor(it); im.width = 44; im.height = 44; im.loading = "eager"; im.alt = it.name + " icon";
+    var h = el("div", "h"), im = el("img"); im.src = iconFor(it); im.width = 44; im.height = 44; im.loading = "eager"; im.alt = nm(it) + " icon";
     im.onerror = function () { var f = ICON + (D.slotIcons[it.slot] || "inv_misc_questionmark") + ".jpg"; im.onerror = null; if (im.src !== f) im.src = f; };
-    var hd = el("div"); hd.appendChild(el("div", "nm", it.name));
-    hd.appendChild(el("div", "sub", (it.quality === "epic" ? "Epic " : "Rare ") + it.slot + " Mail"));
+    var hd = el("div"); hd.appendChild(el("div", "nm", nm(it)));
+    hd.appendChild(el("div", "sub", (it.quality === "epic" ? "Epic " : "Rare ") + it.slot + " " + D.armorType));
     h.appendChild(im); h.appendChild(hd); t.appendChild(h);
     t.appendChild(el("div", "sub", "Binds when picked up"));
-    var r = el("div", "r"); r.appendChild(el("span", "", it.slot)); r.appendChild(el("span", "", "Mail")); t.appendChild(r);
+    var r = el("div", "r"); r.appendChild(el("span", "", it.slot)); r.appendChild(el("span", "", D.armorType)); t.appendChild(r);
     if (it.stamina == null && it.armor != null) {
       t.appendChild(el("div", "", num(it.armor) + " Armor"));
       t.appendChild(el("div", "none", "Stats not available yet"));
@@ -39,9 +43,9 @@
       [].concat(it.equip || []).forEach(function (line) { t.appendChild(el("div", "eq", "Equip: " + line)); });
     }
     if (SET_SLOTS.indexOf(it.slot) >= 0) {
-      t.appendChild(el("div", "set", set.name + " (0/" + SET_SLOTS.length + ")"));
+      t.appendChild(el("div", "set", setName(set) + " (0/" + SET_SLOTS.length + ")"));
       var ul = el("ul", "gr");
-      set.pieces.forEach(function (p) { if (SET_SLOTS.indexOf(p.slot) >= 0) ul.appendChild(el("li", "", p.name)); });
+      set.pieces.forEach(function (p) { if (SET_SLOTS.indexOf(p.slot) >= 0) ul.appendChild(el("li", "", nm(p))); });
       t.appendChild(ul);
       var sb = el("div", "sb gr");
       set.bonuses.forEach(function (b) { sb.appendChild(el("div", "", "(" + b.pieces + ") Set: " + b.text)); });
@@ -66,11 +70,11 @@
     w.appendChild(c);
     if (it.quality === "epic") {   // step 2 upgrades the blue piece of the same slot (plus a Seal when the data names it)
       var from = blue.filter(function (b) { return b.slot === it.slot; })[0];
-      if (from) w.appendChild(el("p", "pvp-up", "Upgrades: " + from.name + (it.seal ? " + " + it.seal : "")));
+      if (from) w.appendChild(el("p", "pvp-up", "Upgrades: " + nm(from) + (it.seal ? " + " + it.seal : "")));
     }
     var lk = el("div", "pvp-lk");
-    var m = el("a", "", "View on Metaforge"); m.href = "https://metaforge.app/wow-forever/database/armor/" + it.metaforgeSlug;
-    var q = el("a", "", "Wowhead search"); q.href = "https://www.wowhead.com/search?q=" + encodeURIComponent(it.name);
+    var m = el("a", "", "View on Metaforge"); m.href = "https://metaforge.app/wow-forever/database/armor/" + (horde() && it.hordeSlug ? it.hordeSlug : it.metaforgeSlug);
+    var q = el("a", "", "Wowhead search"); q.href = "https://www.wowhead.com/search?q=" + encodeURIComponent(nm(it));
     [m, q].forEach(function (a2) { a2.target = "_blank"; a2.rel = "noopener"; lk.appendChild(a2); });
     w.appendChild(lk);
     var lab = el("label", "pvp-bought"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.bought[id(it)];
@@ -92,7 +96,7 @@
     set("sum-blue", num(bH) + " Honor + " + sum(blue, function (i) { return i.marks; }) + " Marks");
     set("sum-seal", num(eH) + " Honor");
     set("sum-all", num(bH + eH) + " Honor");
-    set("sum-cap", num(D.honorCap) + " Honor");
+    set("sum-cap", num(P.honorCap) + " Honor");
     set("sum-rem", num(rem) + " Honor");
     var farm = 0;
     bgNames.forEach(function (bg, k) {
@@ -121,9 +125,21 @@
     document.getElementById("pvp-h1").textContent = D.title;
     document.getElementById("pvp-tag").textContent = D.tagline;
     var hn = document.getElementById("pvp-horde"); if (hn) hn.textContent = D.hordeNote + " (" + D.setName + ", " + D.faction + ")";
+    if (D.setSlots) SET_SLOTS = D.setSlots;
     blue = D.blueSet.pieces; epic = D.epicSet.pieces;
+    blue.forEach(function (i) { var x = P.blue[i.slot] || {}; i.honor = x.honor; i.marks = x.marks; i.battleground = x.battleground; });
+    epic.forEach(function (i) { var x = P.epic[i.slot] || {}; i.honor = x.honor; i.rank = x.rank; });
     bgNames = []; blue.forEach(function (i) { if (bgNames.indexOf(i.battleground) < 0) bgNames.push(i.battleground); });
     bgNames.sort(function (a, b) { return sum(blue.filter(function (i) { return i.battleground === a; }), function (i) { return i.marks; }) < sum(blue.filter(function (i) { return i.battleground === b; }), function (i) { return i.marks; }) ? 1 : -1; });
+    var fb = el("div", "pvp-faction"); fb.setAttribute("role", "group"); fb.setAttribute("aria-label", "Faction");
+    ["Alliance", "Horde"].forEach(function (f) {
+      var b = el("button", "pvp-fbtn", f); b.type = "button"; b.setAttribute("aria-pressed", String(FACTION === f));
+      if (f === "Horde" && !hordeReady()) b.disabled = true;
+      b.addEventListener("click", function () { if (FACTION === f) return; FACTION = f; store.set("wf-pvp-faction", f); root.textContent = ""; build(); });
+      fb.appendChild(b);
+    });
+    if (!hordeReady()) fb.appendChild(el("span", "pvp-fnote", "Horde data coming soon"));
+    root.appendChild(fb);
     var p = el("section", "pn"); p.style.setProperty("--c", D.color);
     p.appendChild(el("h2", "", "Totals")); p.appendChild(el("p", "sub", "Tick Bought on a card and the remaining numbers update."));
     var g = el("div", "pvp-sums");
@@ -148,15 +164,15 @@
 
     var extras = blue.filter(function (i) { return SET_SLOTS.indexOf(i.slot) < 0; });
     var exNote = extras.length ? " The totals above include " + extras.map(function (i) { return i.slot.toLowerCase(); }).join(" and ") + " (" + sum(extras, function (i) { return i.marks; }) + " Marks, " + num(sum(extras, function (i) { return i.honor; })) + " Honor): not set pieces, buy them only if you want them." : "";
-    var s1p = panel("Step 1: blue set", D.blueSet.name + ". Honor plus Marks. " + D.blueSet.note + "." + exNote);
+    var s1p = panel("Step 1: blue set", setName(D.blueSet) + ". Honor plus Marks. " + D.blueSet.note + "." + exNote);
     var g1 = el("div", "pvp-grid"); blue.forEach(function (i) { g1.appendChild(card(i, D.blueSet)); }); s1p.appendChild(g1); root.appendChild(s1p);
-    var s2p = panel("Step 2: epic set", D.epicSet.name + ". Honor plus PvP rank. " + D.epicSet.note + ".");
+    var s2p = panel("Step 2: epic set", setName(D.epicSet) + ". Honor plus PvP rank. " + D.epicSet.note + ".");
     var g2 = el("div", "pvp-grid"); epic.forEach(function (i) { g2.appendChild(card(i, D.epicSet)); }); s2p.appendChild(g2); root.appendChild(s2p);
 
     var cp = panel("Set bonuses", "What each set gives at 2, 3, 4 and 6 pieces worn. Wrist and waist do not count.");
     cp.appendChild(el("p", "pvp-warn", "Rare and epic pieces do not count toward the same set bonus, so upgrading can cost you the blue set bonus. Wrist and waist never count toward a set."));
     var tw = el("div", "pvp-tablewrap"), tb = el("table", "pvp-cmp"), tr = el("tr");
-    [D.blueSet.name, D.epicSet.name].forEach(function (h) { var th = el("th", "", h); th.scope = "col"; tr.appendChild(th); });
+    [setName(D.blueSet), setName(D.epicSet)].forEach(function (h) { var th = el("th", "", h); th.scope = "col"; tr.appendChild(th); });
     var th0 = el("thead"); th0.appendChild(tr); tb.appendChild(th0);
     var body = el("tbody"), row = el("tr");
     [D.blueSet, D.epicSet].forEach(function (st) {
@@ -183,7 +199,8 @@
     });
   }
 
-  fetch(root.getAttribute("data-src")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-    D = j; KEY = "wf-pvp-" + D.specKey + "-v1"; load(); root.textContent = ""; build(); background(D.classKey);
+  var getJSON = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); };
+  Promise.all([getJSON(root.getAttribute("data-pvp")), getJSON(root.getAttribute("data-prices") || "data/pvp/prices.json")]).then(function (a) {
+    D = a[0]; P = a[1]; var f = store.get("wf-pvp-faction"); if (f === "Horde") FACTION = "Horde"; if (FACTION === "Horde" && !hordeReady()) FACTION = "Alliance"; KEY = "wf-pvp-" + D.specKey + "-v1"; load(); root.textContent = ""; build(); background(D.classKey);
   }).catch(function () { root.textContent = "Could not load the gear data. Reload the page."; });
 })();

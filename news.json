@@ -4,7 +4,7 @@
     {
       "date": "2026-12-19",
       "title": "A shorter top bar",
-      "text": "The top bar now has five entries: Home, Classes, Tools, Addons and More. Talents, Professions, Auction House and Macros moved into Tools, and every class still has its own Builds button in the Classes menu. The home page shows the latest news right under the picture.",
+      "text": "The top bar now has four menus: Classes, Tools, Addons and More (the site name takes you home). Talents, Professions, Auction House and Macros moved into Tools, and every class still has its own Builds button in the Classes menu. The home page shows the latest news right under the picture.",
       "link": "index.html"
     },
     {"date": "2026-12-19", "title": "Easier to find your way", "text": "The classes now run in alphabetical order everywhere. The Classes menu has Builds and Macros buttons for each class and a link to a new page listing every PvP gear set. News and Library Books moved into a More menu, and the home page puts the class picker right under the title.", "link": "guides/pvp-gear.html"},

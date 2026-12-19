@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 NAV_JS_V = 16
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"
 CLASS_ORDER = ["druid", "hunter", "mage", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"]  # alphabetical, same order everywhere on the site
-TOOLS = [("talents.html", "Talent / Legacy Calc"), ("professions.html", "Professions"), ("auction-house.html", "Auction House"),
+TOOLS = [("talents.html", "Talent calculator"), ("professions.html", "Professions"), ("auction-house.html", "Auction House"),
          ("macros.html", "Macros")]
 FIXED = ["index.html", "builds.html", "talents.html", "professions.html", "auction-house.html", "macros.html", "addons.html",
          "library-books.html", "news.html"]

@@ -8,6 +8,13 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (fixes from the fresh-eyes review)
+- "All Hunter macros" (and the same link on every spec page, and the Macros card on every class page) now opens the Macros page on that class; before, it opened whichever class was saved.
+- Builds and Talents: "Bound Builds" is now "My saved builds", "Group picks" is "Suggested builds", the "+5 points" button says "Talented perk: +5 points" and the Level badge says "Talented +5" when the perk is on.
+- The Tools menu says "Talent calculator" instead of "Talent / Legacy Calc"; the News page, its menu entry and the footer link all say "News".
+- Hunter class page: the two developer-style lines are rewritten. The news entry about the top bar says "four menus".
+- Macros on phones: class, spec and spell pills, the export buttons and the export menu are 44px tall.
+
 ## 2026-12-19 (News and Crafters tap targets)
 - On phones, every news headline link and every recipe link on the Crafters tab is a 44px tall target, and so are the profession and sort buttons there and the shopping list close button. Desktop is unchanged.
 

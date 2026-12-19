@@ -208,6 +208,8 @@ details.patterns-wrap > summary .toggle{border-color:var(--accent);color:var(--a
 pre{margin:8px 0 0;padding:8px 10px;background:var(--stone-900);border-radius:var(--radius);overflow-x:auto;font:14px/1.5 var(--mono);color:var(--ice);white-space:pre-wrap;word-break:break-word}
 pre{scrollbar-width:thin;scrollbar-color:var(--bronze-500) transparent}
 @media (max-width:700px){pre{white-space:pre-wrap;word-break:break-word;overflow-x:visible}}
+/* phones: the class, spec and spell pills and the export buttons are 44px tap targets */
+@media (max-width:700px){body .picker .pill button{min-height:44px}body .xbtn,body .xmenu-list button{min-height:44px}}
 .copy{flex:none;font:500 13px var(--sans);background:transparent;border:1px solid var(--edge);color:var(--text);padding:4px 12px;border-radius:var(--radius);cursor:pointer}
 .copy:hover{border-color:var(--accent)}
 .copy.done{color:var(--gold-300);background:var(--btn-primary);border-color:var(--gold-400)}
@@ -425,14 +427,14 @@ body .copy.done{color:var(--gold-300);background:radial-gradient(circle at 36% 3
     <div class="nav-moredrop nav-toolsdrop">
       <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="tools-menu">Tools</button>
       <div class="more-menu tools-menu" id="tools-menu">
-        <a href="talents.html">Talent / Legacy Calc</a>
+        <a href="talents.html">Talent calculator</a>
         <a href="professions.html">Professions</a>
         <a href="auction-house.html">Auction House</a>
         <a href="macros.html">Macros</a>
       </div>
     </div>
     <span class="nav-group nav-more">Tools</span>
-    <a class="nav-more" href="talents.html">Talent / Legacy Calc</a>
+    <a class="nav-more" href="talents.html">Talent calculator</a>
     <a class="nav-more" href="professions.html">Professions</a>
     <a class="nav-more" href="auction-house.html">Auction House</a>
     <a class="nav-more" href="macros.html" aria-current="page">Macros</a>

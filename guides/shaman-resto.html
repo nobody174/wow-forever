@@ -149,7 +149,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 /* topbar:end */
 </style>
 <link rel="stylesheet" href="quickstart.css?v=20261219a">
-<link rel="stylesheet" href="talentcalc.css?v=20261219a">
+<link rel="stylesheet" href="talentcalc.css?v=20261219b">
 <link rel="stylesheet" href="specs.css?v=2">
 <link rel="stylesheet" href="theme.css?v=4">
 <link rel="stylesheet" href="pages.css?v=26">
@@ -238,14 +238,14 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
     <div class="nav-moredrop nav-toolsdrop">
       <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="tools-menu">Tools</button>
       <div class="more-menu tools-menu" id="tools-menu">
-        <a href="talents.html">Talent / Legacy Calc</a>
+        <a href="talents.html">Talent calculator</a>
         <a href="professions.html">Professions</a>
         <a href="auction-house.html">Auction House</a>
         <a href="macros.html">Macros</a>
       </div>
     </div>
     <span class="nav-group nav-more">Tools</span>
-    <a class="nav-more" href="talents.html">Talent / Legacy Calc</a>
+    <a class="nav-more" href="talents.html">Talent calculator</a>
     <a class="nav-more" href="professions.html">Professions</a>
     <a class="nav-more" href="auction-house.html">Auction House</a>
     <a class="nav-more" href="macros.html">Macros</a>
@@ -321,7 +321,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
     <h2 id="h-macros">Macros to copy</h2>
     <p class="sub">Type <code>/macro</code> in game, make a new macro, paste, drag it to your bar. Each one heals whoever your mouse is over.</p>
     <div class="macs"><article class="mac" data-name="Healing Wave"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_magicimmunity.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Healing Wave</h3><p>Hover a friend, press. No target swap.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Riptide"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_riptide.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Riptide</h3><p>Hover a hurt friend, press.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Chain Heal"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_healingwavegreater.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Chain Heal</h3><p>Hover the Riptide carrier, press.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Nature&#x27;s Swiftness, then Chain Heal"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_ravenform.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Nature&#x27;s Swiftness, then Chain Heal</h3><p>If Nature&#x27;s Swiftness is on cooldown, the heal casts at normal speed.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Cure Poison"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_nullifypoison.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Cure Poison</h3><p>Casts Cure Poison.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Cure Disease"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_nature_removedisease.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Cure Disease</h3><p>Casts Cure Disease.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Call of the Elements"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shaman_dropall_01.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Call of the Elements</h3><p>Set up the Totem Bar first. Sources disagree on which key gets which set.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article><article class="mac" data-name="Totemic Recall"><div class="mh"><img src="https://wow.zamimg.com/images/wow/icons/large/spell_shaman_totemrecall.jpg" width="44" height="44" alt="" loading="lazy"><div><h3>Totemic Recall</h3><p>Set up the Totem Bar first. Sources disagree on which key gets which set.</p></div></div><pre><code></code></pre><button type="button" class="copy btn-secondary">Copy</button></article></div>
-    <div class="more"><a href="macros.html">All Shaman macros</a><a href="guides/shaman-restoration-pvp.html">PvP gear</a></div>
+    <div class="more"><a href="macros.html?class=Shaman">All Shaman macros</a><a href="guides/shaman-restoration-pvp.html">PvP gear</a></div>
   </section>
 
   <section class="pn" aria-labelledby="h-more">
@@ -331,7 +331,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
   </section>
   <p class="foot">Numbers from Wowhead&rsquo;s WoW: Forever data (patch 1.60.1) and in-game tests. Your tooltip wins.</p>
 </main>
-<script src="talentcalc.js?v=20261219a"></script>
+<script src="talentcalc.js?v=20261219b"></script>
 <script src="class-macros.js?v=3"></script>
 <script>window.QS={"cls":"shaman","clsName":"Shaman","key":"res","build":{"code":"5-055-5530000115513151","steps":[["Improved Healing Wave",5],["Mindfulness",3],["Tidal Focus",5],["Healing Focus",1],["Water Shield",1],["Tidal Mastery",5],["Restorative Totems",5],["Mana Tide Totem",1],["Healing Way",3],["Nature's Swiftness",1],["Purification",5],["Riptide",1],["Convection",5],["Thundering Strikes",5],["Ancestral Knowledge",5]],"order_from":"Order from our Restoration guide"}};</script>
 <script src="quickstart.js?v=20261219a"></script>

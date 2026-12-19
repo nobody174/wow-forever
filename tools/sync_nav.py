@@ -16,9 +16,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-NAV_JS_V = 14
+NAV_JS_V = 15
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"
 CLASS_ORDER = ["druid", "hunter", "mage", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"]  # alphabetical, same order everywhere on the site
+TOOLS = [("talents.html", "Talent / Legacy Calc"), ("professions.html", "Professions"), ("auction-house.html", "Auction House"),
+         ("macros.html", "Macros")]
 FIXED = ["index.html", "builds.html", "talents.html", "professions.html", "auction-house.html", "macros.html", "addons.html",
          "library-books.html", "news.html"]
 TABS_BEGIN, TABS_END = "<!-- class-tabs:begin -->", "<!-- class-tabs:end -->"
@@ -74,21 +76,28 @@ def menu_html():
                 row += '<a class="cm-pvp" href="%s">PvP gear</a>' % s["pvp"]
             o.append('          <span class="cm-spec">%s</span>' % row)
         o.append("        </div>")
+    o.append('        <a class="cm-all" href="builds.html">All builds: compare every class</a>')
     o.append('        <a class="cm-all" href="guides/pvp-gear.html">All PvP gear: every set at a glance</a>')
     o += ["      </div>", "    </div>"]
     return "\n".join(o)
 
 
-def more_html():
-    """Desktop "More" menu (News, Library Books). On phones the drawer shows the same links as a flat group instead."""
+def drop_html(cls, ident, label, links):
+    """Desktop dropdown (Tools, More). On phones the drawer shows the same links as a flat group instead."""
     return "\n".join([
-        '    <div class="nav-moredrop">',
-        '      <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="more-menu">More</button>',
-        '      <div class="more-menu" id="more-menu">',
-        '        <a href="news.html">News</a>',
-        '        <a href="library-books.html">Library Books</a>',
-        '      </div>',
-        '    </div>'])
+        '    <div class="nav-moredrop%s">' % cls,
+        '      <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="%s">%s</button>' % (ident, label),
+        '      <div class="more-menu%s" id="%s">' % (cls.replace("nav-", "").replace("drop", "-menu") if cls else "", ident)]
+        + ['        <a href="%s">%s</a>' % l for l in links]
+        + ['      </div>', '    </div>'])
+
+
+def more_html():
+    return drop_html("", "more-menu", "More", [("news.html", "News"), ("library-books.html", "Library Books")])
+
+
+def tools_html(link=None):
+    return drop_html(" nav-toolsdrop", "tools-menu", "Tools", TOOLS)
 
 
 def class_color(cls):
@@ -106,16 +115,15 @@ def nav_html(attrs=None):
         '  <nav id="site-nav" aria-label="Site">',
         '    <button type="button" class="menu-close" aria-label="Close menu">&times;</button>',
         link("index.html", "Home", "nav-home"),
-        '    <span class="nav-group">Character</span>',
-        link("builds.html", "Builds"), link("talents.html", "Talent / Legacy Calc"), link("professions.html", "Professions"),
-        link("auction-house.html", "Auction House"),
         '    <span class="nav-group nav-classes-group">Classes</span>',
         menu_html(),
-        '    <span class="nav-group">Interface</span>',
-        link("macros.html", "Macros"), link("addons.html", "Addons"),
+        tools_html(),
+        '    <span class="nav-group nav-more">Tools</span>',
+    ] + [link(h, t, "nav-more") for h, t in TOOLS] + [
+        link("addons.html", "Addons"),
         more_html(),
         '    <span class="nav-group nav-more">More</span>',
-        link("library-books.html", "Library Books", "nav-more"), link("news.html", "News", "nav-more"),
+        link("news.html", "News", "nav-more"), link("library-books.html", "Library Books", "nav-more"),
         "  </nav>"])
 
 

@@ -45,6 +45,7 @@ CSS = BEGIN + r"""
 .topbar nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:var(--gold-300);box-shadow:0 0 9px 2px var(--rune-glow),0 0 4px var(--gold-300)}
 /* Classes menu: a button that opens a panel of the nine classes with their specs, centred under the bar */
 .topbar .nav-classes,.topbar .nav-moredrop{display:contents}
+.topbar .nav-toolsdrop{display:block;position:relative}
 .topbar .nav-classes-btn,.topbar .nav-more-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 6px;cursor:pointer;
   font:400 15px/1.1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--vellum-dim);text-shadow:0 1px 2px var(--abyss);background:transparent;border:0;border-radius:0;
   background:linear-gradient(var(--gold-400),var(--gold-400)) center calc(100% - 8px)/0 1px no-repeat;transition:background-size .2s ease,color .2s ease}
@@ -74,6 +75,7 @@ CSS = BEGIN + r"""
   background:var(--noise),linear-gradient(180deg,var(--leather-600),var(--leather-800));border:1px solid var(--bronze-500);border-top:0;border-radius:0 0 var(--radius) var(--radius);
   box-shadow:0 14px 30px rgba(var(--abyss-rgb),.75)}
 .topbar .nav-moredrop.open .more-menu{display:block}
+.topbar .tools-menu{right:auto;left:0}
 .topbar .more-menu a{display:flex;align-items:center;min-height:44px;padding:2px 12px;font:400 15px/1.2 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--vellum-dim);background:none}
 .topbar .more-menu a:hover,.topbar .more-menu a:focus-visible{color:var(--vellum);background:rgba(var(--abyss-rgb),.4)}
 .topbar .more-menu a[aria-current="page"]{color:var(--gold-300)}

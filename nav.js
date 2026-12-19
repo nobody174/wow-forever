@@ -49,9 +49,9 @@
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   window.addEventListener("scroll", solid, { passive: true });
-  // Dropdown menus in the bar (Classes, More): a button that opens a panel of plain links, so they also work without this script.
-  function dropdown(root, panelSel, btnSel, alsoHere) {
-    var cm = bar.querySelector(root), cbtn = cm && cm.querySelector(btnSel);
+  // Dropdown menus in the bar (Classes, Tools, More): a button that opens a panel of plain links, so they also work without this script.
+  function dropdown(cm, panelSel, btnSel, alsoHere) {
+    var cbtn = cm && cm.querySelector(btnSel);
     if (!cm || !cbtn) return;
     function links() { return Array.prototype.slice.call(cm.querySelectorAll(panelSel + " a")); }
     function isOpen() { return cm.classList.contains("open"); }
@@ -87,8 +87,8 @@
       });
     });
   }
-  dropdown(".nav-classes", ".classes-menu", ".nav-classes-btn", /\/guides\//);
-  dropdown(".nav-moredrop", ".more-menu", ".nav-more-btn", null);
+  dropdown(bar.querySelector(".nav-classes"), ".classes-menu", ".nav-classes-btn", /\/guides\//);
+  Array.prototype.forEach.call(bar.querySelectorAll(".nav-moredrop"), function (d) { dropdown(d, ".more-menu", ".nav-more-btn", null); });
   if (!btn || !close) return;
   function isOpen() { return bar.classList.contains("menu-open"); }
   function set(open, giveFocusBack) {

@@ -1,0 +1,584 @@
+{
+ "faction": "Alliance",
+ "class": "Warlock",
+ "classKey": "warlock",
+ "spec": "Warlock",
+ "specName": "Warlock",
+ "specKey": "warlock",
+ "color": "#9482C9",
+ "setName": "Premier Dreadweave",
+ "horde": {
+  "setName": "Premier Felweave"
+ },
+ "armorType": "Cloth",
+ "classHub": "guides/warlock.html",
+ "specPage": "guides/warlock.html",
+ "title": "Warlock: PvP gear",
+ "tagline": "Premier Dreadweave: the blue set from Marks, then the epic set from Honor and rank.",
+ "covers": [
+  "warlock-affliction",
+  "warlock-demonology",
+  "warlock-destruction"
+ ],
+ "tabLabel": "PvP gear",
+ "dataCheckedAt": "2026-12-19",
+ "verifiedAgainst": "Metaforge Forever database item pages (Alliance and Horde), set names and prices cross-checked with Mobalytics warlock-pvp-gear (updated 2026-12-17). Armor type is the class standard, not stated by either source.",
+ "slotIcons": {
+  "Head": "inv_helmet_01",
+  "Shoulders": "inv_shoulder_01",
+  "Chest": "inv_chest_plate04",
+  "Wrist": "inv_bracer_02",
+  "Hands": "inv_gauntlets_04",
+  "Waist": "inv_belt_03",
+  "Legs": "inv_pants_04",
+  "Feet": "inv_boots_01"
+ },
+ "setSlots": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Hands",
+  "Legs",
+  "Feet"
+ ],
+ "blueSet": {
+  "name": "Lieutenant Commander's Threads",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "Increases damage and healing done by magical spells and effects by up to 23."
+   },
+   {
+    "pieces": 4,
+    "text": "Reduces the casting time of your Immolate spell by 0.2 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Stamina."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Dreadweave Cowl",
+    "metaforgeSlug": "premier-dreadweave-cowl",
+    "armor": 69,
+    "stats": [
+     [
+      "Stamina",
+      26
+     ],
+     [
+      "Intellect",
+      13
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 11."
+    ],
+    "itemId": 272671,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_helmet_08",
+    "horde": {
+     "name": "Premier Felweave Cowl",
+     "metaforgeSlug": "premier-felweave-cowl",
+     "itemId": 272643,
+     "icon": "inv_helmet_08"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Dreadweave Mantle",
+    "metaforgeSlug": "premier-dreadweave-mantle",
+    "armor": 64,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      12
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 9."
+    ],
+    "itemId": 272801,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_shoulder_23",
+    "horde": {
+     "name": "Premier Felweave Shoulders",
+     "metaforgeSlug": "premier-felweave-shoulders",
+     "itemId": 272549,
+     "icon": "inv_shoulder_01"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Dreadweave Robe",
+    "metaforgeSlug": "premier-dreadweave-robe",
+    "armor": 85,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Intellect",
+      9
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 18."
+    ],
+    "itemId": 272800,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_chest_cloth_25",
+    "horde": {
+     "name": "Premier Felweave Robe",
+     "metaforgeSlug": "premier-felweave-robe",
+     "itemId": 272548,
+     "icon": "inv_chest_leather_01"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Dreadweave Bracers",
+    "metaforgeSlug": "premier-dreadweave-bracers",
+    "armor": 37,
+    "stats": [
+     [
+      "Stamina",
+      15
+     ],
+     [
+      "Intellect",
+      6
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 272795,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_bracer_09",
+    "horde": {
+     "name": "Premier Felweave Bracers",
+     "metaforgeSlug": "premier-felweave-bracers",
+     "itemId": 272551,
+     "icon": "inv_bracer_07"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Dreadweave Gloves",
+    "metaforgeSlug": "premier-dreadweave-gloves",
+    "armor": 53,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      13
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7.",
+     "Gives you a 50% chance to avoid interruption caused by damage while casting Searing Pain."
+    ],
+    "itemId": 272796,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_gauntlets_19",
+    "horde": {
+     "name": "Premier Felweave Gloves",
+     "metaforgeSlug": "premier-felweave-gloves",
+     "itemId": 272553,
+     "icon": "inv_gauntlets_19"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Dreadweave Belt",
+    "metaforgeSlug": "premier-dreadweave-belt",
+    "armor": 48,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      13
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 272797,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_belt_22",
+    "horde": {
+     "name": "Premier Felweave Belt",
+     "metaforgeSlug": "premier-felweave-belt",
+     "itemId": 272550,
+     "icon": "inv_belt_13"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Dreadweave Legguards",
+    "metaforgeSlug": "premier-dreadweave-legguards",
+    "armor": 75,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Intellect",
+      14
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 12."
+    ],
+    "itemId": 272657,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_pants_06",
+    "horde": {
+     "name": "Premier Felweave Legguards",
+     "metaforgeSlug": "premier-felweave-legguards",
+     "itemId": 272630,
+     "icon": "inv_pants_06"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Dreadweave Boots",
+    "metaforgeSlug": "premier-dreadweave-boots",
+    "armor": 59,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      7
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 14."
+    ],
+    "itemId": 272794,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_boots_02",
+    "horde": {
+     "name": "Premier Felweave Boots",
+     "metaforgeSlug": "premier-felweave-boots",
+     "itemId": 272552,
+     "icon": "inv_boots_05"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Champion's Threads"
+  }
+ },
+ "epicSet": {
+  "name": "Field Marshal's Threads",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Stamina."
+   },
+   {
+    "pieces": 3,
+    "text": "Reduces the casting time of your Immolate spell by 0.2 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "Increases damage and healing done by magical spells and effects by up to 23."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Field Marshal's Dreadweave Coronal",
+    "metaforgeSlug": "premier-field-marshals-dreadweave-coronal",
+    "armor": 85,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      20
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 16."
+    ],
+    "itemId": 272802,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_helmet_24",
+    "horde": {
+     "name": "Premier Warlord's Felweave Hood",
+     "metaforgeSlug": "premier-warlords-felweave-hood",
+     "itemId": 272559,
+     "icon": "inv_helmet_08"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Marshal's Dreadweave Shoulders",
+    "metaforgeSlug": "premier-marshals-dreadweave-shoulders",
+    "armor": 78,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      12
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%.",
+     "Increases damage and healing done by magical spells and effects by up to 14."
+    ],
+    "itemId": 272804,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_shoulder_02",
+    "horde": {
+     "name": "Premier General's Felweave Mantle",
+     "metaforgeSlug": "premier-generals-felweave-mantle",
+     "itemId": 272558,
+     "icon": "inv_shoulder_19"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Field Marshal's Dreadweave Robe",
+    "metaforgeSlug": "premier-field-marshals-dreadweave-robe",
+    "armor": 107,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      13
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%.",
+     "Increases damage and healing done by magical spells and effects by up to 24."
+    ],
+    "itemId": 272805,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_chest_cloth_09",
+    "horde": {
+     "name": "Premier Warlord's Felweave Robe",
+     "metaforgeSlug": "premier-warlords-felweave-robe",
+     "itemId": 272560,
+     "icon": "inv_chest_leather_01"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Knight-Captain's Dreadweave Cuffs",
+    "metaforgeSlug": "premier-knight-captains-dreadweave-cuffs",
+    "armor": 46,
+    "stats": [
+     [
+      "Stamina",
+      21
+     ],
+     [
+      "Intellect",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 12."
+    ],
+    "itemId": 272806,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_bracer_09",
+    "horde": {
+     "name": "Premier Legionnaire's Felweave Bracers",
+     "metaforgeSlug": "premier-legionnaires-felweave-bracers",
+     "itemId": 272555,
+     "icon": "inv_bracer_07"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lieutenant Commander's Dreadweave Gloves",
+    "metaforgeSlug": "premier-lieutenant-commanders-dreadweave-gloves",
+    "armor": 65,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      17
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 12.",
+     "Gives you a 50% chance to avoid interruption caused by damage while casting Searing Pain."
+    ],
+    "itemId": 272808,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_gauntlets_14",
+    "horde": {
+     "name": "Premier Champion's Felweave Gloves",
+     "metaforgeSlug": "premier-champions-felweave-gloves",
+     "itemId": 272556,
+     "icon": "inv_gauntlets_19"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Knight-Captain's Dreadweave Sash",
+    "metaforgeSlug": "premier-knight-captains-dreadweave-sash",
+    "armor": 59,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      17
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 12."
+    ],
+    "itemId": 272809,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_belt_22",
+    "horde": {
+     "name": "Premier Legionnaire's Felweave Belt",
+     "metaforgeSlug": "premier-legionnaires-felweave-belt",
+     "itemId": 272557,
+     "icon": "inv_belt_13"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Marshal's Dreadweave Leggings",
+    "metaforgeSlug": "premier-marshals-dreadweave-leggings",
+    "armor": 94,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      21
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 19."
+    ],
+    "itemId": 272803,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_pants_cloth_09",
+    "horde": {
+     "name": "Premier General's Felweave Pants",
+     "metaforgeSlug": "premier-generals-felweave-pants",
+     "itemId": 272561,
+     "icon": "inv_pants_07"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Knight-Champion's Dreadweave Boots",
+    "metaforgeSlug": "premier-knight-champions-dreadweave-boots",
+    "armor": 72,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      12
+     ]
+    ],
+    "equip": [
+     "Increases damage and healing done by magical spells and effects by up to 19."
+    ],
+    "itemId": 272807,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_boots_07",
+    "horde": {
+     "name": "Premier Centurion's Felweave Boots",
+     "metaforgeSlug": "premier-centurions-felweave-boots",
+     "itemId": 272554,
+     "icon": "inv_boots_05",
+     "stats": [
+      [
+       "Stamina",
+       27
+      ],
+      [
+       "Intellect",
+       13
+      ]
+     ]
+    }
+   }
+  ],
+  "horde": {
+   "name": "Warlord's Threads"
+  }
+ }
+}

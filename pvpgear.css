@@ -33,7 +33,7 @@
 .pvp-tip .r{display:flex;justify-content:space-between;gap:8px}
 .pvp-tip .eq{color:var(--q-equip)}
 .pvp-tip .set{color:var(--q-set);margin-top:8px}
-.pvp-tip .gr{color:#8d8d93}
+.pvp-tip .gr{color:#b9b9c2}
 .pvp-tip .none{color:#ffb454}
 .pvp-tip ul{list-style:none;margin:0;padding:0}
 .pvp-tip .sb{margin-top:6px}

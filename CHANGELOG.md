@@ -8,6 +8,11 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (wording and menu fixes from the first-visit review)
+- Home: the "Latest addon" line has a dark backing, brighter text and a gap between label, version and date, and says "pre-release" like the Addons page (it follows the release flag). "What's new" is now "Site updates". Each "Fellow travellers" link has a one-line description.
+- Classes menu: a class whose specs share one PvP page shows a single PvP gear chip (Mage, Hunter, Rogue, Warlock, Warrior) or one line naming the specs ("PvP gear: Protection + Retribution"), so the menu no longer shows three links for two pages.
+- Builds: the "PvP" tab is "PvP build", and a greyed-out tab says why on hover. Library Books explains the 40 vs 36 count.
+
 ## 2026-12-19 (five-item top bar, shorter home page)
 - The top bar has five entries: Home, Classes, Tools (Talent / Legacy Calc, Professions, Auction House, Macros), Addons and More (News, Library Books). The Builds tab is gone; every class has a Builds chip in the Classes menu, and the menu ends with "All builds: compare every class". On phones the drawer lists the same links as flat groups.
 - Home page: the big button says "Choose your class" (it used to be a third link to Builds), the latest three news titles sit right under the picture, and the crossroads no longer repeats Builds.

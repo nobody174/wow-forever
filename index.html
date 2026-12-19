@@ -240,6 +240,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 .signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;list-style:none;margin:0;padding:0}
 .signs .tile-link{min-height:48px;font-size:14px}
 .signs img.ico{object-fit:contain;border-radius:var(--radius,2px)}
+.signs .lbl{display:flex;flex-direction:column;gap:2px}.signs small{font:400 12px/1.2 var(--sans);letter-spacing:.02em;color:var(--muted)}
 .signs .tile-link::after{content:"\2197";margin-left:auto;color:var(--muted)}
 .note-card{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 16px;border:1px solid var(--bronze-700);background:var(--stone-700);color:var(--text);text-decoration:none}
 .note-card:hover{border-color:var(--gold-400)}
@@ -283,44 +284,47 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
           <a class="cm-hub" href="guides/druid.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_druid.jpg" alt="" width="24" height="24" loading="lazy">Druid</a>
           <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Druid">Builds</a><a class="cm-chip" href="macros.html?class=Druid">Macros</a></span>
           <span class="cm-spec"><a href="guides/druid-balance.html">Balance</a><a class="cm-pvp" href="guides/druid-balance-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/druid-feral-dps.html">Feral (DPS)</a><a class="cm-pvp" href="guides/druid-feral-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/druid-feral-tank.html">Feral (Tank)</a><a class="cm-pvp" href="guides/druid-feral-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/druid-feral-dps.html">Feral (DPS)</a></span>
+          <span class="cm-spec"><a href="guides/druid-feral-tank.html">Feral (Tank)</a></span>
           <span class="cm-spec"><a href="guides/druid-restoration.html">Restoration</a><a class="cm-pvp" href="guides/druid-restoration-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a class="cm-pvp" href="guides/druid-feral-pvp.html">PvP gear: Feral (DPS) + Feral (Tank)</a></span>
         </div>
         <div class="cm-class" style="--own:#ABD473">
           <a class="cm-hub" href="guides/hunter.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg" alt="" width="24" height="24" loading="lazy">Hunter</a>
-          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Hunter">Builds</a><a class="cm-chip" href="macros.html?class=Hunter">Macros</a></span>
-          <span class="cm-spec"><a href="guides/hunter-beast-mastery.html">Beast Mastery</a><a class="cm-pvp" href="guides/hunter-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/hunter-marksmanship.html">Marksmanship</a><a class="cm-pvp" href="guides/hunter-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/hunter-survival.html">Survival</a><a class="cm-pvp" href="guides/hunter-pvp.html">PvP gear</a></span>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Hunter">Builds</a><a class="cm-chip" href="macros.html?class=Hunter">Macros</a><a class="cm-chip" href="guides/hunter-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/hunter-beast-mastery.html">Beast Mastery</a></span>
+          <span class="cm-spec"><a href="guides/hunter-marksmanship.html">Marksmanship</a></span>
+          <span class="cm-spec"><a href="guides/hunter-survival.html">Survival</a></span>
         </div>
         <div class="cm-class" style="--own:#69CCF0">
           <a class="cm-hub" href="guides/mage.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_mage.jpg" alt="" width="24" height="24" loading="lazy">Mage</a>
-          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Mage">Builds</a><a class="cm-chip" href="macros.html?class=Mage">Macros</a></span>
-          <span class="cm-spec"><a href="guides/mage-arcane.html">Arcane</a><a class="cm-pvp" href="guides/mage-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/mage-fire.html">Fire</a><a class="cm-pvp" href="guides/mage-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/mage-frost.html">Frost</a><a class="cm-pvp" href="guides/mage-pvp.html">PvP gear</a></span>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Mage">Builds</a><a class="cm-chip" href="macros.html?class=Mage">Macros</a><a class="cm-chip" href="guides/mage-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/mage-arcane.html">Arcane</a></span>
+          <span class="cm-spec"><a href="guides/mage-fire.html">Fire</a></span>
+          <span class="cm-spec"><a href="guides/mage-frost.html">Frost</a></span>
         </div>
         <div class="cm-class" style="--own:#F58CBA">
           <a class="cm-hub" href="guides/paladin.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_paladin.jpg" alt="" width="24" height="24" loading="lazy">Paladin</a>
           <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Paladin">Builds</a><a class="cm-chip" href="macros.html?class=Paladin">Macros</a></span>
           <span class="cm-spec"><a href="guides/paladin-holy.html">Holy</a><a class="cm-pvp" href="guides/paladin-holy-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/paladin-protection.html">Protection</a><a class="cm-pvp" href="guides/paladin-retribution-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/paladin-retribution.html">Retribution</a><a class="cm-pvp" href="guides/paladin-retribution-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/paladin-protection.html">Protection</a></span>
+          <span class="cm-spec"><a href="guides/paladin-retribution.html">Retribution</a></span>
+          <span class="cm-spec"><a class="cm-pvp" href="guides/paladin-retribution-pvp.html">PvP gear: Protection + Retribution</a></span>
         </div>
         <div class="cm-class" style="--own:#E6E2D6">
           <a class="cm-hub" href="guides/priest.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_priest.jpg" alt="" width="24" height="24" loading="lazy">Priest</a>
           <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Priest">Builds</a><a class="cm-chip" href="macros.html?class=Priest">Macros</a></span>
-          <span class="cm-spec"><a href="guides/priest-discipline.html">Discipline</a><a class="cm-pvp" href="guides/priest-holy-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/priest-holy.html">Holy</a><a class="cm-pvp" href="guides/priest-holy-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/priest-discipline.html">Discipline</a></span>
+          <span class="cm-spec"><a href="guides/priest-holy.html">Holy</a></span>
           <span class="cm-spec"><a href="guides/priest-shadow.html">Shadow</a><a class="cm-pvp" href="guides/priest-shadow-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a class="cm-pvp" href="guides/priest-holy-pvp.html">PvP gear: Discipline + Holy</a></span>
         </div>
         <div class="cm-class" style="--own:#FFF569">
           <a class="cm-hub" href="guides/rogue.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_rogue.jpg" alt="" width="24" height="24" loading="lazy">Rogue</a>
-          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Rogue">Builds</a><a class="cm-chip" href="macros.html?class=Rogue">Macros</a></span>
-          <span class="cm-spec"><a href="guides/rogue-assassination.html">Assassination</a><a class="cm-pvp" href="guides/rogue-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/rogue-combat.html">Combat</a><a class="cm-pvp" href="guides/rogue-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/rogue-subtlety.html">Subtlety</a><a class="cm-pvp" href="guides/rogue-pvp.html">PvP gear</a></span>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Rogue">Builds</a><a class="cm-chip" href="macros.html?class=Rogue">Macros</a><a class="cm-chip" href="guides/rogue-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/rogue-assassination.html">Assassination</a></span>
+          <span class="cm-spec"><a href="guides/rogue-combat.html">Combat</a></span>
+          <span class="cm-spec"><a href="guides/rogue-subtlety.html">Subtlety</a></span>
         </div>
         <div class="cm-class" style="--own:#4C8BFF">
           <a class="cm-hub" href="guides/shaman.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg" alt="" width="24" height="24" loading="lazy">Shaman</a>
@@ -331,17 +335,17 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
         </div>
         <div class="cm-class" style="--own:#9482C9">
           <a class="cm-hub" href="guides/warlock.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_warlock.jpg" alt="" width="24" height="24" loading="lazy">Warlock</a>
-          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Warlock">Builds</a><a class="cm-chip" href="macros.html?class=Warlock">Macros</a></span>
-          <span class="cm-spec"><a href="guides/warlock-affliction.html">Affliction</a><a class="cm-pvp" href="guides/warlock-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/warlock-demonology.html">Demonology</a><a class="cm-pvp" href="guides/warlock-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/warlock-destruction.html">Destruction</a><a class="cm-pvp" href="guides/warlock-pvp.html">PvP gear</a></span>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Warlock">Builds</a><a class="cm-chip" href="macros.html?class=Warlock">Macros</a><a class="cm-chip" href="guides/warlock-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/warlock-affliction.html">Affliction</a></span>
+          <span class="cm-spec"><a href="guides/warlock-demonology.html">Demonology</a></span>
+          <span class="cm-spec"><a href="guides/warlock-destruction.html">Destruction</a></span>
         </div>
         <div class="cm-class" style="--own:#C79C6E">
           <a class="cm-hub" href="guides/warrior.html"><img src="https://wow.zamimg.com/images/wow/icons/large/classicon_warrior.jpg" alt="" width="24" height="24" loading="lazy">Warrior</a>
-          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Warrior">Builds</a><a class="cm-chip" href="macros.html?class=Warrior">Macros</a></span>
-          <span class="cm-spec"><a href="guides/warrior-arms.html">Arms</a><a class="cm-pvp" href="guides/warrior-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/warrior-fury.html">Fury</a><a class="cm-pvp" href="guides/warrior-pvp.html">PvP gear</a></span>
-          <span class="cm-spec"><a href="guides/warrior-protection.html">Protection</a><a class="cm-pvp" href="guides/warrior-pvp.html">PvP gear</a></span>
+          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=Warrior">Builds</a><a class="cm-chip" href="macros.html?class=Warrior">Macros</a><a class="cm-chip" href="guides/warrior-pvp.html">PvP gear</a></span>
+          <span class="cm-spec"><a href="guides/warrior-arms.html">Arms</a></span>
+          <span class="cm-spec"><a href="guides/warrior-fury.html">Fury</a></span>
+          <span class="cm-spec"><a href="guides/warrior-protection.html">Protection</a></span>
         </div>
         <a class="cm-all" href="builds.html">All builds: compare every class</a>
         <a class="cm-all" href="guides/pvp-gear.html">All PvP gear: every set at a glance</a>
@@ -376,7 +380,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
   <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
   <div class="menu-shade"></div>
 </div>
-<script src="nav.js?v=15" defer></script>
+<script src="nav.js?v=16" defer></script>
 
 
 <main>
@@ -404,7 +408,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
     <p class="local-time" id="local-time"></p>
     <a class="status-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><span class="rune" aria-hidden="true"></span>Check server status ↗</a>
     <p class="cta"><a class="btn-primary" href="#calling">Choose your class</a><a class="btn-secondary" href="addons.html" id="addon-cta">Install the addon<span class="new-pill" id="addon-new" hidden>New</span></a></p>
-    <p class="addon-latest"><a href="addons.html">Latest addon: <b id="addon-ver">v0.99.0</b> <span id="addon-date">Dec 13, 2026</span></a></p>
+    <p class="addon-latest"><a href="addons.html">Latest addon: <b id="addon-ver">v0.99.0</b> <span id="addon-date">Dec 13, 2026</span><span id="addon-pre"> · pre-release</span></a></p>
   </div>
   <a class="cue" href="#calling" aria-label="Scroll down to pick your class"><span></span></a>
 </div>
@@ -412,7 +416,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2zM8 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2h-9M11 9h5M11 13h5"/></symbol><symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M8 10h4M10 8v4"/></symbol><symbol id="i-frost" viewBox="0 0 24 24"><path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></symbol><symbol id="i-mug" viewBox="0 0 24 24"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 11h2a3 3 0 0 1 0 6h-2M8 11v7M12 11v7M6 8c-1-3 2-4 3.500-3 1-3 5-2 5 0 1.500 0 2 1.500 1.500 3"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 3v18h17M8 17v-5M12.500 17V7M17 17v-8"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19 9a8 8 0 0 0-14-1M5 3v5h5M5 15a8 8 0 0 0 14 1M19 21v-5h-5"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.500-7 4 14 2.500-7h5"/></symbol><symbol id="i-chest" viewBox="0 0 24 24"><path d="M3 11V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2M3 11h18v9H3zM10 11v4h4v-4"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16"/></symbol><symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3v18M12 9 6 15M12 9l6 6"/><rect x="10" y="2" width="4" height="4"/><rect x="4" y="15" width="4" height="4"/><rect x="16" y="15" width="4" height="4"/></symbol><symbol id="i-blades" viewBox="0 0 24 24"><path d="M4 4l11 11M20 4 9 15M5 19l4-4M19 19l-4-4M13 17l4-4M11 17l-4-4"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></symbol><symbol id="i-anvil" viewBox="0 0 24 24"><path d="M4 7h16c0 3-3 5-6 5v3l3 4H7l3-4v-3C7 12 4 10 4 7z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8l3 4-3 4-3-4z"/></symbol><symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4C12 5 8 10 6 18l-2 3M6 18c5 0 9-3 10-8M10 12h6"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 6-9 11-9-11zM3 10h18M9 10l3 10 3-10-3-6z"/></symbol><symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11c-3 0-5 4-5 6s2 3 5 2c3 1 5 0 5-2s-2-6-5-6z"/></symbol></svg>
 <div class="road">
   <section class="fold latest" id="latest" aria-labelledby="h-new">
-      <h2 class="side-h" id="h-new">What’s new</h2>
+      <h2 class="side-h" id="h-new">Site updates</h2>
       <ol class="chronicle" id="chronicle"><li><a href="news.html">Read the latest changes</a></li></ol>
       <a class="more" href="news.html">The whole chronicle</a>
   </section>
@@ -450,17 +454,17 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
     <section aria-labelledby="h-far">
       <h2 class="side-h" id="h-far">Fellow travellers</h2>
       <ul class="signs">
-      <li><a class="tile-link" href="https://www.zockify.com/forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/zockify.png" alt="" width="26" height="26" loading="lazy">Zockify</a></li>
-      <li><a class="tile-link" href="https://www.wowhead.com/forever" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/wowhead.png" alt="" width="26" height="26" loading="lazy">Wowhead</a></li>
-      <li><a class="tile-link" href="https://www.icy-veins.com/wow-forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/icyveins.png" alt="" width="26" height="26" loading="lazy">Icy Veins</a></li>
-      <li><a class="tile-link" href="https://www.warcrafttavern.com/forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/warcrafttavern.png" alt="" width="26" height="26" loading="lazy">Warcraft Tavern</a></li>
-      <li><a class="tile-link" href="https://mobalytics.gg/wow-forever" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/mobalytics.png" alt="" width="26" height="26" loading="lazy">Mobalytics</a></li>
-      <li><a class="tile-link" href="https://foreverchanges.pro/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/foreverchanges.png" alt="" width="26" height="26" loading="lazy">ForeverChanges</a></li>
-      <li><a class="tile-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg>Server Status</a></li>
-      <li><a class="tile-link" href="https://wowtbc.gg/warcraftforever/loot-tables/dungeons/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/wowtbc.png" alt="" width="26" height="26" loading="lazy">Dungeon Loot Tables</a></li>
-      <li><a class="tile-link" href="https://beastmaster.io/forever" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/beastmaster.png" alt="" width="26" height="26" loading="lazy">Hunter Pet Database</a></li>
-      <li><a class="tile-link" href="https://www.wowsims.com/forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/wowsims.png" alt="" width="26" height="26" loading="lazy">WoWSims (simulator)</a></li>
-      <li><a class="tile-link" href="https://mythicsim.com/wow-forever/tier-list" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>DPS Tier List (Lvl 60)</a></li>
+      <li><a class="tile-link" href="https://www.zockify.com/forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/zockify.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">Zockify<small>Guides and news</small></span></a></li>
+      <li><a class="tile-link" href="https://www.wowhead.com/forever" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/wowhead.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">Wowhead<small>Database and guides</small></span></a></li>
+      <li><a class="tile-link" href="https://www.icy-veins.com/wow-forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/icyveins.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">Icy Veins<small>Class guides</small></span></a></li>
+      <li><a class="tile-link" href="https://www.warcrafttavern.com/forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/warcrafttavern.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">Warcraft Tavern<small>Guides and news</small></span></a></li>
+      <li><a class="tile-link" href="https://mobalytics.gg/wow-forever" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/mobalytics.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">Mobalytics<small>Builds and gear guides</small></span></a></li>
+      <li><a class="tile-link" href="https://foreverchanges.pro/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/foreverchanges.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">ForeverChanges<small>Tracking Forever changes</small></span></a></li>
+      <li><a class="tile-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg><span class="lbl">Server Status<small>Is the realm up?</small></span></a></li>
+      <li><a class="tile-link" href="https://wowtbc.gg/warcraftforever/loot-tables/dungeons/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/wowtbc.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">Dungeon Loot Tables<small>What drops where</small></span></a></li>
+      <li><a class="tile-link" href="https://beastmaster.io/forever" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/beastmaster.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">Hunter Pet Database<small>Every pet and where to tame it</small></span></a></li>
+      <li><a class="tile-link" href="https://www.wowsims.com/forever/" target="_blank" rel="noopener"><img class="ico fav" src="assets/links/wowsims.png" alt="" width="26" height="26" loading="lazy"><span class="lbl">WoWSims (simulator)<small>DPS simulator</small></span></a></li>
+      <li><a class="tile-link" href="https://mythicsim.com/wow-forever/tier-list" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg><span class="lbl">DPS Tier List (Lvl 60)<small>Which specs hit hardest</small></span></a></li>
       </ul>
       <a class="note-card" href="https://foreverchanges.pro/cozy-sleeping-bag" target="_blank" rel="noopener"><img src="assets/sleepingbag.webp" alt="" width="44" height="44" loading="lazy"><div><b>Cozy Sleeping Bag ↗</b><span>Rested-XP buff quest chain, start to finish.</span></div></a>
       <a class="note-card" href="library-books.html"><img src="assets/hero/4-arrival-640.webp" alt="" width="44" height="44" loading="lazy" style="object-fit:cover"><div><b>Library Books</b><span>All 40 books, Alliance route and checklist.</span></div></a>
@@ -592,7 +596,8 @@ setInterval(tick, 1000);
       pill = document.getElementById("addon-new"), cta = document.getElementById("addon-cta");
   if (!ver || !pill) return;
   function seen() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function show(v, when) {
+  function show(v, when, pre) {
+    var pe = document.getElementById("addon-pre"); if (pe && pre != null) pe.hidden = !pre;
     ver.textContent = "v" + v;
     if (when && dt) { var d = new Date(when); if (!isNaN(d)) dt.textContent = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
     pill.hidden = seen() === v;
@@ -608,9 +613,9 @@ setInterval(tick, 1000);
       list.forEach(function (r) {
         var m = /^r2f-v(\d+)\.(\d+)\.(\d+)$/.exec(r.tag_name || ""); if (!m || r.draft) return;
         var k = [+m[1], +m[2], +m[3]];
-        if (!best || k[0] > best.k[0] || (k[0] === best.k[0] && (k[1] > best.k[1] || (k[1] === best.k[1] && k[2] > best.k[2])))) best = { k: k, v: k.join("."), at: r.published_at };
+        if (!best || k[0] > best.k[0] || (k[0] === best.k[0] && (k[1] > best.k[1] || (k[1] === best.k[1] && k[2] > best.k[2])))) best = { k: k, v: k.join("."), at: r.published_at, pre: !!r.prerelease };
       });
-      if (best) show(best.v, best.at);
+      if (best) show(best.v, best.at, best.pre);
     }).catch(function () { /* keep the written-in version */ });
 })();
 </script>

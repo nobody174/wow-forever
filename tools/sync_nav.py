@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-NAV_JS_V = 15
+NAV_JS_V = 16
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"
 CLASS_ORDER = ["druid", "hunter", "mage", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"]  # alphabetical, same order everywhere on the site
 TOOLS = [("talents.html", "Talent / Legacy Calc"), ("professions.html", "Professions"), ("auction-house.html", "Auction House"),
@@ -69,12 +69,24 @@ def menu_html():
         name = cls.capitalize()
         o.append('        <div class="cm-class" style="--own:%s">' % class_color(cls))
         o.append('          <a class="cm-hub" href="%s"><img src="%sclassicon_%s.jpg" alt="" width="24" height="24" loading="lazy">%s</a>' % (d["hub"], ICON_BASE, cls, name))
-        o.append('          <span class="cm-chips"><a class="cm-chip" href="builds.html?class=%s">Builds</a><a class="cm-chip" href="macros.html?class=%s">Macros</a></span>' % (name, name))
+        pages = {}
+        for s_ in d["specs"]:
+            if s_["pvp"]:
+                pages.setdefault(s_["pvp"], []).append(s_["name"])
+        one = len(pages) == 1
+        chips = '<a class="cm-chip" href="builds.html?class=%s">Builds</a><a class="cm-chip" href="macros.html?class=%s">Macros</a>' % (name, name)
+        if one:
+            chips += '<a class="cm-chip" href="%s">PvP gear</a>' % next(iter(pages))
+        o.append('          <span class="cm-chips">%s</span>' % chips)
         for s in d["specs"]:
             row = '<a href="%s">%s</a>' % (s["href"], esc(s["name"]))
-            if s["pvp"]:
+            if s["pvp"] and not one and len(pages[s["pvp"]]) == 1:
                 row += '<a class="cm-pvp" href="%s">PvP gear</a>' % s["pvp"]
             o.append('          <span class="cm-spec">%s</span>' % row)
+        if not one:
+            for href, names in pages.items():
+                if len(names) > 1:
+                    o.append('          <span class="cm-spec"><a class="cm-pvp" href="%s">PvP gear: %s</a></span>' % (href, esc(" + ".join(names))))
         o.append("        </div>")
     o.append('        <a class="cm-all" href="builds.html">All builds: compare every class</a>')
     o.append('        <a class="cm-all" href="guides/pvp-gear.html">All PvP gear: every set at a glance</a>')

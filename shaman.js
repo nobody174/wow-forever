@@ -97,7 +97,7 @@
 
   var CDN = "https://wow.zamimg.com/images/wow/icons/large/";
   var PURPOSE = { raid: "inv_misc_head_dragon_01", dungeon: "inv_misc_key_03", level: "inv_misc_map_01", pvp: "ability_dualwield" };
-  var GROUPS = [["raid", "Raid"], ["dungeon", "Dungeon"], ["pvp", "PvP"], ["level", "Leveling"]];
+  var GROUPS = [["raid", "Raid"], ["dungeon", "Dungeon"], ["pvp", "PvP build"], ["level", "Leveling"]];
   // Builds the source recommends for more than one use show up under each tab (by talent code).
   var ALSO = { "-2552000100002-5330003315013151": ["raid", "dungeon", "pvp"], "-0550302000002-5330003315013151": ["raid", "dungeon"],
     "3500331023101351-04-053150001001": ["raid", "dungeon"] };
@@ -358,6 +358,7 @@
       kinds.querySelectorAll("button").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.dataset.k === kind));
         b.disabled = !BUILDS.some(function (x) { return (!spec || x[0] === spec) && tabs(x).indexOf(b.dataset.k) >= 0; });
+        if (b.disabled) b.title = "No " + b.textContent.toLowerCase() + " for this spec yet"; else b.removeAttribute("title");
       });
       root.querySelectorAll("h3[data-s]").forEach(function (h) { h.hidden = view === "builds" && !!spec; });
       hideTip(); filter();

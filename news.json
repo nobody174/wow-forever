@@ -1,6 +1,7 @@
 {
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
+    {"date": "2026-12-19", "title": "PvP gear for Enhancement Shamans, and a Classes menu", "text": "A new page lists the blue and epic Premier Flatmail PvP sets as item cards, with Honor, Marks and rank costs, a tracker for what you have bought and how many Marks you still need to farm. The top bar now has a Classes menu with every class and spec, and class pages have tabs to jump between a spec, the class page and its PvP gear.", "link": "guides/shaman-enhancement-pvp.html"},
     {"date": "2026-12-13", "title": "Road to Forever 0.99.0: Maelstrom count and a hidden bag bar", "text": "Shamans see their Maelstrom Weapon stacks count up to five, also in a fight, and anyone can hide the bag bar (B still opens the bags). The addons page now also lists WoWSims Exporter.", "link": "addons.html"},
     {"date": "2026-12-12", "title": "Road to Forever 0.98.0: the BiZMe! tab", "text": "A new tab in the addon: with ForeverMyBIS installed, it lists a better item for every gear slot, how to get it, and the auction house price for bind-on-equip pieces. Shift-click a row to put the item in chat.", "link": "addons.html"},
     {"date": "2026-12-10", "title": "One macro per spell, and Road to Forever 0.97.0", "text": "No more Shift or Ctrl choices in macros: Lightning Bolt and Chain Lightning, Magma Totem and Fire Nova and the rest each get their own macro. Only Warrior stances and Druid forms keep a modifier key. Every macro on the Macros page now has its spell icon.", "link": "macros.html"},
@@ -486,6 +487,10 @@
     }
   ],
   "next": [
+    {
+      "title": "PvP gear for the other specs",
+      "text": "Elemental and Restoration Shamans next, then the other classes: the same page with their own sets."
+    },
     {
       "title": "Road to Forever addon, tested in game",
       "text": "A full test pass in game before we call it version 1.0."

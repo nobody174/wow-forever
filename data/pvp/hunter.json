@@ -1,0 +1,616 @@
+{
+ "faction": "Alliance",
+ "class": "Hunter",
+ "classKey": "hunter",
+ "spec": "Hunter",
+ "specName": "Hunter",
+ "specKey": "hunter",
+ "color": "#ABD473",
+ "setName": "Premier Chainmail",
+ "horde": {
+  "setName": "Premier Chain"
+ },
+ "armorType": "Mail",
+ "classHub": "guides/hunter.html",
+ "specPage": "guides/hunter.html",
+ "title": "Hunter: PvP gear",
+ "tagline": "Premier Chainmail: the blue set from Marks, then the epic set from Honor and rank.",
+ "covers": [
+  "hunter-beast-mastery",
+  "hunter-marksmanship",
+  "hunter-survival"
+ ],
+ "tabLabel": "PvP gear",
+ "dataCheckedAt": "2026-12-19",
+ "verifiedAgainst": "Metaforge Forever database item pages (Alliance and Horde), set names and prices cross-checked with Mobalytics hunter-pvp-gear (updated 2026-12-17). Armor type is the class standard, not stated by either source.",
+ "slotIcons": {
+  "Head": "inv_helmet_01",
+  "Shoulders": "inv_shoulder_01",
+  "Chest": "inv_chest_plate04",
+  "Wrist": "inv_bracer_02",
+  "Hands": "inv_gauntlets_04",
+  "Waist": "inv_belt_03",
+  "Legs": "inv_pants_04",
+  "Feet": "inv_boots_01"
+ },
+ "setSlots": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Hands",
+  "Legs",
+  "Feet"
+ ],
+ "blueSet": {
+  "name": "Lieutenant Commander's Pursuit",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Agility."
+   },
+   {
+    "pieces": 4,
+    "text": "Reduces the cooldown of your Concussive Shot by 1 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Stamina."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Chainmail Helmet",
+    "metaforgeSlug": "premier-chainmail-helmet",
+    "armor": 288,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Agility",
+      10
+     ]
+    ],
+    "equip": [
+     "+12 Attack Power."
+    ],
+    "itemId": 272737,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_helmet_21",
+    "horde": {
+     "name": "Premier Chain Headguard",
+     "metaforgeSlug": "premier-chain-headguard",
+     "itemId": 272491,
+     "icon": "inv_helmet_03"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Chainmail Pauldrons",
+    "metaforgeSlug": "premier-chainmail-pauldrons",
+    "armor": 266,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Agility",
+      13
+     ]
+    ],
+    "equip": [
+     "+12 Attack Power."
+    ],
+    "itemId": 272736,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_shoulder_18",
+    "horde": {
+     "name": "Premier Chain Shoulders",
+     "metaforgeSlug": "premier-chain-shoulders",
+     "itemId": 272640,
+     "icon": "inv_shoulder_01"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Chainmail Hauberk",
+    "metaforgeSlug": "premier-chainmail-hauberk",
+    "armor": 354,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      8
+     ],
+     [
+      "Agility",
+      14
+     ]
+    ],
+    "equip": [
+     "+14 Attack Power."
+    ],
+    "itemId": 272734,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_chest_chain_06",
+    "horde": {
+     "name": "Premier Chain Breastplate",
+     "metaforgeSlug": "premier-chain-breastplate",
+     "itemId": 272490,
+     "icon": "inv_chest_chain_04"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Chainmail Armguards",
+    "metaforgeSlug": "premier-chainmail-armguards",
+    "armor": 155,
+    "stats": [
+     [
+      "Stamina",
+      15
+     ],
+     [
+      "Intellect",
+      7
+     ]
+    ],
+    "equip": [
+     "+8 Attack Power."
+    ],
+    "itemId": 272830,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_bracer_06",
+    "horde": {
+     "name": "Premier Chain Bracers",
+     "metaforgeSlug": "premier-chain-bracers",
+     "itemId": 272483,
+     "icon": "inv_bracer_16"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Chainmail Gauntlets",
+    "metaforgeSlug": "premier-chainmail-gauntlets",
+    "armor": 221,
+    "stats": [
+     [
+      "Stamina",
+      20
+     ],
+     [
+      "Intellect",
+      6
+     ],
+     [
+      "Agility",
+      8
+     ]
+    ],
+    "equip": [
+     "+12 Attack Power.",
+     "Increases the damage done by your Multi-Shot by 4%."
+    ],
+    "itemId": 272715,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_gauntlets_10",
+    "horde": {
+     "name": "Premier Chain Gauntlets",
+     "metaforgeSlug": "premier-chain-gauntlets",
+     "itemId": 272495,
+     "icon": "inv_gauntlets_17"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Chainmail Girdle",
+    "metaforgeSlug": "premier-chainmail-girdle",
+    "armor": 199,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Agility",
+      12
+     ]
+    ],
+    "equip": null,
+    "itemId": 272712,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_belt_28",
+    "horde": {
+     "name": "Premier Chain Girdle",
+     "metaforgeSlug": "premier-chain-girdle",
+     "itemId": 272494,
+     "icon": "inv_belt_14"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Chainmail Leggings",
+    "metaforgeSlug": "premier-chainmail-leggings",
+    "armor": 310,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      9
+     ],
+     [
+      "Agility",
+      13
+     ]
+    ],
+    "equip": [
+     "Increases your chance to dodge an attack by 0.6%."
+    ],
+    "itemId": 272735,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_pants_10",
+    "horde": {
+     "name": "Premier Chain Leggings",
+     "metaforgeSlug": "premier-chain-leggings",
+     "itemId": 272492,
+     "icon": "inv_pants_03"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Chainmail Boots",
+    "metaforgeSlug": "premier-chainmail-boots",
+    "armor": 244,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      5
+     ],
+     [
+      "Agility",
+      11
+     ]
+    ],
+    "equip": [
+     "+12 Attack Power."
+    ],
+    "itemId": 272713,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_boots_07",
+    "horde": {
+     "name": "Premier Chain Boots",
+     "metaforgeSlug": "premier-chain-boots",
+     "itemId": 272496,
+     "icon": "inv_boots_05"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Champion's Pursuit"
+  }
+ },
+ "epicSet": {
+  "name": "Field Marshal's Pursuit",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Stamina."
+   },
+   {
+    "pieces": 3,
+    "text": "Reduces the cooldown of your Concussive Shot by 1 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Agility."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Field Marshal's Chainmail Helm",
+    "metaforgeSlug": "premier-field-marshals-chainmail-helm",
+    "armor": 353,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      12
+     ],
+     [
+      "Agility",
+      18
+     ]
+    ],
+    "equip": [
+     "+25 Attack Power."
+    ],
+    "itemId": 272774,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_helmet_05",
+    "horde": {
+     "name": "Premier Warlord's Chain Helmet",
+     "metaforgeSlug": "premier-warlords-chain-helmet",
+     "itemId": 272531,
+     "icon": "inv_helmet_09"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Marshal's Chainmail Spaulders",
+    "metaforgeSlug": "premier-marshals-chainmail-spaulders",
+    "armor": 326,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Agility",
+      17
+     ]
+    ],
+    "equip": [
+     "+19 Attack Power."
+    ],
+    "itemId": 272777,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_shoulder_10",
+    "horde": {
+     "name": "Premier General's Chain Shoulders",
+     "metaforgeSlug": "premier-generals-chain-shoulders",
+     "itemId": 272533,
+     "icon": "inv_shoulder_29"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Field Marshal's Chainmail Breastplate",
+    "metaforgeSlug": "premier-field-marshals-chainmail-breastplate",
+    "armor": 446,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      13
+     ],
+     [
+      "Agility",
+      19
+     ]
+    ],
+    "equip": [
+     "+25 Attack Power."
+    ],
+    "itemId": 272775,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_chest_chain_03",
+    "horde": {
+     "name": "Premier Warlord's Chain Chestpiece",
+     "metaforgeSlug": "premier-warlords-chain-chestpiece",
+     "itemId": 272530,
+     "icon": "inv_chest_chain_11"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Knight-Captain's Chainmail Bracers",
+    "metaforgeSlug": "premier-knight-captains-chainmail-bracers",
+    "armor": 190,
+    "stats": [
+     [
+      "Stamina",
+      22
+     ],
+     [
+      "Intellect",
+      10
+     ]
+    ],
+    "equip": [
+     "+12 Attack Power."
+    ],
+    "itemId": 272770,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_bracer_17",
+    "horde": {
+     "name": "Premier Legionnaire's Chain Wristguards",
+     "metaforgeSlug": "premier-legionnaires-chain-wristguards",
+     "itemId": 272535,
+     "icon": "inv_bracer_16"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lieutenant Commander's Chainmail Grips",
+    "metaforgeSlug": "premier-lieutenant-commanders-chainmail-grips",
+    "armor": 271,
+    "stats": [
+     [
+      "Stamina",
+      28
+     ],
+     [
+      "Intellect",
+      10
+     ],
+     [
+      "Agility",
+      10
+     ]
+    ],
+    "equip": [
+     "+19 Attack Power.",
+     "Increases the damage done by your Multi-Shot by 4%."
+    ],
+    "itemId": 272772,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_gauntlets_10",
+    "horde": {
+     "name": "Premier Champion's Chain Gloves",
+     "metaforgeSlug": "premier-champions-chain-gloves",
+     "itemId": 272536,
+     "icon": "inv_gauntlets_11"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Knight-Captain's Chainmail Girdle",
+    "metaforgeSlug": "premier-knight-captains-chainmail-girdle",
+    "armor": 244,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      10
+     ],
+     [
+      "Agility",
+      17
+     ]
+    ],
+    "equip": null,
+    "itemId": 272773,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_belt_28",
+    "horde": {
+     "name": "Premier Legionnaire's Chain Girdle",
+     "metaforgeSlug": "premier-legionnaires-chain-girdle",
+     "itemId": 272537,
+     "icon": "inv_belt_14"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Marshal's Chainmail Legguards",
+    "metaforgeSlug": "premier-marshals-chainmail-legguards",
+    "armor": 390,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      13
+     ],
+     [
+      "Agility",
+      18
+     ]
+    ],
+    "equip": [
+     "Increases your chance to dodge an attack by 1.3%."
+    ],
+    "itemId": 272776,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_pants_mail_17",
+    "horde": {
+     "name": "Premier General's Chain Legguards",
+     "metaforgeSlug": "premier-generals-chain-legguards",
+     "itemId": 272532,
+     "icon": "inv_pants_mail_16"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Knight-Champion's Chainmail Boots",
+    "metaforgeSlug": "premier-knight-champions-chainmail-boots",
+    "armor": 298,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      7
+     ],
+     [
+      "Agility",
+      14
+     ]
+    ],
+    "equip": [
+     "+19 Attack Power."
+    ],
+    "itemId": 272771,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_boots_plate_07",
+    "horde": {
+     "name": "Premier Centurion's Chain Sabatons",
+     "metaforgeSlug": "premier-centurions-chain-sabatons",
+     "itemId": 272534,
+     "icon": "inv_boots_plate_06"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Warlord's Pursuit"
+  }
+ }
+}

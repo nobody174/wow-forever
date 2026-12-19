@@ -1,1 +1,14 @@
-{"files": ["pvp-default.webp"]}
+{
+ "files": [
+  "pvp-druid.webp",
+  "pvp-hunter.webp",
+  "pvp-mage.webp",
+  "pvp-paladin.webp",
+  "pvp-priest.webp",
+  "pvp-rogue.webp",
+  "pvp-shaman.webp",
+  "pvp-warlock.webp",
+  "pvp-warrior.webp",
+  "pvp-default.webp"
+ ]
+}

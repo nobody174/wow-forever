@@ -1,0 +1,548 @@
+{
+ "faction": "Alliance",
+ "class": "Rogue",
+ "classKey": "rogue",
+ "spec": "Rogue",
+ "specName": "Rogue",
+ "specKey": "rogue",
+ "color": "#FFF569",
+ "setName": "Premier Leather",
+ "horde": {
+  "setName": "Premier Shadowhide"
+ },
+ "armorType": "Leather",
+ "classHub": "guides/rogue.html",
+ "specPage": "guides/rogue.html",
+ "title": "Rogue: PvP gear",
+ "tagline": "Premier Leather: the blue set from Marks, then the epic set from Honor and rank.",
+ "covers": [
+  "rogue-assassination",
+  "rogue-combat",
+  "rogue-subtlety"
+ ],
+ "tabLabel": "PvP gear",
+ "dataCheckedAt": "2026-12-19",
+ "verifiedAgainst": "Metaforge Forever database item pages (Alliance and Horde), set names and prices cross-checked with Mobalytics rogue-pvp-gear (updated 2026-12-17). Armor type is the class standard, not stated by either source.",
+ "slotIcons": {
+  "Head": "inv_helmet_01",
+  "Shoulders": "inv_shoulder_01",
+  "Chest": "inv_chest_plate04",
+  "Wrist": "inv_bracer_02",
+  "Hands": "inv_gauntlets_04",
+  "Waist": "inv_belt_03",
+  "Legs": "inv_pants_04",
+  "Feet": "inv_boots_01"
+ },
+ "setSlots": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Hands",
+  "Legs",
+  "Feet"
+ ],
+ "blueSet": {
+  "name": "Lieutenant Commander's Vestments",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+40 Attack Power."
+   },
+   {
+    "pieces": 4,
+    "text": "Reduces the cooldown of your Gouge ability by 1 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Stamina."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Leather Veil",
+    "metaforgeSlug": "premier-leather-veil",
+    "armor": 137,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ]
+    ],
+    "equip": [
+     "Increases your chance to dodge an attack by 0.6%.",
+     "+14 Attack Power.",
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272727,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_helmet_42",
+    "horde": {
+     "name": "Premier Shadowhide Headguard",
+     "metaforgeSlug": "premier-shadowhide-headguard",
+     "itemId": 272474,
+     "icon": "inv_helmet_09"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Leather Spaulders",
+    "metaforgeSlug": "premier-leather-spaulders",
+    "armor": 127,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%.",
+     "+24 Attack Power."
+    ],
+    "itemId": 272729,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_shoulder_25",
+    "horde": {
+     "name": "Premier Shadowhide Mantle",
+     "metaforgeSlug": "premier-shadowhide-mantle",
+     "itemId": 272475,
+     "icon": "inv_shoulder_14"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Leather Armor",
+    "metaforgeSlug": "premier-leather-armor",
+    "armor": 169,
+    "stats": [
+     [
+      "Stamina",
+      26
+     ]
+    ],
+    "equip": [
+     "+16 Attack Power.",
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272726,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_chest_leather_07",
+    "horde": {
+     "name": "Premier Shadowhide Hauberk",
+     "metaforgeSlug": "premier-shadowhide-hauberk",
+     "itemId": 272473,
+     "icon": "inv_chest_leather_05"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Leather Bracers",
+    "metaforgeSlug": "premier-leather-bracers",
+    "armor": 74,
+    "stats": [
+     [
+      "Stamina",
+      15
+     ],
+     [
+      "Agility",
+      9
+     ]
+    ],
+    "equip": null,
+    "itemId": 272706,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_bracer_02",
+    "horde": {
+     "name": "Premier Shadowhide Armguards",
+     "metaforgeSlug": "premier-shadowhide-armguards",
+     "itemId": 272465,
+     "icon": "inv_bracer_07"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Leather Gauntlets",
+    "metaforgeSlug": "premier-leather-gauntlets",
+    "armor": 106,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%.",
+     "+24 Attack Power."
+    ],
+    "itemId": 272708,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_gauntlets_15",
+    "horde": {
+     "name": "Premier Shadowhide Vices",
+     "metaforgeSlug": "premier-shadowhide-vices",
+     "itemId": 272467,
+     "icon": "inv_gauntlets_15"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Leather Belt",
+    "metaforgeSlug": "premier-leather-belt",
+    "armor": 95,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Strength",
+      7
+     ],
+     [
+      "Agility",
+      12
+     ]
+    ],
+    "equip": null,
+    "itemId": 272710,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_belt_23",
+    "horde": {
+     "name": "Premier Shadowhide Girdle",
+     "metaforgeSlug": "premier-shadowhide-girdle",
+     "itemId": 272468,
+     "icon": "inv_belt_06"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Leather Legguards",
+    "metaforgeSlug": "premier-leather-legguards",
+    "armor": 148,
+    "stats": [
+     [
+      "Stamina",
+      26
+     ],
+     [
+      "Agility",
+      15
+     ]
+    ],
+    "equip": [
+     "Increases your chance to dodge an attack by 0.6%."
+    ],
+    "itemId": 272728,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_pants_11",
+    "horde": {
+     "name": "Premier Shadowhide Leggings",
+     "metaforgeSlug": "premier-shadowhide-leggings",
+     "itemId": 272476,
+     "icon": "inv_pants_08"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Leather Boots",
+    "metaforgeSlug": "premier-leather-boots",
+    "armor": 116,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Agility",
+      14
+     ]
+    ],
+    "equip": [
+     "Increases the duration of your Sprint ability by 3 sec."
+    ],
+    "itemId": 272704,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_boots_05",
+    "horde": {
+     "name": "Premier Shadowhide Walkers",
+     "metaforgeSlug": "premier-shadowhide-walkers",
+     "itemId": 272608,
+     "icon": "inv_boots_05"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Champion's Vestments"
+  }
+ },
+ "epicSet": {
+  "name": "Field Marshal's Vestments",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Stamina."
+   },
+   {
+    "pieces": 3,
+    "text": "Reduces the cooldown of your Gouge ability by 1 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+40 Attack Power."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Field Marshal's Leather Mask",
+    "metaforgeSlug": "premier-field-marshals-leather-mask",
+    "armor": 167,
+    "stats": [
+     [
+      "Stamina",
+      38
+     ]
+    ],
+    "equip": [
+     "Increases your chance to dodge an attack by 1.2%.",
+     "Improves your chance to get a critical strike by 1.4%.",
+     "+16 Attack Power."
+    ],
+    "itemId": 272764,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_helmet_41",
+    "horde": {
+     "name": "Premier Warlord's Shadowhide Helm",
+     "metaforgeSlug": "premier-warlords-shadowhide-helm",
+     "itemId": 272526,
+     "icon": "inv_helmet_09"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Marshal's Leather Epaulets",
+    "metaforgeSlug": "premier-marshals-leather-epaulets",
+    "armor": 154,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ]
+    ],
+    "equip": [
+     "+29 Attack Power.",
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272766,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_shoulder_23",
+    "horde": {
+     "name": "Premier General's Shadowhide Spaulders",
+     "metaforgeSlug": "premier-generals-shadowhide-spaulders",
+     "itemId": 272527,
+     "icon": "inv_shoulder_07"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Field Marshal's Leather Chestpiece",
+    "metaforgeSlug": "premier-field-marshals-leather-chestpiece",
+    "armor": 210,
+    "stats": [
+     [
+      "Stamina",
+      39
+     ]
+    ],
+    "equip": [
+     "+33 Attack Power.",
+     "Improves your chance to get a critical strike by 1.5%."
+    ],
+    "itemId": 272762,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_chest_cloth_07",
+    "horde": {
+     "name": "Premier Warlord's Shadowhide Breastplate",
+     "metaforgeSlug": "premier-warlords-shadowhide-breastplate",
+     "itemId": 272528,
+     "icon": "inv_chest_chain_16"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Knight-Captain's Leather Armsplints",
+    "metaforgeSlug": "premier-knight-captains-leather-armsplints",
+    "armor": 90,
+    "stats": [
+     [
+      "Stamina",
+      22
+     ],
+     [
+      "Agility",
+      13
+     ]
+    ],
+    "equip": null,
+    "itemId": 272769,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_bracer_02",
+    "horde": {
+     "name": "Premier Legionnaire's Shadowhide Armsplints",
+     "metaforgeSlug": "premier-legionnaires-shadowhide-armsplints",
+     "itemId": 272524,
+     "icon": "inv_bracer_03"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lieutenant Commander's Leather Handgrips",
+    "metaforgeSlug": "premier-lieutenant-commanders-leather-handgrips",
+    "armor": 128,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ]
+    ],
+    "equip": [
+     "+29 Attack Power.",
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272763,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_gauntlets_21",
+    "horde": {
+     "name": "Premier Champion's Shadowhide Mitts",
+     "metaforgeSlug": "premier-champions-shadowhide-mitts",
+     "itemId": 272525,
+     "icon": "inv_gauntlets_25"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Knight-Captain's Leather Cinch",
+    "metaforgeSlug": "premier-knight-captains-leather-cinch",
+    "armor": 115,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Strength",
+      10
+     ],
+     [
+      "Agility",
+      17
+     ]
+    ],
+    "equip": null,
+    "itemId": 272767,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_belt_23",
+    "horde": {
+     "name": "Premier Legionnaire's Shadowhide Girdle",
+     "metaforgeSlug": "premier-legionnaires-shadowhide-girdle",
+     "itemId": 272522,
+     "icon": "inv_belt_06"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Marshal's Leather Leggings",
+    "metaforgeSlug": "premier-marshals-leather-leggings",
+    "armor": 184,
+    "stats": [
+     [
+      "Stamina",
+      39
+     ],
+     [
+      "Agility",
+      18
+     ]
+    ],
+    "equip": [
+     "Increases your chance to dodge an attack by 1.3%."
+    ],
+    "itemId": 272765,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_pants_06",
+    "horde": {
+     "name": "Premier General's Shadowhide Legguards",
+     "metaforgeSlug": "premier-generals-shadowhide-legguards",
+     "itemId": 272529,
+     "icon": "inv_pants_06"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Knight-Champion's Leather Footguards",
+    "metaforgeSlug": "premier-knight-champions-leather-footguards",
+    "armor": 141,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Agility",
+      21
+     ]
+    ],
+    "equip": [
+     "Increases the duration of your Sprint ability by 3 sec."
+    ],
+    "itemId": 272755,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_boots_08",
+    "horde": {
+     "name": "Premier Centurion's Shadowhide Treads",
+     "metaforgeSlug": "premier-centurions-shadowhide-treads",
+     "itemId": 272523,
+     "icon": "inv_boots_08"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Warlord's Vestments"
+  }
+ }
+}

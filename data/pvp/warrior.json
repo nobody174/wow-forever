@@ -1,0 +1,586 @@
+{
+ "faction": "Alliance",
+ "class": "Warrior",
+ "classKey": "warrior",
+ "spec": "Warrior",
+ "specName": "Warrior",
+ "specKey": "warrior",
+ "color": "#C79C6E",
+ "setName": "Premier Plate",
+ "horde": {
+  "setName": "Premier Mortarplate"
+ },
+ "armorType": "Plate",
+ "classHub": "guides/warrior.html",
+ "specPage": "guides/warrior.html",
+ "title": "Warrior: PvP gear",
+ "tagline": "Premier Plate: the blue set from Marks, then the epic set from Honor and rank.",
+ "covers": [
+  "warrior-arms",
+  "warrior-fury",
+  "warrior-protection"
+ ],
+ "tabLabel": "PvP gear",
+ "dataCheckedAt": "2026-12-19",
+ "verifiedAgainst": "Metaforge Forever database item pages (Alliance and Horde), set names and prices cross-checked with Mobalytics warrior-pvp-gear (updated 2026-12-17). Armor type is the class standard, not stated by either source.",
+ "slotIcons": {
+  "Head": "inv_helmet_01",
+  "Shoulders": "inv_shoulder_01",
+  "Chest": "inv_chest_plate04",
+  "Wrist": "inv_bracer_02",
+  "Hands": "inv_gauntlets_04",
+  "Waist": "inv_belt_03",
+  "Legs": "inv_pants_04",
+  "Feet": "inv_boots_01"
+ },
+ "setSlots": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Hands",
+  "Legs",
+  "Feet"
+ ],
+ "blueSet": {
+  "name": "Lieutenant Commander's Battlegear",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+40 Attack Power."
+   },
+   {
+    "pieces": 4,
+    "text": "Reduces the cooldown of your Intercept ability by 5 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Stamina."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Plate Helm",
+    "metaforgeSlug": "premier-plate-helm",
+    "armor": 509,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Strength",
+      16
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
+    "itemId": 272738,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_helmet_05",
+    "horde": {
+     "name": "Premier Mortarplate Headguard",
+     "metaforgeSlug": "premier-mortarplate-headguard",
+     "itemId": 272480,
+     "icon": "inv_helmet_09"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Plate Pauldrons",
+    "metaforgeSlug": "premier-plate-pauldrons",
+    "armor": 470,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Strength",
+      12
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 0.7%."
+    ],
+    "itemId": 272741,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_shoulder_20",
+    "horde": {
+     "name": "Premier Mortarplate Shoulders",
+     "metaforgeSlug": "premier-mortarplate-shoulders",
+     "itemId": 272637,
+     "icon": "inv_shoulder_11"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Plate Chestguard",
+    "metaforgeSlug": "premier-plate-chestguard",
+    "armor": 627,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Strength",
+      11
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272739,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_chest_plate16",
+    "horde": {
+     "name": "Premier Mortarplate Armor",
+     "metaforgeSlug": "premier-mortarplate-armor",
+     "itemId": 272479,
+     "icon": "inv_chest_plate16"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Plate Wristguards",
+    "metaforgeSlug": "premier-plate-wristguards",
+    "armor": 274,
+    "stats": [
+     [
+      "Stamina",
+      15
+     ],
+     [
+      "Strength",
+      9
+     ]
+    ],
+    "equip": null,
+    "itemId": 272828,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_bracer_18",
+    "horde": {
+     "name": "Premier Mortarplate Bracers",
+     "metaforgeSlug": "premier-mortarplate-bracers",
+     "itemId": 272579,
+     "icon": "inv_bracer_19"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Plate Gauntlets",
+    "metaforgeSlug": "premier-plate-gauntlets",
+    "armor": 392,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Strength",
+      10
+     ],
+     [
+      "Agility",
+      10
+     ]
+    ],
+    "equip": [
+     "Hamstring Rage cost reduced by 3."
+    ],
+    "itemId": 272717,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_gauntlets_23",
+    "horde": {
+     "name": "Premier Mortarplate Gloves",
+     "metaforgeSlug": "premier-mortarplate-gloves",
+     "itemId": 272478,
+     "icon": "inv_gauntlets_26"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Plate Girdle",
+    "metaforgeSlug": "premier-plate-girdle",
+    "armor": 353,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Strength",
+      12
+     ],
+     [
+      "Agility",
+      7
+     ]
+    ],
+    "equip": null,
+    "itemId": 273325,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_belt_27",
+    "horde": {
+     "name": "Premier Mortarplate Girdle",
+     "metaforgeSlug": "premier-mortarplate-girdle",
+     "itemId": 273324,
+     "icon": "inv_belt_09"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Plate Leggings",
+    "metaforgeSlug": "premier-plate-leggings",
+    "armor": 548,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Strength",
+      15
+     ],
+     [
+      "Agility",
+      9
+     ]
+    ],
+    "equip": null,
+    "itemId": 272740,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_pants_04",
+    "horde": {
+     "name": "Premier Mortarplate Legguards",
+     "metaforgeSlug": "premier-mortarplate-legguards",
+     "itemId": 272481,
+     "icon": "inv_pants_06"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Plate Boots",
+    "metaforgeSlug": "premier-plate-boots",
+    "armor": 431,
+    "stats": [
+     [
+      "Stamina",
+      20
+     ],
+     [
+      "Strength",
+      9
+     ],
+     [
+      "Agility",
+      8
+     ]
+    ],
+    "equip": null,
+    "itemId": 272716,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_boots_plate_09",
+    "horde": {
+     "name": "Premier Mortarplate Boots",
+     "metaforgeSlug": "premier-mortarplate-boots",
+     "itemId": 272477,
+     "icon": "inv_boots_plate_09"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Champion's Battlegear"
+  }
+ },
+ "epicSet": {
+  "name": "Field Marshal's Battlegear",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Stamina."
+   },
+   {
+    "pieces": 3,
+    "text": "Reduces the cooldown of your Intercept ability by 5 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+40 Attack Power."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Field Marshal's Plate Helm",
+    "metaforgeSlug": "premier-field-marshals-plate-helm",
+    "armor": 626,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Strength",
+      18
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272787,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_helmet_05",
+    "horde": {
+     "name": "Premier Warlord's Mortarplate Headpiece",
+     "metaforgeSlug": "premier-warlords-mortarplate-headpiece",
+     "itemId": 272507,
+     "icon": "inv_helmet_09"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Marshal's Plate Shoulderguards",
+    "metaforgeSlug": "premier-marshals-plate-shoulderguards",
+    "armor": 578,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Strength",
+      14
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 1.4%."
+    ],
+    "itemId": 272789,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_shoulder_20",
+    "horde": {
+     "name": "Premier General's Mortarplate Shoulders",
+     "metaforgeSlug": "premier-generals-mortarplate-shoulders",
+     "itemId": 272509,
+     "icon": "inv_shoulder_11"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Field Marshal's Plate Armor",
+    "metaforgeSlug": "premier-field-marshals-plate-armor",
+    "armor": 792,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Strength",
+      22
+     ]
+    ],
+    "equip": [
+     "Improves your chance to get a critical strike by 1.5%."
+    ],
+    "itemId": 272786,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_chest_plate03",
+    "horde": {
+     "name": "Premier Warlord's Mortarplate Armor",
+     "metaforgeSlug": "premier-warlords-mortarplate-armor",
+     "itemId": 272506,
+     "icon": "inv_chest_plate16"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Knight-Captain's Plate Bracers",
+    "metaforgeSlug": "premier-knight-captains-plate-bracers",
+    "armor": 337,
+    "stats": [
+     [
+      "Stamina",
+      22
+     ],
+     [
+      "Strength",
+      13
+     ]
+    ],
+    "equip": null,
+    "itemId": 272790,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_bracer_18",
+    "horde": {
+     "name": "Premier Legionnaire's Mortarplate Armguards",
+     "metaforgeSlug": "premier-legionnaires-mortarplate-armguards",
+     "itemId": 272511,
+     "icon": "inv_bracer_19"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lieutenant Commander's Plate Gauntlets",
+    "metaforgeSlug": "premier-lieutenant-commanders-plate-gauntlets",
+    "armor": 482,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Strength",
+      14
+     ],
+     [
+      "Agility",
+      14
+     ]
+    ],
+    "equip": [
+     "Hamstring Rage cost reduced by 3."
+    ],
+    "itemId": 272793,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_gauntlets_29",
+    "horde": {
+     "name": "Premier Champion's Mortarplate Gauntlets",
+     "metaforgeSlug": "premier-champions-mortarplate-gauntlets",
+     "itemId": 272513,
+     "icon": "inv_gauntlets_10"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Knight-Captain's Plate Girdle",
+    "metaforgeSlug": "premier-knight-captains-plate-girdle",
+    "armor": 433,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Strength",
+      17
+     ],
+     [
+      "Agility",
+      10
+     ]
+    ],
+    "equip": null,
+    "itemId": 272791,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_belt_27",
+    "horde": {
+     "name": "Premier Legionnaire's Mortarplate Girdle",
+     "metaforgeSlug": "premier-legionnaires-mortarplate-girdle",
+     "itemId": 272512,
+     "icon": "inv_belt_09"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Marshal's Plate Legguards",
+    "metaforgeSlug": "premier-marshals-plate-legguards",
+    "armor": 693,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Strength",
+      22
+     ],
+     [
+      "Agility",
+      14
+     ]
+    ],
+    "equip": null,
+    "itemId": 272788,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_pants_04",
+    "horde": {
+     "name": "Premier General's Mortarplate Leggings",
+     "metaforgeSlug": "premier-generals-mortarplate-leggings",
+     "itemId": 272508,
+     "icon": "inv_pants_04"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Knight-Champion's Plate Boots",
+    "metaforgeSlug": "premier-knight-champions-plate-boots",
+    "armor": 530,
+    "stats": [
+     [
+      "Stamina",
+      29
+     ],
+     [
+      "Strength",
+      13
+     ],
+     [
+      "Agility",
+      12
+     ]
+    ],
+    "equip": null,
+    "itemId": 272792,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_boots_plate_09",
+    "horde": {
+     "name": "Premier Centurion's Mortarplate Boots",
+     "metaforgeSlug": "premier-centurions-mortarplate-boots",
+     "itemId": 272510,
+     "icon": "inv_boots_plate_04"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Warlord's Battlegear"
+  }
+ }
+}

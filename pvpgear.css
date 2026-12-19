@@ -56,3 +56,7 @@
 .pvp-cmp td{width:50%}
 .pvp .banner-text h1{text-shadow:0 2px 0 #000,0 0 18px #000,0 0 6px #000}
 @media (max-width:600px){.pvp .banner::before{background:linear-gradient(180deg,rgba(15,14,13,.84),rgba(15,14,13,.93))}}
+/* real PvP art: one picture across the banner, the banners and the tower stay on the right */
+.pvp .banner.pvp-art .banner-art{grid-template-columns:1fr}
+.pvp .banner.pvp-art .banner-art i:not(:first-child){display:none}
+.pvp .banner.pvp-art .banner-art i{background-position:right 55%;-webkit-mask:none;mask:none}

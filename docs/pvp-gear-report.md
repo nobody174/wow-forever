@@ -56,3 +56,8 @@ Also: `python build.py` ok, `addon/tests/run_tests.py` 39208 passed, 0 failed.
 - No background art yet: generate `assets/bg/pvp-shaman.webp` / `pvp-default.webp` from `docs/pvp-background-prompts.md`; the page picks them up automatically.
 - Not done: CHANGELOG / news.json entry (do when it ships), browser-review skill (no DESIGN-BRIEF.md run requested here), desktop screenshot of the card grid.
 
+
+## Background art (2026-12-19)
+- `assets/bg/pvp-default.webp` (45 KB): the Gemini image with its painted dark frame cropped off (3.5% left/right, 4.5% top/bottom), 1250x688, WebP q80. Position `right 55%` so the banners and the tower stay in the banner strip.
+- Only files listed in `data/pvp/backgrounds.json` are requested, so there are no 404s. Add `pvp-<class>.webp` and its name to the list to override the default for one class.
+- With art loaded, the banner shows one picture instead of three tiled spec sigils (class `pvp-art`).

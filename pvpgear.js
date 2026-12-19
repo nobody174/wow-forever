@@ -166,11 +166,16 @@
     update();
   }
 
+  // Background art: only files listed in data/pvp/backgrounds.json are requested (no 404s). pvp-<class>.webp wins over pvp-default.webp.
   function background(cls) {
     var banner = document.querySelector(".pvp .banner"); if (!banner) return;
-    [ "assets/bg/pvp-" + cls + ".webp", "assets/bg/pvp-default.webp" ].reduce(function (next, url) {
-      return function () { var im = new Image(); im.onload = function () { banner.style.setProperty("--pvp-art", 'url("' + url + '")'); }; im.onerror = next; im.src = url; };
-    }, function () { /* no pvp art: the spec art stays */ })();
+    fetch("data/pvp/backgrounds.json").then(function (r) { return r.ok ? r.json() : { files: [] }; }).catch(function () { return { files: [] }; }).then(function (m) {
+      var have = (m && m.files) || [], url = ["pvp-" + cls + ".webp", "pvp-default.webp"].filter(function (f) { return have.indexOf(f) >= 0; })[0];
+      if (!url) return;
+      var im = new Image();
+      im.onload = function () { banner.style.setProperty("--pvp-art", 'url("assets/bg/' + url + '")'); banner.classList.add("pvp-art"); };
+      im.src = "assets/bg/" + url;
+    });
   }
 
   fetch(root.getAttribute("data-src")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {

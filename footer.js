@@ -20,7 +20,7 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var f = document.createElement("footer");
   f.className = "site-foot";
-  f.innerHTML = '<a class="foot-word" href="index.html">Road to Forever</a><nav aria-label="Site news"><a href="news.html" id="foot-news">What’s new</a><a href="news.html#next">Coming next</a>' +
+  f.innerHTML = '<a class="foot-word" href="index.html">Road to Forever</a><nav aria-label="Site news"><a href="news.html" id="foot-news">News</a><a href="news.html#next">Coming next</a>' +
     '<a href="' + DISCORD + '" target="_blank" rel="noopener" id="foot-idea">Send an idea or report a bug (Discord)</a></nav>' +
     "<small>Road to Forever is a fan site for WoW Forever, not made by or affiliated with Blizzard.</small>";
   document.body.appendChild(f);

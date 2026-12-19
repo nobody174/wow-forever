@@ -131,7 +131,7 @@
   fab.className = "ts-fab";
   fab.setAttribute("aria-haspopup", "dialog");
   fab.setAttribute("aria-controls", "ts-drawer");
-  fab.innerHTML = 'Bound Builds <span class="ts-count"></span>';
+  fab.innerHTML = 'My saved builds <span class="ts-count"></span>';
   var overlay = document.createElement("div");
   overlay.className = "ts-overlay";
   var drawer = document.createElement("aside");
@@ -142,11 +142,11 @@
   drawer.setAttribute("aria-labelledby", "ts-title");
   drawer.setAttribute("aria-hidden", "true");
   drawer.innerHTML =
-    '<div class="ts-head"><div class="ts-row"><h3 id="ts-title">Bound Builds</h3>' +
+    '<div class="ts-head"><div class="ts-row"><h3 id="ts-title">My saved builds</h3>' +
     '<button class="ts-close" type="button" aria-label="Close">&times;</button></div>' +
-    '<p>Keep your own talent builds here, and look up the builds we suggest for the group.</p>' +
+    '<p>Keep your own talent builds here, and look up the builds we suggest.</p>' +
     '<div class="ts-tabs" role="group" aria-label="List"><button type="button" data-tab="mine">My builds <span data-n="mine"></span></button>' +
-    '<button type="button" data-tab="group">Group picks <span data-n="group"></span></button></div></div>' +
+    '<button type="button" data-tab="group">Suggested builds <span data-n="group"></span></button></div></div>' +
     '<div class="ts-body"></div>';
   document.body.appendChild(fab);
   document.body.appendChild(overlay);
@@ -223,7 +223,7 @@
       return '<div class="ts-ownerbar">Signed in as <b>' + esc(owner.login) + '</b> — you can publish, edit and remove group picks. ' +
         '<button type="button" class="ts-link" data-act="logout">Sign out</button></div>';
     }
-    if (!loginOpen) return '<p class="ts-foot">Group picks are published by the site owner. <button type="button" class="ts-link" data-act="login-open">Owner login</button></p>';
+    if (!loginOpen) return '<p class="ts-foot">Suggested builds are published by the site owner. <button type="button" class="ts-link" data-act="login-open">Owner login</button></p>';
     return '<form class="ts-login"><div class="ts-save-h">Owner login</div>' +
       '<p class="ts-meta">Paste a GitHub fine-grained token. It stays in this tab until you close it and is checked with GitHub. ' +
       '<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create one</a>: ' +

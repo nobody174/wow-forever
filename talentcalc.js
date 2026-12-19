@@ -358,10 +358,10 @@
       el.style.setProperty("--c", cls.color);
       var saveBtn = window.TalentSaved ? '<button type="button" class="tc-btn tc-save" data-tc-act="save">Save build</button>' : "";
       var bar = compact
-        ? '<div class="tc-bar"><span class="tc-stat">Points <b data-tc="spent">0</b> / 51</span><span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented</span></span>' +
+        ? '<div class="tc-bar"><span class="tc-stat">Points <b data-tc="spent">0</b> / 51</span><span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented +5</span></span>' +
           '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset to build</button>' +
           '<button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
-          '<button type="button" class="tc-btn tc-perk-btn" data-tc-act="perk" data-tc="perkbtn" aria-pressed="false" title="Talented legacy perk: +5 talent points (the same switch as under Rites in the talent calculator)">+5 points</button>' +
+          '<button type="button" class="tc-btn tc-perk-btn" data-tc-act="perk" data-tc="perkbtn" aria-pressed="false" title="Talented legacy perk: +5 talent points (the same switch as under Rites in the talent calculator). It stays on until you switch it off.">Talented perk: +5 points</button>' +
           '<a class="tc-btn" data-tc="open" href="talents.html">Open in Talent Calc</a></div>' + tabs()
         : tabs();
       // The full calculator's points ledger sits under the trees and stays on screen.
@@ -369,9 +369,9 @@
         '<div class="tc-bar tc-ledger"><span class="tc-hint"><span class="tc-mouse">Click to add a point, right-click to remove, Shift-click to max.</span> <span class="tc-touch">Tap a talent for + and − buttons.</span></span><span class="tc-stat tc-split">' + esc(cls.name) + ' <b data-tc="split">0 / 0 / 0</b></span>' +
         '<span class="tc-rail" aria-hidden="true"><i data-tc="fill"></i></span>' +
         '<span class="tc-stat">Spent <b data-tc="spent">0</b> / 51</span><span class="tc-stat tc-left">Left <b data-tc="left">51</b></span>' +
-        '<span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented</span></span>' +
+        '<span class="tc-stat">Level <b data-tc="level">—</b><span class="tc-perkbadge" data-tc="perk" title="Counting the Talented legacy perk (+5 points)" hidden>Talented +5</span></span>' +
         '<span class="tc-acts"><button type="button" class="tc-btn" data-tc-act="copy">Copy link</button>' + saveBtn +
-        (window.TalentSaved ? '<button type="button" class="tc-btn tc-saved" data-tc-act="saved">Bound Builds</button>' : "") +
+        (window.TalentSaved ? '<button type="button" class="tc-btn tc-saved" data-tc-act="saved">My saved builds</button>' : "") +
         '<button type="button" class="tc-btn tc-danger" data-tc-act="reset">Reset</button></span></div>';
       var html = trees.map(function (t, ti) {
         var cells = t.talents.map(function (x) {

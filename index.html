@@ -136,7 +136,7 @@ body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
   .topbar nav .classes-menu a.cm-hub{min-height:48px;padding-left:20px;font:400 17px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--own,var(--gold-300))}
   .topbar nav .classes-menu a.cm-pvp{min-height:44px;margin:0;padding:0 20px;border:0;font-size:13px}
   .topbar .cm-chips{padding:0 20px 8px;gap:8px}
-  .topbar nav .classes-menu a.cm-chip{min-height:40px;padding:0 14px;border:1px solid var(--bronze-500);font-size:13px}
+  .topbar nav .classes-menu a.cm-chip{min-height:44px;padding:0 14px;border:1px solid var(--bronze-500);font-size:13px}
   .topbar nav .classes-menu a.cm-all{min-height:48px;margin:8px 20px;padding:0 14px;justify-content:center;font:400 14px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300)}
   .topbar .cm-spec{display:flex;justify-content:space-between}
   .topbar .menu-shade{display:block;position:fixed;inset:0;z-index:1;background:rgba(var(--abyss-rgb),.7);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
@@ -168,7 +168,8 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 .hero[data-art="2-forest"]{--phone-x:20%;--wide-x:55%;--copy-left:55%;--copy-top:16%}
 .hero[data-art="3-mountain-pass"]{--phone-x:0%;--wide-x:10%;--copy-left:50%;--copy-top:16%}
 .hero[data-art="4-arrival"]{--phone-x:10%;--wide-x:40%;--copy-left:58%;--copy-top:16%}
-.hero-art{width:100%;height:min(100vw,62svh);min-height:300px}
+.hero-art{width:100%;height:min(70vw,42svh);min-height:240px}   /* a shorter picture on phones, so the top of "Choose your calling" is on the first screen */
+.addon-latest a{display:inline-flex;align-items:center;min-height:44px}
 .hero-art::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;z-index:1;background:linear-gradient(var(--stone-900),transparent)}
 .hero-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(transparent,var(--stone-900))}
 @media (min-width:1000px) and (min-aspect-ratio:5/4){
@@ -390,7 +391,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
     <p class="local-time" id="local-time"></p>
     <a class="status-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><span class="rune" aria-hidden="true"></span>Check server status ↗</a>
     <p class="cta"><a class="btn-primary" href="builds.html">Begin your build</a><a class="btn-secondary" href="addons.html" id="addon-cta">Install the addon<span class="new-pill" id="addon-new" hidden>New</span></a></p>
-    <p class="addon-latest"><a href="#calling">Playing a class? Pick it here &darr;</a></p>
+    <p class="addon-latest pick-class"><a href="#calling">Playing a class? Pick it here &darr;</a></p>
     <p class="addon-latest"><a href="addons.html">Latest addon: <b id="addon-ver">v0.99.0</b> <span id="addon-date">Dec 13, 2026</span></a></p>
   </div>
   <a class="cue" href="#calling" aria-label="Scroll down to pick your class"><span></span></a>

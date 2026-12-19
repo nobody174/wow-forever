@@ -5,6 +5,7 @@
 .pvp .banner::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(15,14,13,.7),rgba(15,14,13,.85))}
 .pvp-crumbs{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
 .pvp-crumbs a,.pvp-sib a{color:var(--gold-300)}
+@media (max-width:700px){.pvp-crumbs{display:flex;flex-wrap:wrap;align-items:center}.pvp-crumbs a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}}
 .pvp-sib{margin:8px 0 14px;font-size:14px;color:var(--muted)}
 .pvp-note{margin:6px 0 0;font-size:14px;color:var(--vellum-dim)}
 .pvp-sums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

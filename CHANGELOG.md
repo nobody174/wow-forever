@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (phone check at 390px)
+- Checked 19 pages at 390px in mobile emulation: no overflow, no script errors. Fixed: the menu chips are 44px tall, the breadcrumb links on PvP pages and the "Latest addon" / "Pick it here" links on Home are 44px tap targets, and the Home picture is shorter on phones so the top of "Choose your calling" shows on the first screen. Not changed: the Talent Calculator's bottom bar (107px on a 844px screen) and the tap sizes of long link lists on News and Addons.
+
 ## 2026-12-19 (navigation pass after the first-visitor review)
 - **Classes in alphabetical order** on the site (Druid, Hunter, Mage, Paladin, Priest, Rogue, Shaman, Warlock, Warrior): Classes menu, tab strips, home picker, Builds, Talent Calc, Professions and the Macros page. The addon keeps its armor-type order. `?v=` of the four talent scripts bumped together.
 - **Classes menu**: each class has Builds and Macros chips (`builds.html?class=` and a new `macros.html?class=`), and an "All PvP gear" link at the bottom.

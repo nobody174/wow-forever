@@ -1,5 +1,5 @@
 {
- "note": "Shared by every class and both factions (checked against Mobalytics and conquestcapped.com cost guides on 2026-12-19: only the Enhancement Shaman data has been verified against Metaforge so far). Per slot.",
+ "note": "Shared by every class and both factions (checked against Mobalytics and conquestcapped.com cost guides on 2026-12-19: only the Enhancement Shaman data has been verified against Metaforge so far). Per slot. Cross-checked against Mobalytics (shaman-pvp-gear, updated 2026-12-17) for all three Shaman specs: identical for Alliance and Horde and for every spec. Seal: one token, Premier Emboldened Seal, bought per slot and used on the blue piece of that slot.",
  "dataCheckedAt": "2026-12-18",
  "honorCap": 25000,
  "blue": {
@@ -78,5 +78,6 @@
    "rank": 9
   }
  },
- "rank14Weapons": null
+ "rank14Weapons": null,
+ "sealName": "Premier Emboldened Seal"
 }

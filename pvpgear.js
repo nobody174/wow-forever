@@ -9,9 +9,11 @@
   var D, P, KEY, FACTION = "Alliance", S = { bought: {}, marks: {} };
   var SET_SLOTS = ["Head", "Shoulders", "Chest", "Hands", "Legs", "Feet"];   // overridden by D.setSlots
   var horde = function () { return FACTION === "Horde"; };
-  function nm(it) { return horde() && it.hordeName ? it.hordeName : it.name; }
-  function setName(st) { return horde() && st.hordeName ? st.hordeName : st.name; }
-  function hordeReady() { return D.blueSet.pieces.concat(D.epicSet.pieces).every(function (i) { return i.hordeName && i.hordeSlug; }) && !!D.blueSet.hordeName && !!D.epicSet.hordeName; }
+  // Horde: an item or set may carry a "horde" object that overrides fields (name, metaforgeSlug, itemId, icon, stats, equip, bonuses).
+  function V(x) { return horde() && x.horde ? Object.assign({}, x, x.horde) : x; }
+  function nm(it) { return V(it).name; }
+  function setName(st) { return V(st).name; }
+  function hordeReady() { return D.blueSet.pieces.concat(D.epicSet.pieces).every(function (i) { return !!i.horde; }) && !!D.blueSet.horde && !!D.epicSet.horde; }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function num(n) { return Number(n).toLocaleString("en-US"); }
@@ -21,9 +23,10 @@
   }
   function save() { store.set(KEY, JSON.stringify(S)); }
 
-  function iconFor(it) { return ICON + (it.icon || D.slotIcons[it.slot] || "inv_misc_questionmark") + ".jpg"; }
+  function iconFor(it) { return ICON + (V(it).icon || D.slotIcons[it.slot] || "inv_misc_questionmark") + ".jpg"; }
 
-  function tooltip(it, set, tier) {
+  function tooltip(it0, set0) {
+    var it = V(it0), set = V(set0);
     var t = el("div", "pvp-tip pvp-" + it.quality);
     var h = el("div", "h"), im = el("img"); im.src = iconFor(it); im.width = 44; im.height = 44; im.loading = "eager"; im.alt = nm(it) + " icon";
     im.onerror = function () { var f = ICON + (D.slotIcons[it.slot] || "inv_misc_questionmark") + ".jpg"; im.onerror = null; if (im.src !== f) im.src = f; };
@@ -32,20 +35,19 @@
     h.appendChild(im); h.appendChild(hd); t.appendChild(h);
     t.appendChild(el("div", "sub", "Binds when picked up"));
     var r = el("div", "r"); r.appendChild(el("span", "", it.slot)); r.appendChild(el("span", "", D.armorType)); t.appendChild(r);
-    if (it.stamina == null && it.armor != null) {
+    var stats = it.stats || [["Stamina", it.stamina], ["Intellect", it.intellect], ["Strength", it.strength]].filter(function (x) { return x[1]; });
+    if (!stats.length && it.armor != null) {
       t.appendChild(el("div", "", num(it.armor) + " Armor"));
       t.appendChild(el("div", "none", "Stats not available yet"));
     } else {
       if (it.armor != null) t.appendChild(el("div", "", num(it.armor) + " Armor"));
-      if (it.stamina) t.appendChild(el("div", "", "+" + it.stamina + " Stamina"));
-      if (it.intellect) t.appendChild(el("div", "", "+" + it.intellect + " Intellect"));
-      if (it.strength) t.appendChild(el("div", "", "+" + it.strength + " Strength"));
+      stats.forEach(function (x) { t.appendChild(el("div", "", "+" + x[1] + " " + x[0])); });
       [].concat(it.equip || []).forEach(function (line) { t.appendChild(el("div", "eq", "Equip: " + line)); });
     }
     if (SET_SLOTS.indexOf(it.slot) >= 0) {
       t.appendChild(el("div", "set", setName(set) + " (0/" + SET_SLOTS.length + ")"));
       var ul = el("ul", "gr");
-      set.pieces.forEach(function (p) { if (SET_SLOTS.indexOf(p.slot) >= 0) ul.appendChild(el("li", "", nm(p))); });
+      set0.pieces.forEach(function (p) { if (SET_SLOTS.indexOf(p.slot) >= 0) ul.appendChild(el("li", "", nm(p))); });
       t.appendChild(ul);
       var sb = el("div", "sb gr");
       set.bonuses.forEach(function (b) { sb.appendChild(el("div", "", "(" + b.pieces + ") Set: " + b.text)); });
@@ -70,10 +72,10 @@
     w.appendChild(c);
     if (it.quality === "epic") {   // step 2 upgrades the blue piece of the same slot (plus a Seal when the data names it)
       var from = blue.filter(function (b) { return b.slot === it.slot; })[0];
-      if (from) w.appendChild(el("p", "pvp-up", "Upgrades: " + nm(from) + (it.seal ? " + " + it.seal : "")));
+      if (from) w.appendChild(el("p", "pvp-up", "Upgrades: " + nm(from) + (P.sealName ? " + " + P.sealName : "")));
     }
     var lk = el("div", "pvp-lk");
-    var m = el("a", "", "View on Metaforge"); m.href = "https://metaforge.app/wow-forever/database/armor/" + (horde() && it.hordeSlug ? it.hordeSlug : it.metaforgeSlug);
+    var m = el("a", "", "View on Metaforge"); m.href = "https://metaforge.app/wow-forever/database/armor/" + V(it).metaforgeSlug;
     var q = el("a", "", "Wowhead search"); q.href = "https://www.wowhead.com/search?q=" + encodeURIComponent(nm(it));
     [m, q].forEach(function (a2) { a2.target = "_blank"; a2.rel = "noopener"; lk.appendChild(a2); });
     w.appendChild(lk);
@@ -124,7 +126,7 @@
     document.title = D.title + " — WoW Forever";
     document.getElementById("pvp-h1").textContent = D.title;
     document.getElementById("pvp-tag").textContent = D.tagline;
-    var hn = document.getElementById("pvp-horde"); if (hn) hn.textContent = D.hordeNote + " (" + D.setName + ", " + D.faction + ")";
+    var hn = document.getElementById("pvp-horde"); if (hn) hn.textContent = FACTION + ": " + V(D).setName + " set. Prices are the same for both factions.";
     if (D.setSlots) SET_SLOTS = D.setSlots;
     blue = D.blueSet.pieces; epic = D.epicSet.pieces;
     blue.forEach(function (i) { var x = P.blue[i.slot] || {}; i.honor = x.honor; i.marks = x.marks; i.battleground = x.battleground; });
@@ -177,7 +179,7 @@
     var body = el("tbody"), row = el("tr");
     [D.blueSet, D.epicSet].forEach(function (st) {
       var td = el("td"), ul = el("ul", "pvp-bl");
-      st.bonuses.forEach(function (b) { var li = el("li"); li.appendChild(el("b", "", b.pieces + " pieces: ")); li.appendChild(document.createTextNode(b.text)); ul.appendChild(li); });
+      V(st).bonuses.forEach(function (b) { var li = el("li"); li.appendChild(el("b", "", b.pieces + " pieces: ")); li.appendChild(document.createTextNode(b.text)); ul.appendChild(li); });
       td.appendChild(ul); row.appendChild(td);
     });
     body.appendChild(row); tb.appendChild(body); tw.appendChild(tb); cp.appendChild(tw); root.appendChild(cp);

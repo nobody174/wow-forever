@@ -93,6 +93,7 @@ body .pvp-bought input[type="checkbox"]:not([data-k]){width:28px;height:28px}
 .pvp-idx-class h2{display:flex;align-items:center;gap:10px}
 .pvp-idx-class h2 img{border:1px solid var(--c);border-radius:50%}
 .pvp-idx-class h2 a{color:var(--c);text-decoration:none}
+@media (max-width:700px){.pvp-idx-class h2 a{display:inline-flex;align-items:center;min-height:44px}}
 .pvp-idx-sets{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
 .pvp-idx-link{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:12px 14px;text-decoration:none;color:var(--vellum);background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
 .pvp-idx-link:hover,.pvp-idx-link:focus-visible{border-color:var(--c)}

@@ -476,7 +476,7 @@ label.toggle{min-height:24px}
       shown.map(function (x) {
         var it = x.it, q = (it && qNum(it.quality) != null) ? qNum(it.quality) : x.r[2], icon = it && /^https:\/\/render\.worldofwarcraft\.com\//.test(it.icon || "") ? it.icon : "";
         var meta = it ? [it.itemClass, it.level ? "level " + it.level : ""].filter(Boolean).join(" · ") : "";
-        return '<div class="it' + (x.listed ? "" : " off") + '"><div class="nm">' + (icon ? '<img src="' + esc(icon) + '" alt="" loading="lazy" width="30" height="30">' : '<img alt="" width="30" height="30">') +
+        return '<div class="it' + (x.listed ? "" : " off") + '"><div class="nm">' + (icon ? '<img src="' + esc(icon) + '" alt="" loading="lazy" width="30" height="30">' : '<img alt="" width="30" height="30" loading="lazy" decoding="async">') +
           '<div><a class="wh q' + q + '" href="https://www.wowhead.com/forever/item=' + x.r[0] + '" data-wowhead="item=' + x.r[0] + '&amp;domain=forever" target="_blank" rel="noopener">' + esc((it && it.name) || x.r[1]) + "</a>" +
           "<small>" + (meta ? esc(meta) + " · " : "") + '<a href="https://wowforever.wclbox.com/wupin/' + x.r[0] + '" target="_blank" rel="noopener">WCLBox</a></small></div></div>' +
           (x.listed

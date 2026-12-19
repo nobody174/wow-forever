@@ -498,7 +498,7 @@ function renderBook(id, skip) {
 }
 function esc(s) { return s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
 
-function rewardImg(m) { return `<img src="https://wow.zamimg.com/images/wow/icons/medium/${m.icon}.jpg" alt="" width="36" height="36">`; }
+function rewardImg(m) { return `<img src="https://wow.zamimg.com/images/wow/icons/medium/${m.icon}.jpg" alt="" width="36" height="36" loading="lazy" decoding="async">`; }
 
 function render() {
   const total = GOAL_IDS.length;

@@ -101,1545 +101,6 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /equipslot 16 Ironforge Greathammer
 ```
 
-## Priest
-
-### Priest — General (all specs)
-
-#### Damage / offensive
-
-**Shadow Word: Pain** (`SWP`)
-```
-#showtooltip Shadow Word: Pain
-/cast [@targettarget, harm, exists][harm] Shadow Word: Pain
-```
-
-**Mind Blast** (`MBlast`)
-```
-#showtooltip Mind Blast
-/cast [@targettarget, harm, exists][harm] Mind Blast
-```
-
-**Smite** (`Smite`)
-```
-#showtooltip Smite
-/cast [@targettarget, harm, exists][harm] Smite
-```
-
-**Holy Fire** (`HFire`)
-```
-#showtooltip Holy Fire
-/cast [@targettarget, harm, exists][harm] Holy Fire
-```
-
-**Mana Burn** (`ManaBurn`)
-```
-#showtooltip Mana Burn
-/cast [@targettarget, harm, exists][harm] Mana Burn
-```
-
-**Pain opener, then wand** (`PaiOpeTheWan`) — Two presses and you're wanding.
-```
-#showtooltip Shadow Word: Pain
-/castsequence reset=target/combat Shadow Word: Pain, !Shoot
-```
-
-#### Mouseover healing / utility
-
-**Flash Heal** (`FHeal`)
-```
-#showtooltip Flash Heal
-/cast [@mouseover, help, exists][help][@player] Flash Heal
-```
-
-**Heal** (`Heal`)
-```
-#showtooltip Heal
-/cast [@mouseover, help, exists][help][@player] Heal
-```
-
-**Greater Heal** (`GHeal`)
-```
-#showtooltip Greater Heal
-/cast [@mouseover, help, exists][help][@player] Greater Heal
-```
-
-**Lesser Heal** (`LHeal`)
-```
-#showtooltip Lesser Heal
-/cast [@mouseover, help, exists][help][@player] Lesser Heal
-```
-
-**Renew** (`Renew`)
-```
-#showtooltip Renew
-/cast [@mouseover, help, exists][help][@player] Renew
-```
-
-**Power Word: Shield** (`PWS`)
-```
-#showtooltip Power Word: Shield
-/cast [@mouseover, help, exists][help][@player] Power Word: Shield
-```
-
-**Resurrection** (`Rez`)
-```
-#showtooltip Resurrection
-/cast [@mouseover, help, exists][help][@player] Resurrection
-```
-
-#### Cleanse / dispel
-
-**Dispel Magic (friend or foe)** (`Dispel`)
-```
-#showtooltip Dispel Magic
-/cast [@mouseover, exists][exists][@player] Dispel Magic
-```
-
-**Cure Disease** (`CureDisease`)
-```
-#showtooltip Cure Disease
-/cast [@mouseover, help, exists][help][@player] Cure Disease
-```
-
-**Abolish Disease** (`AbolishDis`)
-```
-#showtooltip Abolish Disease
-/cast [@mouseover, help, exists][help][@player] Abolish Disease
-```
-
-#### Wand / auto-attack
-
-**Wand (spam-safe)** (`Wand`)
-```
-#showtooltip Shoot
-/cast [@targettarget, harm, exists, nochanneling:Shoot] Shoot
-/cast [harm, nochanneling:Shoot] Shoot
-```
-
-#### Buffs
-
-**Power Word: Fortitude** (`PWFort`)
-```
-#showtooltip Power Word: Fortitude
-/cast [@mouseover, help, exists][help][@player] Power Word: Fortitude
-```
-
-**Prayer of Fortitude** (`PoFort`)
-```
-#showtooltip Prayer of Fortitude
-/cast [@mouseover, help, exists][help][@player] Prayer of Fortitude
-```
-
-**Shadow Protection** (`ShadowProt`)
-```
-#showtooltip Shadow Protection
-/cast [@mouseover, help, exists][help][@player] Shadow Protection
-```
-
-**Levitate** (`Levitate`)
-```
-#showtooltip Levitate
-/cast [@mouseover, help, exists][help][@player] Levitate
-```
-
-**Fear Ward** (`FearWard`) — Racial/availability may differ in Forever.
-```
-#showtooltip Fear Ward
-/cast [@mouseover, help, exists][help][@player] Fear Ward
-```
-
-**Fear Ward: mouseover or tank** (`FeaWarMouTan`) — Ward who matters.
-```
-#showtooltip Fear Ward
-/cast [@mouseover,help,nodead][@focus,help,nodead][help,nodead][@player] Fear Ward
-```
-
-**Self-buff sequence** (`SelfBuffSequen`) — Three presses to rebuff.
-```
-#showtooltip
-/castsequence [@player] reset=15 Inner Fire, Power Word: Fortitude, Divine Spirit
-```
-
-#### Panic / defensive
-
-**Shield self** (`PWS me`)
-```
-#showtooltip Power Word: Shield
-/cast [@player] Power Word: Shield
-```
-
-#### Class QoL
-
-**Psychic Scream** (`PsychScreaFade`)
-```
-#showtooltip Psychic Scream
-/stopcasting
-/cast Psychic Scream
-```
-
-**Fade** (`PsychScreaFadeS`)
-```
-#showtooltip Fade
-/stopcasting
-/cast Fade
-```
-
-**Shackle Undead: focus or mouseover** (`ShaUndFocMou`) — Hold an undead add.
-```
-#showtooltip Shackle Undead
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Shackle Undead
-```
-
-**Mana Burn: mouseover** (`ManaBurnMouseo`) — Drain a healer you hover.
-```
-#showtooltip Mana Burn
-/cast [@mouseover,harm,nodead][] Mana Burn
-```
-
-#### Focus
-
-**Shackle Undead on focus** (`Shackle F`)
-```
-#showtooltip Shackle Undead
-/cast [@focus, harm, exists][harm] Shackle Undead
-```
-
-**Mind Control on focus** (`MindCtrl F`)
-```
-#showtooltip Mind Control
-/cast [@focus, harm, exists][harm] Mind Control
-```
-
-### Priest — Discipline
-
-#### Mouseover healing / utility
-
-**Power Infusion** (`PowerInf`)
-```
-#showtooltip Power Infusion
-/cast [@mouseover, help, exists][help][@player] Power Infusion
-```
-
-**Penance (friend or foe)** (`Penance`) — New in Forever. Heals a friendly mouseover/target, damages an enemy one.
-```
-#showtooltip Penance
-/cast [@mouseover, exists][exists][@player] Penance
-```
-
-#### Buffs
-
-**Divine Spirit** (`DivSpirit`)
-```
-#showtooltip Divine Spirit
-/cast [@mouseover, help, exists][help][@player] Divine Spirit
-```
-
-### Priest — Holy
-
-#### Mouseover healing / utility
-
-**Inner Focus + Greater Heal** (`IF+GHeal`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Greater Heal
-/cast Inner Focus
-/cast [@mouseover, help, exists][help][@player] Greater Heal
-```
-
-**Prayer of Mending** (`PoM`) — New in Forever. Heals, then jumps to another group member when they take damage.
-```
-#showtooltip Prayer of Mending
-/cast [@mouseover, help, exists][help][@player] Prayer of Mending
-```
-
-**Prayer of Healing: mouseover's party** (`PraHeaMouPar`) — Heal the group you hover.
-```
-#showtooltip Prayer of Healing
-/cast [@mouseover,help,nodead][help,nodead][@player] Prayer of Healing
-```
-
-**Binding Heal: mouseover** (`BindiHealMouse`) — Heals them and you.
-```
-#showtooltip Binding Heal
-/cast [@mouseover,help,nodead][help,nodead] Binding Heal
-```
-
-### Priest — Shadow
-
-#### Damage / offensive
-
-**Mind Flay (spam-safe)** (`MFlay`) — Won't clip an active channel.
-```
-#showtooltip Mind Flay
-/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Mind Flay
-```
-
-**Vampiric Embrace** (`VampEmb`)
-```
-#showtooltip Vampiric Embrace
-/cast [@targettarget, harm, exists][harm] Vampiric Embrace
-```
-
-**Silence (interrupt)** (`Silence`) — Clears your current cast first so the interrupt fires instantly.
-```
-#showtooltip Silence
-/stopcasting
-/cast [@targettarget, harm, exists][harm] Silence
-```
-
-**Devouring Plague** (`DevPlague`) — Racial priest spell.
-```
-#showtooltip Devouring Plague
-/cast [@targettarget, harm, exists][harm] Devouring Plague
-```
-
-**Shadow Word: Death: mouseover** (`ShaWorDeaMou`) — Finish what you hover. It hurts you if the target survives.
-```
-#showtooltip Shadow Word: Death
-/cast [@mouseover,harm,nodead][] Shadow Word: Death
-```
-
-#### Buffs
-
-**Shadowform (no cancel)** (`Shadowform`) — Won't drop you out of form if pressed again.
-```
-#showtooltip Shadowform
-/cast [noform] Shadowform
-```
-
-#### Class QoL
-
-**Leave Shadowform to Flash Heal** (`LeaShaFlaHea`) — Emergency heal from form.
-```
-#showtooltip Flash Heal
-/cancelaura Shadowform
-/cast [@mouseover,help,nodead][help,nodead][@player] Flash Heal
-```
-
-#### Focus
-
-**Silence focus** (`Silence F`) — Clears your current cast first so the interrupt fires instantly.
-```
-#showtooltip Silence
-/stopcasting
-/cast [@focus, harm, exists][harm] Silence
-```
-
-## Warlock
-
-### Warlock — General (all specs)
-
-#### Damage / offensive
-
-**Shadow Bolt (target / target's target)** (`ShadowBolt`) — Casts on your target if it is a living enemy; if your target is friendly (a tank, say), on what that target is attacking. No mouseover.
-```
-#showtooltip Shadow Bolt
-/cast [harm, nodead][@targettarget, harm, nodead] Shadow Bolt
-```
-
-**Corruption mouseover** (`Corruption`) — Mouseover enemy first, then your enemy target, then your friendly target's enemy target. Nothing happens (no error) if none of them is a living enemy.
-```
-#showtooltip Corruption
-/cast [@mouseover, harm, nodead][harm, nodead][@targettarget, harm, nodead] Corruption
-```
-
-**Bane of Agony mouseover** (`BaneAgony`) — Same targeting as Corruption mouseover. Called Bane of Agony in Forever (Curse of Agony in Classic).
-```
-#showtooltip Bane of Agony
-/cast [@mouseover, harm, nodead][harm, nodead][@targettarget, harm, nodead] Bane of Agony
-```
-
-**Drain Life (spam-safe)** (`DrainLife`)
-```
-#showtooltip Drain Life
-/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Drain Life
-```
-
-**Drain Soul (spam-safe)** (`DrainSoul`)
-```
-#showtooltip Drain Soul
-/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Drain Soul
-```
-
-**Drain Mana (spam-safe)** (`DrainMana`)
-```
-#showtooltip Drain Mana
-/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Drain Mana
-```
-
-**Curse of the Elements** (`CurseSelector`)
-```
-#showtooltip
-/cast [@mouseover,harm,nodead][] Curse of the Elements
-```
-
-**Curse of Weakness** (`CurseSelectorS`)
-```
-#showtooltip
-/cast [@mouseover,harm,nodead][] Curse of Weakness
-```
-
-**Curse of Recklessness** (`CurseSelectorC`)
-```
-#showtooltip
-/cast [@mouseover,harm,nodead][] Curse of Recklessness
-```
-
-**Curse of Tongues** (`CurseSelectorA`)
-```
-#showtooltip
-/cast Curse of Tongues
-```
-
-**Curse of Exhaustion** (`PvPCurseSelectS`)
-```
-#showtooltip
-/cast [@mouseover,harm,nodead][] Curse of Exhaustion
-```
-
-**Rain of Fire at your cursor** (`RainFireAtCurs`) — Instant placement.
-```
-#showtooltip Rain of Fire
-/cast [@cursor] Rain of Fire
-```
-
-**Hellfire toggle** (`HellfireToggle`) — Press to start, press to stop.
-```
-#showtooltip Hellfire
-/stopcasting [channeling:Hellfire]
-/stopmacro [channeling:Hellfire]
-/cast Hellfire
-```
-
-**Levelling dot chain** (`LevellDotChain`) — Pet, dots, then wand.
-```
-#showtooltip
-/petattack [harm,nodead]
-/castsequence reset=target Immolate, Bane of Agony, Corruption, !Shoot
-```
-
-#### Mouseover healing / utility
-
-**Unending Breath** (`UnendBreath`)
-```
-#showtooltip Unending Breath
-/cast [@mouseover, help, exists][help][@player] Unending Breath
-```
-
-**Detect Invisibility** (`DetectInv`)
-```
-#showtooltip Detect Invisibility
-/cast [@mouseover, help, exists][help][@player] Detect Invisibility
-```
-
-**Soulstone mouseover** (`Soulstone`) — Swap item name to your soulstone rank.
-```
-/use [@mouseover, help, exists][help] Major Soulstone
-```
-
-#### Cleanse / dispel
-
-**Devour Magic (Felhunter)** (`DevourMagic`)
-```
-#showtooltip Devour Magic
-/cast [@mouseover, help, exists][help][@player] Devour Magic
-```
-
-#### Wand / auto-attack
-
-**Wand (spam-safe)** (`Wand`)
-```
-#showtooltip Shoot
-/cast [@targettarget, harm, exists, nochanneling:Shoot] Shoot
-/cast [harm, nochanneling:Shoot] Shoot
-```
-
-#### Class QoL
-
-**Pet attack TT / target** (`PetAtk`)
-```
-/petattack [@targettarget, harm, exists][harm]
-```
-
-**Pet attack mouseover** (`PetAtkMO`) — Mouseover enemy first, then your enemy target, then your friendly target's enemy target. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
-```
-/petattack [@mouseover, harm, nodead][harm, nodead][@targettarget, harm, nodead]
-```
-
-**Pet follow and passive** (`PetAttFolPasS`)
-```
-/petfollow
-/petpassive
-```
-
-**Pet defensive** (`PetAttFolPasC`)
-```
-/petdefensive
-```
-
-**Demon attack with its ability** (`DemAttItsAbi`) — Sends the pet and uses the right skill.
-```
-#showtooltip
-/petattack
-/cast [pet:Voidwalker] Torment; [pet:Succubus/Incubus] Lash of Pain; [pet:Imp] Firebolt
-```
-
-**Health Funnel or Consume Shadows** (`HeaFunConSha`) — Heals the demon the right way.
-```
-#showtooltip
-/cast [nocombat,pet:Voidwalker] Consume Shadows; Health Funnel
-```
-
-**Summon Voidwalker** (`DemonSummoner`)
-```
-#showtooltip
-/cast Summon Voidwalker
-```
-
-**Summon Imp** (`DemonSummonerS`)
-```
-#showtooltip
-/cast Summon Imp
-```
-
-**Summon Succubus** (`DemonSummonerC`)
-```
-#showtooltip
-/cast Summon Succubus
-```
-
-**Summon Felhunter** (`DemonSummonerA`)
-```
-#showtooltip
-/cast Summon Felhunter
-```
-
-**Fear: focus or mouseover** (`FearFocusMouse`) — Fear without losing your target.
-```
-#showtooltip Fear
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Fear
-```
-
-**Banish: focus or mouseover** (`BaniFocuMous`) — Lock a demon or elemental.
-```
-#showtooltip Banish
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Banish
-```
-
-**Death Coil** (`DeathCoilHowl`)
-```
-#showtooltip
-/stopcasting
-/cast Death Coil
-```
-
-**Howl of Terror** (`DeathCoilHowlC`)
-```
-#showtooltip
-/stopcasting
-/cast Howl of Terror
-```
-
-**Spell Lock: focus or mouseover** (`SpeLocFocMou`) — Felhunter interrupt. Needs a Felhunter out.
-```
-#showtooltip Spell Lock
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Spell Lock
-```
-
-**Seduction: focus or mouseover** (`SeduFocuMous`) — Succubus control. Needs a Succubus out.
-```
-#showtooltip Seduction
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Seduction
-```
-
-**Major Healthstone, then Minor Healthstone** (`HealthAnyRank`)
-```
-#showtooltip
-/use Major Healthstone
-/use Greater Healthstone
-/use Healthstone
-/use Lesser Healthstone
-/use Minor Healthstone
-```
-
-**Soulstone a friend** (`SoulstFriend`) — Any rank, on your mouseover.
-```
-#showtooltip
-/use [@mouseover,help,nodead][] Major Soulstone
-/use [@mouseover,help,nodead][] Greater Soulstone
-/use [@mouseover,help,nodead][] Soulstone
-/use [@mouseover,help,nodead][] Lesser Soulstone
-/use [@mouseover,help,nodead][] Minor Soulstone
-```
-
-**Create Healthstone** (`StoneCreator`)
-```
-#showtooltip
-/cast Create Healthstone
-```
-
-**Create Soulstone** (`StoneCreatorS`)
-```
-#showtooltip
-/cast Create Soulstone
-```
-
-**Create Spellstone** (`StoneCreatorC`)
-```
-#showtooltip
-/cast Create Spellstone
-```
-
-**Create Firestone** (`StoneCreatorA`)
-```
-#showtooltip
-/cast Create Firestone
-```
-
-**Ritual of Summoning with a call** (`RituaSummoCall`) — Tells the party to click.
-```
-#showtooltip Ritual of Summoning
-/party Summoning %t, please click the portal
-/cast Ritual of Summoning
-```
-
-#### Focus
-
-**Fear focus** (`Fear F`)
-```
-#showtooltip Fear
-/cast [@focus, harm, exists][harm] Fear
-```
-
-**Banish focus** (`Banish F`)
-```
-#showtooltip Banish
-/cast [@focus, harm, exists][harm] Banish
-```
-
-**Seduction focus** (`Seduce F`)
-```
-#showtooltip Seduction
-/cast [@focus, harm, exists][harm] Seduction
-```
-
-**Spell Lock focus** (`SpellLock F`)
-```
-#showtooltip Spell Lock
-/cast [@focus, harm, exists][harm] Spell Lock
-```
-
-**Enslave Demon focus** (`Enslave F`)
-```
-#showtooltip Enslave Demon
-/cast [@focus, harm, exists][harm] Enslave Demon
-```
-
-**Bane of Havoc focus** (`BoHavoc F`) — New in Forever. Put it on a second mob (focus), then nuke your target: part of your damage is copied onto the focus.
-```
-#showtooltip Bane of Havoc
-/cast [@focus, harm, exists][harm] Bane of Havoc
-```
-
-### Warlock — Affliction
-
-#### Damage / offensive
-
-**Wrack (spam-safe)** (`Wrack`) — New in Forever. 6 sec channel; your Corruption, Siphon Life and Bane of Agony on the target tick twice as fast.
-```
-#showtooltip Wrack
-/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Wrack
-```
-
-**Amplify Curse + Bane of Agony** (`AmpCurse`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Bane of Agony
-/cast Amplify Curse
-/cast [harm] Bane of Agony
-```
-
-**DoT sequence (press to roll dots)** (`DoTSeq`)
-```
-#showtooltip Corruption
-/castsequence [harm] reset=target Corruption, Bane of Agony, Siphon Life, Immolate
-```
-
-**Siphon Life** (`DotSpreaderC`) — Siphon Life is a talent.
-```
-#showtooltip
-/cast [@mouseover,harm,nodead][] Siphon Life
-```
-
-**Full dot chain into Wrack** (`FuDoChInWr`) — Your opener in order. Resets on a new target.
-```
-#showtooltip
-/petattack [harm,nodead]
-/castsequence reset=target Corruption, Bane of Agony, Siphon Life, Wrack
-```
-
-**Life Tap** (`ChanneSelectA`)
-```
-#showtooltip
-/cast Life Tap
-```
-
-**Drain Soul: mouseover** (`DrainSoulMouse`) — Shard what you hover.
-```
-#showtooltip Drain Soul
-/cast [nochanneling,@mouseover,harm,nodead][nochanneling] Drain Soul
-```
-
-### Warlock — Demonology
-
-#### Class QoL
-
-**Fel Domination + Felhunter** (`FelDom+FH`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Summon Felhunter
-/cast Fel Domination
-/cast Summon Felhunter
-```
-
-**Fel Domination + Voidwalker** (`FelDom+VW`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Summon Voidwalker
-/cast Fel Domination
-/cast Summon Voidwalker
-```
-
-**Fel Domination, then Summon Imp** (`FelDominSummoS`) — If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.
-```
-#showtooltip
-/cast Fel Domination
-/cast Summon Imp
-```
-
-**Fel Domination, then Summon Succubus** (`FelDominSummoC`) — If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.
-```
-#showtooltip
-/cast Fel Domination
-/cast Summon Succubus
-```
-
-**Demonic Sacrifice, then Summon Felhunter** (`SacrifReSummon`) — Check which demon you are sacrificing first.
-```
-#showtooltip Demonic Sacrifice
-/cast Demonic Sacrifice
-/cast Summon Felhunter
-```
-
-**Demonic Sacrifice, then Summon Imp** (`SacrifReSummonS`) — Check which demon you are sacrificing first.
-```
-#showtooltip Demonic Sacrifice
-/cast Demonic Sacrifice
-/cast Summon Imp
-```
-
-**Demonic Sacrifice, then Summon Voidwalker** (`SacrifReSummonC`) — Check which demon you are sacrificing first.
-```
-#showtooltip Demonic Sacrifice
-/cast Demonic Sacrifice
-/cast Summon Voidwalker
-```
-
-**Demonic Sacrifice, then Summon Succubus** (`SacrifReSummonA`) — Check which demon you are sacrificing first.
-```
-#showtooltip Demonic Sacrifice
-/cast Demonic Sacrifice
-/cast Summon Succubus
-```
-
-### Warlock — Destruction
-
-#### Damage / offensive
-
-**Immolate > Conflagrate** (`Immo>Conflag`)
-```
-#showtooltip Immolate
-/castsequence [harm] reset=target/10 Immolate, Conflagrate
-```
-
-**Incinerate** (`NukeSelectorS`)
-```
-#showtooltip
-/cast Incinerate
-```
-
-**Conflagrate** (`NukeSelectorC`)
-```
-#showtooltip
-/cast Conflagrate
-```
-
-**Immolate, then Incinerates** (`ImmolThenIncin`) — The filler loop on one key. Resets on a new target; reapply Immolate if it falls off.
-```
-#showtooltip
-/petattack [harm,nodead]
-/castsequence reset=target Immolate, Incinerate, Incinerate, Incinerate, Incinerate, Incinerate
-```
-
-**Shadowburn right now** (`ShadowRightNow`) — Cuts your cast to finish.
-```
-#showtooltip Shadowburn
-/stopcasting
-/cast Shadowburn
-```
-
-**Bane of Havoc: focus or mouseover** (`BanHavFocMou`) — Mark the second target.
-```
-#showtooltip Bane of Havoc
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Bane of Havoc
-```
-
-## Mage
-
-### Mage — General (all specs)
-
-#### Damage / offensive
-
-**Arcane Missiles (spam-safe)** (`ArcMissiles`)
-```
-#showtooltip Arcane Missiles
-/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Arcane Missiles
-```
-
-**Frost Nova** (`FrostNova`) — Clears your current cast first so the root fires instantly.
-```
-#showtooltip Frost Nova
-/stopcasting
-/cast [harm] Frost Nova
-```
-
-**Counterspell (interrupt)** (`CSpell`) — Clears your current cast first so the interrupt fires instantly.
-```
-#showtooltip Counterspell
-/stopcasting
-/cast [harm] Counterspell
-```
-
-**Polymorph + Diamond mark** (`Poly+Mark`) — Marks the sheep target with a diamond so the group knows not to break it. Uses the full /targetmarker name, not /tm — the ThreatMaster addon claims /tm for itself, which silently breaks this macro if you use the short form.
-```
-#showtooltip Polymorph
-/targetmarker [harm] 3
-/cast [harm] Polymorph
-```
-
-**Blizzard at your cursor** (`BlizzaAtCursor`) — Instant placement.
-```
-#showtooltip Blizzard
-/cast [@cursor] Blizzard
-```
-
-**Flamestrike at your cursor** (`FlamesAtCursor`) — Instant placement.
-```
-#showtooltip Flamestrike
-/cast [@cursor] Flamestrike
-```
-
-#### Cleanse / dispel
-
-**Remove Lesser Curse (friend or foe)** (`RemCurse@`)
-```
-#showtooltip Remove Lesser Curse
-/cast [@mouseover, exists][exists][@player] Remove Lesser Curse
-```
-
-#### Buffs
-
-**Arcane Intellect** (`ArcInt`)
-```
-#showtooltip Arcane Intellect
-/cast [@mouseover, help, exists][help][@player] Arcane Intellect
-```
-
-**Dampen Magic** (`DampenMagic`)
-```
-#showtooltip Dampen Magic
-/cast [@mouseover, help, exists][help][@player] Dampen Magic
-```
-
-**Amplify Magic** (`AmpMagic`)
-```
-#showtooltip Amplify Magic
-/cast [@mouseover, help, exists][help][@player] Amplify Magic
-```
-
-**Arcane Brilliance** (`IntellBrilliS`) — Brilliance needs a reagent.
-```
-#showtooltip
-/cast [@mouseover,help,nodead][help,nodead][@player] Arcane Brilliance
-```
-
-**Slow Fall** (`SloFalCanKey`) — Needs a Light Feather.
-```
-#showtooltip Slow Fall
-/dismount
-/cast [@player] Slow Fall
-```
-
-#### Panic / defensive
-
-**Blink while casting** (`BlinWhilCast`) — Instant escape.
-```
-#showtooltip Blink
-/stopcasting
-/cast Blink
-```
-
-**Mana Shield** (`ShieldsWards`) — Ice Barrier is a talent.
-```
-#showtooltip
-/stopcasting
-/cast Mana Shield
-```
-
-**Ice Barrier** (`ShieldsWardsS`) — Ice Barrier is a talent.
-```
-#showtooltip
-/stopcasting
-/cast Ice Barrier
-```
-
-**Frost Ward** (`ShieldsWardsC`) — Ice Barrier is a talent.
-```
-#showtooltip
-/stopcasting
-/cast Frost Ward
-```
-
-**Fire Ward** (`ShieldsWardsA`) — Ice Barrier is a talent.
-```
-#showtooltip
-/stopcasting
-/cast Fire Ward
-```
-
-#### Class QoL
-
-**Polymorph: focus, mouseover or target** (`PolFocMouTar`) — Sheep without losing your target.
-```
-#showtooltip Polymorph
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Polymorph
-```
-
-**Counterspell: focus or mouseover** (`CounFocuMous`) — Interrupts even mid-cast.
-```
-#showtooltip Counterspell
-/stopcasting
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Counterspell
-```
-
-**Evocation** (`EvocatStopKey`)
-```
-#showtooltip Evocation
-/cast [nochanneling:Evocation] Evocation
-```
-
-**Use any mana gem** (`UseAnyManaGem`) — Uses the best gem you carry.
-```
-#showtooltip
-/use Mana Ruby
-/use Mana Citrine
-/use Mana Jade
-/use Mana Agate
-```
-
-**Wand that stays on** (`WandThatStays`) — Safe to spam.
-```
-#showtooltip Shoot
-/cast !Shoot
-```
-
-**Conjure Water** (`WaterFoodGem`)
-```
-#showtooltip
-/cast Conjure Water
-```
-
-**Conjure Food** (`WaterFoodGemS`)
-```
-#showtooltip
-/cast Conjure Food
-```
-
-**Conjure Mana Agate** (`WaterFoodGemC`)
-```
-#showtooltip
-/cast Conjure Mana Agate
-```
-
-**Teleport: Stormwind** (`AllianTelepo`)
-```
-#showtooltip
-/cast Teleport: Stormwind
-```
-
-**Teleport: Ironforge** (`AllianTelepoS`)
-```
-#showtooltip
-/cast Teleport: Ironforge
-```
-
-**Teleport: Darnassus** (`AllianTelepoC`)
-```
-#showtooltip
-/cast Teleport: Darnassus
-```
-
-**Teleport: Dalaran** (`AllianTelepoA`)
-```
-#showtooltip
-/cast Teleport: Dalaran
-```
-
-**Teleport: Orgrimmar** (`HordeTeleports`)
-```
-#showtooltip
-/cast Teleport: Orgrimmar
-```
-
-**Teleport: Undercity** (`HordeTeleportsS`)
-```
-#showtooltip
-/cast Teleport: Undercity
-```
-
-**Teleport: Thunder Bluff** (`HordeTeleportsC`)
-```
-#showtooltip
-/cast Teleport: Thunder Bluff
-```
-
-#### Focus
-
-**Counterspell focus** (`CSpell F`) — Clears your current cast first so the interrupt fires instantly.
-```
-#showtooltip Counterspell
-/stopcasting
-/cast [@focus, harm, exists][harm] Counterspell
-```
-
-**Polymorph focus** (`Poly F`)
-```
-#showtooltip Polymorph
-/cast [@focus, harm, exists][harm] Polymorph
-```
-
-### Mage — Arcane
-
-#### Damage / offensive
-
-**Arcane Power + Arcane Missiles** (`APower+AMiss`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Arcane Missiles
-/cast Arcane Power
-/cast [harm] Arcane Missiles
-```
-
-**Presence of Mind + Frostbolt** (`PoM+Frost`) — Instant-cast next spell. While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Frostbolt
-/cast Presence of Mind
-/cast [harm] Frostbolt
-```
-
-**Presence of Mind + Pyroblast** (`PoM+Pyro`) — The classic burst combo for Arcane/Fire hybrids: instant Pyroblast. While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Pyroblast
-/cast Presence of Mind
-/cast [harm] Pyroblast
-```
-
-**Arcane Blast** (`ArcaneBlastKey`)
-```
-#showtooltip Arcane Blast
-/cast [nochanneling:Arcane Missiles] Arcane Blast
-```
-
-**Frostbolt** (`ArcaneBlastKeyC`)
-```
-#showtooltip
-/cast [nochanneling:Arcane Missiles] Frostbolt
-```
-
-**Three Blasts, then Missiles** (`ThrBlaTheMis`) — The mana-friendly loop in one key. Resets on a new target or after 10 seconds.
-```
-#showtooltip Arcane Blast
-/castsequence [nochanneling:Arcane Missiles] reset=10/target Arcane Blast, Arcane Blast, Arcane Blast, Arcane Missiles
-```
-
-**Presence of Mind, then Arcane Blast** (`PreMinInsCas`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
-```
-#showtooltip Presence of Mind
-/stopcasting
-/cast Presence of Mind
-/cast Arcane Blast
-```
-
-**Presence of Mind, then Polymorph** (`PreMinInsCasC`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
-```
-#showtooltip Presence of Mind
-/stopcasting
-/cast Presence of Mind
-/cast Polymorph
-```
-
-**Arcane Power burst** (`ArcaPoweBurs`) — Trinkets, Arcane Power, then Blast. If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
-```
-#showtooltip Arcane Blast
-/use 13
-/use 14
-/cast Arcane Power
-/cast [nochanneling:Arcane Missiles] Arcane Blast
-```
-
-### Mage — Fire
-
-#### Damage / offensive
-
-**Fireball** (`FirPyrFirBla`)
-```
-#showtooltip Fireball
-/cast Fireball
-```
-
-**Pyroblast** (`FirPyrFirBlaS`)
-```
-#showtooltip
-/cast Pyroblast
-```
-
-**Frostfire Bolt** (`FirebFrostBoltS`)
-```
-#showtooltip
-/cast Frostfire Bolt
-```
-
-**Pyroblast opener** (`PyroblOpener`) — Pyroblast out of combat, Fireball in.
-```
-#showtooltip [nocombat] Pyroblast; Fireball
-/cast [nocombat] Pyroblast; Fireball
-```
-
-**Instant Fire Blast** (`InstaFireBlast`) — Cuts your cast to fire it.
-```
-#showtooltip Fire Blast
-/stopcasting
-/cast Fire Blast
-```
-
-**Combustion burst** (`CombusBurst`) — Trinkets and Combustion. If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
-```
-#showtooltip Combustion
-/use 13
-/use 14
-/cast Combustion
-/cast Fireball
-```
-
-**Combustion, then Scorch** (`CombusBurstS`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
-```
-#showtooltip Combustion
-/use 13
-/use 14
-/cast Combustion
-/cast Scorch
-```
-
-**Instant Blast Wave** (`InstaBlastWave`) — Cuts your cast to knock them back.
-```
-#showtooltip Blast Wave
-/stopcasting
-/cast Blast Wave
-```
-
-### Mage — Frost
-
-#### Damage / offensive
-
-**Ice Lance** (`IcLaFiBlCoCo`)
-```
-#showtooltip Ice Lance
-/stopcasting
-/cast Ice Lance
-```
-
-**Cone of Cold** (`IcLaFiBlCoCoC`)
-```
-#showtooltip
-/stopcasting
-/cast Cone of Cold
-```
-
-#### Panic / defensive
-
-**Ice Block (press again to cancel)** (`IceBlock`) — First press casts Ice Block, second press cancels it early.
-```
-#showtooltip Ice Block
-/cancelaura Ice Block
-/cast Ice Block
-```
-
-**Cold Snap** (`IcBlToCoSnShS`)
-```
-#showtooltip Cold Snap
-/stopcasting
-/cancelaura Ice Block
-/cast Cold Snap
-```
-
-#### Class QoL
-
-**Frost Nova, then Ice Lance** (`FrNoThIcLa`) — Root and shatter.
-```
-#showtooltip Frost Nova
-/stopcasting
-/castsequence reset=6/target Frost Nova, Ice Lance
-```
-
-## Rogue
-
-### Rogue — General (all specs)
-
-#### Damage / offensive
-
-**Sinister Strike** (`SinStrike`)
-```
-#showtooltip Sinister Strike
-/startattack [harm]
-/cast [harm] Sinister Strike
-```
-
-**Backstab** (`Backstab`)
-```
-#showtooltip Backstab
-/startattack [harm]
-/cast [harm] Backstab
-```
-
-**Eviscerate** (`Evisc`)
-```
-#showtooltip Eviscerate
-/startattack [harm]
-/cast [harm] Eviscerate
-```
-
-**Gouge (mouseover)** (`Gouge@`)
-```
-#showtooltip Gouge
-/cast [@mouseover, harm, nodead][harm, nodead] Gouge
-```
-
-**Kidney Shot** (`KidneyShot`)
-```
-#showtooltip Kidney Shot
-/startattack [harm]
-/cast [harm] Kidney Shot
-```
-
-**Rupture** (`Rupture`)
-```
-#showtooltip Rupture
-/startattack [harm]
-/cast [harm] Rupture
-```
-
-**Garrote** (`Garrote`) — Requires stealth.
-```
-#showtooltip Garrote
-/startattack [harm]
-/cast [harm] Garrote
-```
-
-**Ambush** (`Ambush`) — Requires stealth.
-```
-#showtooltip Ambush
-/startattack [harm]
-/cast [harm] Ambush
-```
-
-**Cheap Shot** (`CheapShot`) — Requires stealth. Classic stunlock opener.
-```
-#showtooltip Cheap Shot
-/startattack [harm]
-/cast [harm] Cheap Shot
-```
-
-**Kick (mouseover)** (`Kick@`) — Clears your current cast first so the interrupt fires instantly.
-```
-#showtooltip Kick
-/stopcasting
-/cast [@mouseover, harm, nodead][harm, nodead] Kick
-```
-
-**Expose Armor** (`FinishSelectC`)
-```
-#showtooltip Expose Armor
-/startattack
-/cast Expose Armor
-```
-
-**Slice and Dice** (`SliDicVenShi`) — Venom is a talent.
-```
-#showtooltip Slice and Dice
-/cast Slice and Dice
-```
-
-**Venom** (`SliDicVenShiS`) — Venom is a talent.
-```
-#showtooltip Venom
-/cast Venom
-```
-
-**Ambush or Sinister Strike** (`SteaOpenModi`) — Ambush needs a dagger.
-```
-#showtooltip
-/cast [stealth] Ambush; Sinister Strike
-/startattack [nostealth]
-```
-
-**Stealth or Vanish by combat** (`SteaVaniComb`) — One stealth key.
-```
-#showtooltip [nocombat] Stealth; Vanish
-/stopattack [combat]
-/cast [nocombat] !Stealth; Vanish
-```
-
-#### Wand / auto-attack
-
-**Ranged weapon (Bow/Gun/Crossbow/Thrown)** (`Ranged`) — One button for whatever ranged weapon you have equipped.
-```
-#showtooltip
-/cast [equipped:Bows] Shoot Bow; [equipped:Guns] Shoot Gun; [equipped:Crossbows] Shoot Crossbow; [equipped:Thrown] Throw
-```
-
-#### Panic / defensive
-
-**Blind (mouseover)** (`Blind@`)
-```
-#showtooltip Blind
-/cast [@mouseover, harm, nodead][harm, nodead] Blind
-```
-
-**Evasion** (`EvasSpriVani`)
-```
-#showtooltip
-/cast Evasion
-```
-
-**Sprint** (`EvasSpriVaniS`)
-```
-#showtooltip
-/cast Sprint
-```
-
-**Vanish** (`EvasSpriVaniC`)
-```
-#showtooltip
-/stopattack
-/cast Vanish
-```
-
-**Feint: mouseover or target** (`FeinMousTarg`) — Drop threat on the enemy you hover.
-```
-#showtooltip Feint
-/cast [@mouseover,harm,nodead][] Feint
-```
-
-#### Class QoL
-
-**Stealth (no cancel)** (`Stealth`) — Won't drop you out of stealth if pressed again.
-```
-#showtooltip Stealth
-/cast [nostealth] Stealth
-```
-
-**Pick Pocket (mouseover)** (`PickPkt@`)
-```
-#showtooltip Pick Pocket
-/cast [@mouseover, harm, nodead][harm, nodead] Pick Pocket
-```
-
-**Sap** (`Sap`) — Pick Pocket is its own button (mouseover): a macro that tries Pick Pocket first stops there when it can't be used, so they are not combined.
-```
-#showtooltip Sap
-/cast [harm] Sap
-```
-
-**Apply poison (left = main, right = off hand)** (`Poison`) — Change the poison name to the rank you have (e.g. Instant Poison II). The last line confirms the "replace enchant" popup.
-```
-#showtooltip Instant Poison
-/use Instant Poison
-/use [button:1] 16; [button:2] 17
-/click StaticPopup1Button1
-```
-
-**Distract** (`Distract`)
-```
-#showtooltip Distract
-/cast [@cursor] Distract
-```
-
-**Grenade at cursor** (`Grenade`) — Swap the item name for the grenade you carry.
-```
-#showtooltip Iron Grenade
-/use [@cursor] Iron Grenade
-```
-
-**Sharpening stone (left = main, right = off hand)** (`Stone`) — Swap the item name for the stone you carry. The last line confirms the "replace enchant" popup.
-```
-#showtooltip Rough Sharpening Stone
-/use Rough Sharpening Stone
-/use [button:1] 16; [button:2] 17
-/click StaticPopup1Button1
-```
-
-**Sap: mouseover or focus, Stealth first** (`SaMoFoStFi`) — Press, then press again to Sap.
-```
-#showtooltip Sap
-/cast [nostealth] !Stealth; [@mouseover,harm,nodead][@focus,harm,nodead][] Sap
-```
-
-**Cheap Shot or Kidney Shot** (`StunSituation`)
-```
-#showtooltip [stealth] Cheap Shot; Kidney Shot
-/cast [stealth] Cheap Shot; Kidney Shot
-```
-
-**Gouge, then Backstab** (`GougeThenBacks`) — Gouge, step behind, stab.
-```
-#showtooltip
-/castsequence reset=target/5 Gouge, Backstab
-```
-
-**Deadly Poison** (`OneKeyPoisonsS`) — Needs the poisons in your bags. The last line confirms replacing an old poison.
-```
-#showtooltip
-/use Deadly Poison
-/use 16
-/click StaticPopup1Button1
-```
-
-**Crippling Poison** (`PvPPoisons`)
-```
-#showtooltip
-/use Crippling Poison
-/use 16
-/click StaticPopup1Button1
-```
-
-**Wound Poison** (`PvPPoisonsS`)
-```
-#showtooltip
-/use Wound Poison
-/use 16
-/click StaticPopup1Button1
-```
-
-**Mind-numbing Poison** (`PvPPoisonsC`)
-```
-#showtooltip
-/use Mind-numbing Poison
-/use 16
-/click StaticPopup1Button1
-```
-
-#### Focus
-
-**Kick focus** (`Kick F`) — Clears your current cast first so the interrupt fires instantly.
-```
-#showtooltip Kick
-/stopcasting
-/cast [@focus, harm, exists][harm] Kick
-```
-
-**Kidney Shot focus** (`KidneyShot F`)
-```
-#showtooltip Kidney Shot
-/cast [@focus, harm, exists][harm] Kidney Shot
-```
-
-**Blind focus** (`Blind F`)
-```
-#showtooltip Blind
-/cast [@focus, harm, exists][harm] Blind
-```
-
-### Rogue — Assassination
-
-#### Damage / offensive
-
-**Mutilate** (`Mutilate`)
-```
-#showtooltip Mutilate
-/startattack [harm]
-/cast [harm] Mutilate
-```
-
-**Cold Blood + Ambush** (`ColdBlood+Amb`) — Requires stealth. While the first spell is on cooldown this button does nothing: use the plain spell button then.
-```
-#showtooltip Ambush
-/cast Cold Blood
-/cast [harm] Ambush
-```
-
-**Cold Blood plus a finisher** (`ColBloPluFin`) — If the first cooldown is not ready the macro may stop there; keep the second ability bound too.
-```
-#showtooltip Eviscerate
-/cast Cold Blood
-/cast Eviscerate
-```
-
-**Cold Blood, then Mutilate** (`ColBloPluFinS`) — If the first cooldown is not ready the macro may stop there; keep the second ability bound too.
-```
-#showtooltip Mutilate
-/cast Cold Blood
-/cast Mutilate
-```
-
-**Mutilate, then Slice and Dice** (`MutTheSliDic`) — Two presses start a long fight.
-```
-#showtooltip Mutilate
-/startattack
-/castsequence reset=8/target Mutilate, Slice and Dice
-```
-
-### Rogue — Combat
-
-#### Damage / offensive
-
-**Blade Flurry** (`BladFlurTogg`)
-```
-#showtooltip Blade Flurry
-/startattack
-/cast Blade Flurry
-```
-
-**Adrenaline Rush, then Blade Flurry** (`AdRuThBlFl`) — Burst with trinkets. Uses both trinkets on the first press.
-```
-#showtooltip Adrenaline Rush
-/use 13
-/use 14
-/castsequence reset=20 Adrenaline Rush, Blade Flurry
-```
-
-### Rogue — Subtlety
-
-#### Damage / offensive
-
-**Hemorrhage** (`Hemo`)
-```
-#showtooltip Hemorrhage
-/startattack [harm]
-/cast [harm] Hemorrhage
-```
-
-**Premeditation, then open** (`PremedThenOpen`) — Combo points before the first hit. If Premeditation is on cooldown the macro may stop there; keep your opener bound too.
-```
-#showtooltip
-/cast [stealth] Premeditation
-/cast [stealth] Ambush; Sinister Strike
-```
-
 ## Druid
 
 ### Druid — General (all specs)
@@ -2143,6 +604,1781 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /castsequence [help,nodead][@player] reset=target/6 Rejuvenation, Swiftmend
 ```
 
+## Hunter
+
+### Hunter — General (all specs)
+
+#### Damage / offensive
+
+**Hunter's Mark + send pet (opener)** (`HMark+Pet`) — One press marks the target and sends the pet in.
+```
+#showtooltip Hunter's Mark
+/petattack [harm]
+/cast [harm] Hunter's Mark
+```
+
+**Volley at cursor** (`Volley`) — Forever removed Volley's cooldown, so it's a real AoE button now. Drops at your mouse cursor, no targeting circle.
+```
+#showtooltip Volley
+/cast [@cursor] Volley
+```
+
+**Raptor Strike** (`Raptor`) — Queues on your next swing and turns on auto-attack.
+```
+#showtooltip Raptor Strike
+/startattack [harm]
+/cast [harm] Raptor Strike
+```
+
+**Wing Clip** (`WingClip`) — Wing Clip alone, for when you only want the slow.
+```
+#showtooltip Wing Clip
+/cast [harm] Wing Clip
+```
+
+**Raptor Strike + Wing Clip** (`Raptor+Clip`) — Raptor Strike (on your next swing, no global cooldown) and Wing Clip on one button. Split in 0.56.1 because a macro can stop at the first spell it can't cast, put back at the owner's request. If Wing Clip never goes off while Raptor Strike is on cooldown, use the two single buttons.
+```
+#showtooltip Raptor Strike
+/startattack [harm]
+/cast [harm] Raptor Strike
+/cast [harm] Wing Clip
+```
+
+**Serpent Sting** (`Serpent`) — Serpent Sting on your target.
+```
+#showtooltip Serpent Sting
+/cast [harm] Serpent Sting
+```
+
+**Mark, Serpent Sting, Arcane Shot** (`MaSeStArSh`) — Opener in three presses.
+```
+#showtooltip
+/targetenemy [noexists][dead][help]
+/castsequence reset=target/8 Hunter's Mark, Serpent Sting, Arcane Shot
+/petattack
+/cast !Auto Shot
+```
+
+#### Wand / auto-attack
+
+**Auto Shot (spam-safe)** (`AutoShot`) — Hunter exception: ! stops Auto Shot toggling off. Unlike wand Shoot, it works here.
+```
+#showtooltip 18
+/cast [@targettarget, harm, exists][harm] !Auto Shot
+```
+
+#### Buffs
+
+**Aspect: Hawk in combat, Cheetah out** (`AspectHawk`)
+```
+#showtooltip Aspect of the Hawk
+/cast [combat] Aspect of the Hawk; Aspect of the Cheetah
+```
+
+**Aspect: Hawk in combat, Pack out** (`HawkPack`) — Pack also speeds up your group, so it suits a party on the move.
+```
+#showtooltip Aspect of the Hawk
+/cast [combat] Aspect of the Hawk; Aspect of the Pack
+```
+
+**Aspect of the Monkey** (`AspMonkey`) — Always Monkey (no Hawk / Cheetah swap).
+```
+#showtooltip Aspect of the Monkey
+/cast Aspect of the Monkey
+```
+
+**Aspect of the Hawk** (`AspHawk`) — Always Hawk, also out of combat.
+```
+#showtooltip Aspect of the Hawk
+/cast Aspect of the Hawk
+```
+
+#### Panic / defensive
+
+**Feign Death (clean)** (`FeignDeath`) — Calls the pet back and stops attacking first, so the pet doesn't keep mobs on you.
+```
+#showtooltip Feign Death
+/petfollow
+/stopattack
+/cast Feign Death
+```
+
+**Deterrence plus Monkey** (`DeterPlusMonke`) — Dodge up both ways. Deterrence is a talent.
+```
+#showtooltip Deterrence
+/cast Deterrence
+/cast !Aspect of the Monkey
+```
+
+#### Class QoL
+
+**Pet attack mouseover / TT** (`PetAtkMOTT`) — Mouseover first, then your target's target, then your target. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
+```
+/petattack [@mouseover, harm, exists][@targettarget, harm, exists][harm]
+```
+
+**Pet follow (come back)** (`PetFollow`) — Calls the pet back to you. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
+```
+/petfollow
+```
+
+**Call / Revive / Mend (one button)** (`PetMend`)
+```
+#showtooltip Mend Pet
+/cast [nopet] Call Pet; [@pet, dead] Revive Pet; Mend Pet
+```
+
+**Feed Pet** (`FeedPet`) — Swap food item for your pet's diet.
+```
+#showtooltip Feed Pet
+/cast Feed Pet
+/use Tough Jerky
+```
+
+**Freezing Trap** (`FreezFrostTrap`) — Stops attacking and parks the pet.
+```
+#showtooltip Freezing Trap
+/stopcasting
+/stopattack
+/petstay [@pettarget,harm]
+/petpassive [@pettarget,harm]
+/cast Freezing Trap
+```
+
+**Frost Trap** (`FreezFrostTrapS`) — Stops attacking and parks the pet.
+```
+#showtooltip Frost Trap
+/stopcasting
+/cast Frost Trap
+```
+
+**Scatter Shot, then Freezing Trap** (`ScShThFrTr`) — Two presses to lock someone down. Scatter Shot is a talent.
+```
+#showtooltip
+/petpassive [@pettarget,harm]
+/castsequence reset=6 Scatter Shot, Freezing Trap
+```
+
+**Scare Beast: focus or mouseover** (`ScaBeaFocMou`) — Fear a beast you are not targeting.
+```
+#showtooltip Scare Beast
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Scare Beast
+```
+
+**Tranquilizing Shot: mouseover** (`TranqShotMouse`) — Strip enrage on what you hover.
+```
+#showtooltip Tranquilizing Shot
+/cast [@mouseover,harm,nodead][] Tranquilizing Shot
+```
+
+**Distracting Shot: mouseover** (`DistrShotMouse`) — Pull an enemy off someone.
+```
+#showtooltip Distracting Shot
+/cast [@mouseover,harm,nodead][] Distracting Shot
+```
+
+**Flare at your cursor** (`FlareAtCursor`) — Instant placement.
+```
+#showtooltip Flare
+/cast [@cursor] Flare
+```
+
+**Aspect of the Pack** (`AspecSwapModifA`)
+```
+#showtooltip
+/cast !Aspect of the Pack
+```
+
+**Feed Pet out of combat** (`FeedPetOutComb`) — Feed with one press. Replace the food name with yours.
+```
+#showtooltip Feed Pet
+/cast [pet,nocombat] Feed Pet
+/use [pet,nocombat] Chunk of Boar Meat
+```
+
+#### Focus
+
+**Hunter's Mark focus** (`HMark F`)
+```
+#showtooltip Hunter's Mark
+/cast [@focus, harm, exists][harm] Hunter's Mark
+```
+
+**Concussive Shot focus** (`ConcShot F`)
+```
+#showtooltip Concussive Shot
+/cast [@focus, harm, exists][harm] Concussive Shot
+```
+
+### Hunter — Beast Mastery
+
+#### Damage / offensive
+
+**Bestial Wrath + Rapid Fire burst** (`BW+RapidFire`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Bestial Wrath
+/cast Bestial Wrath
+/cast Rapid Fire
+```
+
+**Intimidation + pet attack** (`Intim+Pet`) — Intimidation only fires on the pet's next hit, so this sends the pet in too.
+```
+#showtooltip Intimidation
+/petattack [harm]
+/cast Intimidation
+```
+
+**Bestial Wrath burst** (`BestWratBurs`) — Uses your top trinket on the first press.
+```
+#showtooltip Bestial Wrath
+/petattack
+/use 13
+/cast Bestial Wrath
+```
+
+**Arcane Shot** (`ArcShoSumHaw`)
+```
+#showtooltip
+/cast Arcane Shot
+/cast !Auto Shot
+```
+
+**Summon Hawk** (`ArcShoSumHawS`)
+```
+#showtooltip
+/cast Summon Hawk
+/cast !Auto Shot
+```
+
+#### Class QoL
+
+**Revive Pet** (`OneKeyPetCareS`)
+```
+#showtooltip
+/cast [@pet,dead][] Revive Pet
+```
+
+**Pet passive and follow** (`PetAttacRecalS`)
+```
+/petpassive
+/petfollow
+```
+
+**Mend Pet without retargeting** (`MenPetWitRet`) — Heal the pet, keep your target.
+```
+#showtooltip Mend Pet
+/cast [@pet,exists,nodead] Mend Pet
+```
+
+### Hunter — Marksmanship
+
+#### Damage / offensive
+
+**Aimed Shot** (`AimShoMulSho`)
+```
+#showtooltip
+/cast Aimed Shot
+/cast !Auto Shot
+```
+
+**Multi-Shot** (`AimShoMulShoS`)
+```
+#showtooltip
+/cast Multi-Shot
+/cast !Auto Shot
+```
+
+**Sniper Shot with Auto Shot** (`SniShoAutSho`) — Sniper Shot is a talent.
+```
+#showtooltip Sniper Shot
+/cast Sniper Shot
+/cast !Auto Shot
+```
+
+**Rapid Fire burst** (`RapidFireBurst`) — Both trinkets and Rapid Fire. Remove the /use lines to keep trinkets separate.
+```
+#showtooltip Rapid Fire
+/use 13
+/use 14
+/cast Rapid Fire
+/cast !Auto Shot
+```
+
+#### Focus
+
+**Scatter Shot focus** (`ScatterShot F`)
+```
+#showtooltip Scatter Shot
+/cast [@focus, harm, exists][harm] Scatter Shot
+```
+
+### Hunter — Survival
+
+#### Damage / offensive
+
+**Raptor Strike** (`SurvRaptor`) — Queues on your next swing and turns on auto-attack.
+```
+#showtooltip Raptor Strike
+/startattack [harm]
+/cast [harm] Raptor Strike
+```
+
+**Mongoose Bite** (`Mongoose`) — Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.
+```
+#showtooltip Mongoose Bite
+/cast [harm] Mongoose Bite
+```
+
+**Strider Kick** (`StriderKick`) — Survival talent (level 30); its own button for the same reason.
+```
+#showtooltip Strider Kick
+/cast [harm] Strider Kick
+```
+
+**Lacerate with melee** (`LacerateMelee`) — Bleed and swing. Lacerate is a talent.
+```
+#showtooltip Lacerate
+/startattack
+/cast Lacerate
+```
+
+**Aspect of the Beast** (`MeleAspeOneKeyS`)
+```
+#showtooltip
+/cast !Aspect of the Beast
+```
+
+**Aspect of the Cheetah** (`MeleAspeOneKeyA`)
+```
+#showtooltip
+/cast !Aspect of the Cheetah
+```
+
+#### Class QoL
+
+**Immolation Trap** (`ImmolExploTrap`)
+```
+#showtooltip
+/cast Immolation Trap
+```
+
+**Explosive Trap** (`ImmolExploTrapS`)
+```
+#showtooltip
+/cast Explosive Trap
+```
+
+## Mage
+
+### Mage — General (all specs)
+
+#### Damage / offensive
+
+**Arcane Missiles (spam-safe)** (`ArcMissiles`)
+```
+#showtooltip Arcane Missiles
+/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Arcane Missiles
+```
+
+**Frost Nova** (`FrostNova`) — Clears your current cast first so the root fires instantly.
+```
+#showtooltip Frost Nova
+/stopcasting
+/cast [harm] Frost Nova
+```
+
+**Counterspell (interrupt)** (`CSpell`) — Clears your current cast first so the interrupt fires instantly.
+```
+#showtooltip Counterspell
+/stopcasting
+/cast [harm] Counterspell
+```
+
+**Polymorph + Diamond mark** (`Poly+Mark`) — Marks the sheep target with a diamond so the group knows not to break it. Uses the full /targetmarker name, not /tm — the ThreatMaster addon claims /tm for itself, which silently breaks this macro if you use the short form.
+```
+#showtooltip Polymorph
+/targetmarker [harm] 3
+/cast [harm] Polymorph
+```
+
+**Blizzard at your cursor** (`BlizzaAtCursor`) — Instant placement.
+```
+#showtooltip Blizzard
+/cast [@cursor] Blizzard
+```
+
+**Flamestrike at your cursor** (`FlamesAtCursor`) — Instant placement.
+```
+#showtooltip Flamestrike
+/cast [@cursor] Flamestrike
+```
+
+#### Cleanse / dispel
+
+**Remove Lesser Curse (friend or foe)** (`RemCurse@`)
+```
+#showtooltip Remove Lesser Curse
+/cast [@mouseover, exists][exists][@player] Remove Lesser Curse
+```
+
+#### Buffs
+
+**Arcane Intellect** (`ArcInt`)
+```
+#showtooltip Arcane Intellect
+/cast [@mouseover, help, exists][help][@player] Arcane Intellect
+```
+
+**Dampen Magic** (`DampenMagic`)
+```
+#showtooltip Dampen Magic
+/cast [@mouseover, help, exists][help][@player] Dampen Magic
+```
+
+**Amplify Magic** (`AmpMagic`)
+```
+#showtooltip Amplify Magic
+/cast [@mouseover, help, exists][help][@player] Amplify Magic
+```
+
+**Arcane Brilliance** (`IntellBrilliS`) — Brilliance needs a reagent.
+```
+#showtooltip
+/cast [@mouseover,help,nodead][help,nodead][@player] Arcane Brilliance
+```
+
+**Slow Fall** (`SloFalCanKey`) — Needs a Light Feather.
+```
+#showtooltip Slow Fall
+/dismount
+/cast [@player] Slow Fall
+```
+
+#### Panic / defensive
+
+**Blink while casting** (`BlinWhilCast`) — Instant escape.
+```
+#showtooltip Blink
+/stopcasting
+/cast Blink
+```
+
+**Mana Shield** (`ShieldsWards`) — Ice Barrier is a talent.
+```
+#showtooltip
+/stopcasting
+/cast Mana Shield
+```
+
+**Ice Barrier** (`ShieldsWardsS`) — Ice Barrier is a talent.
+```
+#showtooltip
+/stopcasting
+/cast Ice Barrier
+```
+
+**Frost Ward** (`ShieldsWardsC`) — Ice Barrier is a talent.
+```
+#showtooltip
+/stopcasting
+/cast Frost Ward
+```
+
+**Fire Ward** (`ShieldsWardsA`) — Ice Barrier is a talent.
+```
+#showtooltip
+/stopcasting
+/cast Fire Ward
+```
+
+#### Class QoL
+
+**Polymorph: focus, mouseover or target** (`PolFocMouTar`) — Sheep without losing your target.
+```
+#showtooltip Polymorph
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Polymorph
+```
+
+**Counterspell: focus or mouseover** (`CounFocuMous`) — Interrupts even mid-cast.
+```
+#showtooltip Counterspell
+/stopcasting
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Counterspell
+```
+
+**Evocation** (`EvocatStopKey`)
+```
+#showtooltip Evocation
+/cast [nochanneling:Evocation] Evocation
+```
+
+**Use any mana gem** (`UseAnyManaGem`) — Uses the best gem you carry.
+```
+#showtooltip
+/use Mana Ruby
+/use Mana Citrine
+/use Mana Jade
+/use Mana Agate
+```
+
+**Wand that stays on** (`WandThatStays`) — Safe to spam.
+```
+#showtooltip Shoot
+/cast !Shoot
+```
+
+**Conjure Water** (`WaterFoodGem`)
+```
+#showtooltip
+/cast Conjure Water
+```
+
+**Conjure Food** (`WaterFoodGemS`)
+```
+#showtooltip
+/cast Conjure Food
+```
+
+**Conjure Mana Agate** (`WaterFoodGemC`)
+```
+#showtooltip
+/cast Conjure Mana Agate
+```
+
+**Teleport: Stormwind** (`AllianTelepo`)
+```
+#showtooltip
+/cast Teleport: Stormwind
+```
+
+**Teleport: Ironforge** (`AllianTelepoS`)
+```
+#showtooltip
+/cast Teleport: Ironforge
+```
+
+**Teleport: Darnassus** (`AllianTelepoC`)
+```
+#showtooltip
+/cast Teleport: Darnassus
+```
+
+**Teleport: Dalaran** (`AllianTelepoA`)
+```
+#showtooltip
+/cast Teleport: Dalaran
+```
+
+**Teleport: Orgrimmar** (`HordeTeleports`)
+```
+#showtooltip
+/cast Teleport: Orgrimmar
+```
+
+**Teleport: Undercity** (`HordeTeleportsS`)
+```
+#showtooltip
+/cast Teleport: Undercity
+```
+
+**Teleport: Thunder Bluff** (`HordeTeleportsC`)
+```
+#showtooltip
+/cast Teleport: Thunder Bluff
+```
+
+#### Focus
+
+**Counterspell focus** (`CSpell F`) — Clears your current cast first so the interrupt fires instantly.
+```
+#showtooltip Counterspell
+/stopcasting
+/cast [@focus, harm, exists][harm] Counterspell
+```
+
+**Polymorph focus** (`Poly F`)
+```
+#showtooltip Polymorph
+/cast [@focus, harm, exists][harm] Polymorph
+```
+
+### Mage — Arcane
+
+#### Damage / offensive
+
+**Arcane Power + Arcane Missiles** (`APower+AMiss`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Arcane Missiles
+/cast Arcane Power
+/cast [harm] Arcane Missiles
+```
+
+**Presence of Mind + Frostbolt** (`PoM+Frost`) — Instant-cast next spell. While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Frostbolt
+/cast Presence of Mind
+/cast [harm] Frostbolt
+```
+
+**Presence of Mind + Pyroblast** (`PoM+Pyro`) — The classic burst combo for Arcane/Fire hybrids: instant Pyroblast. While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Pyroblast
+/cast Presence of Mind
+/cast [harm] Pyroblast
+```
+
+**Arcane Blast** (`ArcaneBlastKey`)
+```
+#showtooltip Arcane Blast
+/cast [nochanneling:Arcane Missiles] Arcane Blast
+```
+
+**Frostbolt** (`ArcaneBlastKeyC`)
+```
+#showtooltip
+/cast [nochanneling:Arcane Missiles] Frostbolt
+```
+
+**Three Blasts, then Missiles** (`ThrBlaTheMis`) — The mana-friendly loop in one key. Resets on a new target or after 10 seconds.
+```
+#showtooltip Arcane Blast
+/castsequence [nochanneling:Arcane Missiles] reset=10/target Arcane Blast, Arcane Blast, Arcane Blast, Arcane Missiles
+```
+
+**Presence of Mind, then Arcane Blast** (`PreMinInsCas`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+```
+#showtooltip Presence of Mind
+/stopcasting
+/cast Presence of Mind
+/cast Arcane Blast
+```
+
+**Presence of Mind, then Polymorph** (`PreMinInsCasC`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+```
+#showtooltip Presence of Mind
+/stopcasting
+/cast Presence of Mind
+/cast Polymorph
+```
+
+**Arcane Power burst** (`ArcaPoweBurs`) — Trinkets, Arcane Power, then Blast. If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+```
+#showtooltip Arcane Blast
+/use 13
+/use 14
+/cast Arcane Power
+/cast [nochanneling:Arcane Missiles] Arcane Blast
+```
+
+### Mage — Fire
+
+#### Damage / offensive
+
+**Fireball** (`FirPyrFirBla`)
+```
+#showtooltip Fireball
+/cast Fireball
+```
+
+**Pyroblast** (`FirPyrFirBlaS`)
+```
+#showtooltip
+/cast Pyroblast
+```
+
+**Frostfire Bolt** (`FirebFrostBoltS`)
+```
+#showtooltip
+/cast Frostfire Bolt
+```
+
+**Pyroblast opener** (`PyroblOpener`) — Pyroblast out of combat, Fireball in.
+```
+#showtooltip [nocombat] Pyroblast; Fireball
+/cast [nocombat] Pyroblast; Fireball
+```
+
+**Instant Fire Blast** (`InstaFireBlast`) — Cuts your cast to fire it.
+```
+#showtooltip Fire Blast
+/stopcasting
+/cast Fire Blast
+```
+
+**Combustion burst** (`CombusBurst`) — Trinkets and Combustion. If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+```
+#showtooltip Combustion
+/use 13
+/use 14
+/cast Combustion
+/cast Fireball
+```
+
+**Combustion, then Scorch** (`CombusBurstS`) — If the first cooldown is not ready the macro may stop there; keep your normal spells bound too.
+```
+#showtooltip Combustion
+/use 13
+/use 14
+/cast Combustion
+/cast Scorch
+```
+
+**Instant Blast Wave** (`InstaBlastWave`) — Cuts your cast to knock them back.
+```
+#showtooltip Blast Wave
+/stopcasting
+/cast Blast Wave
+```
+
+### Mage — Frost
+
+#### Damage / offensive
+
+**Ice Lance** (`IcLaFiBlCoCo`)
+```
+#showtooltip Ice Lance
+/stopcasting
+/cast Ice Lance
+```
+
+**Cone of Cold** (`IcLaFiBlCoCoC`)
+```
+#showtooltip
+/stopcasting
+/cast Cone of Cold
+```
+
+#### Panic / defensive
+
+**Ice Block (press again to cancel)** (`IceBlock`) — First press casts Ice Block, second press cancels it early.
+```
+#showtooltip Ice Block
+/cancelaura Ice Block
+/cast Ice Block
+```
+
+**Cold Snap** (`IcBlToCoSnShS`)
+```
+#showtooltip Cold Snap
+/stopcasting
+/cancelaura Ice Block
+/cast Cold Snap
+```
+
+#### Class QoL
+
+**Frost Nova, then Ice Lance** (`FrNoThIcLa`) — Root and shatter.
+```
+#showtooltip Frost Nova
+/stopcasting
+/castsequence reset=6/target Frost Nova, Ice Lance
+```
+
+## Paladin
+
+### Paladin — General (all specs)
+
+#### Damage / offensive
+
+**Holy Strike + auto-attack** (`HStrike`) — New baseline strike in Forever (level 6, 12 sec cooldown).
+```
+#showtooltip Holy Strike
+/startattack [harm]
+/cast [harm] Holy Strike
+```
+
+**Judgement + Holy Strike** (`Judge+HS`) — Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown (a macro stops after the first spell that does); if Holy Strike never fires after Judgement, tell me.
+```
+#showtooltip Judgement
+/startattack [harm]
+/cast [harm] Judgement
+/cast [harm] Holy Strike
+```
+
+**Hammer of Justice** (`HoJ`) — Stuns whatever's under your mouse without changing your target; falls back to your target if nothing's under the mouse.
+```
+#showtooltip Hammer of Justice
+/cast [@mouseover, harm, exists][harm] Hammer of Justice
+```
+
+#### Mouseover healing / utility
+
+**Holy Light** (`HL`)
+```
+#showtooltip Holy Light
+/cast [@mouseover, help, exists][help][@player] Holy Light
+```
+
+**Flash of Light** (`FoL`)
+```
+#showtooltip Flash of Light
+/cast [@mouseover, help, exists][help][@player] Flash of Light
+```
+
+**Lay on Hands** (`LoH`)
+```
+#showtooltip Lay on Hands
+/cast [@mouseover, help, exists][help][@player] Lay on Hands
+```
+
+**Blessing of Protection** (`BoP`)
+```
+#showtooltip Blessing of Protection
+/cast [@mouseover, help, exists][help][@player] Blessing of Protection
+```
+
+**Blessing of Freedom** (`BoF`)
+```
+#showtooltip Blessing of Freedom
+/cast [@mouseover, help, exists][help][@player] Blessing of Freedom
+```
+
+**Redemption** (`Rez`)
+```
+#showtooltip Redemption
+/cast [@mouseover, help, exists][help][@player] Redemption
+```
+
+#### Cleanse / dispel
+
+**Cleanse** (`Cleanse`)
+```
+#showtooltip Cleanse
+/cast [@mouseover, help, exists][help][@player] Cleanse
+```
+
+**Purify** (`Purify`)
+```
+#showtooltip Purify
+/cast [@mouseover, help, exists][help][@player] Purify
+```
+
+#### Buffs
+
+**Blessing of Might** (`BoM`)
+```
+#showtooltip Blessing of Might
+/cast [@mouseover, help, exists][help][@player] Blessing of Might
+```
+
+**Blessing of Wisdom** (`BoW`)
+```
+#showtooltip Blessing of Wisdom
+/cast [@mouseover, help, exists][help][@player] Blessing of Wisdom
+```
+
+**Blessing of Salvation** (`Salv`)
+```
+#showtooltip Blessing of Salvation
+/cast [@mouseover, help, exists][help][@player] Blessing of Salvation
+```
+
+**Blessing of Light** (`BoL`)
+```
+#showtooltip Blessing of Light
+/cast [@mouseover, help, exists][help][@player] Blessing of Light
+```
+
+**Greater Blessing of Might** (`GBoM`)
+```
+#showtooltip Greater Blessing of Might
+/cast [@mouseover, help, exists][help][@player] Greater Blessing of Might
+```
+
+**Greater Blessing of Wisdom** (`GBoW`)
+```
+#showtooltip Greater Blessing of Wisdom
+/cast [@mouseover, help, exists][help][@player] Greater Blessing of Wisdom
+```
+
+**Blessing of Kings** (`BoK`) — Class spell at level 20 in Forever (was a Protection talent).
+```
+#showtooltip Blessing of Kings
+/cast [@mouseover, help, exists][help][@player] Blessing of Kings
+```
+
+#### Panic / defensive
+
+**Divine Shield (press again to cancel)** (`Bubble`) — First press bubbles, second press cancels it early.
+```
+#showtooltip Divine Shield
+/cancelaura Divine Shield
+/cast Divine Shield
+```
+
+**Lay on Hands self** (`LoH me`)
+```
+#showtooltip Lay on Hands
+/cast [@player] Lay on Hands
+```
+
+**Blessing of Protection self (press again to cancel)** (`BoP me`) — BoP stops you from attacking, so the second press removes it.
+```
+#showtooltip Blessing of Protection
+/cancelaura Blessing of Protection
+/cast [@player] Blessing of Protection
+```
+
+#### Class QoL
+
+**Divine Intervention** (`DI`)
+```
+#showtooltip Divine Intervention
+/cast [@mouseover, help, exists][help][@player] Divine Intervention
+```
+
+**Devotion Aura** (`Auras`)
+```
+#showtooltip Devotion Aura
+/cast Devotion Aura
+```
+
+**Concentration Aura** (`AurasS`)
+```
+#showtooltip Concentration Aura
+/cast Concentration Aura
+```
+
+**Retribution Aura** (`AurasC`)
+```
+#showtooltip Retribution Aura
+/cast Retribution Aura
+```
+
+**Seal of Command** (`SealPickerPvP`)
+```
+#showtooltip Seal of Command
+/cast Seal of Command
+```
+
+**Seal of Justice** (`SealPickerPvPS`)
+```
+#showtooltip Seal of Justice
+/cast Seal of Justice
+```
+
+**Seal of Light** (`SealPickerPvPC`)
+```
+#showtooltip Seal of Light
+/cast Seal of Light
+```
+
+**Seal of Wisdom** (`SealPickerPvPA`)
+```
+#showtooltip Seal of Wisdom
+/cast Seal of Wisdom
+```
+
+#### Focus
+
+**Hammer of Justice focus** (`HoJ F`)
+```
+#showtooltip Hammer of Justice
+/cast [@focus, harm, exists][harm] Hammer of Justice
+```
+
+**Turn Undead focus** (`TU F`)
+```
+#showtooltip Turn Undead
+/cast [@focus, harm, exists][harm] Turn Undead
+```
+
+### Paladin — Holy
+
+#### Mouseover healing / utility
+
+**Holy Shock (friend or foe)** (`HShock`) — Heals a friendly mouseover/target, damages an enemy one.
+```
+#showtooltip Holy Shock
+/cast [@mouseover, exists][exists][@player] Holy Shock
+```
+
+**Light's Vigil** (`LiViThHoSh`)
+```
+#showtooltip Light's Vigil
+/cast [@mouseover,help,nodead][help,nodead][@player] Light's Vigil
+```
+
+**Divine Favor heal** (`DivinFavorHeal`) — If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.
+```
+#showtooltip Holy Light
+/cast Divine Favor
+/cast [@mouseover,help,nodead][help,nodead][@player] Holy Light
+```
+
+**Divine Favor, then Flash of Light** (`DivinFavorHealS`) — If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.
+```
+#showtooltip Flash of Light
+/cast Divine Favor
+/cast [@mouseover,help,nodead][] Flash of Light
+```
+
+### Paladin — Protection
+
+#### Damage / offensive
+
+**Judgement taunt (mouseover)** (`Judge@`) — With Seal of Fury active, Judgement taunts (10 yd). Hover a loose mob to pull it off the healer without changing target.
+```
+#showtooltip Judgement
+/cast [@mouseover, harm, nodead][harm] Judgement
+```
+
+**Consecration with auto-attack** (`ConseAutoAttac`) — Ground damage and swing together.
+```
+#showtooltip Consecration
+/startattack
+/cast Consecration
+```
+
+**Righteous Fury** (`RighteFuryOff`)
+```
+#showtooltip Righteous Fury
+/cast Righteous Fury
+```
+
+**Seal that fits your gear** (`SeaThaFitGea`) — Fury with a shield, Righteousness without.
+```
+#showtooltip
+/cast [equipped:Shields] Seal of Fury; Seal of Righteousness
+```
+
+#### Buffs
+
+**Blessing of Sanctuary** (`Sanc`)
+```
+#showtooltip Blessing of Sanctuary
+/cast [@mouseover, help, exists][help][@player] Blessing of Sanctuary
+```
+
+#### Panic / defensive
+
+**Templar's Bulwark** (`TemBulDivPro`)
+```
+#showtooltip Templar's Bulwark
+/cast Templar's Bulwark
+```
+
+**Divine Protection** (`TemBulDivProS`)
+```
+#showtooltip Divine Protection
+/cast Divine Protection
+```
+
+#### Focus
+
+**Judgement taunt on focus** (`Judge F`) — With Seal of Fury: taunt your focus (e.g. the add you're watching).
+```
+#showtooltip Judgement
+/cast [@focus, harm, exists][harm] Judgement
+```
+
+### Paladin — Retribution
+
+#### Damage / offensive
+
+**Crusader, Judgement, Command opener** (`CruJudComOpe`) — Three presses open the fight.
+```
+#showtooltip
+/castsequence reset=10 Seal of the Crusader, Judgement, Seal of Command
+/startattack
+```
+
+**Hammer of Wrath** (`HolStrHamWraS`)
+```
+#showtooltip Hammer of Wrath
+/startattack
+/cast Hammer of Wrath
+```
+
+**Exorcism** (`ExorcTurnUndea`) — Only works on Undead and Demons.
+```
+#showtooltip Exorcism
+/cast [harm,nodead] Exorcism
+```
+
+#### Class QoL
+
+**Seal swap: Command <> Righteousness** (`Twist`) — With the Twist of Light talent, switching seals lets your next swing also apply the old seal. Swap between swings.
+```
+#showtooltip
+/castsequence Seal of Command, Seal of Righteousness
+```
+
+#### Focus
+
+**Repentance focus** (`Repent F`)
+```
+#showtooltip Repentance
+/cast [@focus, harm, exists][harm] Repentance
+```
+
+## Priest
+
+### Priest — General (all specs)
+
+#### Damage / offensive
+
+**Shadow Word: Pain** (`SWP`)
+```
+#showtooltip Shadow Word: Pain
+/cast [@targettarget, harm, exists][harm] Shadow Word: Pain
+```
+
+**Mind Blast** (`MBlast`)
+```
+#showtooltip Mind Blast
+/cast [@targettarget, harm, exists][harm] Mind Blast
+```
+
+**Smite** (`Smite`)
+```
+#showtooltip Smite
+/cast [@targettarget, harm, exists][harm] Smite
+```
+
+**Holy Fire** (`HFire`)
+```
+#showtooltip Holy Fire
+/cast [@targettarget, harm, exists][harm] Holy Fire
+```
+
+**Mana Burn** (`ManaBurn`)
+```
+#showtooltip Mana Burn
+/cast [@targettarget, harm, exists][harm] Mana Burn
+```
+
+**Pain opener, then wand** (`PaiOpeTheWan`) — Two presses and you're wanding.
+```
+#showtooltip Shadow Word: Pain
+/castsequence reset=target/combat Shadow Word: Pain, !Shoot
+```
+
+#### Mouseover healing / utility
+
+**Flash Heal** (`FHeal`)
+```
+#showtooltip Flash Heal
+/cast [@mouseover, help, exists][help][@player] Flash Heal
+```
+
+**Heal** (`Heal`)
+```
+#showtooltip Heal
+/cast [@mouseover, help, exists][help][@player] Heal
+```
+
+**Greater Heal** (`GHeal`)
+```
+#showtooltip Greater Heal
+/cast [@mouseover, help, exists][help][@player] Greater Heal
+```
+
+**Lesser Heal** (`LHeal`)
+```
+#showtooltip Lesser Heal
+/cast [@mouseover, help, exists][help][@player] Lesser Heal
+```
+
+**Renew** (`Renew`)
+```
+#showtooltip Renew
+/cast [@mouseover, help, exists][help][@player] Renew
+```
+
+**Power Word: Shield** (`PWS`)
+```
+#showtooltip Power Word: Shield
+/cast [@mouseover, help, exists][help][@player] Power Word: Shield
+```
+
+**Resurrection** (`Rez`)
+```
+#showtooltip Resurrection
+/cast [@mouseover, help, exists][help][@player] Resurrection
+```
+
+#### Cleanse / dispel
+
+**Dispel Magic (friend or foe)** (`Dispel`)
+```
+#showtooltip Dispel Magic
+/cast [@mouseover, exists][exists][@player] Dispel Magic
+```
+
+**Cure Disease** (`CureDisease`)
+```
+#showtooltip Cure Disease
+/cast [@mouseover, help, exists][help][@player] Cure Disease
+```
+
+**Abolish Disease** (`AbolishDis`)
+```
+#showtooltip Abolish Disease
+/cast [@mouseover, help, exists][help][@player] Abolish Disease
+```
+
+#### Wand / auto-attack
+
+**Wand (spam-safe)** (`Wand`)
+```
+#showtooltip Shoot
+/cast [@targettarget, harm, exists, nochanneling:Shoot] Shoot
+/cast [harm, nochanneling:Shoot] Shoot
+```
+
+#### Buffs
+
+**Power Word: Fortitude** (`PWFort`)
+```
+#showtooltip Power Word: Fortitude
+/cast [@mouseover, help, exists][help][@player] Power Word: Fortitude
+```
+
+**Prayer of Fortitude** (`PoFort`)
+```
+#showtooltip Prayer of Fortitude
+/cast [@mouseover, help, exists][help][@player] Prayer of Fortitude
+```
+
+**Shadow Protection** (`ShadowProt`)
+```
+#showtooltip Shadow Protection
+/cast [@mouseover, help, exists][help][@player] Shadow Protection
+```
+
+**Levitate** (`Levitate`)
+```
+#showtooltip Levitate
+/cast [@mouseover, help, exists][help][@player] Levitate
+```
+
+**Fear Ward** (`FearWard`) — Racial/availability may differ in Forever.
+```
+#showtooltip Fear Ward
+/cast [@mouseover, help, exists][help][@player] Fear Ward
+```
+
+**Fear Ward: mouseover or tank** (`FeaWarMouTan`) — Ward who matters.
+```
+#showtooltip Fear Ward
+/cast [@mouseover,help,nodead][@focus,help,nodead][help,nodead][@player] Fear Ward
+```
+
+**Self-buff sequence** (`SelfBuffSequen`) — Three presses to rebuff.
+```
+#showtooltip
+/castsequence [@player] reset=15 Inner Fire, Power Word: Fortitude, Divine Spirit
+```
+
+#### Panic / defensive
+
+**Shield self** (`PWS me`)
+```
+#showtooltip Power Word: Shield
+/cast [@player] Power Word: Shield
+```
+
+#### Class QoL
+
+**Psychic Scream** (`PsychScreaFade`)
+```
+#showtooltip Psychic Scream
+/stopcasting
+/cast Psychic Scream
+```
+
+**Fade** (`PsychScreaFadeS`)
+```
+#showtooltip Fade
+/stopcasting
+/cast Fade
+```
+
+**Shackle Undead: focus or mouseover** (`ShaUndFocMou`) — Hold an undead add.
+```
+#showtooltip Shackle Undead
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Shackle Undead
+```
+
+**Mana Burn: mouseover** (`ManaBurnMouseo`) — Drain a healer you hover.
+```
+#showtooltip Mana Burn
+/cast [@mouseover,harm,nodead][] Mana Burn
+```
+
+#### Focus
+
+**Shackle Undead on focus** (`Shackle F`)
+```
+#showtooltip Shackle Undead
+/cast [@focus, harm, exists][harm] Shackle Undead
+```
+
+**Mind Control on focus** (`MindCtrl F`)
+```
+#showtooltip Mind Control
+/cast [@focus, harm, exists][harm] Mind Control
+```
+
+### Priest — Discipline
+
+#### Mouseover healing / utility
+
+**Power Infusion** (`PowerInf`)
+```
+#showtooltip Power Infusion
+/cast [@mouseover, help, exists][help][@player] Power Infusion
+```
+
+**Penance (friend or foe)** (`Penance`) — New in Forever. Heals a friendly mouseover/target, damages an enemy one.
+```
+#showtooltip Penance
+/cast [@mouseover, exists][exists][@player] Penance
+```
+
+#### Buffs
+
+**Divine Spirit** (`DivSpirit`)
+```
+#showtooltip Divine Spirit
+/cast [@mouseover, help, exists][help][@player] Divine Spirit
+```
+
+### Priest — Holy
+
+#### Mouseover healing / utility
+
+**Inner Focus + Greater Heal** (`IF+GHeal`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Greater Heal
+/cast Inner Focus
+/cast [@mouseover, help, exists][help][@player] Greater Heal
+```
+
+**Prayer of Mending** (`PoM`) — New in Forever. Heals, then jumps to another group member when they take damage.
+```
+#showtooltip Prayer of Mending
+/cast [@mouseover, help, exists][help][@player] Prayer of Mending
+```
+
+**Prayer of Healing: mouseover's party** (`PraHeaMouPar`) — Heal the group you hover.
+```
+#showtooltip Prayer of Healing
+/cast [@mouseover,help,nodead][help,nodead][@player] Prayer of Healing
+```
+
+**Binding Heal: mouseover** (`BindiHealMouse`) — Heals them and you.
+```
+#showtooltip Binding Heal
+/cast [@mouseover,help,nodead][help,nodead] Binding Heal
+```
+
+### Priest — Shadow
+
+#### Damage / offensive
+
+**Mind Flay (spam-safe)** (`MFlay`) — Won't clip an active channel.
+```
+#showtooltip Mind Flay
+/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Mind Flay
+```
+
+**Vampiric Embrace** (`VampEmb`)
+```
+#showtooltip Vampiric Embrace
+/cast [@targettarget, harm, exists][harm] Vampiric Embrace
+```
+
+**Silence (interrupt)** (`Silence`) — Clears your current cast first so the interrupt fires instantly.
+```
+#showtooltip Silence
+/stopcasting
+/cast [@targettarget, harm, exists][harm] Silence
+```
+
+**Devouring Plague** (`DevPlague`) — Racial priest spell.
+```
+#showtooltip Devouring Plague
+/cast [@targettarget, harm, exists][harm] Devouring Plague
+```
+
+**Shadow Word: Death: mouseover** (`ShaWorDeaMou`) — Finish what you hover. It hurts you if the target survives.
+```
+#showtooltip Shadow Word: Death
+/cast [@mouseover,harm,nodead][] Shadow Word: Death
+```
+
+#### Buffs
+
+**Shadowform (no cancel)** (`Shadowform`) — Won't drop you out of form if pressed again.
+```
+#showtooltip Shadowform
+/cast [noform] Shadowform
+```
+
+#### Class QoL
+
+**Leave Shadowform to Flash Heal** (`LeaShaFlaHea`) — Emergency heal from form.
+```
+#showtooltip Flash Heal
+/cancelaura Shadowform
+/cast [@mouseover,help,nodead][help,nodead][@player] Flash Heal
+```
+
+#### Focus
+
+**Silence focus** (`Silence F`) — Clears your current cast first so the interrupt fires instantly.
+```
+#showtooltip Silence
+/stopcasting
+/cast [@focus, harm, exists][harm] Silence
+```
+
+## Rogue
+
+### Rogue — General (all specs)
+
+#### Damage / offensive
+
+**Sinister Strike** (`SinStrike`)
+```
+#showtooltip Sinister Strike
+/startattack [harm]
+/cast [harm] Sinister Strike
+```
+
+**Backstab** (`Backstab`)
+```
+#showtooltip Backstab
+/startattack [harm]
+/cast [harm] Backstab
+```
+
+**Eviscerate** (`Evisc`)
+```
+#showtooltip Eviscerate
+/startattack [harm]
+/cast [harm] Eviscerate
+```
+
+**Gouge (mouseover)** (`Gouge@`)
+```
+#showtooltip Gouge
+/cast [@mouseover, harm, nodead][harm, nodead] Gouge
+```
+
+**Kidney Shot** (`KidneyShot`)
+```
+#showtooltip Kidney Shot
+/startattack [harm]
+/cast [harm] Kidney Shot
+```
+
+**Rupture** (`Rupture`)
+```
+#showtooltip Rupture
+/startattack [harm]
+/cast [harm] Rupture
+```
+
+**Garrote** (`Garrote`) — Requires stealth.
+```
+#showtooltip Garrote
+/startattack [harm]
+/cast [harm] Garrote
+```
+
+**Ambush** (`Ambush`) — Requires stealth.
+```
+#showtooltip Ambush
+/startattack [harm]
+/cast [harm] Ambush
+```
+
+**Cheap Shot** (`CheapShot`) — Requires stealth. Classic stunlock opener.
+```
+#showtooltip Cheap Shot
+/startattack [harm]
+/cast [harm] Cheap Shot
+```
+
+**Kick (mouseover)** (`Kick@`) — Clears your current cast first so the interrupt fires instantly.
+```
+#showtooltip Kick
+/stopcasting
+/cast [@mouseover, harm, nodead][harm, nodead] Kick
+```
+
+**Expose Armor** (`FinishSelectC`)
+```
+#showtooltip Expose Armor
+/startattack
+/cast Expose Armor
+```
+
+**Slice and Dice** (`SliDicVenShi`) — Venom is a talent.
+```
+#showtooltip Slice and Dice
+/cast Slice and Dice
+```
+
+**Venom** (`SliDicVenShiS`) — Venom is a talent.
+```
+#showtooltip Venom
+/cast Venom
+```
+
+**Ambush or Sinister Strike** (`SteaOpenModi`) — Ambush needs a dagger.
+```
+#showtooltip
+/cast [stealth] Ambush; Sinister Strike
+/startattack [nostealth]
+```
+
+**Stealth or Vanish by combat** (`SteaVaniComb`) — One stealth key.
+```
+#showtooltip [nocombat] Stealth; Vanish
+/stopattack [combat]
+/cast [nocombat] !Stealth; Vanish
+```
+
+#### Wand / auto-attack
+
+**Ranged weapon (Bow/Gun/Crossbow/Thrown)** (`Ranged`) — One button for whatever ranged weapon you have equipped.
+```
+#showtooltip
+/cast [equipped:Bows] Shoot Bow; [equipped:Guns] Shoot Gun; [equipped:Crossbows] Shoot Crossbow; [equipped:Thrown] Throw
+```
+
+#### Panic / defensive
+
+**Blind (mouseover)** (`Blind@`)
+```
+#showtooltip Blind
+/cast [@mouseover, harm, nodead][harm, nodead] Blind
+```
+
+**Evasion** (`EvasSpriVani`)
+```
+#showtooltip
+/cast Evasion
+```
+
+**Sprint** (`EvasSpriVaniS`)
+```
+#showtooltip
+/cast Sprint
+```
+
+**Vanish** (`EvasSpriVaniC`)
+```
+#showtooltip
+/stopattack
+/cast Vanish
+```
+
+**Feint: mouseover or target** (`FeinMousTarg`) — Drop threat on the enemy you hover.
+```
+#showtooltip Feint
+/cast [@mouseover,harm,nodead][] Feint
+```
+
+#### Class QoL
+
+**Stealth (no cancel)** (`Stealth`) — Won't drop you out of stealth if pressed again.
+```
+#showtooltip Stealth
+/cast [nostealth] Stealth
+```
+
+**Pick Pocket (mouseover)** (`PickPkt@`)
+```
+#showtooltip Pick Pocket
+/cast [@mouseover, harm, nodead][harm, nodead] Pick Pocket
+```
+
+**Sap** (`Sap`) — Pick Pocket is its own button (mouseover): a macro that tries Pick Pocket first stops there when it can't be used, so they are not combined.
+```
+#showtooltip Sap
+/cast [harm] Sap
+```
+
+**Apply poison (left = main, right = off hand)** (`Poison`) — Change the poison name to the rank you have (e.g. Instant Poison II). The last line confirms the "replace enchant" popup.
+```
+#showtooltip Instant Poison
+/use Instant Poison
+/use [button:1] 16; [button:2] 17
+/click StaticPopup1Button1
+```
+
+**Distract** (`Distract`)
+```
+#showtooltip Distract
+/cast [@cursor] Distract
+```
+
+**Grenade at cursor** (`Grenade`) — Swap the item name for the grenade you carry.
+```
+#showtooltip Iron Grenade
+/use [@cursor] Iron Grenade
+```
+
+**Sharpening stone (left = main, right = off hand)** (`Stone`) — Swap the item name for the stone you carry. The last line confirms the "replace enchant" popup.
+```
+#showtooltip Rough Sharpening Stone
+/use Rough Sharpening Stone
+/use [button:1] 16; [button:2] 17
+/click StaticPopup1Button1
+```
+
+**Sap: mouseover or focus, Stealth first** (`SaMoFoStFi`) — Press, then press again to Sap.
+```
+#showtooltip Sap
+/cast [nostealth] !Stealth; [@mouseover,harm,nodead][@focus,harm,nodead][] Sap
+```
+
+**Cheap Shot or Kidney Shot** (`StunSituation`)
+```
+#showtooltip [stealth] Cheap Shot; Kidney Shot
+/cast [stealth] Cheap Shot; Kidney Shot
+```
+
+**Gouge, then Backstab** (`GougeThenBacks`) — Gouge, step behind, stab.
+```
+#showtooltip
+/castsequence reset=target/5 Gouge, Backstab
+```
+
+**Deadly Poison** (`OneKeyPoisonsS`) — Needs the poisons in your bags. The last line confirms replacing an old poison.
+```
+#showtooltip
+/use Deadly Poison
+/use 16
+/click StaticPopup1Button1
+```
+
+**Crippling Poison** (`PvPPoisons`)
+```
+#showtooltip
+/use Crippling Poison
+/use 16
+/click StaticPopup1Button1
+```
+
+**Wound Poison** (`PvPPoisonsS`)
+```
+#showtooltip
+/use Wound Poison
+/use 16
+/click StaticPopup1Button1
+```
+
+**Mind-numbing Poison** (`PvPPoisonsC`)
+```
+#showtooltip
+/use Mind-numbing Poison
+/use 16
+/click StaticPopup1Button1
+```
+
+#### Focus
+
+**Kick focus** (`Kick F`) — Clears your current cast first so the interrupt fires instantly.
+```
+#showtooltip Kick
+/stopcasting
+/cast [@focus, harm, exists][harm] Kick
+```
+
+**Kidney Shot focus** (`KidneyShot F`)
+```
+#showtooltip Kidney Shot
+/cast [@focus, harm, exists][harm] Kidney Shot
+```
+
+**Blind focus** (`Blind F`)
+```
+#showtooltip Blind
+/cast [@focus, harm, exists][harm] Blind
+```
+
+### Rogue — Assassination
+
+#### Damage / offensive
+
+**Mutilate** (`Mutilate`)
+```
+#showtooltip Mutilate
+/startattack [harm]
+/cast [harm] Mutilate
+```
+
+**Cold Blood + Ambush** (`ColdBlood+Amb`) — Requires stealth. While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Ambush
+/cast Cold Blood
+/cast [harm] Ambush
+```
+
+**Cold Blood plus a finisher** (`ColBloPluFin`) — If the first cooldown is not ready the macro may stop there; keep the second ability bound too.
+```
+#showtooltip Eviscerate
+/cast Cold Blood
+/cast Eviscerate
+```
+
+**Cold Blood, then Mutilate** (`ColBloPluFinS`) — If the first cooldown is not ready the macro may stop there; keep the second ability bound too.
+```
+#showtooltip Mutilate
+/cast Cold Blood
+/cast Mutilate
+```
+
+**Mutilate, then Slice and Dice** (`MutTheSliDic`) — Two presses start a long fight.
+```
+#showtooltip Mutilate
+/startattack
+/castsequence reset=8/target Mutilate, Slice and Dice
+```
+
+### Rogue — Combat
+
+#### Damage / offensive
+
+**Blade Flurry** (`BladFlurTogg`)
+```
+#showtooltip Blade Flurry
+/startattack
+/cast Blade Flurry
+```
+
+**Adrenaline Rush, then Blade Flurry** (`AdRuThBlFl`) — Burst with trinkets. Uses both trinkets on the first press.
+```
+#showtooltip Adrenaline Rush
+/use 13
+/use 14
+/castsequence reset=20 Adrenaline Rush, Blade Flurry
+```
+
+### Rogue — Subtlety
+
+#### Damage / offensive
+
+**Hemorrhage** (`Hemo`)
+```
+#showtooltip Hemorrhage
+/startattack [harm]
+/cast [harm] Hemorrhage
+```
+
+**Premeditation, then open** (`PremedThenOpen`) — Combo points before the first hit. If Premeditation is on cooldown the macro may stop there; keep your opener bound too.
+```
+#showtooltip
+/cast [stealth] Premeditation
+/cast [stealth] Ambush; Sinister Strike
+```
+
 ## Shaman
 
 ### Shaman — General (all specs)
@@ -2559,706 +2795,470 @@ Copy/paste macros for Priest, Shaman, Paladin, Warlock, Hunter and Warrior. Each
 /cast Water Shield
 ```
 
-## Hunter
+## Warlock
 
-### Hunter — General (all specs)
-
-#### Damage / offensive
-
-**Hunter's Mark + send pet (opener)** (`HMark+Pet`) — One press marks the target and sends the pet in.
-```
-#showtooltip Hunter's Mark
-/petattack [harm]
-/cast [harm] Hunter's Mark
-```
-
-**Volley at cursor** (`Volley`) — Forever removed Volley's cooldown, so it's a real AoE button now. Drops at your mouse cursor, no targeting circle.
-```
-#showtooltip Volley
-/cast [@cursor] Volley
-```
-
-**Raptor Strike** (`Raptor`) — Queues on your next swing and turns on auto-attack.
-```
-#showtooltip Raptor Strike
-/startattack [harm]
-/cast [harm] Raptor Strike
-```
-
-**Wing Clip** (`WingClip`) — Wing Clip alone, for when you only want the slow.
-```
-#showtooltip Wing Clip
-/cast [harm] Wing Clip
-```
-
-**Raptor Strike + Wing Clip** (`Raptor+Clip`) — Raptor Strike (on your next swing, no global cooldown) and Wing Clip on one button. Split in 0.56.1 because a macro can stop at the first spell it can't cast, put back at the owner's request. If Wing Clip never goes off while Raptor Strike is on cooldown, use the two single buttons.
-```
-#showtooltip Raptor Strike
-/startattack [harm]
-/cast [harm] Raptor Strike
-/cast [harm] Wing Clip
-```
-
-**Serpent Sting** (`Serpent`) — Serpent Sting on your target.
-```
-#showtooltip Serpent Sting
-/cast [harm] Serpent Sting
-```
-
-**Mark, Serpent Sting, Arcane Shot** (`MaSeStArSh`) — Opener in three presses.
-```
-#showtooltip
-/targetenemy [noexists][dead][help]
-/castsequence reset=target/8 Hunter's Mark, Serpent Sting, Arcane Shot
-/petattack
-/cast !Auto Shot
-```
-
-#### Wand / auto-attack
-
-**Auto Shot (spam-safe)** (`AutoShot`) — Hunter exception: ! stops Auto Shot toggling off. Unlike wand Shoot, it works here.
-```
-#showtooltip 18
-/cast [@targettarget, harm, exists][harm] !Auto Shot
-```
-
-#### Buffs
-
-**Aspect: Hawk in combat, Cheetah out** (`AspectHawk`)
-```
-#showtooltip Aspect of the Hawk
-/cast [combat] Aspect of the Hawk; Aspect of the Cheetah
-```
-
-**Aspect: Hawk in combat, Pack out** (`HawkPack`) — Pack also speeds up your group, so it suits a party on the move.
-```
-#showtooltip Aspect of the Hawk
-/cast [combat] Aspect of the Hawk; Aspect of the Pack
-```
-
-**Aspect of the Monkey** (`AspMonkey`) — Always Monkey (no Hawk / Cheetah swap).
-```
-#showtooltip Aspect of the Monkey
-/cast Aspect of the Monkey
-```
-
-**Aspect of the Hawk** (`AspHawk`) — Always Hawk, also out of combat.
-```
-#showtooltip Aspect of the Hawk
-/cast Aspect of the Hawk
-```
-
-#### Panic / defensive
-
-**Feign Death (clean)** (`FeignDeath`) — Calls the pet back and stops attacking first, so the pet doesn't keep mobs on you.
-```
-#showtooltip Feign Death
-/petfollow
-/stopattack
-/cast Feign Death
-```
-
-**Deterrence plus Monkey** (`DeterPlusMonke`) — Dodge up both ways. Deterrence is a talent.
-```
-#showtooltip Deterrence
-/cast Deterrence
-/cast !Aspect of the Monkey
-```
-
-#### Class QoL
-
-**Pet attack mouseover / TT** (`PetAtkMOTT`) — Mouseover first, then your target's target, then your target. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
-```
-/petattack [@mouseover, harm, exists][@targettarget, harm, exists][harm]
-```
-
-**Pet follow (come back)** (`PetFollow`) — Calls the pet back to you. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
-```
-/petfollow
-```
-
-**Call / Revive / Mend (one button)** (`PetMend`)
-```
-#showtooltip Mend Pet
-/cast [nopet] Call Pet; [@pet, dead] Revive Pet; Mend Pet
-```
-
-**Feed Pet** (`FeedPet`) — Swap food item for your pet's diet.
-```
-#showtooltip Feed Pet
-/cast Feed Pet
-/use Tough Jerky
-```
-
-**Freezing Trap** (`FreezFrostTrap`) — Stops attacking and parks the pet.
-```
-#showtooltip Freezing Trap
-/stopcasting
-/stopattack
-/petstay [@pettarget,harm]
-/petpassive [@pettarget,harm]
-/cast Freezing Trap
-```
-
-**Frost Trap** (`FreezFrostTrapS`) — Stops attacking and parks the pet.
-```
-#showtooltip Frost Trap
-/stopcasting
-/cast Frost Trap
-```
-
-**Scatter Shot, then Freezing Trap** (`ScShThFrTr`) — Two presses to lock someone down. Scatter Shot is a talent.
-```
-#showtooltip
-/petpassive [@pettarget,harm]
-/castsequence reset=6 Scatter Shot, Freezing Trap
-```
-
-**Scare Beast: focus or mouseover** (`ScaBeaFocMou`) — Fear a beast you are not targeting.
-```
-#showtooltip Scare Beast
-/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Scare Beast
-```
-
-**Tranquilizing Shot: mouseover** (`TranqShotMouse`) — Strip enrage on what you hover.
-```
-#showtooltip Tranquilizing Shot
-/cast [@mouseover,harm,nodead][] Tranquilizing Shot
-```
-
-**Distracting Shot: mouseover** (`DistrShotMouse`) — Pull an enemy off someone.
-```
-#showtooltip Distracting Shot
-/cast [@mouseover,harm,nodead][] Distracting Shot
-```
-
-**Flare at your cursor** (`FlareAtCursor`) — Instant placement.
-```
-#showtooltip Flare
-/cast [@cursor] Flare
-```
-
-**Aspect of the Pack** (`AspecSwapModifA`)
-```
-#showtooltip
-/cast !Aspect of the Pack
-```
-
-**Feed Pet out of combat** (`FeedPetOutComb`) — Feed with one press. Replace the food name with yours.
-```
-#showtooltip Feed Pet
-/cast [pet,nocombat] Feed Pet
-/use [pet,nocombat] Chunk of Boar Meat
-```
-
-#### Focus
-
-**Hunter's Mark focus** (`HMark F`)
-```
-#showtooltip Hunter's Mark
-/cast [@focus, harm, exists][harm] Hunter's Mark
-```
-
-**Concussive Shot focus** (`ConcShot F`)
-```
-#showtooltip Concussive Shot
-/cast [@focus, harm, exists][harm] Concussive Shot
-```
-
-### Hunter — Beast Mastery
+### Warlock — General (all specs)
 
 #### Damage / offensive
 
-**Bestial Wrath + Rapid Fire burst** (`BW+RapidFire`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
+**Shadow Bolt (target / target's target)** (`ShadowBolt`) — Casts on your target if it is a living enemy; if your target is friendly (a tank, say), on what that target is attacking. No mouseover.
 ```
-#showtooltip Bestial Wrath
-/cast Bestial Wrath
-/cast Rapid Fire
-```
-
-**Intimidation + pet attack** (`Intim+Pet`) — Intimidation only fires on the pet's next hit, so this sends the pet in too.
-```
-#showtooltip Intimidation
-/petattack [harm]
-/cast Intimidation
+#showtooltip Shadow Bolt
+/cast [harm, nodead][@targettarget, harm, nodead] Shadow Bolt
 ```
 
-**Bestial Wrath burst** (`BestWratBurs`) — Uses your top trinket on the first press.
+**Corruption mouseover** (`Corruption`) — Mouseover enemy first, then your enemy target, then your friendly target's enemy target. Nothing happens (no error) if none of them is a living enemy.
 ```
-#showtooltip Bestial Wrath
-/petattack
-/use 13
-/cast Bestial Wrath
+#showtooltip Corruption
+/cast [@mouseover, harm, nodead][harm, nodead][@targettarget, harm, nodead] Corruption
 ```
 
-**Arcane Shot** (`ArcShoSumHaw`)
+**Bane of Agony mouseover** (`BaneAgony`) — Same targeting as Corruption mouseover. Called Bane of Agony in Forever (Curse of Agony in Classic).
+```
+#showtooltip Bane of Agony
+/cast [@mouseover, harm, nodead][harm, nodead][@targettarget, harm, nodead] Bane of Agony
+```
+
+**Drain Life (spam-safe)** (`DrainLife`)
+```
+#showtooltip Drain Life
+/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Drain Life
+```
+
+**Drain Soul (spam-safe)** (`DrainSoul`)
+```
+#showtooltip Drain Soul
+/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Drain Soul
+```
+
+**Drain Mana (spam-safe)** (`DrainMana`)
+```
+#showtooltip Drain Mana
+/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Drain Mana
+```
+
+**Curse of the Elements** (`CurseSelector`)
 ```
 #showtooltip
-/cast Arcane Shot
-/cast !Auto Shot
+/cast [@mouseover,harm,nodead][] Curse of the Elements
 ```
 
-**Summon Hawk** (`ArcShoSumHawS`)
+**Curse of Weakness** (`CurseSelectorS`)
 ```
 #showtooltip
-/cast Summon Hawk
-/cast !Auto Shot
+/cast [@mouseover,harm,nodead][] Curse of Weakness
 ```
 
-#### Class QoL
-
-**Revive Pet** (`OneKeyPetCareS`)
+**Curse of Recklessness** (`CurseSelectorC`)
 ```
 #showtooltip
-/cast [@pet,dead][] Revive Pet
+/cast [@mouseover,harm,nodead][] Curse of Recklessness
 ```
 
-**Pet passive and follow** (`PetAttacRecalS`)
-```
-/petpassive
-/petfollow
-```
-
-**Mend Pet without retargeting** (`MenPetWitRet`) — Heal the pet, keep your target.
-```
-#showtooltip Mend Pet
-/cast [@pet,exists,nodead] Mend Pet
-```
-
-### Hunter — Marksmanship
-
-#### Damage / offensive
-
-**Aimed Shot** (`AimShoMulSho`)
+**Curse of Tongues** (`CurseSelectorA`)
 ```
 #showtooltip
-/cast Aimed Shot
-/cast !Auto Shot
+/cast Curse of Tongues
 ```
 
-**Multi-Shot** (`AimShoMulShoS`)
+**Curse of Exhaustion** (`PvPCurseSelectS`)
 ```
 #showtooltip
-/cast Multi-Shot
-/cast !Auto Shot
+/cast [@mouseover,harm,nodead][] Curse of Exhaustion
 ```
 
-**Sniper Shot with Auto Shot** (`SniShoAutSho`) — Sniper Shot is a talent.
+**Rain of Fire at your cursor** (`RainFireAtCurs`) — Instant placement.
 ```
-#showtooltip Sniper Shot
-/cast Sniper Shot
-/cast !Auto Shot
-```
-
-**Rapid Fire burst** (`RapidFireBurst`) — Both trinkets and Rapid Fire. Remove the /use lines to keep trinkets separate.
-```
-#showtooltip Rapid Fire
-/use 13
-/use 14
-/cast Rapid Fire
-/cast !Auto Shot
+#showtooltip Rain of Fire
+/cast [@cursor] Rain of Fire
 ```
 
-#### Focus
-
-**Scatter Shot focus** (`ScatterShot F`)
+**Hellfire toggle** (`HellfireToggle`) — Press to start, press to stop.
 ```
-#showtooltip Scatter Shot
-/cast [@focus, harm, exists][harm] Scatter Shot
-```
-
-### Hunter — Survival
-
-#### Damage / offensive
-
-**Raptor Strike** (`SurvRaptor`) — Queues on your next swing and turns on auto-attack.
-```
-#showtooltip Raptor Strike
-/startattack [harm]
-/cast [harm] Raptor Strike
+#showtooltip Hellfire
+/stopcasting [channeling:Hellfire]
+/stopmacro [channeling:Hellfire]
+/cast Hellfire
 ```
 
-**Mongoose Bite** (`Mongoose`) — Only usable after you dodge; its own button, since a macro stops at the first spell it can't cast.
-```
-#showtooltip Mongoose Bite
-/cast [harm] Mongoose Bite
-```
-
-**Strider Kick** (`StriderKick`) — Survival talent (level 30); its own button for the same reason.
-```
-#showtooltip Strider Kick
-/cast [harm] Strider Kick
-```
-
-**Lacerate with melee** (`LacerateMelee`) — Bleed and swing. Lacerate is a talent.
-```
-#showtooltip Lacerate
-/startattack
-/cast Lacerate
-```
-
-**Aspect of the Beast** (`MeleAspeOneKeyS`)
+**Levelling dot chain** (`LevellDotChain`) — Pet, dots, then wand.
 ```
 #showtooltip
-/cast !Aspect of the Beast
-```
-
-**Aspect of the Cheetah** (`MeleAspeOneKeyA`)
-```
-#showtooltip
-/cast !Aspect of the Cheetah
-```
-
-#### Class QoL
-
-**Immolation Trap** (`ImmolExploTrap`)
-```
-#showtooltip
-/cast Immolation Trap
-```
-
-**Explosive Trap** (`ImmolExploTrapS`)
-```
-#showtooltip
-/cast Explosive Trap
-```
-
-## Paladin
-
-### Paladin — General (all specs)
-
-#### Damage / offensive
-
-**Holy Strike + auto-attack** (`HStrike`) — New baseline strike in Forever (level 6, 12 sec cooldown).
-```
-#showtooltip Holy Strike
-/startattack [harm]
-/cast [harm] Holy Strike
-```
-
-**Judgement + Holy Strike** (`Judge+HS`) — Judgement first, Holy Strike after, one button. Works if Judgement doesn't use the global cooldown (a macro stops after the first spell that does); if Holy Strike never fires after Judgement, tell me.
-```
-#showtooltip Judgement
-/startattack [harm]
-/cast [harm] Judgement
-/cast [harm] Holy Strike
-```
-
-**Hammer of Justice** (`HoJ`) — Stuns whatever's under your mouse without changing your target; falls back to your target if nothing's under the mouse.
-```
-#showtooltip Hammer of Justice
-/cast [@mouseover, harm, exists][harm] Hammer of Justice
+/petattack [harm,nodead]
+/castsequence reset=target Immolate, Bane of Agony, Corruption, !Shoot
 ```
 
 #### Mouseover healing / utility
 
-**Holy Light** (`HL`)
+**Unending Breath** (`UnendBreath`)
 ```
-#showtooltip Holy Light
-/cast [@mouseover, help, exists][help][@player] Holy Light
-```
-
-**Flash of Light** (`FoL`)
-```
-#showtooltip Flash of Light
-/cast [@mouseover, help, exists][help][@player] Flash of Light
+#showtooltip Unending Breath
+/cast [@mouseover, help, exists][help][@player] Unending Breath
 ```
 
-**Lay on Hands** (`LoH`)
+**Detect Invisibility** (`DetectInv`)
 ```
-#showtooltip Lay on Hands
-/cast [@mouseover, help, exists][help][@player] Lay on Hands
-```
-
-**Blessing of Protection** (`BoP`)
-```
-#showtooltip Blessing of Protection
-/cast [@mouseover, help, exists][help][@player] Blessing of Protection
+#showtooltip Detect Invisibility
+/cast [@mouseover, help, exists][help][@player] Detect Invisibility
 ```
 
-**Blessing of Freedom** (`BoF`)
+**Soulstone mouseover** (`Soulstone`) — Swap item name to your soulstone rank.
 ```
-#showtooltip Blessing of Freedom
-/cast [@mouseover, help, exists][help][@player] Blessing of Freedom
-```
-
-**Redemption** (`Rez`)
-```
-#showtooltip Redemption
-/cast [@mouseover, help, exists][help][@player] Redemption
+/use [@mouseover, help, exists][help] Major Soulstone
 ```
 
 #### Cleanse / dispel
 
-**Cleanse** (`Cleanse`)
+**Devour Magic (Felhunter)** (`DevourMagic`)
 ```
-#showtooltip Cleanse
-/cast [@mouseover, help, exists][help][@player] Cleanse
-```
-
-**Purify** (`Purify`)
-```
-#showtooltip Purify
-/cast [@mouseover, help, exists][help][@player] Purify
+#showtooltip Devour Magic
+/cast [@mouseover, help, exists][help][@player] Devour Magic
 ```
 
-#### Buffs
+#### Wand / auto-attack
 
-**Blessing of Might** (`BoM`)
+**Wand (spam-safe)** (`Wand`)
 ```
-#showtooltip Blessing of Might
-/cast [@mouseover, help, exists][help][@player] Blessing of Might
-```
-
-**Blessing of Wisdom** (`BoW`)
-```
-#showtooltip Blessing of Wisdom
-/cast [@mouseover, help, exists][help][@player] Blessing of Wisdom
-```
-
-**Blessing of Salvation** (`Salv`)
-```
-#showtooltip Blessing of Salvation
-/cast [@mouseover, help, exists][help][@player] Blessing of Salvation
-```
-
-**Blessing of Light** (`BoL`)
-```
-#showtooltip Blessing of Light
-/cast [@mouseover, help, exists][help][@player] Blessing of Light
-```
-
-**Greater Blessing of Might** (`GBoM`)
-```
-#showtooltip Greater Blessing of Might
-/cast [@mouseover, help, exists][help][@player] Greater Blessing of Might
-```
-
-**Greater Blessing of Wisdom** (`GBoW`)
-```
-#showtooltip Greater Blessing of Wisdom
-/cast [@mouseover, help, exists][help][@player] Greater Blessing of Wisdom
-```
-
-**Blessing of Kings** (`BoK`) — Class spell at level 20 in Forever (was a Protection talent).
-```
-#showtooltip Blessing of Kings
-/cast [@mouseover, help, exists][help][@player] Blessing of Kings
-```
-
-#### Panic / defensive
-
-**Divine Shield (press again to cancel)** (`Bubble`) — First press bubbles, second press cancels it early.
-```
-#showtooltip Divine Shield
-/cancelaura Divine Shield
-/cast Divine Shield
-```
-
-**Lay on Hands self** (`LoH me`)
-```
-#showtooltip Lay on Hands
-/cast [@player] Lay on Hands
-```
-
-**Blessing of Protection self (press again to cancel)** (`BoP me`) — BoP stops you from attacking, so the second press removes it.
-```
-#showtooltip Blessing of Protection
-/cancelaura Blessing of Protection
-/cast [@player] Blessing of Protection
+#showtooltip Shoot
+/cast [@targettarget, harm, exists, nochanneling:Shoot] Shoot
+/cast [harm, nochanneling:Shoot] Shoot
 ```
 
 #### Class QoL
 
-**Divine Intervention** (`DI`)
+**Pet attack TT / target** (`PetAtk`)
 ```
-#showtooltip Divine Intervention
-/cast [@mouseover, help, exists][help][@player] Divine Intervention
-```
-
-**Devotion Aura** (`Auras`)
-```
-#showtooltip Devotion Aura
-/cast Devotion Aura
+/petattack [@targettarget, harm, exists][harm]
 ```
 
-**Concentration Aura** (`AurasS`)
+**Pet attack mouseover** (`PetAtkMO`) — Mouseover enemy first, then your enemy target, then your friendly target's enemy target. No #showtooltip: /petattack is not a spell, so it would show a red ?. Pick the icon yourself in the macro window: the claw icon from the pet bar's Attack button (Ability_GhoulFrenzy).
 ```
-#showtooltip Concentration Aura
-/cast Concentration Aura
-```
-
-**Retribution Aura** (`AurasC`)
-```
-#showtooltip Retribution Aura
-/cast Retribution Aura
+/petattack [@mouseover, harm, nodead][harm, nodead][@targettarget, harm, nodead]
 ```
 
-**Seal of Command** (`SealPickerPvP`)
+**Pet follow and passive** (`PetAttFolPasS`)
 ```
-#showtooltip Seal of Command
-/cast Seal of Command
-```
-
-**Seal of Justice** (`SealPickerPvPS`)
-```
-#showtooltip Seal of Justice
-/cast Seal of Justice
+/petfollow
+/petpassive
 ```
 
-**Seal of Light** (`SealPickerPvPC`)
+**Pet defensive** (`PetAttFolPasC`)
 ```
-#showtooltip Seal of Light
-/cast Seal of Light
+/petdefensive
 ```
 
-**Seal of Wisdom** (`SealPickerPvPA`)
+**Demon attack with its ability** (`DemAttItsAbi`) — Sends the pet and uses the right skill.
 ```
-#showtooltip Seal of Wisdom
-/cast Seal of Wisdom
+#showtooltip
+/petattack
+/cast [pet:Voidwalker] Torment; [pet:Succubus/Incubus] Lash of Pain; [pet:Imp] Firebolt
+```
+
+**Health Funnel or Consume Shadows** (`HeaFunConSha`) — Heals the demon the right way.
+```
+#showtooltip
+/cast [nocombat,pet:Voidwalker] Consume Shadows; Health Funnel
+```
+
+**Summon Voidwalker** (`DemonSummoner`)
+```
+#showtooltip
+/cast Summon Voidwalker
+```
+
+**Summon Imp** (`DemonSummonerS`)
+```
+#showtooltip
+/cast Summon Imp
+```
+
+**Summon Succubus** (`DemonSummonerC`)
+```
+#showtooltip
+/cast Summon Succubus
+```
+
+**Summon Felhunter** (`DemonSummonerA`)
+```
+#showtooltip
+/cast Summon Felhunter
+```
+
+**Fear: focus or mouseover** (`FearFocusMouse`) — Fear without losing your target.
+```
+#showtooltip Fear
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Fear
+```
+
+**Banish: focus or mouseover** (`BaniFocuMous`) — Lock a demon or elemental.
+```
+#showtooltip Banish
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Banish
+```
+
+**Death Coil** (`DeathCoilHowl`)
+```
+#showtooltip
+/stopcasting
+/cast Death Coil
+```
+
+**Howl of Terror** (`DeathCoilHowlC`)
+```
+#showtooltip
+/stopcasting
+/cast Howl of Terror
+```
+
+**Spell Lock: focus or mouseover** (`SpeLocFocMou`) — Felhunter interrupt. Needs a Felhunter out.
+```
+#showtooltip Spell Lock
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Spell Lock
+```
+
+**Seduction: focus or mouseover** (`SeduFocuMous`) — Succubus control. Needs a Succubus out.
+```
+#showtooltip Seduction
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Seduction
+```
+
+**Major Healthstone, then Minor Healthstone** (`HealthAnyRank`)
+```
+#showtooltip
+/use Major Healthstone
+/use Greater Healthstone
+/use Healthstone
+/use Lesser Healthstone
+/use Minor Healthstone
+```
+
+**Soulstone a friend** (`SoulstFriend`) — Any rank, on your mouseover.
+```
+#showtooltip
+/use [@mouseover,help,nodead][] Major Soulstone
+/use [@mouseover,help,nodead][] Greater Soulstone
+/use [@mouseover,help,nodead][] Soulstone
+/use [@mouseover,help,nodead][] Lesser Soulstone
+/use [@mouseover,help,nodead][] Minor Soulstone
+```
+
+**Create Healthstone** (`StoneCreator`)
+```
+#showtooltip
+/cast Create Healthstone
+```
+
+**Create Soulstone** (`StoneCreatorS`)
+```
+#showtooltip
+/cast Create Soulstone
+```
+
+**Create Spellstone** (`StoneCreatorC`)
+```
+#showtooltip
+/cast Create Spellstone
+```
+
+**Create Firestone** (`StoneCreatorA`)
+```
+#showtooltip
+/cast Create Firestone
+```
+
+**Ritual of Summoning with a call** (`RituaSummoCall`) — Tells the party to click.
+```
+#showtooltip Ritual of Summoning
+/party Summoning %t, please click the portal
+/cast Ritual of Summoning
 ```
 
 #### Focus
 
-**Hammer of Justice focus** (`HoJ F`)
+**Fear focus** (`Fear F`)
 ```
-#showtooltip Hammer of Justice
-/cast [@focus, harm, exists][harm] Hammer of Justice
-```
-
-**Turn Undead focus** (`TU F`)
-```
-#showtooltip Turn Undead
-/cast [@focus, harm, exists][harm] Turn Undead
+#showtooltip Fear
+/cast [@focus, harm, exists][harm] Fear
 ```
 
-### Paladin — Holy
-
-#### Mouseover healing / utility
-
-**Holy Shock (friend or foe)** (`HShock`) — Heals a friendly mouseover/target, damages an enemy one.
+**Banish focus** (`Banish F`)
 ```
-#showtooltip Holy Shock
-/cast [@mouseover, exists][exists][@player] Holy Shock
+#showtooltip Banish
+/cast [@focus, harm, exists][harm] Banish
 ```
 
-**Light's Vigil** (`LiViThHoSh`)
+**Seduction focus** (`Seduce F`)
 ```
-#showtooltip Light's Vigil
-/cast [@mouseover,help,nodead][help,nodead][@player] Light's Vigil
-```
-
-**Divine Favor heal** (`DivinFavorHeal`) — If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.
-```
-#showtooltip Holy Light
-/cast Divine Favor
-/cast [@mouseover,help,nodead][help,nodead][@player] Holy Light
+#showtooltip Seduction
+/cast [@focus, harm, exists][harm] Seduction
 ```
 
-**Divine Favor, then Flash of Light** (`DivinFavorHealS`) — If Divine Favor is on cooldown the macro may stop before the heal; keep your normal heal bound too.
+**Spell Lock focus** (`SpellLock F`)
 ```
-#showtooltip Flash of Light
-/cast Divine Favor
-/cast [@mouseover,help,nodead][] Flash of Light
+#showtooltip Spell Lock
+/cast [@focus, harm, exists][harm] Spell Lock
 ```
 
-### Paladin — Protection
+**Enslave Demon focus** (`Enslave F`)
+```
+#showtooltip Enslave Demon
+/cast [@focus, harm, exists][harm] Enslave Demon
+```
+
+**Bane of Havoc focus** (`BoHavoc F`) — New in Forever. Put it on a second mob (focus), then nuke your target: part of your damage is copied onto the focus.
+```
+#showtooltip Bane of Havoc
+/cast [@focus, harm, exists][harm] Bane of Havoc
+```
+
+### Warlock — Affliction
 
 #### Damage / offensive
 
-**Judgement taunt (mouseover)** (`Judge@`) — With Seal of Fury active, Judgement taunts (10 yd). Hover a loose mob to pull it off the healer without changing target.
+**Wrack (spam-safe)** (`Wrack`) — New in Forever. 6 sec channel; your Corruption, Siphon Life and Bane of Agony on the target tick twice as fast.
 ```
-#showtooltip Judgement
-/cast [@mouseover, harm, nodead][harm] Judgement
-```
-
-**Consecration with auto-attack** (`ConseAutoAttac`) — Ground damage and swing together.
-```
-#showtooltip Consecration
-/startattack
-/cast Consecration
+#showtooltip Wrack
+/cast [@targettarget, harm, exists, nochanneling][harm, nochanneling] Wrack
 ```
 
-**Righteous Fury** (`RighteFuryOff`)
+**Amplify Curse + Bane of Agony** (`AmpCurse`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
 ```
-#showtooltip Righteous Fury
-/cast Righteous Fury
+#showtooltip Bane of Agony
+/cast Amplify Curse
+/cast [harm] Bane of Agony
 ```
 
-**Seal that fits your gear** (`SeaThaFitGea`) — Fury with a shield, Righteousness without.
+**DoT sequence (press to roll dots)** (`DoTSeq`)
+```
+#showtooltip Corruption
+/castsequence [harm] reset=target Corruption, Bane of Agony, Siphon Life, Immolate
+```
+
+**Siphon Life** (`DotSpreaderC`) — Siphon Life is a talent.
 ```
 #showtooltip
-/cast [equipped:Shields] Seal of Fury; Seal of Righteousness
+/cast [@mouseover,harm,nodead][] Siphon Life
 ```
 
-#### Buffs
-
-**Blessing of Sanctuary** (`Sanc`)
-```
-#showtooltip Blessing of Sanctuary
-/cast [@mouseover, help, exists][help][@player] Blessing of Sanctuary
-```
-
-#### Panic / defensive
-
-**Templar's Bulwark** (`TemBulDivPro`)
-```
-#showtooltip Templar's Bulwark
-/cast Templar's Bulwark
-```
-
-**Divine Protection** (`TemBulDivProS`)
-```
-#showtooltip Divine Protection
-/cast Divine Protection
-```
-
-#### Focus
-
-**Judgement taunt on focus** (`Judge F`) — With Seal of Fury: taunt your focus (e.g. the add you're watching).
-```
-#showtooltip Judgement
-/cast [@focus, harm, exists][harm] Judgement
-```
-
-### Paladin — Retribution
-
-#### Damage / offensive
-
-**Crusader, Judgement, Command opener** (`CruJudComOpe`) — Three presses open the fight.
+**Full dot chain into Wrack** (`FuDoChInWr`) — Your opener in order. Resets on a new target.
 ```
 #showtooltip
-/castsequence reset=10 Seal of the Crusader, Judgement, Seal of Command
-/startattack
+/petattack [harm,nodead]
+/castsequence reset=target Corruption, Bane of Agony, Siphon Life, Wrack
 ```
 
-**Hammer of Wrath** (`HolStrHamWraS`)
+**Life Tap** (`ChanneSelectA`)
 ```
-#showtooltip Hammer of Wrath
-/startattack
-/cast Hammer of Wrath
+#showtooltip
+/cast Life Tap
 ```
 
-**Exorcism** (`ExorcTurnUndea`) — Only works on Undead and Demons.
+**Drain Soul: mouseover** (`DrainSoulMouse`) — Shard what you hover.
 ```
-#showtooltip Exorcism
-/cast [harm,nodead] Exorcism
+#showtooltip Drain Soul
+/cast [nochanneling,@mouseover,harm,nodead][nochanneling] Drain Soul
 ```
+
+### Warlock — Demonology
 
 #### Class QoL
 
-**Seal swap: Command <> Righteousness** (`Twist`) — With the Twist of Light talent, switching seals lets your next swing also apply the old seal. Swap between swings.
+**Fel Domination + Felhunter** (`FelDom+FH`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Summon Felhunter
+/cast Fel Domination
+/cast Summon Felhunter
+```
+
+**Fel Domination + Voidwalker** (`FelDom+VW`) — While the first spell is on cooldown this button does nothing: use the plain spell button then.
+```
+#showtooltip Summon Voidwalker
+/cast Fel Domination
+/cast Summon Voidwalker
+```
+
+**Fel Domination, then Summon Imp** (`FelDominSummoS`) — If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.
 ```
 #showtooltip
-/castsequence Seal of Command, Seal of Righteousness
+/cast Fel Domination
+/cast Summon Imp
 ```
 
-#### Focus
-
-**Repentance focus** (`Repent F`)
+**Fel Domination, then Summon Succubus** (`FelDominSummoC`) — If Fel Domination is on cooldown the macro may stop there; keep a plain summon key too.
 ```
-#showtooltip Repentance
-/cast [@focus, harm, exists][harm] Repentance
+#showtooltip
+/cast Fel Domination
+/cast Summon Succubus
+```
+
+**Demonic Sacrifice, then Summon Felhunter** (`SacrifReSummon`) — Check which demon you are sacrificing first.
+```
+#showtooltip Demonic Sacrifice
+/cast Demonic Sacrifice
+/cast Summon Felhunter
+```
+
+**Demonic Sacrifice, then Summon Imp** (`SacrifReSummonS`) — Check which demon you are sacrificing first.
+```
+#showtooltip Demonic Sacrifice
+/cast Demonic Sacrifice
+/cast Summon Imp
+```
+
+**Demonic Sacrifice, then Summon Voidwalker** (`SacrifReSummonC`) — Check which demon you are sacrificing first.
+```
+#showtooltip Demonic Sacrifice
+/cast Demonic Sacrifice
+/cast Summon Voidwalker
+```
+
+**Demonic Sacrifice, then Summon Succubus** (`SacrifReSummonA`) — Check which demon you are sacrificing first.
+```
+#showtooltip Demonic Sacrifice
+/cast Demonic Sacrifice
+/cast Summon Succubus
+```
+
+### Warlock — Destruction
+
+#### Damage / offensive
+
+**Immolate > Conflagrate** (`Immo>Conflag`)
+```
+#showtooltip Immolate
+/castsequence [harm] reset=target/10 Immolate, Conflagrate
+```
+
+**Incinerate** (`NukeSelectorS`)
+```
+#showtooltip
+/cast Incinerate
+```
+
+**Conflagrate** (`NukeSelectorC`)
+```
+#showtooltip
+/cast Conflagrate
+```
+
+**Immolate, then Incinerates** (`ImmolThenIncin`) — The filler loop on one key. Resets on a new target; reapply Immolate if it falls off.
+```
+#showtooltip
+/petattack [harm,nodead]
+/castsequence reset=target Immolate, Incinerate, Incinerate, Incinerate, Incinerate, Incinerate
+```
+
+**Shadowburn right now** (`ShadowRightNow`) — Cuts your cast to finish.
+```
+#showtooltip Shadowburn
+/stopcasting
+/cast Shadowburn
+```
+
+**Bane of Havoc: focus or mouseover** (`BanHavFocMou`) — Mark the second target.
+```
+#showtooltip Bane of Havoc
+/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Bane of Havoc
 ```
 
 ## Warrior

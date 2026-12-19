@@ -76,16 +76,16 @@
     return sw;
   }
 
-  // Armor-type order like the rest of the site; tree ids in in-game tab order.
+  // Alphabetical like the rest of the site; tree ids in in-game tab order.
   var CLASSES = [
-    { id: "priest",  name: "Priest",  color: "#E6E2D6", trees: [[201, "Discipline"], [202, "Holy"], [203, "Shadow"]] },
-    { id: "warlock", name: "Warlock", color: "#9482C9", trees: [[302, "Affliction"], [303, "Demonology"], [301, "Destruction"]] },
-    { id: "mage",    name: "Mage",    color: "#69CCF0", trees: [[81, "Arcane"], [41, "Fire"], [61, "Frost"]] },
-    { id: "rogue",   name: "Rogue",   color: "#FFF569", trees: [[182, "Assassination"], [181, "Combat"], [183, "Subtlety"]] },
     { id: "druid",   name: "Druid",   color: "#FF7D0A", trees: [[283, "Balance"], [281, "Feral Combat"], [282, "Restoration"]] },
-    { id: "shaman",  name: "Shaman",  color: "#4C8BFF", trees: [[261, "Elemental"], [263, "Enhancement"], [262, "Restoration"]] },
     { id: "hunter",  name: "Hunter",  color: "#ABD473", trees: [[361, "Beast Mastery"], [363, "Marksmanship"], [362, "Survival"]] },
+    { id: "mage",    name: "Mage",    color: "#69CCF0", trees: [[81, "Arcane"], [41, "Fire"], [61, "Frost"]] },
     { id: "paladin", name: "Paladin", color: "#F58CBA", trees: [[382, "Holy"], [383, "Protection"], [381, "Retribution"]] },
+    { id: "priest",  name: "Priest",  color: "#E6E2D6", trees: [[201, "Discipline"], [202, "Holy"], [203, "Shadow"]] },
+    { id: "rogue",   name: "Rogue",   color: "#FFF569", trees: [[182, "Assassination"], [181, "Combat"], [183, "Subtlety"]] },
+    { id: "shaman",  name: "Shaman",  color: "#4C8BFF", trees: [[261, "Elemental"], [263, "Enhancement"], [262, "Restoration"]] },
+    { id: "warlock", name: "Warlock", color: "#9482C9", trees: [[302, "Affliction"], [303, "Demonology"], [301, "Destruction"]] },
     { id: "warrior", name: "Warrior", color: "#C79C6E", trees: [[161, "Arms"], [164, "Fury"], [163, "Protection"]] }
   ];
   // Tree titles shown over the artwork (design bible, Part 8), in each class's tree order.

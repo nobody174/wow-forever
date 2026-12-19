@@ -54,7 +54,7 @@ reusable turns up, add a ledger row there (generalized, no duplication). Role de
    tests; a confirmed test moves to `addon/dev/COMPLETED_TESTING.md` in the same pass.
 
 ## Project conventions
-- Class order everywhere: Priest, Warlock, Mage, Rogue, Druid, Shaman, Hunter, Paladin, Warrior.
+- Class order on the site: alphabetical (Druid, Hunter, Mage, Paladin, Priest, Rogue, Shaman, Warlock, Warrior), from 2026-12-19. The addon keeps its older armor-type order (Priest, Warlock, Mage, Rogue, Druid, Shaman, Hunter, Paladin, Warrior) until changed on purpose.
 - Nav order follows the player's path: character (builds, talents, professions), UI
   (macros, addons). New pages go in their group and need the shared `<head>` block (meta, icons, manifest).
 - Launch was `2026-11-04T23:00:00Z` (index shows it); the home page switches to its live state by itself.

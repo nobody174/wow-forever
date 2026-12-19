@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 NAV_JS_V = 13
 ICON_BASE = "https://wow.zamimg.com/images/wow/icons/large/"
-CLASS_ORDER = ["priest", "warlock", "mage", "rogue", "druid", "shaman", "hunter", "paladin", "warrior"]  # same order everywhere
+CLASS_ORDER = ["druid", "hunter", "mage", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"]  # alphabetical, same order everywhere on the site
 FIXED = ["index.html", "builds.html", "talents.html", "professions.html", "auction-house.html", "macros.html", "addons.html",
          "library-books.html", "news.html"]
 TABS_BEGIN, TABS_END = "<!-- class-tabs:begin -->", "<!-- class-tabs:end -->"

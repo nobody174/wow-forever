@@ -8,6 +8,10 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (five-item top bar, shorter home page)
+- The top bar has five entries: Home, Classes, Tools (Talent / Legacy Calc, Professions, Auction House, Macros), Addons and More (News, Library Books). The Builds tab is gone; every class has a Builds chip in the Classes menu, and the menu ends with "All builds: compare every class". On phones the drawer lists the same links as flat groups.
+- Home page: the big button says "Choose your class" (it used to be a third link to Builds), the latest three news titles sit right under the picture, and the crossroads no longer repeats Builds.
+
 ## 2026-12-19 (PvP pages: second review round)
 - "Still to get" says what it counts ("Counting 2 of 16 items as bought and 104 Marks entered", or "Nothing ticked or entered yet"). Marks cards use one wording: "Done: nothing left to buy here" / "Done: you have enough Marks here (99 of 10)". Reset asks in the page ("Clear all ticks and Marks on this page?" Yes / Keep them), no browser dialog. The class picture is written into each page by `tools/make_pvp_page.py`, so the banner no longer swaps art after loading. Darker banner behind the text on phones.
 

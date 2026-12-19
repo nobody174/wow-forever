@@ -206,7 +206,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 .fold h2::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);background:var(--gold-400)}
 .fold h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bronze-700),transparent)}
 .ico{flex:none;width:26px;height:26px;fill:none;stroke:var(--gold-300);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.portals{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;list-style:none;margin:0;padding:0}
 .portal{display:flex;flex-direction:column;height:100%;background:var(--stone-700);border:1px solid var(--bronze-700);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:transform var(--ease),box-shadow var(--ease),border-color var(--ease)}
 .portal .art{height:150px;background:var(--art) var(--art-pos,center) / cover,var(--stone-800);border-bottom:1px solid var(--bronze-700);display:flex;align-items:flex-end;padding:10px}
 .portal .art .ico{width:42px;height:42px;padding:7px;background:rgba(var(--abyss-rgb),.82);border:1px solid var(--bronze-500)}
@@ -225,7 +225,10 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 .quote{margin:0;min-height:66px;display:flex;align-items:center;justify-content:center;padding:12px 16px;border:1px solid var(--bronze-700);border-top:0;background:var(--stone-800);font:italic 400 17px/1.4 var(--lore);color:var(--vellum)}
 .quote{background:linear-gradient(color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 6%,transparent)),var(--stone-800)}
 
-.lower{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.lower{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+.latest{max-width:760px;margin-left:auto;margin-right:auto}
+.latest .chronicle p{display:none}
+.latest .chronicle li{padding:10px 0}
 .chronicle{list-style:none;margin:0;padding:4px 18px;background:var(--stone-800);border:1px solid var(--bronze-700)}
 .chronicle li{padding:14px 0;border-bottom:1px solid var(--bronze-700)}
 .chronicle li:last-child{border-bottom:0}
@@ -400,8 +403,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
     <div id="countdown" class="countdown" aria-live="polite"></div>
     <p class="local-time" id="local-time"></p>
     <a class="status-link" href="https://wowforeverstatus.com/" target="_blank" rel="noopener"><span class="rune" aria-hidden="true"></span>Check server status ↗</a>
-    <p class="cta"><a class="btn-primary" href="builds.html">Begin your build</a><a class="btn-secondary" href="addons.html" id="addon-cta">Install the addon<span class="new-pill" id="addon-new" hidden>New</span></a></p>
-    <p class="addon-latest pick-class"><a href="#calling">Playing a class? Pick it here &darr;</a></p>
+    <p class="cta"><a class="btn-primary" href="#calling">Choose your class</a><a class="btn-secondary" href="addons.html" id="addon-cta">Install the addon<span class="new-pill" id="addon-new" hidden>New</span></a></p>
     <p class="addon-latest"><a href="addons.html">Latest addon: <b id="addon-ver">v0.99.0</b> <span id="addon-date">Dec 13, 2026</span></a></p>
   </div>
   <a class="cue" href="#calling" aria-label="Scroll down to pick your class"><span></span></a>
@@ -409,6 +411,11 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12M6 4a2 2 0 0 0-2 2v2h4V6a2 2 0 0 0-2-2zM8 8v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2h-9M11 9h5M11 13h5"/></symbol><symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M8 10h4M10 8v4"/></symbol><symbol id="i-frost" viewBox="0 0 24 24"><path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></symbol><symbol id="i-mug" viewBox="0 0 24 24"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 11h2a3 3 0 0 1 0 6h-2M8 11v7M12 11v7M6 8c-1-3 2-4 3.500-3 1-3 5-2 5 0 1.500 0 2 1.500 1.500 3"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 3v18h17M8 17v-5M12.500 17V7M17 17v-8"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19 9a8 8 0 0 0-14-1M5 3v5h5M5 15a8 8 0 0 0 14 1M19 21v-5h-5"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.500-7 4 14 2.500-7h5"/></symbol><symbol id="i-chest" viewBox="0 0 24 24"><path d="M3 11V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2M3 11h18v9H3zM10 11v4h4v-4"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16"/></symbol><symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3v18M12 9 6 15M12 9l6 6"/><rect x="10" y="2" width="4" height="4"/><rect x="4" y="15" width="4" height="4"/><rect x="16" y="15" width="4" height="4"/></symbol><symbol id="i-blades" viewBox="0 0 24 24"><path d="M4 4l11 11M20 4 9 15M5 19l4-4M19 19l-4-4M13 17l4-4M11 17l-4-4"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></symbol><symbol id="i-anvil" viewBox="0 0 24 24"><path d="M4 7h16c0 3-3 5-6 5v3l3 4H7l3-4v-3C7 12 4 10 4 7z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8l3 4-3 4-3-4z"/></symbol><symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4C12 5 8 10 6 18l-2 3M6 18c5 0 9-3 10-8M10 12h6"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 6-9 11-9-11zM3 10h18M9 10l3 10 3-10-3-6z"/></symbol><symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 11c-3 0-5 4-5 6s2 3 5 2c3 1 5 0 5-2s-2-6-5-6z"/></symbol></svg>
 <div class="road">
+  <section class="fold latest" id="latest" aria-labelledby="h-new">
+      <h2 class="side-h" id="h-new">What’s new</h2>
+      <ol class="chronicle" id="chronicle"><li><a href="news.html">Read the latest changes</a></li></ol>
+      <a class="more" href="news.html">The whole chronicle</a>
+  </section>
   <section class="fold calling" id="calling" aria-labelledby="h-call">
     <h2 id="h-call">Choose your calling</h2>
     <ul class="crests">
@@ -428,7 +435,6 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
     <h2 id="h-cross">The crossroads</h2>
     <ul class="portals">
       <li><a class="portal" href="talents.html"><span class="art" style="--art:url(assets/art/specs/priest-shadow.webp);--art-pos:center 12%"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg></span><b>Talents</b><span class="say">Spend your points and share the build.</span></a></li>
-      <li><a class="portal" href="builds.html"><span class="art" style="--art:url(assets/art/specs/warrior-fury.webp);--art-pos:center 10%"><svg class="ico" aria-hidden="true"><use href="#i-blades"/></svg></span><b>Builds</b><span class="say">Talents, rotation and macros for your spec.</span></a></li>
       <li><a class="portal" href="addons.html"><span class="art" style="--art:url(assets/hero/3-mountain-pass-640.webp);--art-pos:20% 40%"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></span><b>The addon</b><span class="say">The arrow, macros and reminders, in the game.</span></a></li>
     </ul>
     <ul class="shelf-row" aria-label="More tools">
@@ -441,11 +447,6 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 
 
   <div class="fold lower">
-    <section aria-labelledby="h-new">
-      <h2 class="side-h" id="h-new">What’s new</h2>
-      <ol class="chronicle" id="chronicle"><li><a href="news.html">Read the latest changes</a></li></ol>
-      <a class="more" href="news.html">The whole chronicle</a>
-    </section>
     <section aria-labelledby="h-far">
       <h2 class="side-h" id="h-far">Fellow travellers</h2>
       <ul class="signs">
@@ -484,7 +485,7 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
   // The newest entries of news.json, as a short chronicle.
   fetch("news.json").then(function (r) { return r.json(); }).then(function (d) {
     var list = document.getElementById("chronicle");
-    var items = (d.news || []).slice(0, 4).map(function (n) {
+    var items = (d.news || []).slice(0, 3).map(function (n) {
       var li = document.createElement("li"), t = document.createElement("time"), a = document.createElement("a"), p = document.createElement("p"), br = document.createElement("br");
       t.dateTime = n.date;
       t.textContent = new Date(n.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

@@ -60,3 +60,5 @@
 .pvp .banner.pvp-art .banner-art{grid-template-columns:1fr}
 .pvp .banner.pvp-art .banner-art i:not(:first-child){display:none}
 .pvp .banner.pvp-art .banner-art i{background-position:right 55%;-webkit-mask:none;mask:none}
+.pvp-up{margin:0;font-size:14px;color:var(--vellum-dim)}
+.pvp-warn{margin:0 0 12px;padding:8px 12px;font-size:14px;color:#ffb454;background:var(--stone-900);border:1px solid var(--edge);border-left:3px solid #ffb454;border-radius:var(--radius)}

@@ -64,6 +64,10 @@
       var b2 = el("span"); b2.appendChild(el("b", "", it.marks)); b2.appendChild(document.createTextNode(" Marks, " + it.battleground)); c.appendChild(b2);
     }
     w.appendChild(c);
+    if (it.quality === "epic") {   // step 2 upgrades the blue piece of the same slot (plus a Seal when the data names it)
+      var from = blue.filter(function (b) { return b.slot === it.slot; })[0];
+      if (from) w.appendChild(el("p", "pvp-up", "Upgrades: " + from.name + (it.seal ? " + " + it.seal : "")));
+    }
     var lk = el("div", "pvp-lk");
     var m = el("a", "", "View on Metaforge"); m.href = "https://metaforge.app/wow-forever/database/armor/" + it.metaforgeSlug;
     var q = el("a", "", "Wowhead search"); q.href = "https://www.wowhead.com/search?q=" + encodeURIComponent(it.name);
@@ -150,6 +154,7 @@
     var g2 = el("div", "pvp-grid"); epic.forEach(function (i) { g2.appendChild(card(i, D.epicSet)); }); s2p.appendChild(g2); root.appendChild(s2p);
 
     var cp = panel("Set bonuses", "What each set gives at 2, 3, 4 and 6 pieces worn. Wrist and waist do not count.");
+    cp.appendChild(el("p", "pvp-warn", "Rare and epic pieces do not count toward the same set bonus, so upgrading can cost you the blue set bonus. Wrist and waist never count toward a set."));
     var tw = el("div", "pvp-tablewrap"), tb = el("table", "pvp-cmp"), tr = el("tr");
     [D.blueSet.name, D.epicSet.name].forEach(function (h) { var th = el("th", "", h); th.scope = "col"; tr.appendChild(th); });
     var th0 = el("thead"); th0.appendChild(tr); tb.appendChild(th0);

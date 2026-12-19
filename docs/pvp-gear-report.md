@@ -61,3 +61,10 @@ Also: `python build.py` ok, `addon/tests/run_tests.py` 39208 passed, 0 failed.
 - `assets/bg/pvp-default.webp` (45 KB): the Gemini image with its painted dark frame cropped off (3.5% left/right, 4.5% top/bottom), 1250x688, WebP q80. Position `right 55%` so the banners and the tower stay in the banner strip.
 - Only files listed in `data/pvp/backgrounds.json` are requested, so there are no 404s. Add `pvp-<class>.webp` and its name to the list to override the default for one class.
 - With art loaded, the banner shows one picture instead of three tiled spec sigils (class `pvp-art`).
+
+## All classes, Phase 0 (2026-12-19, branch pvp-gear-all-classes)
+- Done earlier (merged to main): no background 404s. Only files listed in `data/pvp/backgrounds.json` are requested; the default picture is in.
+- Fix on main: `tools/sync_nav.py` crashed on `data/pvp/backgrounds.json` (no `specKey`) right after that merge, so the nav check was red for one commit (3ab6d1b); fixed in d03dd8f (files without a `specKey` are skipped). Keep every non-gear file in `data/pvp/` free of `specKey`, or give it a different folder.
+- New: each epic card shows "Upgrades: <blue piece of the same slot>". The spec asks for "<blue piece> + <Seal name>", but the data has no Seal item names. The page adds " + <name>" as soon as an epic item has a `seal` field. OPEN: need the Seal names (and whether every slot uses the same Seal).
+- New: a warning under Set bonuses: rare and epic pieces do not count toward the same set bonus, so upgrading can cost you the blue bonus; wrist and waist never count.
+- Regression on the Enhancement page (local, headless Chrome): 16 cards, 16 icons, no console errors, no failed requests, totals 75,850 -> 64,200 after two ticks and after reload, blocked storage ok, 375px no overflow.

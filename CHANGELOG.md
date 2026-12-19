@@ -8,12 +8,20 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (PvP gear for every class)
+- **11 PvP gear pages, all nine classes**: Shaman (Enhancement, Elemental, Restoration), Paladin (Holy; Retribution/Protection), Priest (Holy/Discipline; Shadow), Druid (Feral, Balance, Restoration), and one page each for Warrior, Hunter, Rogue, Mage, Warlock (`guides/<specKey>-pvp.html`). Item data per set (Alliance and Horde, 16 items each) read from Metaforge item pages, set names, bonuses and prices cross-checked with Mobalytics. Armor type is the class standard (neither source states it). Specs that share a set link to the same page (`covers` in the data file).
+- **Shared prices** in `data/pvp/prices.json` (Honor, Marks, rank per slot, honor cap, the "Premier Emboldened Seal"); the pages no longer hold prices. Epic cards show "Upgrades: <blue piece> + Premier Emboldened Seal"; a warning explains that wrist and waist are not part of the set bonus.
+- **Alliance / Horde toggle** (remembered in `wf-pvp-faction`): Horde names, links, item ids, icons and set names; stats compared item by item (two real source differences kept: Warlock Horde boots Intellect 13, Feral Druid Horde helmet Strength 19).
+- **Page generator**: `tools/make_pvp_page.py` (+ `tools/pvp_page_template.html`; `--check` runs in CI) writes the pages from the data; `tools/link_pvp_pages.py` adds the links on hubs and spec quick starts; `tools/sync_nav.py` builds the Classes menu and tab strips from the same data (`covers`, `tabLabel`).
+- **Class art**: nine Gemini banners (`assets/bg/pvp-<class>.webp`, 47-85 KB) plus a default, listed in `data/pvp/backgrounds.json`; the missing-file 404s are gone.
+- Report with sources and checks: `docs/pvp-gear-report.md`. Still open: browser-review of the new pages, a real-phone test, the tab strip wraps to two rows on classes with several PvP pages.
+
 ## 2026-12-19 (PvP gear page, Classes menu, class tab strip)
 - **Enhancement Shaman PvP gear** (`guides/shaman-enhancement-pvp.html`): the blue Lieutenant Commander's set (Honor + Marks) and the epic Field Marshal's set (Honor + rank) as tooltip-style cards built from `data/pvp/shaman-enhancement.json` by `pvpgear.js` / `pvpgear.css`. Totals (59,200 Honor + 95 Marks, 16,650 seal Honor, 75,850 in all), Marks to farm per battleground, a Bought box per card (localStorage, works with storage blocked), set bonuses side by side, "verify in game" footer with the data date. Equip lines use the in-game wording; all 16 icons are the real ones from Metaforge. Data checked 2026-12-18; Metaforge's database changed on 2026-12-14.
 - Other classes and specs: a new `data/pvp/<spec>.json` plus a copy of the page shell. The menu and tabs pick the page up by themselves.
 - **Classes menu in the top bar** (nine classes, their specs and a PvP gear chip; a collapsible group in the phone drawer) and a **tab strip** on every class page (Overview, specs, PvP gear, Resto guide). Both are written into all 50 pages by the new `tools/sync_nav.py` (`--check` runs in CI, `gen_quickstart.py` uses it). Menu behaviour in `nav.js` (v13), its CSS in `tools/sync_topbar.py`, the tab CSS at the end of `pages.css` (v25). The ROADMAP rule "class pages stay out of the top bar" is replaced; plan and decisions in `docs/plans/nav-classes-dropdown-plan.md`.
 - Links to the PvP page from the Shaman hub and the Enhancement guide.
-- Still open: background art `assets/bg/pvp-shaman.webp` and `pvp-default.webp` (prompts in `docs/pvp-background-prompts.md`; the page falls back to the spec art, the missing files show as 404 in the network log), PvP pages for the other specs, a Horde variant. Report: `docs/pvp-gear-report.md`.
+- Report: `docs/pvp-gear-report.md`. (Backgrounds, the other classes and the Horde variant followed the same day, see above.)
 
 ## 2026-12-14 (edit saved talent builds, unreleased)
 - Talents > Loadouts: after loading a saved build, the menu offers "Save changes to <name>" and "Delete <name>". Test 5.178.

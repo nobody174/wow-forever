@@ -21,6 +21,23 @@ def rw(path, fn):
     return False
 
 
+FILES = {"druid-feral-combat": ["druid-feral-dps", "druid-feral-tank"]}   # portal key -> quick start files
+
+
+def link_spec(f, href, spec):
+    if not os.path.exists(f):
+        print("no quick start file for", f)
+        return
+
+    def spec_fn(t):
+        if href in t:
+            return t
+        return re.sub(r'(\n(\s*)\[\n\s*"All [A-Za-z ]+ macros",\n\s*"macros.html"\n\s*\])',
+                      lambda m: m.group(1) + ',\n%s[\n%s "PvP gear",\n%s "%s"\n%s]' % (m.group(2), m.group(2), m.group(2), href, m.group(2)), t, count=1)
+    if rw(f, spec_fn):
+        print("linked", spec)
+
+
 def main():
     pages = []
     for p in sorted(glob.glob(os.path.join(ROOT, "data", "pvp", "*.json"))):
@@ -32,17 +49,8 @@ def main():
         for spec in d.get("covers") or [d["specKey"]]:
             if d["classKey"] == "shaman":
                 continue   # done by hand in phase 2
-            f = os.path.join(QS, spec.replace("hunter-", "hunter-") + ".json")
-            if not os.path.exists(f):
-                print("no quick start file for", spec); continue
-
-            def spec_fn(t, href=href):
-                if href in t:
-                    return t
-                return re.sub(r'(\n(\s*)\[\n\s*"All [A-Za-z ]+ macros",\n\s*"macros.html"\n\s*\])',
-                              lambda m: m.group(1) + ',\n%s[\n%s "PvP gear",\n%s "%s"\n%s]' % (m.group(2), m.group(2), m.group(2), href, m.group(2)), t, count=1)
-            if rw(f, spec_fn):
-                print("linked", spec)
+            for f in [os.path.join(QS, n + ".json") for n in FILES.get(spec, [spec])]:
+                link_spec(f, href, spec)
     by_class = {}
     for d in pages:
         by_class.setdefault(d["classKey"], []).append(d)

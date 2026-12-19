@@ -109,3 +109,18 @@ Armor type is the class standard (neither source states it): Paladin/Warrior Pla
 - `guides/rogue-pvp.html`: Premier Leather (Horde Premier Shadowhide), "Vestments". One set for Assassination, Combat, Subtlety. Horde identical to Alliance. Tests: all pass.
 - Breadcrumbs for one-set classes read Home > Class > PvP gear (no duplicate spec crumb).
 - Note: Warrior, Hunter and Rogue were built in one pass, so their per-class commits are followed by one shared commit with the regenerated menu and tab strips on every page.
+
+### Priest (2 pages)
+- `guides/priest-holy-pvp.html` (Holy and Discipline share it): Premier Mooncloth (Horde Premier Silken), "Investiture". `guides/priest-shadow-pvp.html`: Premier Voidcloth (Horde Premier Satin), "Raiment". Horde identical to Alliance. Tests: all pass.
+
+### Mage (1 page) and Warlock (1 page)
+- `guides/mage-pvp.html`: Premier Silk (Horde Premier Magus), "Regalia". `guides/warlock-pvp.html`: Premier Dreadweave (Horde Premier Felweave), "Threads". One set for all three specs each.
+- Warlock: Horde "Premier Centurion's Felweave Boots" has Intellect 13, the Alliance Knight-Champion boots 12. Re-read on Metaforge a second time: the difference is on the source pages, so the Horde card shows 13 (stored as a Horde override).
+
+### Druid (3 pages)
+- `guides/druid-feral-pvp.html` (Feral DPS and Tank): Premier Beasthide (Horde Premier Dragonhide), "Sanctuary". `guides/druid-balance-pvp.html`: Premier Lunarhide (Premier Wyrmhide), "Wildhide". `guides/druid-restoration-pvp.html`: Premier Dreamhide (Premier Kodohide), "Refuge".
+- Feral: Horde "Premier Warlord's Dragonhide Helmet" has Strength 19, Alliance 18 (source difference, re-checked). First fetch had item level 68 for the Alliance Breastplate and Legguards; the pages say 70 (same as Horde), corrected in the data.
+- Druid banner crop checked on the Balance page: fine. The tab strip now has 8 entries and wraps to two rows on desktop.
+
+### Phase 3 summary
+11 PvP pages for 8 classes, 22 item lists (16 Alliance + 16 Horde items each) read from Metaforge. All pages: 16 cards, 16 icons, no console errors or failed requests, totals 59,200 + 95 Marks / 16,650 / 75,850, ticks kept after reload, Horde toggle persists, 375px without overflow. No unknown stat or price; no "stats not available yet" card was needed. Not done: browser-review of the new pages, real-phone test, first-card layout comparison beyond text order.

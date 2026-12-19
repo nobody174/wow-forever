@@ -1,0 +1,631 @@
+{
+ "faction": "Alliance",
+ "class": "Priest",
+ "classKey": "priest",
+ "spec": "Holy / Discipline",
+ "specName": "Holy / Discipline",
+ "specKey": "priest-holy",
+ "color": "#E6E2D6",
+ "setName": "Premier Mooncloth",
+ "horde": {
+  "setName": "Premier Silken"
+ },
+ "armorType": "Cloth",
+ "classHub": "guides/priest.html",
+ "specPage": "guides/priest-holy.html",
+ "title": "Holy / Discipline Priest: PvP gear",
+ "tagline": "Premier Mooncloth: the blue set from Marks, then the epic set from Honor and rank.",
+ "covers": [
+  "priest-holy",
+  "priest-discipline"
+ ],
+ "tabLabel": "Holy/Disc PvP gear",
+ "dataCheckedAt": "2026-12-19",
+ "verifiedAgainst": "Metaforge Forever database item pages (Alliance and Horde), set names and prices cross-checked with Mobalytics priest-pvp-gear (updated 2026-12-17). Armor type is the class standard, not stated by either source.",
+ "slotIcons": {
+  "Head": "inv_helmet_01",
+  "Shoulders": "inv_shoulder_01",
+  "Chest": "inv_chest_plate04",
+  "Wrist": "inv_bracer_02",
+  "Hands": "inv_gauntlets_04",
+  "Waist": "inv_belt_03",
+  "Legs": "inv_pants_04",
+  "Feet": "inv_boots_01"
+ },
+ "setSlots": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Hands",
+  "Legs",
+  "Feet"
+ ],
+ "blueSet": {
+  "name": "Lieutenant Commander's Investiture",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects."
+   },
+   {
+    "pieces": 4,
+    "text": "Increases the duration of your Psychic Scream spell by 1 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "+20 Stamina."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Mooncloth Hood",
+    "metaforgeSlug": "premier-mooncloth-hood",
+    "armor": 69,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Intellect",
+      10
+     ],
+     [
+      "Spirit",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 20.",
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 272677,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_helmet_17",
+    "horde": {
+     "name": "Premier Silken Hood",
+     "metaforgeSlug": "premier-silken-hood",
+     "itemId": 272649,
+     "icon": "inv_helmet_17"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Mooncloth Mantle",
+    "metaforgeSlug": "premier-mooncloth-mantle",
+    "armor": 64,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      8
+     ],
+     [
+      "Spirit",
+      8
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 15.",
+     "Increases damage and healing done by magical spells and effects by up to 5."
+    ],
+    "itemId": 272678,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_shoulder_01",
+    "horde": {
+     "name": "Premier Silken Mantle",
+     "metaforgeSlug": "premier-silken-mantle",
+     "itemId": 272650,
+     "icon": "inv_shoulder_01"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Mooncloth Robes",
+    "metaforgeSlug": "premier-mooncloth-robes",
+    "armor": 85,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Intellect",
+      10
+     ],
+     [
+      "Spirit",
+      6
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 26.",
+     "Increases damage and healing done by magical spells and effects by up to 9."
+    ],
+    "itemId": 273448,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_chest_cloth_11",
+    "horde": {
+     "name": "Premier Silken Tunic",
+     "metaforgeSlug": "premier-silken-tunic",
+     "itemId": 272634,
+     "icon": "inv_chest_leather_01"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Mooncloth Cuffs",
+    "metaforgeSlug": "premier-mooncloth-cuffs",
+    "armor": 37,
+    "stats": [
+     [
+      "Stamina",
+      14
+     ],
+     [
+      "Intellect",
+      9
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 11.",
+     "Increases damage and healing done by magical spells and effects by up to 4."
+    ],
+    "itemId": 273444,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_bracer_09",
+    "horde": {
+     "name": "Premier Silken Cuffs",
+     "metaforgeSlug": "premier-silken-cuffs",
+     "itemId": 273450,
+     "icon": "inv_bracer_09"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Mooncloth Gloves",
+    "metaforgeSlug": "premier-mooncloth-gloves",
+    "armor": 53,
+    "stats": [
+     [
+      "Stamina",
+      20
+     ],
+     [
+      "Intellect",
+      9
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 18.",
+     "Increases damage and healing done by magical spells and effects by up to 6.",
+     "Gives you a 50% chance to avoid interruption caused by damage while casting Flash Heal."
+    ],
+    "itemId": 273445,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_gauntlets_30",
+    "horde": {
+     "name": "Premier Silken Handwraps",
+     "metaforgeSlug": "premier-silken-handwraps",
+     "itemId": 272619,
+     "icon": "inv_gauntlets_17"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Mooncloth Cord",
+    "metaforgeSlug": "premier-mooncloth-cord",
+    "armor": 48,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      8
+     ],
+     [
+      "Spirit",
+      8
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 18.",
+     "Increases damage and healing done by magical spells and effects by up to 6."
+    ],
+    "itemId": 273449,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_belt_22",
+    "horde": {
+     "name": "Premier Silken Sash",
+     "metaforgeSlug": "premier-silken-sash",
+     "itemId": 275437,
+     "icon": "inv_belt_22"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Mooncloth Leggings",
+    "metaforgeSlug": "premier-mooncloth-leggings",
+    "armor": 75,
+    "stats": [
+     [
+      "Stamina",
+      25
+     ],
+     [
+      "Intellect",
+      14
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 24.",
+     "Increases damage and healing done by magical spells and effects by up to 8."
+    ],
+    "itemId": 273447,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_pants_06",
+    "horde": {
+     "name": "Premier Silken Legguards",
+     "metaforgeSlug": "premier-silken-legguards",
+     "itemId": 272663,
+     "icon": "inv_pants_11"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Mooncloth Boots",
+    "metaforgeSlug": "premier-mooncloth-boots",
+    "armor": 59,
+    "stats": [
+     [
+      "Stamina",
+      19
+     ],
+     [
+      "Intellect",
+      10
+     ],
+     [
+      "Spirit",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 15.",
+     "Increases damage and healing done by magical spells and effects by up to 5."
+    ],
+    "itemId": 273443,
+    "itemLevel": 60,
+    "requiredLevel": 55,
+    "quality": "rare",
+    "icon": "inv_boots_07",
+    "horde": {
+     "name": "Premier Silken Walkers",
+     "metaforgeSlug": "premier-silken-walkers",
+     "itemId": 272611,
+     "icon": "inv_boots_05"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Champion's Investiture"
+  }
+ },
+ "epicSet": {
+  "name": "Field Marshal's Investiture",
+  "bonuses": [
+   {
+    "pieces": 2,
+    "text": "+20 Stamina."
+   },
+   {
+    "pieces": 3,
+    "text": "Increases the duration of your Psychic Scream spell by 1 sec."
+   },
+   {
+    "pieces": 6,
+    "text": "Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects."
+   }
+  ],
+  "note": "Wrist and waist are not part of the set (6 pieces: head, shoulders, chest, hands, legs, feet)",
+  "pieces": [
+   {
+    "slot": "Head",
+    "name": "Premier Field Marshal's Mooncloth Headdress",
+    "metaforgeSlug": "premier-field-marshals-mooncloth-headdress",
+    "armor": 85,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      14
+     ],
+     [
+      "Spirit",
+      13
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 34.",
+     "Increases damage and healing done by magical spells and effects by up to 11."
+    ],
+    "itemId": 273421,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_helmet_24",
+    "horde": {
+     "name": "Premier Warlord's Silken Cowl",
+     "metaforgeSlug": "premier-warlords-silken-cowl",
+     "itemId": 273434,
+     "icon": "inv_helmet_08"
+    }
+   },
+   {
+    "slot": "Shoulders",
+    "name": "Premier Marshal's Mooncloth Mantle",
+    "metaforgeSlug": "premier-marshals-mooncloth-mantle",
+    "armor": 78,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      10
+     ],
+     [
+      "Spirit",
+      10
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 27.",
+     "Increases damage and healing done by magical spells and effects by up to 9."
+    ],
+    "itemId": 273423,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_shoulder_02",
+    "horde": {
+     "name": "Premier General's Silken Mantle",
+     "metaforgeSlug": "premier-generals-silken-mantle",
+     "itemId": 273433,
+     "icon": "inv_shoulder_19"
+    }
+   },
+   {
+    "slot": "Chest",
+    "name": "Premier Field Marshal's Mooncloth Vestments",
+    "metaforgeSlug": "premier-field-marshals-mooncloth-vestments",
+    "armor": 107,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      15
+     ],
+     [
+      "Spirit",
+      9
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 42.",
+     "Increases damage and healing done by magical spells and effects by up to 14."
+    ],
+    "itemId": 273424,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_chest_cloth_02",
+    "horde": {
+     "name": "Premier Warlord's Silken Robes",
+     "metaforgeSlug": "premier-warlords-silken-robes",
+     "itemId": 273435,
+     "icon": "inv_chest_leather_01"
+    }
+   },
+   {
+    "slot": "Wrist",
+    "name": "Premier Knight-Captain's Mooncloth Bracers",
+    "metaforgeSlug": "premier-knight-captains-mooncloth-bracers",
+    "armor": 46,
+    "stats": [
+     [
+      "Stamina",
+      21
+     ],
+     [
+      "Intellect",
+      12
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 19.",
+     "Increases damage and healing done by magical spells and effects by up to 6."
+    ],
+    "itemId": 273425,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_bracer_09",
+    "horde": {
+     "name": "Premier Legionnaire's Silken Bracers",
+     "metaforgeSlug": "premier-legionnaires-silken-bracers",
+     "itemId": 273430,
+     "icon": "inv_bracer_07"
+    }
+   },
+   {
+    "slot": "Hands",
+    "name": "Premier Lieutenant Commander's Mooncloth Gloves",
+    "metaforgeSlug": "premier-lieutenant-commanders-mooncloth-gloves",
+    "armor": 65,
+    "stats": [
+     [
+      "Stamina",
+      29
+     ],
+     [
+      "Intellect",
+      13
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 27.",
+     "Increases damage and healing done by magical spells and effects by up to 9.",
+     "Gives you a 50% chance to avoid interruption caused by damage while casting Flash Heal."
+    ],
+    "itemId": 273427,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_gauntlets_14",
+    "horde": {
+     "name": "Premier Champion's Silken Gloves",
+     "metaforgeSlug": "premier-champions-silken-gloves",
+     "itemId": 273431,
+     "icon": "inv_gauntlets_27"
+    }
+   },
+   {
+    "slot": "Waist",
+    "name": "Premier Knight-Captain's Mooncloth Sash",
+    "metaforgeSlug": "premier-knight-captains-mooncloth-sash",
+    "armor": 59,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      12
+     ],
+     [
+      "Spirit",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 23.",
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 273428,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_belt_22",
+    "horde": {
+     "name": "Premier Legionnaire's Silken Cinch",
+     "metaforgeSlug": "premier-legionnaires-silken-cinch",
+     "itemId": 273432,
+     "icon": "inv_belt_13"
+    }
+   },
+   {
+    "slot": "Legs",
+    "name": "Premier Marshal's Mooncloth Pants",
+    "metaforgeSlug": "premier-marshals-mooncloth-pants",
+    "armor": 94,
+    "stats": [
+     [
+      "Stamina",
+      35
+     ],
+     [
+      "Intellect",
+      18
+     ],
+     [
+      "Spirit",
+      8
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 34.",
+     "Increases damage and healing done by magical spells and effects by up to 11."
+    ],
+    "itemId": 273422,
+    "itemLevel": 70,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_pants_06",
+    "horde": {
+     "name": "Premier General's Silken Leggings",
+     "metaforgeSlug": "premier-generals-silken-leggings",
+     "itemId": 273436,
+     "icon": "inv_pants_07"
+    }
+   },
+   {
+    "slot": "Feet",
+    "name": "Premier Knight-Champion's Mooncloth Sandals",
+    "metaforgeSlug": "premier-knight-champions-mooncloth-sandals",
+    "armor": 72,
+    "stats": [
+     [
+      "Stamina",
+      27
+     ],
+     [
+      "Intellect",
+      12
+     ],
+     [
+      "Spirit",
+      11
+     ]
+    ],
+    "equip": [
+     "Increases healing done by spells and effects by up to 23.",
+     "Increases damage and healing done by magical spells and effects by up to 7."
+    ],
+    "itemId": 273426,
+    "itemLevel": 68,
+    "requiredLevel": 60,
+    "quality": "epic",
+    "icon": "inv_boots_07",
+    "horde": {
+     "name": "Premier Centurion's Silken Boots",
+     "metaforgeSlug": "premier-centurions-silken-boots",
+     "itemId": 273429,
+     "icon": "inv_boots_05"
+    }
+   }
+  ],
+  "horde": {
+   "name": "Warlord's Investiture"
+  }
+ }
+}

@@ -124,3 +124,6 @@ Armor type is the class standard (neither source states it): Paladin/Warrior Pla
 
 ### Phase 3 summary
 11 PvP pages for 8 classes, 22 item lists (16 Alliance + 16 Horde items each) read from Metaforge. All pages: 16 cards, 16 icons, no console errors or failed requests, totals 59,200 + 95 Marks / 16,650 / 75,850, ticks kept after reload, Horde toggle persists, 375px without overflow. No unknown stat or price; no "stats not available yet" card was needed. Not done: browser-review of the new pages, real-phone test, first-card layout comparison beyond text order.
+
+### Browser-review fixes (2026-12-19, live site run on druid-feral-pvp)
+Hero subtitle now follows the faction (set name swapped); "Bought" is a full-width 48px row with a 28px box; card footers align across a row (card body grows, cost box has a two-line minimum); bronze focus ring on the Classes button; phone tab strip is a two-column grid (no lone full-width tab). Class icons: the nine menu icons are lazy-loaded inside the closed menu and all load once it opens (9/9, no failed requests); banner icon loads. They are hot-linked from wow.zamimg.com like the rest of the site's class icons.

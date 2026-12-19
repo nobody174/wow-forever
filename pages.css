@@ -226,4 +226,4 @@ body.pg-library #trips .book input[type="checkbox"]:checked{background-image:url
   color:var(--vellum-dim);text-decoration:none;background:var(--panel);border:1px solid var(--edge);border-bottom:2px solid var(--edge);border-radius:var(--radius)}
 .class-tabs a:hover{color:var(--vellum);border-bottom-color:var(--bronze-500)}
 .class-tabs a[aria-current="page"]{color:var(--gold-300);border-color:var(--gold-400);border-bottom:3px solid var(--gold-300);background:linear-gradient(180deg,rgba(var(--gold-rgb),.22),rgba(var(--gold-rgb),.06));box-shadow:0 0 10px rgba(var(--gold-rgb),.25)}
-@media (max-width:600px){.class-tabs{gap:4px}.class-tabs a{flex:1 1 auto;justify-content:center;padding:0 10px;font-size:13px;letter-spacing:.06em}}
+@media (max-width:600px){.class-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.class-tabs a{justify-content:center;text-align:center;padding:0 8px;font-size:13px;letter-spacing:.05em}}

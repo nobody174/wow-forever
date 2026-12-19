@@ -20,8 +20,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from sync_topbar import CSS as TOPBAR_CSS  # noqa: E402
 import sync_nav  # noqa: E402
 
-JS_V = 10   # ?v= of pvpgear.js; bump with a change to pvpgear.js (every generated page gets the same one)
-CSS_V = 9
+JS_V = 11   # ?v= of pvpgear.js; bump with a change to pvpgear.js (every generated page gets the same one)
+CSS_V = 11
 
 
 def render(d):

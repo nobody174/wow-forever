@@ -25,7 +25,7 @@
 .pvp-item.got .pvp-tip{opacity:.8;border-color:#3f8f4a}
 .pvp-item.got .pvp-bt{color:#6fd07a}
 .pvp-item.got .pvp-bt::before{content:"\2713  "}
-.pvp-tip{padding:10px 12px;background:rgba(10,10,18,.94);border:1px solid #3a3a46;border-radius:var(--radius);font:14px/1.45 var(--sans);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.pvp-tip{flex:1 1 auto;padding:10px 12px;background:rgba(10,10,18,.94);border:1px solid #3a3a46;border-radius:var(--radius);font:14px/1.45 var(--sans);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.6)}
 .pvp-tip .h{display:flex;gap:10px;align-items:flex-start}
 .pvp-tip img{flex:none;width:44px;height:44px;border:2px solid var(--q);border-radius:var(--radius);background:var(--stone-900)}
 .pvp-tip .nm{font:700 15px/1.25 var(--sans);color:var(--q)}
@@ -38,13 +38,14 @@
 .pvp-tip ul{list-style:none;margin:0;padding:0}
 .pvp-tip .sb{margin-top:6px}
 .pvp-rare{--q:var(--q-rare)}.pvp-epic{--q:var(--q-epic)}
-.pvp-cost{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 10px;font-size:16px;line-height:1.3;color:var(--vellum);background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
+.pvp-cost{min-height:64px;align-content:flex-start;display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 10px;font-size:16px;line-height:1.3;color:var(--vellum);background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
 .pvp-cost b{color:var(--gold-300);font-weight:700}
 .pvp-rank{padding:0 7px;border:1px solid var(--q-epic);border-radius:var(--radius);color:#d9a8ff}
 .pvp-lk{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px}
 .pvp-lk a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-300)}
-.pvp-bought{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;cursor:pointer}
-.pvp-bought input{width:24px;height:24px;margin:0;flex:none}
+.pvp-bought{display:flex;align-items:center;gap:12px;font-size:15px;min-height:48px;padding:0 12px;cursor:pointer;background:var(--stone-900);border:1px solid var(--edge);border-radius:var(--radius)}
+.pvp-bought:hover{border-color:var(--bronze-500)}
+body .pvp-bought input[type="checkbox"]:not([data-k]){width:28px;height:28px}
 .pvp-cmp{width:100%;border-collapse:collapse;font-size:14px}
 .pvp-cmp th,.pvp-cmp td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
 .pvp-cmp th{font:400 13px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}

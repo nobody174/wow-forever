@@ -125,7 +125,7 @@
   function build() {
     document.title = D.title + " — WoW Forever";
     document.getElementById("pvp-h1").textContent = D.title;
-    document.getElementById("pvp-tag").textContent = D.tagline;
+    document.getElementById("pvp-tag").textContent = D.tagline.split(D.setName).join(V(D).setName);
     var hn = document.getElementById("pvp-horde"); if (hn) hn.textContent = FACTION + ": " + V(D).setName + " set. Prices are the same for both factions.";
     if (D.setSlots) SET_SLOTS = D.setSlots;
     blue = D.blueSet.pieces; epic = D.epicSet.pieces;

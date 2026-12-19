@@ -33,6 +33,8 @@ def classes():
     pvp = {}
     for p in glob.glob(os.path.join(ROOT, "data", "pvp", "*.json")):
         d = json.load(open(p, encoding="utf-8"))
+        if "specKey" not in d:   # backgrounds.json, prices.json: not a gear page
+            continue
         page = "guides/%s-pvp.html" % d["specKey"]
         if os.path.exists(os.path.join(ROOT, page)):
             pvp[d["specKey"]] = page

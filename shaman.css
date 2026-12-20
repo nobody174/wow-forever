@@ -20,6 +20,7 @@
 .sg-name img.ic{width:28px;height:28px}
 .sg-tag{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:var(--radius);padding:1px 8px;white-space:nowrap}
 .sg-why{color:var(--muted);font-size:13.5px}
+.sg-kinds-note{text-align:center}
 .sg-note{color:#ffb454;font-size:13px}
 .sg p.sg-warn{margin-top:12px;color:var(--muted);font-size:13.5px}
 .sg p.sg-label{margin:14px 0 7px;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}

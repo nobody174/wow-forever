@@ -281,6 +281,7 @@
     SPECS.forEach(function (s) { button(bar, s[0], s[1], s[2]); });
     VIEWS.forEach(function (v) { button(sub, v, v.charAt(0).toUpperCase() + v.slice(1)); });
     var kinds = el("nav", "specs sg-sub");
+    var kindsNote = el("p", "sg-why"); kindsNote.hidden = true;
     GROUPS.forEach(function (k) { button(kinds, k[0], k[1], PURPOSE[k[0]]); });
     var empty = el("p", "sg-why", "Nothing matches your search on this page."), pages = {};
     VIEWS.forEach(function (v) { pages[v] = el("div"); });
@@ -332,7 +333,7 @@
       x[1].forEach(function (v) { var li = el("li"); li.append(anchor(v[0], v[1])); ul.append(li); });
       if (x[1].length) pages.sources.append(box);
     });
-    root.append(bar, sub, kinds, q, empty, pages.builds, pages.macros, pages.sources);
+    root.append(bar, sub, kinds, kindsNote, q, empty, pages.builds, pages.macros, pages.sources);
     host.textContent = ""; host.append(root);
 
     var spec = "", view = "builds", kind = "raid";
@@ -360,6 +361,10 @@
         b.disabled = !BUILDS.some(function (x) { return (!spec || x[0] === spec) && tabs(x).indexOf(b.dataset.k) >= 0; });
         if (b.disabled) b.title = "No " + b.textContent.toLowerCase() + " for this spec yet"; else b.removeAttribute("title");
       });
+      var offKinds = [].filter.call(kinds.querySelectorAll("button"), function (b) { return b.disabled; }).map(function (b) { return b.textContent.toLowerCase(); });
+      var sb = spec && spec !== "all" ? bar.querySelector('button[data-k="' + spec + '"]') : null;
+      kindsNote.textContent = offKinds.length ? "No " + offKinds.join(" or ") + " build yet for " + (sb ? sb.textContent : cls) + "." : "";
+      kindsNote.hidden = view !== "builds" || !offKinds.length;
       root.querySelectorAll("h3[data-s]").forEach(function (h) { h.hidden = view === "builds" && !!spec; });
       hideTip(); filter();
     };

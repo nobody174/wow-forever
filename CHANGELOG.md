@@ -8,6 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-19 (Talent calculator, first visit)
+- When you open the Talent calculator for the first time (no class in the link, none saved), it now opens the Druid trees with the line "Showing Druid. Pick your class above to open its trees." instead of showing only the class buttons. The Druid is not saved as your class until you pick one.
+
 ## 2026-12-19 (fixes from the fresh-eyes review)
 - "All Hunter macros" (and the same link on every spec page, and the Macros card on every class page) now opens the Macros page on that class; before, it opened whichever class was saved.
 - Builds and Talents: "Bound Builds" is now "My saved builds", "Group picks" is "Suggested builds", the "+5 points" button says "Talented perk: +5 points" and the Level badge says "Talented +5" when the perk is on.

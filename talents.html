@@ -423,8 +423,12 @@ p.lede{color:var(--muted);max-width:60ch;margin:0 auto}
     if (!raw) return;
     var id = slash === -1 ? h : h.slice(0, slash), code = slash === -1 ? "" : TC.cleanCode(h.slice(slash + 1));
     if (!TC.classById(id)) { var mine = null; try { mine = localStorage.getItem("wf-my-class"); } catch (err) { /* private mode */ } id = calc ? calc.cls.id : (mine && TC.classById(mine) ? mine : ""); code = ""; }
-    $("pick").hidden = !!id;
-    if (id) show(id, code); else renderRoster(null);   // first visit: nobody has chosen a class yet
+    // First visit, no class chosen yet: open the first class (not saved as "your class") so the page is never just a row of buttons.
+    var first = !id;
+    if (first) id = TC.CLASSES[0].id;
+    $("pick").hidden = !first;
+    if (first) $("pick").textContent = "Showing " + TC.classById(id).name + ". Pick your class above to open its trees.";
+    show(id, code);
   }
 
   // The Rites popover: the Talented switch, tucked away.

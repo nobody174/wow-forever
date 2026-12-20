@@ -8,6 +8,10 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-20 (Builds: note under the filter row)
+
+- When a build type is greyed out (for example Leveling for Hunter), a line under the filter row now says why: "No leveling build yet for Hunter." Before, the reason was only a hover tooltip, so phones never saw it.
+
 ## 2026-12-20 (Talents credit link)
 
 - Phone: the Wowhead credit link at the bottom of the Talent calculator has a 44px tap area. The text does not move.

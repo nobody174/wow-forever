@@ -260,6 +260,8 @@ body.home .topbar .site-title::after{content:"";position:absolute;left:50%;botto
 .addon-latest a{gap:.5em;padding:0 14px;color:var(--vellum);font-size:15px;text-decoration:none;background:rgba(var(--abyss-rgb),.72);border:1px solid var(--bronze-700);border-radius:var(--radius);text-shadow:0 1px 2px #000}.addon-latest a:hover{color:var(--gold-300)}
 .addon-latest b{color:var(--gold-300);font-weight:700}
 @media (max-width:700px){.portals{grid-template-columns:1fr}}
+/* phone: news headline and "whole chronicle" links get a 44px tap area without moving the text */
+@media (max-width:700px){.chronicle a{padding:10px 0;margin:-5px 0 -8px}.more{padding:10px 0;margin:0 0 -10px}}
 @media (max-width:900px){.shelf-row{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}}
 @media (max-width:560px){
   .road{padding:0 12px 40px}

@@ -8,6 +8,10 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-20 (Home news links)
+
+- Phone: the news headlines and "The whole chronicle" link on the home page have a 44px tap area, and the "Road to Forever" word in every page footer is 44px tall. The text stays where it was.
+
 ## 2026-12-20 (Builds: note centred, same wording as the tooltip)
 
 - The note under the Builds filter row is centred and reads "Leveling: no build for Hunter yet.", the same words as the greyed button's tooltip.

@@ -8,6 +8,10 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-20 (Talents credit link)
+
+- Phone: the Wowhead credit link at the bottom of the Talent calculator has a 44px tap area. The text does not move.
+
 ## 2026-12-20 (Library Books tags)
 
 - The small tags on Library Books (Group, Bonus, L60, Alliance-only) are 13px instead of 11.5px.

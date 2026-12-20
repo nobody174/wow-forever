@@ -8,6 +8,10 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
+## 2026-12-20 (Professions source links)
+
+- Phone: the ForeverChanges, WCLBox and AHledger source links on Professions now have a 44px tap area. The text does not move.
+
 ## 2026-12-19 (Talent calculator, first visit)
 - When you open the Talent calculator for the first time (no class in the link, none saved), it now opens the Druid trees with the line "Showing Druid. Pick your class above to open its trees." instead of showing only the class buttons. The Druid is not saved as your class until you pick one.
 

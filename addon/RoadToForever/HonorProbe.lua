@@ -14,6 +14,7 @@ local Probe = {}
 R2F.HonorProbe = Probe
 
 local HONOR_CURRENCY = 1792      -- what VoidHonor reads as Honor (cap 25,000)
+local RANK_CURRENCY = 3468       -- "Rank Points", seen as a quest reward (probe 0.99.2)
 local RANK_FACTION = 2800        -- "PvP Rank Points" (WarlordRank, ForeverPvPLeaderboards)
 local RANK_MAX = 14
 local WATCHED = { "CURRENCY_DISPLAY_UPDATE", "UPDATE_FACTION", "MAJOR_FACTION_RENOWN_LEVEL_CHANGED",
@@ -53,12 +54,12 @@ local function try(fn, ...)
   return unpack(res, 2)
 end
 
-local function honorCurrency()
+local function currency(id)
   local C = _G.C_CurrencyInfo
   if not (C and C.GetCurrencyInfo) then out("currency: no C_CurrencyInfo.GetCurrencyInfo") return end
-  local info, err = try(C.GetCurrencyInfo, HONOR_CURRENCY)
-  if info == nil then out("currency " .. HONOR_CURRENCY .. ": nothing (" .. str(err) .. ")") return end
-  out("currency " .. HONOR_CURRENCY .. ": " .. fields(info))
+  local info, err = try(C.GetCurrencyInfo, id)
+  if info == nil then out("currency " .. id .. ": nothing (" .. str(err) .. ")") return end
+  out("currency " .. id .. ": " .. fields(info))
 end
 
 -- Every currency in the list whose name looks PvP-related, with its id when the link gives one.
@@ -205,9 +206,10 @@ local function quests()
 end
 
 function Probe.Run()
-  out("start (rank faction " .. RANK_FACTION .. ", honor currency " .. HONOR_CURRENCY .. ")")
+  out("start (rank faction " .. RANK_FACTION .. ", honor currency " .. HONOR_CURRENCY .. ", rank currency " .. RANK_CURRENCY .. ")")
   where()
-  honorCurrency()
+  currency(HONOR_CURRENCY)
+  currency(RANK_CURRENCY)
   currencyList()
   rankFaction()
   weekly()
@@ -227,7 +229,12 @@ local function onEvent(_, event, a, b, c, d, e)
   local C, CM = _G.C_CurrencyInfo, _G.C_MajorFactions
   local honor = C and C.GetCurrencyInfo and try(C.GetCurrencyInfo, HONOR_CURRENCY)
   local rank = CM and CM.GetMajorFactionProgressionInfo and try(CM.GetMajorFactionProgressionInfo, RANK_FACTION)
+  local points = C and C.GetCurrencyInfo and try(C.GetCurrencyInfo, RANK_CURRENCY)
   if type(honor) == "table" then line = line .. " | honor=" .. str(honor.quantity) end
+  if type(points) == "table" then
+    line = line .. " | rankcur=" .. str(points.quantity) .. " wk=" .. str(points.quantityEarnedThisWeek) ..
+           "/" .. str(points.maxWeeklyQuantity) .. " tot=" .. str(points.totalEarned)
+  end
   if type(rank) == "table" then
     line = line .. " | rank=" .. str(rank.renownLevel) .. " pts=" .. str(rank.renownReputationEarned)
   end

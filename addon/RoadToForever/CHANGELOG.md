@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## 0.99.3 (2026-12-21)
+- `/r2f debug honorprobe` also reads the Rank Points currency, and its watch log shows it next to honor and rank. It only reads; nothing else changes in game.
+
 ## 0.99.2 (2026-12-21)
 - `/r2f debug honorprobe` now also prints what each PvP quest in your log pays and asks (currencies, reputation, money, experience, objectives). It only reads; nothing else changes in game.
 

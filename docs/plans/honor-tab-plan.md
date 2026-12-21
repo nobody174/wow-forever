@@ -74,7 +74,13 @@ First probe run 2026-12-21 on the release client (ledger rows C30 and C31). **Co
 - Old getters still there: `GetPVPLifetimeStats` (honorable kills, then 6), `GetPVPSessionStats`,
   `GetPVPYesterdayStats` (honorable kills, contribution). Gone: this week, last week, `UnitPVPRank`, `GetHonorCurrency`.
 - Weekly quests are "Field of Honor: Week N" (quest 96914 = Week 3).
-- Rank points are **not** a currency, so the currency list shows only Honor Points.
+- Rank points are **not in the currency list** (it shows only Honor Points), but a currency **Rank Points, id 3468**
+  exists: it appears as a quest reward. Whether `GetCurrencyInfo(3468)` can be read, and whether it carries weekly
+  fields, is the next probe. If it works it is a better source for per-match rank points than the faction delta.
+- A weekly pays **300 honor and 750 rank points** ("Field of Honor: Week 4", quest 96915). Its objective is a count
+  of one battleground type ("Complete 3 Arathi Basin Battlegrounds"), readable as `numFulfilled / numRequired`.
+- The second value of `GetPVPLifetimeStats` is the classic rank number, renown rank + 4 (6 at rank 2, 7 at rank 3).
+  Not worth showing.
 
 **Consequence for the design:** the weekly cap only matters near the cap. A character at 2,545 points with a cap
 of 19,100 is far below it, so the tab shows "room this week" mainly as a bar and a number, and warns only when close.
@@ -85,13 +91,13 @@ of 19,100 is far below it, so the tab shows "room this week" mainly as a bar and
 |---|---|
 | Rank points per win and loss, normal and weekly bonus battleground | Pace and "best way to earn rank points" |
 | Honor per win and loss per battleground, honor per HK | Honor averages |
-| Rank points and honor from a Field of Honor weekly turn-in, and the quest reward fields | Weekly block |
+| Does `GetCurrencyInfo(3468)` (Rank Points) read, with weekly fields? | Reader and cap |
+| Do the weekly's rewards match what a turn-in really adds (750 rank points, 300 honor)? | Weekly block |
 | Whether Alterac Valley gives honor only | "Did it count?" reasons |
-| What the second value of `GetPVPLifetimeStats` (6) is | Possibly a classic-style highest rank, only worth showing if meaningful |
 | Whether "For Great Honor" (+10% honor) changes the numbers | Estimates |
 | Which events fire for honor gain per kill (chat honor gain text) | HK honor |
 
-Next probe: play one battleground and one weekly turn-in with `watch` on, and paste the lines.
+Next probe (0.99.3): also read currency 3468. Then play one battleground and one weekly turn-in with `watch` on, and paste the lines.
 Optional probe addition: print the reward fields of the Field of Honor quest in the log
 (`C_QuestLog.GetQuestRewardCurrencies`, `GetQuestLogRewardInfo`) so the weekly's rank points can be read before
 turning it in.

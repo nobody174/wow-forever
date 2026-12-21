@@ -152,7 +152,36 @@ local function where()
       " level=" .. str(_G.UnitLevel and UnitLevel("player")))
 end
 
--- Quest log entries that look PvP-related, with their ids.
+-- What one quest pays and asks, by quest id (nothing here selects a quest or changes the log): currencies, reputation
+-- (the major-faction rewards are where rank points would show), money, experience and the objective texts.
+function Probe.QuestRewards(questID)
+  local Q = _G.C_QuestLog
+  if not (Q and questID) then return end
+  local function line(label, value)
+    if value ~= nil then out("  " .. label .. ": " .. value) end
+  end
+  local function list(t)
+    if type(t) ~= "table" then return nil end
+    local parts = {}
+    for i, entry in ipairs(t) do parts[#parts + 1] = "[" .. i .. "] " .. fields(entry) end
+    return #parts > 0 and table.concat(parts, " ") or "(none)"
+  end
+  if Q.GetQuestRewardCurrencies then line("currencies", list(try(Q.GetQuestRewardCurrencies, questID)) or "-") end
+  if Q.GetQuestLogMajorFactionReputationRewards then
+    line("major faction rewards", list(try(Q.GetQuestLogMajorFactionReputationRewards, questID)) or "-")
+  end
+  if _G.GetQuestLogRewardMoney then line("money", str(try(_G.GetQuestLogRewardMoney, questID))) end
+  if _G.GetQuestLogRewardXP then line("xp", str(try(_G.GetQuestLogRewardXP, questID))) end
+  if Q.GetQuestObjectives then
+    local objectives = try(Q.GetQuestObjectives, questID)
+    local text = list(objectives)
+    line("objectives", text or "-")
+  end
+  if Q.GetQuestTagInfo then line("tag", fields(try(Q.GetQuestTagInfo, questID)) or "-") end
+  if Q.IsComplete then line("complete", str(try(Q.IsComplete, questID))) end
+end
+
+-- Quest log entries that look PvP-related, with their ids and what each one pays.
 local function quests()
   local Q = _G.C_QuestLog
   if not (Q and Q.GetNumQuestLogEntries and Q.GetInfo) then out("quests: no C_QuestLog") return end
@@ -168,6 +197,7 @@ local function quests()
          or low:find("pvp") or low:find("field") then
         found = found + 1
         out("quest " .. str(info.questID) .. ": " .. title)
+        Probe.QuestRewards(info.questID)
       end
     end
   end

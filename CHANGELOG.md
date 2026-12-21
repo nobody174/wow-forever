@@ -8,8 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
-## 2026-12-21 (Honor probe, addon 0.99.1)
+## 2026-12-21 (Honor probe, addon 0.99.1 and 0.99.2)
 
+- Addon 0.99.2: the probe also prints the rewards and objectives of PvP quests in the log.
 - Addon 0.99.1: `/r2f debug honorprobe` (read-only, temporary) to settle the facts for the honor tab rework; plan in `docs/plans/honor-tab-plan.md`.
 
 ## 2026-12-20 (Home news links)

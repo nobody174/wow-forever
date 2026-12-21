@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## 0.99.2 (2026-12-21)
+- `/r2f debug honorprobe` now also prints what each PvP quest in your log pays and asks (currencies, reputation, money, experience, objectives). It only reads; nothing else changes in game.
+
 ## 0.99.1 (2026-12-21)
 - New troubleshooting tool for the coming honor tab: `/r2f debug honorprobe` prints what the game says about honor, rank points and the weekly cap, and `/r2f debug honorprobe watch` logs one battleground as it happens. It only reads; nothing else changes in game.
 

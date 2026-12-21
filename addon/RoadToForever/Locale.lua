@@ -1023,6 +1023,7 @@ R2F.L = {
     "/r2f debug corpse  what the corpse arrow can see (run it as a ghost)",
     "/r2f debug talentdump  saves the game's talent tree (names, ranks, positions, prerequisites) to the saved file for a talent check",
   },
+    "/r2f debug honorprobe  what the game says about honor, rank points and the weekly cap (add watch to log one battleground)",
 
   DIAG_TD_COMBAT = "talent dump: not in combat, try again after the fight.",
   DIAG_TD_NOAPI = "talent dump: this game has no C_Traits talent API.",

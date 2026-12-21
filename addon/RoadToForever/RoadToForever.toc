@@ -51,6 +51,7 @@ CombatBanner.lua
 Tracking.lua
 Buffs.lua
 Diagnostics.lua
+HonorProbe.lua
 Gameplay.lua
 GameplayExtras.lua
 ActionBars.lua

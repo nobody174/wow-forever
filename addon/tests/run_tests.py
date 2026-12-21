@@ -4717,6 +4717,16 @@ def test_step6_ui(templates, fx):
     lua.execute("R2F.MainWindow.Hide()")
     slash("  MACROS ")
     check(MW.IsShown() is True and MW.CurrentTab() == "macros" and lua.eval("R2F.MacroBook.IsShown()") is True,
+    T.chat = lua.table()
+    slash("honorprobe")
+    probe_chat = " ".join(chat_lines(lua))
+    check("honorprobe: start" in probe_chat and "honorprobe: done" in probe_chat,
+          "/r2f honorprobe runs to the end even where the honor and rank APIs are missing")
+    T.chat = lua.table()
+    slash("debug honorprobe watch")
+    slash("debug honorprobe watch")
+    check("watching" in " ".join(chat_lines(lua)) and "stopped watching" in " ".join(chat_lines(lua)),
+          "/r2f honorprobe watch starts and stops the event log")
           "/r2f macros (any case/spaces) opens the Macros tab")
     slash("macros")
     check(MW.IsShown() is True, "/r2f macros on the Macros tab keeps it open (opens, doesn't toggle)")

@@ -268,6 +268,7 @@ local DEBUG = {
   clearcasting = function() R2F.Clearcasting.Debug() end,
   bars = function() R2F.ActionBars.Debug() end,
   corpse = function() R2F.Nav.DebugCorpse() end,
+  honorprobe = function(arg) R2F.HonorProbe.Command(arg) end,
 }
 local DEBUG_ALIASES = { rankdebug = "rank", profdebug = "profs" }
 R2F.DEBUG = DEBUG

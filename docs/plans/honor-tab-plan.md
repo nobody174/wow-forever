@@ -43,12 +43,6 @@ These are third-party claims, so each one is checked in game (Step 0) before the
 - Events that fire on a change: `CURRENCY_DISPLAY_UPDATE`, `UPDATE_FACTION`, `MAJOR_FACTION_RENOWN_LEVEL_CHANGED`,
   `PLAYER_PVP_KILLS_CHANGED`. Bursts are read once, half a second later.
 
-**Where the sources disagree (probe settles it):**
-
-- Weekly cap size. One addon says the launch-week cap was Rank 5, another has a table where week 1 reaches
-  Rank 3 and quotes caps like 16,600 and 19,100 later in the season.
-- How the weekly cap is expressed: a rank, or a rank-point total.
-
 **Ideas worth taking:**
 
 - *Did it count?* A log of every change to rank points and honor, with the cause, and a plain reason when
@@ -63,25 +57,44 @@ These are third-party claims, so each one is checked in game (Step 0) before the
 - Out of scope: battleground call boxes, win predictor, bounty and sightings, leaderboards and anything that
   talks to other players or to a website.
 
-## Step 0: confirm the facts in game (blocks the rest)
+## Step 0: confirm the facts in game (partly done)
 
-Check the findings ledger in the WoW dev support folder first, then the owner checks in game. Write each answer
-back to the ledger as a generalized row.
+First probe run 2026-12-21 on the release client (ledger rows C30 and C31). **Confirmed:**
+
+- Honor is currency 1792, `maxQuantity` 25,000, **no weekly honor limit**. `totalEarned` and `quantityEarnedThisWeek`
+  stay 0, so we track gains ourselves from snapshots.
+- Rank is major faction 2800. `GetMajorFactionProgressionInfo(2800)` gives rank (`renownLevel`), points into the rank
+  (`renownReputationEarned`), the cost of the next rank (`renownLevelThreshold`), `maxLevel` 14, `weekNumber`, and the
+  **weekly cap as a rank** (`currentWeekProgressiveMaxLevel`: 12 in week 7, 11 the week before, so it rises one rank
+  a week). The rank table matches the addons exactly (750 to 24,750 in total).
+- Weekly cap in points = the rank table at the cap rank. Week 7 cap = rank 12 = 19,100 points in total. Total points
+  of a character = table[rank] + points into the rank (owner: rank 2, 895 / 1,050, so 2,545).
+- `C_Reputation.GetFactionDataByID(2800)` answers nothing: use `C_MajorFactions` only.
+- Weekly reset: `C_DateAndTime.GetSecondsUntilWeeklyReset()` works (next one Wed 2026-12-23 about 04:00 UTC).
+- Old getters still there: `GetPVPLifetimeStats` (honorable kills, then 6), `GetPVPSessionStats`,
+  `GetPVPYesterdayStats` (honorable kills, contribution). Gone: this week, last week, `UnitPVPRank`, `GetHonorCurrency`.
+- Weekly quests are "Field of Honor: Week N" (quest 96914 = Week 3).
+- Rank points are **not** a currency, so the currency list shows only Honor Points.
+
+**Consequence for the design:** the weekly cap only matters near the cap. A character at 2,545 points with a cap
+of 19,100 is far below it, so the tab shows "room this week" mainly as a bar and a number, and warns only when close.
+
+**Still unknown (needs a battleground and a quest turn-in with `/r2f honorprobe watch`):**
 
 | Question | Why it matters |
 |---|---|
-| Do currency 1792 and faction 2800 read the way the addons say? | The whole reader |
-| Weekly cap this week: value, and is it a rank or a point total? When is the reset? | Cap bar, "room this week" |
-| Rank thresholds from `GetTotalReputationForRenownLevel` against the table above | Rank block, ETA |
-| Rank points per win and loss, normal and weekly bonus battleground | Pace and "best way to earn" |
+| Rank points per win and loss, normal and weekly bonus battleground | Pace and "best way to earn rank points" |
 | Honor per win and loss per battleground, honor per HK | Honor averages |
-| Which battlegrounds give no rank points (AV) | "Did it count?" reasons |
-| Which quests give rank points and how much each | Weekly block |
-| Does "For Great Honor" (+10% honor) change any of these numbers? | Estimates |
-| Does honor have a weekly limit of its own, or only the 25,000 total? | Cap bar |
+| Rank points and honor from a Field of Honor weekly turn-in, and the quest reward fields | Weekly block |
+| Whether Alterac Valley gives honor only | "Did it count?" reasons |
+| What the second value of `GetPVPLifetimeStats` (6) is | Possibly a classic-style highest rank, only worth showing if meaningful |
+| Whether "For Great Honor" (+10% honor) changes the numbers | Estimates |
+| Which events fire for honor gain per kill (chat honor gain text) | HK honor |
 
-Probe step: a throwaway `/r2f honorprobe` command that prints each of these reads on one line, so the owner can
-paste the result instead of describing screens. Remove it after Step 0.
+Next probe: play one battleground and one weekly turn-in with `watch` on, and paste the lines.
+Optional probe addition: print the reward fields of the Field of Honor quest in the log
+(`C_QuestLog.GetQuestRewardCurrencies`, `GetQuestLogRewardInfo`) so the weekly's rank points can be read before
+turning it in.
 
 ## Step 1: Readers
 
@@ -209,8 +222,8 @@ relog inside a match, and the weekly reset.
 
 ## Risks
 
-- The addons' descriptions of the rank system may be out of date or wrong in places. They already disagree on the
-  weekly cap. Step 0 exists to settle that before any code is written.
+- The addons' descriptions of the rank system matched the game on rank, thresholds and the weekly cap (probe, 2026-12-21).
+  The per-match rank points and honor numbers are still unconfirmed until the battleground probe.
 - Getters may return secret values or nil. Every read is guarded, as in the AV code.
 - Per-hour figures are only as good as the match log, so early advice is rough and the tab says so.
 - Do not copy code from the reference addons (VoidHonor is GPL-3.0). Use facts and ideas only.

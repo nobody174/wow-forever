@@ -206,7 +206,8 @@ local function quests()
 end
 
 function Probe.Run()
-  out("start (rank faction " .. RANK_FACTION .. ", honor currency " .. HONOR_CURRENCY .. ", rank currency " .. RANK_CURRENCY .. ")")
+  out("start (rank faction " .. RANK_FACTION .. ", honor currency " .. HONOR_CURRENCY ..
+      ", rank currency " .. RANK_CURRENCY .. ")")
   where()
   currency(HONOR_CURRENCY)
   currency(RANK_CURRENCY)

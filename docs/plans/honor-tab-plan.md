@@ -75,10 +75,13 @@ First probe run 2026-12-21 on the release client (ledger rows C30 and C31). **Co
   `GetPVPYesterdayStats` (honorable kills, contribution). Gone: this week, last week, `UnitPVPRank`, `GetHonorCurrency`.
 - Weekly quests are "Field of Honor: Week N" (quest 96914 = Week 3).
 - Rank points are **not in the currency list** (it shows only Honor Points), but a currency **Rank Points, id 3468**
-  exists: it appears as a quest reward. Whether `GetCurrencyInfo(3468)` can be read, and whether it carries weekly
-  fields, is the next probe. If it works it is a better source for per-match rank points than the faction delta.
+  exists, but only as a label on quest rewards: `GetCurrencyInfo(3468)` answers `quantity=0`, `maxQuantity=0`,
+  `discovered=false`, no weekly fields. **Rank points can only be read through faction 2800** (rank plus points
+  into the rank, so total = table[rank] + earned). Per-match rank points = the change in that total.
 - A weekly pays **300 honor and 750 rank points** ("Field of Honor: Week 4", quest 96915). Its objective is a count
-  of one battleground type ("Complete 3 Arathi Basin Battlegrounds"), readable as `numFulfilled / numRequired`.
+  of one battleground type, readable as `numFulfilled / numRequired`. Week 4: "Complete 3 Arathi Basin
+  Battlegrounds"; week 5: "Kill 25 players in Arathi Basin". The objective changes every week, so the tab shows the
+  quest's own objective text and progress, nothing hard-coded. Quest ids run in steps (96914, 96915, 96916 for weeks 3 to 5).
 - The second value of `GetPVPLifetimeStats` is the classic rank number, renown rank + 4 (6 at rank 2, 7 at rank 3).
   Not worth showing.
 
@@ -91,13 +94,12 @@ of 19,100 is far below it, so the tab shows "room this week" mainly as a bar and
 |---|---|
 | Rank points per win and loss, normal and weekly bonus battleground | Pace and "best way to earn rank points" |
 | Honor per win and loss per battleground, honor per HK | Honor averages |
-| Does `GetCurrencyInfo(3468)` (Rank Points) read, with weekly fields? | Reader and cap |
 | Do the weekly's rewards match what a turn-in really adds (750 rank points, 300 honor)? | Weekly block |
 | Whether Alterac Valley gives honor only | "Did it count?" reasons |
 | Whether "For Great Honor" (+10% honor) changes the numbers | Estimates |
 | Which events fire for honor gain per kill (chat honor gain text) | HK honor |
 
-Next probe (0.99.3): also read currency 3468. Then play one battleground and one weekly turn-in with `watch` on, and paste the lines.
+No more probe builds needed: play one battleground and one weekly turn-in with `watch` on, and paste the lines.
 Optional probe addition: print the reward fields of the Field of Honor quest in the log
 (`C_QuestLog.GetQuestRewardCurrencies`, `GetQuestLogRewardInfo`) so the weekly's rank points can be read before
 turning it in.
@@ -177,10 +179,41 @@ Window width stays 622. Top to bottom:
 6. **Did it count?** the last few changes with cause.
 7. **Recent matches:** When, BG, Result, Honor, RP, Time, KB, HK, Deaths. Ten rows.
 
-That is a lot for one page, so the likely shape is three sub-pages (Standing, Battlegrounds, Matches) with the
-same tab pattern the other panels use. Decide when the layout preview shows it. Follow the design system: bronze
+That is a lot for one page, so the shape is three sub-pages (Standing, Battlegrounds, Matches) with the
+same tab pattern the other panels use, as drawn in the mock above. Confirm with `layout_preview.py` once real widgets exist. Follow the design system: bronze
 buttons, hairline/panel frames, one relic per screen, theme tokens only. Milestone and cap-reached messages go
 through the existing alert code, nothing new.
+
+## UI ideas (from the four addons, fitted to our design system)
+
+Static mock: [honor-tab-mock.html](honor-tab-mock.html) (open it in a browser; buttons switch the state: weekly ready,
+nothing pending, near the cap, inside a battleground). It uses the addon's own palette and fonts, real probe numbers
+for the standing, and clearly marked sample data for matches. Not shipped.
+
+**Take:**
+
+1. **Three stacked bars:** Next rank, Weekly cap, Rank 14. Label left, "95 / 1,350 (7%)" right, quartile ticks, hairline
+   border, bronze fill. On the Rank 14 bar a gold line marks this week's cap.
+2. **A striped "pending" segment** on the Next rank and Weekly cap bars when a weekly is complete but not turned in
+   (+750). Shows where you land before you click.
+3. **A "Next:" strip** at the top: the one relic on the page. One sentence from rules: turn in the weekly, queue the
+   best battleground, you are at the cap, or you are inside a match.
+4. **Card grid** (panel frames): Honor of 25,000, Today, This week, Honorable kills.
+5. **"Did it count?"** list: the cause next to each change, and a plain reason when a change gave nothing (at the cap,
+   or Alterac Valley gives honor only).
+6. **By-battleground table** with the best row marked, a click on a row filters Matches, and a tooltip per row.
+7. **Outcome filter pills** (All / Won / Lost) with a "filter: X [x]" chip in Matches.
+8. **Honest labels:** "not enough matches yet" and "estimate" until a battleground has about 3 wins and 3 losses.
+9. **Live line** while inside a battleground: "This match so far: +312 honor".
+10. **Rank roadmap tooltip** on the rank bar: ranks 1 to 14 with cumulative points and a line at this week's cap.
+11. **Rank-up and cap-reached message** through our existing alert code, our own art only.
+
+**Later (ROADMAP, not this release):** season recap card for screenshots; honor shop ("can buy now", "save up");
+PvP quest list.
+
+**Leave:** glossy bars, sparks, glows, gradients and corner accents (against "no new hard-coded colours, radius 2px,
+one relic per screen"); embedding into Blizzard's PvP frame (taint risk); battleground call boxes, win predictor,
+sightings, leaderboards and anything that shares data with other players or a website.
 
 ## Step 6: Wiring and housekeeping
 

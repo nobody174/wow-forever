@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honor tab mock (not shipped)</title>
+<!--
+  Static mock of the reworked PvP tab (docs/plans/honor-tab-plan.md, "UI ideas"). Not part of the site and not linked from it.
+  Colours and fonts are the addon's own tokens (theme.css / addon Theme.lua "codex"). Frame tiers: hairline, panel, relic (one).
+  Real numbers (rank 4, 95/1,350, cap rank 12, honor 8,504, 3,295 kills, weekly 750 rp + 300 honor) come from the probe of
+  2026-12-21. Everything about single matches and per-battleground averages is SAMPLE DATA: no match has been measured yet.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Marcellus+SC&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#07080B; --stone-900:#0F0E0D; --stone-800:#181614; --stone-700:#23201C; --stone-600:#302B25;
+  --bronze-700:#5C4527; --bronze-500:#8C6A3C; --gold-400:#C9A45C; --gold-300:#E8C77A; --gold-quest:#FFD100;
+  --vellum:#E9DFC7; --vellum-dim:#B9AE96; --ink-faint:#9B917E; --fel:#7CDB5A; --blood:#C2413A; --warn:#E8A33D;
+  --radius:2px;
+}
+*{box-sizing:border-box}
+html{background:#050505}
+body{margin:0;padding:24px;font-family:"Alegreya Sans",system-ui,sans-serif;font-size:16px;color:var(--vellum);
+  display:flex;flex-direction:column;align-items:center;gap:14px}
+.note{max-width:849px;font-size:14px;color:var(--vellum-dim);line-height:1.45}
+.note b{color:var(--gold-300)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:849px;width:100%}
+.controls span{color:var(--vellum-dim);font-size:14px}
+
+/* the window */
+.win{width:849px;background:var(--stone-800);border:2px solid var(--bronze-500);border-radius:var(--radius);
+  box-shadow:0 0 0 1px #000,0 20px 60px #000;position:relative}
+.titlebar{height:48px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--bronze-700);
+  background:linear-gradient(180deg,var(--stone-600),var(--stone-800));font-family:"Cinzel",serif;font-weight:700;
+  font-size:24px;letter-spacing:.04em;color:var(--gold-quest);text-shadow:0 2px 0 #000}
+.tabs{display:flex;gap:6px;padding:8px 14px 0;border-bottom:1px solid var(--bronze-700);background:var(--stone-900)}
+.tab{padding:6px 22px;font-family:"Cinzel",serif;font-weight:700;font-size:14px;color:var(--vellum-dim);
+  border:1px solid var(--bronze-700);border-bottom:0;background:var(--stone-700);border-radius:var(--radius) var(--radius) 0 0}
+.tab.on{color:var(--gold-300);background:var(--stone-800);border-color:var(--bronze-500)}
+.body{padding:16px 24px 22px;background:var(--stone-800);min-height:610px}
+
+/* sub-pages row (our existing tab pattern, smaller) */
+.sub{display:flex;gap:6px;margin:0 0 14px}
+.sub button{font:700 13px "Cinzel",serif;letter-spacing:.03em;color:var(--vellum-dim);background:var(--stone-700);
+  border:1px solid var(--bronze-700);border-radius:var(--radius);padding:5px 16px;cursor:pointer}
+.sub button.on{color:var(--gold-300);border-color:var(--bronze-500);background:var(--stone-600)}
+
+h2{font:400 16px "Marcellus SC",serif;letter-spacing:.06em;color:var(--gold-300);margin:0}
+h3{font:400 14px "Marcellus SC",serif;letter-spacing:.06em;color:var(--gold-300);margin:18px 0 8px}
+.dim{color:var(--vellum-dim)} .faint{color:var(--ink-faint)}
+.good{color:var(--fel)} .bad{color:var(--blood)} .gold{color:var(--gold-300)}
+
+.check{display:flex;align-items:center;gap:10px;margin:8px 0 14px}
+.box{width:18px;height:18px;border:1px solid var(--bronze-500);background:var(--stone-900);border-radius:var(--radius);
+  display:grid;place-items:center;color:var(--gold-300);font-size:14px;line-height:1}
+
+/* hairline / panel / relic frames */
+.hair{border:1px solid var(--bronze-700);border-radius:var(--radius)}
+.panel{border:1px solid var(--bronze-700);background:var(--stone-700);border-radius:var(--radius);padding:10px 12px}
+.relic{border:1px solid var(--gold-400);background:var(--stone-700);border-radius:var(--radius);padding:10px 12px;
+  box-shadow:inset 0 0 0 1px rgba(201,164,92,.25)}
+
+/* Next: strip (the one relic on the page) */
+.next{display:flex;gap:12px;align-items:baseline}
+.next b{font:400 13px "Marcellus SC",serif;letter-spacing:.08em;color:var(--gold-quest)}
+.next span{color:var(--vellum)}
+
+/* bars */
+.bar{margin:12px 0 0;position:relative}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.bar .top .l{font:700 14px "Alegreya Sans",sans-serif;color:var(--gold-300)}
+.bar .top .r{font-size:14px;color:var(--vellum)}
+.track{position:relative;height:12px;background:var(--stone-900);border:1px solid var(--bronze-700);border-radius:var(--radius)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--bronze-500)}
+.pend{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(232,199,122,.55) 0 4px,rgba(232,199,122,.25) 4px 8px);
+  border-left:1px solid var(--gold-300)}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.55)}
+.capline{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold-300)}
+.cap-note{position:absolute;top:38px;transform:translateX(-50%);font-size:12px;color:var(--gold-300);white-space:nowrap}
+.sub-note{font-size:13px;color:var(--ink-faint);margin-top:3px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.card{border:1px solid var(--bronze-700);background:var(--stone-700);border-radius:var(--radius);padding:8px 10px}
+.card .k{font-size:13px;color:var(--vellum-dim)}
+.card .v{font:700 22px "Cinzel",serif;color:var(--gold-300);margin-top:2px}
+.card .s{font-size:12px;color:var(--ink-faint)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lines{margin:0;padding:0;list-style:none}
+.lines li{padding:3px 0;border-bottom:1px solid rgba(92,69,39,.45);display:flex;justify-content:space-between;gap:12px}
+.lines li:last-child{border-bottom:0}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:400 13px "Marcellus SC",serif;letter-spacing:.05em;color:var(--vellum-dim);text-align:left;padding:4px 6px;
+  border-bottom:1px solid var(--bronze-700)}
+td{padding:5px 6px;border-bottom:1px solid rgba(92,69,39,.35)}
+td.n,th.n{text-align:right}
+tr.best td{background:rgba(201,164,92,.10)}
+tr.best td:first-child{box-shadow:inset 2px 0 0 var(--gold-300)}
+.pills{display:flex;gap:6px;margin:0 0 8px;align-items:center}
+.pill{font-size:13px;padding:2px 12px;border:1px solid var(--bronze-700);border-radius:var(--radius);color:var(--vellum-dim);background:var(--stone-900)}
+.pill.on{color:var(--gold-300);border-color:var(--bronze-500);background:var(--stone-600)}
+.clear{font-size:13px;color:var(--vellum-dim);margin-left:6px}
+.est{font-size:12px;color:var(--warn);font-style:italic}
+.sample{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);
+  border:1px solid var(--warn);border-radius:var(--radius);padding:0 6px;margin-left:8px;vertical-align:middle}
+.page{display:none}.page.on{display:block}
+.live{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="note">
+  <b>Mock of the reworked PvP tab.</b> Not shipped, not in the addon. Window drawn like the addon's "codex" skin
+  (stone, bronze, gold; hairline / panel / relic frames, one relic per screen, radius 2px). Numbers marked
+  <span class="sample">sample</span> are invented: no match has been measured yet. Everything else (rank 4, 95 / 1,350,
+  weekly cap rank 12, honor 8,504, weekly 750 rank points + 300 honor) is from the probe of 2026-12-21.
+</div>
+
+<div class="controls">
+  <span>Show:</span>
+  <div class="sub" style="margin:0">
+    <button class="on" data-state="ready">Weekly ready to turn in</button>
+    <button data-state="none">Nothing pending</button>
+    <button data-state="cap">Near the weekly cap</button>
+    <button data-state="live">Inside a battleground</button>
+  </div>
+</div>
+
+<div class="win">
+  <div class="titlebar">ROAD TO FOREVER: PVP</div>
+  <div class="tabs">
+    <div class="tab">Home</div><div class="tab">Talents</div><div class="tab">Training</div><div class="tab">BiZMe!</div>
+    <div class="tab on">PvP</div><div class="tab">Macros</div><div class="tab">Tweaks</div>
+  </div>
+  <div class="body">
+
+    <div class="sub" id="subtabs">
+      <button class="on" data-page="standing">Standing</button>
+      <button data-page="bg">Battlegrounds</button>
+      <button data-page="matches">Matches</button>
+    </div>
+
+    <!-- ================= Standing ================= -->
+    <div class="page on" id="p-standing">
+      <h2>HONOR AND RANK</h2>
+      <div class="check"><div class="box">&#10003;</div><span>Count my matches on this character</span></div>
+
+      <div class="relic next"><b>NEXT</b><span id="next-text">Turn in <i>Field of Honor: Week 5</i> (it is done): +750 rank points, +300 honor.</span></div>
+
+      <div class="bar">
+        <div class="top"><span class="l">Next rank &middot; Rank 5</span><span class="r" id="v-next">95 / 1,350 (7%)</span></div>
+        <div class="track" id="t-next"><div class="fill" id="f-next" style="width:7%"></div><div class="pend" id="p-next" style="left:7%;width:55.6%"></div>
+          <div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+        <div class="sub-note" id="s-next">Striped part: what the finished weekly adds (+750).</div>
+      </div>
+
+      <div class="bar" style="margin-top:20px">
+        <div class="top"><span class="l">Weekly cap &middot; Week 7 of 10 &middot; Rank 12</span><span class="r" id="v-cap">3,995 / 19,100 (21%)</span></div>
+        <div class="track"><div class="fill" id="f-cap" style="width:20.9%"></div><div class="pend" id="p-cap" style="left:20.9%;width:3.9%"></div>
+          <div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+        <div class="sub-note" id="s-cap">15,105 points still count this week. Cap rises to Rank 13 in 28 h.</div>
+      </div>
+
+      <div class="bar" style="margin-top:20px">
+        <div class="top"><span class="l">Rank 14 &middot; Warlord</span><span class="r">3,995 / 24,750 (16%)</span></div>
+        <div class="track"><div class="fill" style="width:16.1%"></div>
+          <div class="capline" style="left:77.2%"></div>
+          <div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+        <div class="cap-note" style="left:77.2%">this week's cap</div>
+        <div class="sub-note" style="margin-top:18px">About 28 more battlegrounds at your pace <span class="sample">sample</span>, or 9 days at 3 hours a day.</div>
+      </div>
+
+      <div class="grid">
+        <div class="card"><div class="k">Honor</div><div class="v">8,504</div><div class="s">of 25,000</div></div>
+        <div class="card"><div class="k">Today</div><div class="v" id="c-today">+1,479</div><div class="s">honor &middot; <span class="sample">sample</span></div></div>
+        <div class="card"><div class="k">This week</div><div class="v">+3,990</div><div class="s">rank points &middot; <span class="sample">sample</span></div></div>
+        <div class="card"><div class="k">Honorable kills</div><div class="v">3,295</div><div class="s">+110 today</div></div>
+      </div>
+
+      <div class="live" id="live" style="display:none">
+        <span class="gold">This match so far</span><span>Arathi Basin &middot; 11 min &middot; <b class="good">+312 honor</b> &middot; 14 kills</span>
+      </div>
+
+      <h3>DID IT COUNT?</h3>
+      <div class="panel">
+        <ul class="lines">
+          <li><span><span class="good">+1,012 rank points</span> &middot; Arathi Basin, won</span><span class="dim">12 min ago</span></li>
+          <li><span><span class="good">+750 rank points, +300 honor</span> &middot; Field of Honor: Week 4</span><span class="dim">yesterday</span></li>
+          <li><span><span class="warn" style="color:var(--warn)">0 rank points</span> &middot; Alterac Valley gives honor only</span><span class="dim">yesterday</span></li>
+        </ul>
+        <div class="sub-note"><span class="sample">sample</span> lines. The cause is written next to every change, and a change that gave nothing says why.</div>
+      </div>
+    </div>
+
+    <!-- ================= Battlegrounds ================= -->
+    <div class="page" id="p-bg">
+      <h2>BY BATTLEGROUND <span class="sample">sample data</span></h2>
+      <p class="dim" style="margin:6px 0 10px">Counted from the moment you enter to the moment you leave, so a reload inside does not break a match.</p>
+      <div class="panel" style="padding:6px 8px">
+      <table>
+        <tr><th>Battleground</th><th class="n">Matches</th><th class="n">Win rate</th><th class="n">Honor / win</th><th class="n">Honor / loss</th>
+            <th class="n">RP / win</th><th class="n">RP / loss</th><th class="n">Honor / hour</th></tr>
+        <tr class="best"><td>Arathi Basin &#9733;</td><td class="n">12</td><td class="n">58%</td><td class="n">1,120</td><td class="n">380</td><td class="n">100</td><td class="n">25</td><td class="n gold">2,340</td></tr>
+        <tr><td>Warsong Gulch</td><td class="n">9</td><td class="n">44%</td><td class="n">980</td><td class="n">340</td><td class="n">100</td><td class="n">25</td><td class="n">2,010</td></tr>
+        <tr><td>Alterac Valley</td><td class="n">46</td><td class="n">48%</td><td class="n">1,610</td><td class="n">720</td><td class="n dim">0</td><td class="n dim">0</td><td class="n">1,180</td></tr>
+        <tr><td class="dim">Darkspear Islands</td><td class="n dim" colspan="7">not enough matches yet (needs 3 wins and 3 losses)</td></tr>
+      </table>
+      </div>
+
+      <h3>BEST WAY TO EARN</h3>
+      <div class="two">
+        <div class="panel"><div class="k dim">Honor</div>
+          <div style="margin-top:4px"><b class="gold">Arathi Basin</b>: about 2,340 honor an hour, 1,120 for a win.</div>
+          <div class="est" style="margin-top:4px">Estimate: 12 matches so far.</div></div>
+        <div class="panel"><div class="k dim">Rank points</div>
+          <div style="margin-top:4px"><b class="gold">Field of Honor weekly</b>: 750 for one kill quest, then Arathi Basin wins at 100 each.</div>
+          <div class="est" style="margin-top:4px">Alterac Valley gives no rank points.</div></div>
+      </div>
+      <p class="sub-note" style="margin-top:10px">Click a row to show only that battleground in Matches.</p>
+    </div>
+
+    <!-- ================= Matches ================= -->
+    <div class="page" id="p-matches">
+      <h2>RECENT MATCHES <span class="sample">sample data</span></h2>
+      <div class="pills" style="margin-top:8px">
+        <span class="pill on">All</span><span class="pill">Won</span><span class="pill">Lost</span><span class="clear">filter: Arathi Basin [x]</span>
+      </div>
+      <div class="panel" style="padding:6px 8px">
+      <table>
+        <tr><th>When</th><th>Battleground</th><th>Result</th><th class="n">Honor</th><th class="n">Rank pts</th><th class="n">Time</th>
+            <th class="n">KB</th><th class="n">HK</th><th class="n">Deaths</th></tr>
+        <tr><td>22 Dec 19:14</td><td>Arathi Basin</td><td class="good">Won</td><td class="n">1,204</td><td class="n">100</td><td class="n">14 min</td><td class="n">9</td><td class="n">31</td><td class="n">3</td></tr>
+        <tr><td>22 Dec 18:51</td><td>Arathi Basin</td><td class="bad">Lost</td><td class="n">402</td><td class="n">25</td><td class="n">17 min</td><td class="n">5</td><td class="n">18</td><td class="n">6</td></tr>
+        <tr><td>22 Dec 18:20</td><td>Warsong Gulch</td><td class="good">Won</td><td class="n">1,011</td><td class="n">100</td><td class="n">22 min</td><td class="n">7</td><td class="n">24</td><td class="n">4</td></tr>
+        <tr><td>21 Dec 22:03</td><td>Arathi Basin</td><td class="good">Won</td><td class="n">1,098</td><td class="n">100</td><td class="n">15 min</td><td class="n">11</td><td class="n">29</td><td class="n">2</td></tr>
+        <tr><td>21 Dec 21:30</td><td>Alterac Valley</td><td class="bad">Lost</td><td class="n">690</td><td class="n dim">0</td><td class="n">34 min</td><td class="n">3</td><td class="n">27</td><td class="n">5</td></tr>
+        <tr><td>21 Dec 15:16</td><td>Alterac Valley</td><td class="bad">Lost</td><td class="n">355</td><td class="n dim">0</td><td class="n">13 min</td><td class="n">-</td><td class="n">-</td><td class="n">-</td></tr>
+      </table>
+      </div>
+      <p class="sub-note" style="margin-top:8px">Hover a row for the full line: honor per hour, objectives, where the honor came from.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// sub-pages
+document.querySelectorAll('#subtabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#subtabs button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+    document.getElementById('p-'+b.dataset.page).classList.add('on');
+  });
+});
+// states of the Standing page
+var S={
+ ready:{next:'Turn in <i>Field of Honor: Week 5</i> (it is done): +750 rank points, +300 honor.',vn:'95 / 1,350 (7%)',fn:7,pn:55.6,sn:'Striped part: what the finished weekly adds (+750).',vc:'3,995 / 19,100 (21%)',fc:20.9,pc:3.9,sc:'15,105 points still count this week. Cap rises to Rank 13 in 28 h.',live:false},
+ none:{next:'Queue Arathi Basin: about 100 rank points a win, 2,340 honor an hour (your own average, 12 matches).',vn:'95 / 1,350 (7%)',fn:7,pn:0,sn:'About 13 wins to Rank 5.',vc:'3,995 / 19,100 (21%)',fc:20.9,pc:0,sc:'15,105 points still count this week. Cap rises to Rank 13 in 28 h.',live:false},
+ cap:{next:"You are at this week's cap (19,100). More rank points will not count until it rises in 28 h. Battlegrounds still give honor.",vn:'1,120 / 2,500 (45%)',fn:45,pn:0,sn:'Rank 12. The cap stops you here until Rank 13 opens.',vc:'19,100 / 19,100 (100%)',fc:100,pc:0,sc:'0 points still count this week. Cap rises to Rank 13 in 28 h.',live:false},
+ live:{next:'In Arathi Basin: the match is counted from the gates to when you leave.',vn:'95 / 1,350 (7%)',fn:7,pn:0,sn:'About 13 wins to Rank 5.',vc:'3,995 / 19,100 (21%)',fc:20.9,pc:0,sc:'15,105 points still count this week.',live:true}
+};
+function setState(k){
+  var s=S[k];
+  document.getElementById('next-text').innerHTML=s.next;
+  document.getElementById('v-next').textContent=s.vn;
+  document.getElementById('f-next').style.width=s.fn+'%';
+  var pn=document.getElementById('p-next');pn.style.left=s.fn+'%';pn.style.width=s.pn+'%';pn.style.display=s.pn?'block':'none';
+  document.getElementById('s-next').textContent=s.sn;
+  document.getElementById('v-cap').textContent=s.vc;
+  document.getElementById('f-cap').style.width=s.fc+'%';
+  var pc=document.getElementById('p-cap');pc.style.left=s.fc+'%';pc.style.width=s.pc+'%';pc.style.display=s.pc?'block':'none';
+  document.getElementById('s-cap').textContent=s.sc;
+  document.getElementById('live').style.display=s.live?'flex':'none';
+}
+document.querySelectorAll('.controls button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.controls button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); setState(b.dataset.state);
+  });
+});
+// ?state=none|cap|live and #bg / #matches open a view directly (for screenshots)
+var q=new URLSearchParams(location.search).get('state')||'ready';
+document.querySelectorAll('.controls button').forEach(function(x){x.classList.toggle('on',x.dataset.state===q)});
+setState(q);
+var h=location.hash.slice(1);
+if(h){var hb=document.querySelector('#subtabs button[data-page="'+h+'"]');if(hb)hb.click();}
+</script>
+</body>
+</html>

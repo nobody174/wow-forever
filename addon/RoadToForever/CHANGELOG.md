@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## 0.99.1 (2026-12-21)
+- New troubleshooting tool for the coming honor tab: `/r2f debug honorprobe` prints what the game says about honor, rank points and the weekly cap, and `/r2f debug honorprobe watch` logs one battleground as it happens. It only reads; nothing else changes in game.
+
 ## 0.99.0 (2026-12-13)
 - Shaman: the Maelstrom Weapon warning now counts your stacks (1/5 to 4/5) under the icon, also in a fight, where the count is worked out from your Lightning Bolt cast time. The box "Count the stacks up to 5" turns it off.
 - New on the Bags page: "Hide the bag bar". The row of bag buttons goes away and B still opens your bags.

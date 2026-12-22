@@ -8,8 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
-## 2026-12-22 (Honor and rank tracker, addon 0.100.0)
+## 2026-12-22 (Honor and rank tracker, addon 0.100.0 and 0.100.1)
 
+- Addon 0.100.1: PvP tab polish after the first look in game (label under the mouse, loss colour, spacing, columns, ETA counts the weekly quest).
 - Addon 0.100.0: the PvP tab counts honor and rank points instead of only Alterac Valley reputation. Four pages: Standing (rank, weekly cap, road to rank 14, honor, today, this week, what counted), Battlegrounds (averages and honor an hour per battleground), Matches (the last matches, filtered), and Alterac Valley (the old counter, kept). New switch "Count my matches on this character" (off by default; on if the Alterac counter was on), `/r2f honor` and `/r2f honor reset`. Rank insignia and battleground sigils show with the Codex images. Plan: `docs/plans/honor-tab-plan.md`.
 
 ## 2026-12-21 (Honor probe, addon 0.99.1 to 0.99.3)

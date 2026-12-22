@@ -205,7 +205,7 @@ local function refreshStanding()
     S.top.label:SetText(L.HONOR_BAR_TOP:format(14))
     S.top.value:SetText(("%s / %s (%d%%)"):format(thousands(s.points), thousands(s.top), math.floor(s.points * 100 / s.top)))
     setBar(S.top, s.points / s.top, 0, s.capPoints and s.capPoints / s.top or nil)
-    local left = s.top - s.points
+    local left = s.top - s.points - pend
     if left <= 0 then
       S.top.note:SetText("")
     elseif s.perMatchRp and s.perMatchRp > 0 then
@@ -243,7 +243,11 @@ local function refreshStanding()
     row.text:SetText(ch and changeLine(ch) or "")
     row.when:SetText(ch and whenText(ch.when) or "")
     if ch then
-      R2F.Theme.PaintText(row.text, (ch.kind == "match" and ch.extra and ch.extra.rp == 0) and "warn" or "good")
+      local role = "body"
+      if ch.kind == "match" and ch.extra then
+        role = ch.extra.rp == 0 and "warn" or (ch.extra.won and "good" or "bad")
+      end
+      R2F.Theme.PaintText(row.text, role)
     end
   end
 end
@@ -268,8 +272,8 @@ local function buildStanding(p)
   R2F.Deco.Panel(p, "hairline", -6, -28, W - 64, 30)
 
   S.next1 = makeBar(p, -72)
-  S.cap = makeBar(p, -124)
-  S.top = makeBar(p, -176)
+  S.cap = makeBar(p, -130)
+  S.top = makeBar(p, -188)
   S.top.note:SetWidth(380)
 
   S.cards = {}
@@ -277,26 +281,26 @@ local function buildStanding(p)
                  { "kills", L.HONOR_CARD_KILLS } }
   for i, def in ipairs(keys) do
     local x = (i - 1) * 158
-    R2F.Deco.Panel(p, "hairline", x, -236, 148, 52)
+    R2F.Deco.Panel(p, "hairline", x, -246, 148, 52)
     local card = {}
-    local label = text(p, "R2FDimSmall", x + 8, -241, 132)
+    local label = text(p, "R2FDimSmall", x + 8, -251, 132)
     label:SetText(def[2])
-    card.value = text(p, "R2FHeading", x + 8, -254, 132)
-    card.sub = text(p, "R2FDimSmall", x + 8, -272, 132)
+    card.value = text(p, "R2FHeading", x + 8, -264, 132)
+    card.sub = text(p, "R2FDimSmall", x + 8, -282, 132)
     S.cards[def[1]] = card
   end
   S.cards.kills.sub:SetText(L.HONOR_CARD_KILLS_SUB)
 
-  S.live = text(p, "R2FBody", 0, -296, W)
+  S.live = text(p, "R2FBody", 0, -304, W)
   R2F.Theme.PaintText(S.live, "heading")
 
-  local head = text(p, "R2FHeadingSmall", 0, -318, 300)
+  local head = text(p, "R2FHeadingSmall", 0, -324, 300)
   head:SetText(L.HONOR_CHANGES)
-  S.none = text(p, "R2FDim", 0, -340, W)
+  S.none = text(p, "R2FDim", 0, -346, W)
   S.none:SetText(L.HONOR_CHANGES_NONE)
   S.changes = {}
   for i = 1, CHANGE_ROWS do
-    local y = -340 - (i - 1) * CHANGE_STEP
+    local y = -346 - (i - 1) * CHANGE_STEP
     S.changes[i] = { text = text(p, "R2FBody", 0, y, 470), when = text(p, "R2FDimSmall", 480, y, 142, "RIGHT") }
   end
 end
@@ -306,8 +310,8 @@ end
 -- ---------------------------------------------------------------------------
 
 local BG_COLS = { { "BG", 28, 150 }, { "MATCHES", 180, 50, "RIGHT" }, { "RATE", 234, 54, "RIGHT" },
-                  { "WINHONOR", 292, 70, "RIGHT" }, { "LOSSHONOR", 366, 70, "RIGHT" }, { "WINRP", 440, 54, "RIGHT" },
-                  { "LOSSRP", 498, 54, "RIGHT" }, { "PERHOUR", 556, 66, "RIGHT" } }
+                  { "WINHONOR", 292, 70, "RIGHT" }, { "LOSSHONOR", 366, 70, "RIGHT" }, { "WINRP", 436, 54, "RIGHT" },
+                  { "LOSSRP", 494, 54, "RIGHT" }, { "PERHOUR", 548, 74, "RIGHT" } }
 
 local function setSigil(tex, name, size)
   local cell = SIGIL_OF[name or ""]

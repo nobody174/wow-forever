@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## 0.100.1 (2026-12-22)
+- PvP tab: the chosen page button keeps its label when the mouse is over it, a lost match is red in "Did it count?", the bars have more room between them, the Battlegrounds columns no longer touch, and the "battlegrounds left to rank 14" line counts a finished weekly quest.
+
 ## 0.100.0 (2026-12-22)
 - The PvP tab now tracks honor and rank points. Standing shows your rank, the weekly cap, the road to rank 14, honor, today, this week and what counted; Battlegrounds shows averages and honor an hour per battleground; Matches lists your last matches. The Alterac Valley counter is kept on its own page.
 - New box on the Tweaks page: "Count my matches on this character" (off by default; on if you had the Alterac counter on). New commands: `/r2f honor` and `/r2f honor reset`.

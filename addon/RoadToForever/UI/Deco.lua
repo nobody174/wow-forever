@@ -133,7 +133,8 @@ local function paintButton(e, on)
   e.hover.set("btn_" .. kind .. "_hover")
   setShown(e.bar.parts, on)
   -- The HIGHLIGHT layer is drawn by the game while the mouse is over the button: no script that a caller could replace.
-  setShown(e.hover.parts, on and live)
+  -- The chosen segment shows no hover art: it is opaque and would cover the label and the mark.
+  setShown(e.hover.parts, on and live and not (e.kind == "segment" and e.selected))
   for _, t in ipairs(e.bar.parts) do
     if t.SetDesaturated then t:SetDesaturated(on and not live) end
     tint(t, (not live) and "off" or (e.down and "pressed" or "art"))

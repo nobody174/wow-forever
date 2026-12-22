@@ -74,7 +74,19 @@ First probe run 2026-12-21 on the release client (ledger rows C30 and C31). **Co
 - Old getters still there: `GetPVPLifetimeStats` (honorable kills, then 6), `GetPVPSessionStats`,
   `GetPVPYesterdayStats` (honorable kills, contribution). Gone: this week, last week, `UnitPVPRank`, `GetHonorCurrency`.
 - Weekly quests are "Field of Honor: Week N" (quest 96914 = Week 3).
-- Rank points are **not in the currency list** (it shows only Honor Points), but a currency **Rank Points, id 3468**
+- **Honor gain source** (watch log, 2026-12-22): `CURRENCY_DISPLAY_UPDATE` for 1792 carries the cause in its fourth value:
+  **6 = honorable kill (about +1 honor each), 49 = objective (a flag capture gave +28)**. So kills are worth little and
+  honor comes from objectives and the end-of-match bonus. Use this to split a match's honor into kills, objectives and
+  the end bonus without guessing. Do not count kills with `PLAYER_PVP_KILLS_CHANGED` (it fires four times per kill).
+- **Rank points did not move during a match** (970 on every line). They arrive in the end-of-match burst, so the live
+  "this match so far" line is honor only.
+- **The end of a match, in order** (Darkspear Islands, a loss): `PVP_MATCH_COMPLETE` (first value the winner, 0 here;
+  second value **982 = match length in seconds**), `UPDATE_BATTLEFIELD_STATUS`, honor **+55** (source 49), then
+  "You gain **25 Rank Points**" and rank points 970 to 995. A loss paid 55 honor and 25 rank points. A win is still
+  unseen (the community addons say 100 rank points). Everyone also gets a "Darkspear Islands Mark of Honor" item.
+- **Use the event, not a clock:** `PVP_MATCH_COMPLETE` gives the real match length and the winner. An end bonus is the
+  honor change with source 49 that comes after it (a flag capture has the same source, +28, but comes before).
+- Darkspear Islands mixes flag captures (+28 honor, +11 Theramore Expeditionary Force reputation), camps and resources.- Rank points are **not in the currency list** (it shows only Honor Points), but a currency **Rank Points, id 3468**
   exists, but only as a label on quest rewards: `GetCurrencyInfo(3468)` answers `quantity=0`, `maxQuantity=0`,
   `discovered=false`, no weekly fields. **Rank points can only be read through faction 2800** (rank plus points
   into the rank, so total = table[rank] + earned). Per-match rank points = the change in that total.
@@ -92,7 +104,7 @@ of 19,100 is far below it, so the tab shows "room this week" mainly as a bar and
 
 | Question | Why it matters |
 |---|---|
-| Rank points per win and loss, normal and weekly bonus battleground | Pace and "best way to earn rank points" |
+| Rank points per win and loss, normal and weekly bonus battleground (needs a watch log that runs to the end of a match and after leaving) | Pace and "best way to earn rank points" |
 | Honor per win and loss per battleground, honor per HK | Honor averages |
 | Do the weekly's rewards match what a turn-in really adds (750 rank points, 300 honor)? | Weekly block |
 | Whether Alterac Valley gives honor only | "Did it count?" reasons |

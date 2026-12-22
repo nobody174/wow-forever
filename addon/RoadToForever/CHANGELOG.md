@@ -1,5 +1,9 @@
 # Road to Forever changelog
 
+## 0.100.0 (2026-12-22)
+- The PvP tab now tracks honor and rank points. Standing shows your rank, the weekly cap, the road to rank 14, honor, today, this week and what counted; Battlegrounds shows averages and honor an hour per battleground; Matches lists your last matches. The Alterac Valley counter is kept on its own page.
+- New box on the Tweaks page: "Count my matches on this character" (off by default; on if you had the Alterac counter on). New commands: `/r2f honor` and `/r2f honor reset`.
+
 ## 0.99.3 (2026-12-21)
 - `/r2f debug honorprobe` also reads the Rank Points currency, and its watch log shows it next to honor and rank. It only reads; nothing else changes in game.
 

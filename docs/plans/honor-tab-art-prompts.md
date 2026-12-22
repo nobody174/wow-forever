@@ -104,6 +104,79 @@ tribal totem pole in front.
 No text, no letters, no faction logos. Faction-neutral.
 ```
 
+## Round 2: redo prompts (written 2026-12-22, after the first round was built into the sheets)
+
+Review of round 1: the set reads as one family and the keying is clean, but the rank ladder does not always climb
+(rank 4 and 5 drop chevrons, rank 11 and 12 are lateral), rank 14's helm is small and its disc is smaller than rank 13's,
+and the Alterac mountain has jagged wing-like sides with a tower that looks like a chess rook. Paste each prompt in the
+existing Gemini chat and attach the icons named. Ask for 2 or 3 variants. In the UI the rank number is always shown next to
+the insignia, so a small difference between two medallions never has to carry the meaning on its own.
+
+### Redo 1: ranks 4 and 5 (the chevrons must build up)
+
+Attach the current rank 3 and the old rank 5.
+
+```
+Redo two rank medallions, side by side on flat magenta #FF00FF, same medallion rim, dark centre disc, size,
+palette and engraved bronze-and-gold style as the attached ranks 2 and 3. Same width and height as those, same margin.
+
+These two must look like the NEXT steps after the attached three-chevron medallion, so they must keep ALL THREE
+chevrons and ADD things, never remove any.
+
+LEFT, rank 4: three gold chevrons stacked (same as the attached rank 3, only slightly smaller and placed a little
+higher), plus ONE wide, thick, perfectly STRAIGHT gold bar underneath them, with a clear dark gap between the last
+chevron and the bar. The straight bar must look clearly different from a chevron (no point, no curve).
+
+RIGHT, rank 5: the same three chevrons and the same wide straight bar as rank 4, plus ONE large solid five-pointed
+gold star at the top of the disc, centred above the chevrons, with a clear dark gap beneath it.
+
+Make the chevrons slightly smaller to fit everything. Few thick shapes, bold outlines, readable at 24 pixels.
+No text, no letters, no numbers. Original design, nothing copied from Blizzard.
+```
+
+### Redo 2: rank 14 (the climax)
+
+Attach the current rank 13 and rank 14.
+
+```
+Redo the highest rank medallion alone, centred, on flat magenta #FF00FF. Same engraved bronze-and-gold style,
+palette and line weight as the attached icons.
+
+The central dark disc must be exactly as large as the disc of the attached rank 13 (not smaller). Around it a broad,
+bright-gold rim with small evenly spaced notches, clearly richer than rank 13's rim. In the disc: a LARGE gold
+winged helm wearing a LARGE crown, filling about two thirds of the disc, bold and simple, with a clean readable
+silhouette (big crown points, big helm visor, short clean wing shapes at the helm's sides).
+Outside the rim: only SHORT, compact golden wings rising above the top of the rim, symmetrical, so the whole icon
+is no wider than about 1.15 times its height. No long side wings.
+
+It must clearly be the grandest of the set, and still recognisable at 24 pixels.
+No text, no letters, no numbers. Original design, nothing copied from Blizzard.
+```
+
+If the disc is still smaller than rank 13's, add: "scale the whole medallion up so the disc matches the attached rank 13 exactly".
+
+### Redo 3: Alterac Valley sigil
+
+Attach the current Warsong and Arathi sigils.
+
+```
+Redo only the Alterac Valley plaque, on flat magenta #FF00FF, in exactly the same style, size, bronze plaque
+frame, thin gold inner rule and dark stone-black field as the attached Warsong and Arathi plaques.
+
+Emblem, in flat bold gold: ONE smooth, wide, symmetrical snow-capped mountain peak filling the upper half of the
+field: a clean triangle with gently sloping shoulders, a white-gold snow cap, and NO jagged side shapes, no spikes,
+no wing-like ridges. In front of it, lower in the field, ONE chunky square stone watchtower with three crenellations
+on top and a single narrow arrow slit, clearly separated from the mountain by a dark gap, so the two shapes
+never merge. Small pennant on the tower is allowed.
+Readable at 24 pixels. No text, no letters, no faction logos, faction-neutral. Original design.
+```
+
+### When the redos come back
+
+Same folder (`Downloads\r2f-honor-art`), tell Claude the file names. `addon/art/make_pvp_art.py` has the file names in
+its `RANKS` and `BGS` tables: point the changed entries at the new files, run `key <folder>` then `sheets`, then
+`python addon/art/slices_to_tga.py codex`.
+
 ## When the images come back
 
 Deliver the PNGs as they are. Claude then keys out the magenta, trims, builds the 4x4 rank sheet (14 cells of 64x64,

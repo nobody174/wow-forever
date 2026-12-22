@@ -205,6 +205,35 @@ local function quests()
   if found == 0 then out("quests: no PvP-looking quest in the log") end
 end
 
+-- /r2f debug honorprobe score: what this client offers for the scoreboard, so killing blows and deaths can be read.
+local function score()
+  local P = _G.C_PvP
+  for _, name in ipairs({ "GetNumBattlefieldScores", "GetBattlefieldScore", "RequestBattlefieldScoreData",
+                          "GetBattlefieldWinner" }) do
+    out("score: " .. name .. (type(_G[name]) == "function" and " exists" or " missing"))
+  end
+  for _, name in ipairs({ "GetScoreInfo", "GetScoreInfoByPlayerGuid", "GetNumScores", "RequestBattlefieldScoreData" }) do
+    out("score: C_PvP." .. name .. ((P and type(P[name]) == "function") and " exists" or " missing"))
+  end
+  local guid = _G.UnitGUID and _G.UnitGUID("player")
+  if P and P.GetScoreInfoByPlayerGuid and guid then
+    out("score: by guid " .. fields(try(P.GetScoreInfoByPlayerGuid, guid)))
+  end
+  local n = try(_G.GetNumBattlefieldScores or (P and P.GetNumScores))
+  out("score: rows " .. str(n))
+  if type(n) == "number" then
+    for i = 1, math.min(n, 3) do
+      if P and P.GetScoreInfo then out("score: C_PvP row " .. i .. " " .. fields(try(P.GetScoreInfo, i))) end
+      if _G.GetBattlefieldScore then
+        out("score: old row " .. i .. " " .. table.concat({ str(select(1, try(_G.GetBattlefieldScore, i))),
+          str(select(2, try(_G.GetBattlefieldScore, i))), str(select(3, try(_G.GetBattlefieldScore, i))),
+          str(select(4, try(_G.GetBattlefieldScore, i))), str(select(5, try(_G.GetBattlefieldScore, i))) }, " "))
+      end
+    end
+  end
+  out("score: ask at the end of a match, with the scoreboard open or after PVP_MATCH_COMPLETE")
+end
+
 function Probe.Run()
   out("start (rank faction " .. RANK_FACTION .. ", honor currency " .. HONOR_CURRENCY ..
       ", rank currency " .. RANK_CURRENCY .. ")")
@@ -257,5 +286,7 @@ function Probe.Watch()
 end
 
 function Probe.Command(arg)
-  if arg and arg:find("^watch") then Probe.Watch() else Probe.Run() end
+  if arg and arg:find("^watch") then Probe.Watch()
+  elseif arg and arg:find("^score") then score()
+  else Probe.Run() end
 end

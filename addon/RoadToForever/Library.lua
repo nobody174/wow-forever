@@ -198,7 +198,10 @@ function Library.Init()
     if type(db.gameplay[key]) ~= "boolean" then db.gameplay[key] = false end
   end
   -- The honor tracker replaces the Alterac Valley counter's box on the PvP tab: whoever had that on gets this on once.
-  if type(db.gameplay.pvpcount) ~= "boolean" then db.gameplay.pvpcount = db.gameplay.avcount == true end
+  if type(db.gameplay.pvpcount) ~= "boolean" then
+    db.gameplay.pvpcount = db.gameplay.avcount == true
+    db.gameplay.avcount = false      -- both on would print every Alterac Valley match twice
+  end
   -- The 3D arrow (Nav.lua) starts ON; switching it off gives the flat dart.
   if db.gameplay.arrow3d == nil then db.gameplay.arrow3d = true end
   -- Where the floating combat text starts (GameplayExtras.lua): offset from the screen centre, UIParent units.

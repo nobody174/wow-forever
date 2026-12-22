@@ -172,7 +172,9 @@ local function addHonor(amount, source)
   d.earned = d.earned + amount
   d.week.honor, d.today.honor = d.week.honor + amount, d.today.honor + amount
   local c = d.current
-  if c then
+  local quest = questCause()
+  if quest and source == SRC_KILL then quest = nil end   -- a kill is a kill, even right after a turn-in
+  if c and not quest then
     if source == SRC_KILL then
       c.killHonor, c.hkEvents = c.killHonor + amount, c.hkEvents + 1
     elseif source == SRC_OBJECTIVE then
@@ -182,7 +184,6 @@ local function addHonor(amount, source)
     end
     return
   end
-  local quest = questCause()
   if quest then
     d.src.questHonor = d.src.questHonor + amount
     note("honor", amount, quest)
@@ -200,11 +201,11 @@ local function addRankPoints(amount)
   roll(d)
   d.week.rp, d.today.rp = d.week.rp + amount, d.today.rp + amount
   local c = d.current
-  if c then
+  local quest = questCause()
+  if c and not quest then
     c.rp = c.rp + amount
     return
   end
-  local quest = questCause()
   if quest then
     d.src.questRp = d.src.questRp + amount
     note("rp", amount, quest)
@@ -266,19 +267,52 @@ local function setResult(c, winner)
 end
 
 -- Your own row of the end-of-match scoreboard: killing blows, honorable kills, deaths.
+-- The scoreboard is asked for in three ways, newest first: the record by player GUID, the record by row, and the
+-- old positional rows. A name on the board can carry the realm ("Name-Realm"), so names are compared without it.
+local function bareName(s)
+  if type(s) ~= "string" or isSecret(s) then return nil end
+  return (s:gsub("%-.*$", ""))
+end
+
+local function fromRecord(c, info)
+  if type(info) ~= "table" then return false end
+  local kills, hks, deaths = num(info.killingBlows), num(info.honorableKills), num(info.deaths)
+  if kills == nil and hks == nil and deaths == nil then return false end
+  c.kills, c.hks, c.deaths = kills, hks, deaths
+  return true
+end
+
 local function readScore(c)
-  if not (GetNumBattlefieldScores and GetBattlefieldScore and UnitName) then return end
-  local me = UnitName("player")
-  local ok, n = pcall(GetNumBattlefieldScores)
+  local P = _G.C_PvP
+  local me = UnitName and bareName(UnitName("player"))
+  local guid = _G.UnitGUID and _G.UnitGUID("player")
+  if P and P.GetScoreInfoByPlayerGuid and guid and not isSecret(guid) then
+    local ok, info = pcall(P.GetScoreInfoByPlayerGuid, guid)
+    if ok and fromRecord(c, info) then return end
+  end
+  local ok, n = pcall(_G.GetNumBattlefieldScores or (P and P.GetNumScores) or function() end)
   n = ok and num(n) or nil
   if not n then return end
   for i = 1, n do
-    local ok2, name, kills, hks, deaths = pcall(GetBattlefieldScore, i)
-    if ok2 and type(name) == "string" and not isSecret(name) and name == me then
-      c.kills, c.hks, c.deaths = num(kills), num(hks), num(deaths)
-      return
+    if P and P.GetScoreInfo then
+      local ok1, info = pcall(P.GetScoreInfo, i)
+      if ok1 and type(info) == "table" and bareName(info.name) == me and fromRecord(c, info) then return end
+    end
+    if _G.GetBattlefieldScore then
+      local ok2, name, kills, hks, deaths = pcall(_G.GetBattlefieldScore, i)
+      if ok2 and bareName(name) == me then
+        c.kills, c.hks, c.deaths = num(kills), num(hks), num(deaths)
+        return
+      end
     end
   end
+end
+
+-- The board only fills once it has been asked for.
+local function askScore()
+  local P = _G.C_PvP
+  local ask = _G.RequestBattlefieldScoreData or (P and P.RequestBattlefieldScoreData)
+  if ask then pcall(ask) end
 end
 
 local function startMatch(name, id)
@@ -303,9 +337,18 @@ local function finish()
   local d = db()
   local c = d.current
   d.current = nil
-  if not c or c.won == nil then return end
+  if not c then return end
   roll(d)
   local honor = c.killHonor + c.objHonor + c.bonusHonor + c.otherHonor
+  if c.won == nil then
+    -- Left before the end: the honor is already in today and this week; say what it was, but keep it out of the averages.
+    if honor > 0 or c.rp > 0 then
+      d.src.otherHonor, d.src.otherRp = d.src.otherHonor + honor, d.src.otherRp + c.rp
+      note("left", honor, c.name or L.HONOR_BG, { rp = c.rp })
+      redraw()
+    end
+    return
+  end
   local hks = c.hks or c.hkEvents
   local secs = c.secs or ((c.began and c.ended) and (c.ended - c.began) or nil)
   table.insert(d.log, 1, { when = c.ended or clock(), bg = c.bg, name = c.name, won = c.won, honor = honor, kill = c.killHonor,
@@ -350,6 +393,7 @@ local function onComplete(winner, seconds)
   c.secs = num(seconds)
   setResult(c, num(winner))
   if c.won == nil then setResult(c, winnerNow()) end
+  askScore()
   readScore(c)
 end
 
@@ -466,10 +510,17 @@ function H.Summary()
   end
   s.current = d.current
   s.weekly = H.Weekly()
-  local n, rp = 0, 0
-  for _, b in pairs(d.perBG) do n, rp = n + b.wins + b.losses, rp + b.winRp + b.lossRp end
+  local n, paid, rp = 0, 0, 0
+  for _, m in ipairs(d.log) do
+    n = n + 1
+    if (m.rp or 0) > 0 then paid, rp = paid + 1, rp + m.rp end
+  end
   s.matches = n
-  s.perMatchRp = avg(rp, n)
+  -- Only matches that paid rank points count (a match at the cap or in Alterac Valley pays none), and three are needed.
+  s.perMatchRp = paid >= H.MIN_MATCHES and avg(rp, paid) or nil
+  if s.capRank and s.week and s.capRank < (s.maxRank or H.MAX_RANK) then
+    s.opensWeek = s.week + (s.maxRank or H.MAX_RANK) - s.capRank   -- the cap rises one rank a week
+  end
   return s
 end
 
@@ -522,7 +573,9 @@ R2F.Gameplay.Register({
       H.CheckRank()           -- sets the baseline: points gained while it was off are not counted
       H.Check()
     else
-      db().current = nil
+      local d = db()
+      d.current = nil
+      d.last.points = nil     -- what is earned while it is off is not booked when it comes back on
     end
   end,
 })

@@ -1,5 +1,10 @@
 # Road to Forever changelog
 
+## 0.100.2 (2026-12-22)
+- PvP tab: killing blows and deaths are read from the scoreboard in more ways (the new records and the old rows, names with the realm), and the board is asked for when a match ends. New `/r2f debug honorprobe score` shows what the client gives.
+- Standing: the first bar says "Rank 2 to rank 3: 155 to go"; the road to rank 14 says in which week the weekly cap reaches it, and its estimate uses only matches that paid rank points (three needed).
+- A match you leave early is listed in "Did it count?" (not in the averages). Quest rewards turned in inside a battleground count as the quest's, not the match's. Turning the counter off and on no longer books what you earned in between. The old Alterac Valley counter is switched off when the new one takes over, so a match is printed once.
+
 ## 0.100.1 (2026-12-22)
 - PvP tab: the chosen page button keeps its label when the mouse is over it, a lost match is red in "Did it count?", the bars have more room between them, the Battlegrounds columns no longer touch, and the "battlegrounds left to rank 14" line counts a finished weekly quest.
 

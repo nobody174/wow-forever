@@ -144,6 +144,7 @@ local function causeName(cause)
 end
 
 local function changeLine(ch)
+  if ch.kind == "left" then return L.HONOR_C_LEFT:format(ch.cause, ch.amount, ch.extra and ch.extra.rp or 0) end
   if ch.kind == "match" then
     local rp = ch.extra and ch.extra.rp or 0
     if rp == 0 then return L.HONOR_C_NORP:format(ch.cause, ch.amount) end
@@ -173,7 +174,7 @@ local function refreshStanding()
       setBar(S.next1, 1, 0)
       S.next1.note:SetText("")
     else
-      S.next1.label:SetText(L.HONOR_BAR_NEXT:format(s.rank + 1))
+      S.next1.label:SetText(L.HONOR_BAR_NEXT:format(s.rank, s.rank + 1, thousands(s.toNext)))
       local need = s.need or 0
       S.next1.value:SetText(("%s / %s (%d%%)"):format(thousands(s.into), thousands(need),
         need > 0 and math.floor((s.into or 0) * 100 / need) or 0))
@@ -202,7 +203,7 @@ local function refreshStanding()
   end
 
   if s.top then
-    S.top.label:SetText(L.HONOR_BAR_TOP:format(14))
+    S.top.label:SetText(s.opensWeek and L.HONOR_BAR_TOP_WEEK:format(14, s.opensWeek) or L.HONOR_BAR_TOP:format(14))
     S.top.value:SetText(("%s / %s (%d%%)"):format(thousands(s.points), thousands(s.top), math.floor(s.points * 100 / s.top)))
     setBar(S.top, s.points / s.top, 0, s.capPoints and s.capPoints / s.top or nil)
     local left = s.top - s.points - pend

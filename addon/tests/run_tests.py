@@ -2522,9 +2522,6 @@ def test_alterac_valley():
     check(lua.eval("R2FCharDB.av.wins + R2FCharDB.av.losses + R2FCharDB.av.winRep") == 0, "av: /r2f av reset")
 
 
-def test_gameplay():
-    """ADDON_PLAN 17 step 1: Gameplay tab with repair, sell grey, block duels, error filter, XP bar text."""
-    lua, T = gameplay_runtime()
 def test_honor_tracker():
     """The honor and rank tracker: each match's honor (by cause) and rank points, from the events the game sends."""
     lua, T = gameplay_runtime()
@@ -2607,8 +2604,53 @@ def test_honor_tracker():
     # A profile that had the Alterac Valley counter on gets the tracker on once.
     lua2, _ = gameplay_runtime(preset="{ gameplay = { avcount = true } }")
     check(lua2.eval("R2FDB.gameplay.pvpcount") is True, "honor: the old counter's setting carries over")
+    check(lua2.eval("R2FDB.gameplay.avcount") is False, "honor: the old counter is switched off so a match prints once")
+
+    # The scoreboard: the record by GUID, then the old rows with a realm on the name.
+    lua.execute("""UnitGUID = function() return 'Player-1-A' end
+      UnitName = function() return 'Me' end
+      C_PvP = { GetScoreInfoByPlayerGuid = function(g) assert(g == 'Player-1-A')
+        return { killingBlows = 7, honorableKills = 41, deaths = 3 } end }""")
+    lua.execute("enter() gain(1, 6) TEST.fire('PVP_MATCH_COMPLETE', 1, 600) gain(55, 49) rank(25) leave()")
+    check(lua.eval("R2FCharDB.honor.log[1].kb") == 7 and lua.eval("R2FCharDB.honor.log[1].deaths") == 3,
+          "honor: killing blows and deaths come from the scoreboard record")
+    lua.execute("""C_PvP = nil
+      GetNumBattlefieldScores = function() return 2 end
+      GetBattlefieldScore = function(i) if i == 1 then return 'Other-Realm', 1, 1, 1 end return 'Me-Realm', 9, 50, 4 end""")
+    lua.execute("enter() gain(1, 6) TEST.fire('PVP_MATCH_COMPLETE', 1, 600) gain(55, 49) rank(25) leave()")
+    check(lua.eval("R2FCharDB.honor.log[1].kb") == 9 and lua.eval("R2FCharDB.honor.log[1].deaths") == 4,
+          "honor: the old scoreboard rows work with the realm on the name")
+    lua.execute("GetNumBattlefieldScores, GetBattlefieldScore, UnitGUID, UnitName = nil, nil, nil, nil")
+
+    # A match left early is listed, but not averaged.
+    lua.execute("R2FCharDB.honor.changes = {}")
+    n0 = lua.eval("#R2FCharDB.honor.log")
+    lua.execute("enter() gain(40, 6) leave()")
+    check(lua.eval("#R2FCharDB.honor.log") == n0 and lua.eval("R2FCharDB.honor.changes[1].kind") == "left"
+          and lua.eval("R2FCharDB.honor.changes[1].amount") == 40, "honor: a match left early is listed, not averaged")
+
+    # A quest turned in inside a battleground is the quest's, not the match's; a kill still is the match's.
+    lua.execute("enter() TEST.fire('QUEST_TURNED_IN', 1234) gain(300, 5) gain(1, 6)")
+    check(lua.eval("R2FCharDB.honor.current.otherHonor") == 0 and lua.eval("R2FCharDB.honor.current.killHonor") == 1
+          and lua.eval("R2FCharDB.honor.src.questHonor") >= 300, "honor: quest honor inside a match goes to the quest")
+    lua.execute("leave()")
+
+    # Turning the tracker off and on does not book what happened in between.
+    before = lua.eval("R2FCharDB.honor.week.rp")
+    lua.execute("R2F.Gameplay.SetOn('pvpcount', false) EARNED = EARNED + 500 R2F.Gameplay.SetOn('pvpcount', true)")
+    check(lua.eval("R2FCharDB.honor.week.rp") == before, "honor: rank points earned while it was off are not booked")
+
+    # The estimate to rank 14 uses matches that paid rank points, three at least.
+    lua.execute("R2FCharDB.honor.log = { { rp = 0 }, { rp = 25 }, { rp = 25 } }")
+    check(lua.eval("R2F.Honor.Summary().perMatchRp") is None, "honor: two paying matches are not enough for an estimate")
+    lua.execute("R2FCharDB.honor.log = { { rp = 0 }, { rp = 25 }, { rp = 25 }, { rp = 100 } }")
+    check(lua.eval("R2F.Honor.Summary().perMatchRp") == 50, "honor: the estimate averages the matches that paid")
+    check(lua.eval("R2F.Honor.Summary().opensWeek") == 9, "honor: the week the cap reaches rank 14")
 
 
+def test_gameplay():
+    """ADDON_PLAN 17 step 1: Gameplay tab with repair, sell grey, block duels, error filter, XP bar text."""
+    lua, T = gameplay_runtime()
     G = "R2FDB.gameplay."
     # --- Defaults and the tab ---------------------------------------------------------------------
     check(all(lua.eval(G + k) is False for k in ("repair", "sellgray", "duels", "errorfilter", "xpbar")),
@@ -8854,10 +8896,10 @@ def main():
     test_gameplay()
     test_gameplay_extras()
     test_alterac_valley()
+    test_honor_tracker()
     test_combat_banner()
     test_setup()
     test_general()
-    test_honor_tracker()
     test_action_bars()
     test_gameplay_quests()
     test_copychat()

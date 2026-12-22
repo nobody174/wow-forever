@@ -2538,7 +2538,7 @@ def test_honor_tracker():
       C_DateAndTime = { GetSecondsUntilWeeklyReset = function() return 100000 end }
       C_PvP, GetBattlefieldWinner = nil, nil
       function gain(n, source) HONOR = HONOR + n TEST.fire('CURRENCY_DISPLAY_UPDATE', 1792, HONOR, n, source, 18) end
-      function rank(n) EARNED = EARNED + n TEST.fire('UPDATE_FACTION') end
+      function rank(n) EARNED = EARNED + n TEST.fire('UPDATE_FACTION') TEST.runShortTimers() end
       function enter() MAP, KIND = 1234, 'pvp' TEST.fire('PLAYER_ENTERING_WORLD') end
       function leave() MAP, KIND = 0, 'none' TEST.fire('PLAYER_ENTERING_WORLD') end""")
     check(lua.eval("R2FDB.gameplay.pvpcount") is False, "honor: ships off")
@@ -2654,6 +2654,11 @@ def test_honor_tracker():
           "honor: the weekly turn-in that ranks you up says how far into the next rank it leaves you")
     lua.execute("RS.weekly.rp = 100")
     check(lua.eval("R2F.Honor.Rankup(RS)") is None, "honor: no rank-up line when the weekly stays inside the rank")
+
+    # Passing a rank: the game first reports the new rank with the old points, so the total reads too high for a moment.
+    w0 = lua.eval("R2FCharDB.honor.week.rp")
+    lua.execute("EARNED = EARNED + 600 TEST.fire('UPDATE_FACTION') EARNED = EARNED - 600 + 750 TEST.runShortTimers()")
+    check(lua.eval("R2FCharDB.honor.week.rp") == w0 + 750, "honor: a rank passed books the settled total, not the moment between")
 
 
 def test_gameplay():

@@ -143,13 +143,15 @@ local function causeName(cause)
 end
 
 local function changeLine(ch)
-  if ch.kind == "left" then return L.HONOR_C_LEFT:format(ch.cause, ch.amount, ch.extra and ch.extra.rp or 0) end
+  if ch.kind == "left" then
+    return L.HONOR_C_LEFT:format(ch.cause, thousands(ch.amount), thousands(ch.extra and ch.extra.rp or 0))
+  end
   if ch.kind == "match" then
     local rp = ch.extra and ch.extra.rp or 0
-    if rp == 0 then return L.HONOR_C_NORP:format(ch.cause, ch.amount) end
-    return ((ch.extra and ch.extra.won) and L.HONOR_C_WON or L.HONOR_C_LOST):format(ch.cause, ch.amount, rp)
+    if rp == 0 then return L.HONOR_C_NORP:format(ch.cause, thousands(ch.amount)) end
+    return ((ch.extra and ch.extra.won) and L.HONOR_C_WON or L.HONOR_C_LOST):format(ch.cause, thousands(ch.amount), thousands(rp))
   end
-  return (ch.kind == "rp" and L.HONOR_C_RP or L.HONOR_C_HONOR):format(ch.amount, causeName(ch.cause))
+  return (ch.kind == "rp" and L.HONOR_C_RP or L.HONOR_C_HONOR):format(thousands(ch.amount), causeName(ch.cause))
 end
 
 local function refreshStanding()
@@ -159,6 +161,9 @@ local function refreshStanding()
   local title, detail = Honor.NextParts(s)
   S.nextTitle:SetText(on and title or L.HONOR_OFF_HINT)
   S.nextDetail:SetText(on and detail or "")
+  -- one line sits in the middle of the box, two lines fill it
+  S.nextTitle:ClearAllPoints()
+  S.nextTitle:SetPoint("TOPLEFT", S.nextTitle:GetParent(), "TOPLEFT", 72, (on and detail ~= "") and -97 or -108)
 
   -- the rank insignia (Codex images only), the rank in words and its bar
   local art = R2F.Deco.On()
@@ -227,9 +232,9 @@ local function refreshStanding()
   S.cards.honor.value:SetText(thousands(s.honor))
   S.cards.honor.sub:SetText(L.HONOR_CARD_HONOR_SUB:format(thousands(s.honorMax)))
   S.cards.today.value:SetText("+" .. thousands(s.todayHonor))
-  S.cards.today.sub:SetText(L.HONOR_CARD_TODAY_SUB:format(s.todayRp))
+  S.cards.today.sub:SetText(L.HONOR_CARD_TODAY_SUB:format(thousands(s.todayRp)))
   S.cards.week.value:SetText("+" .. thousands(s.weekHonor))
-  S.cards.week.sub:SetText(L.HONOR_CARD_WEEK_SUB:format(s.weekRp))
+  S.cards.week.sub:SetText(L.HONOR_CARD_WEEK_SUB:format(thousands(s.weekRp)))
   S.cards.kills.value:SetText(thousands(s.kills))
 
   local c = s.current

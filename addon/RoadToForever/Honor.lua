@@ -406,9 +406,22 @@ local function onCurrency(currency, _, change, source)
   end
 end
 
+-- The game moves the rank and the points into it in two steps when a rank is passed, so for a moment the total reads
+-- too high. Look half a second later, once, however many events came.
+local settling
 local function onFaction()
-  H.CheckRank()
-  redraw()
+  if not (_G.C_Timer and _G.C_Timer.After) then
+    H.CheckRank()
+    redraw()
+    return
+  end
+  if settling then return end
+  settling = true
+  _G.C_Timer.After(0.5, function()
+    settling = false
+    if R2F.Gameplay.IsOn("pvpcount") then H.CheckRank() end
+    redraw()
+  end)
 end
 
 local function onTurnIn(questID)
@@ -419,6 +432,18 @@ local function onTurnIn(questID)
     if ok and type(t) == "string" and not isSecret(t) then title = t end
   end
   lastTurnIn, lastTurnInAt = title or "quest", clock()
+  -- The reward can arrive just before this event: what was booked as "something else" a moment ago is the quest's.
+  local d = db()
+  for _, ch in ipairs(d.changes) do
+    if clock() - (ch.when or 0) > TURN_IN_WINDOW then break end
+    if ch.cause == "other" and (ch.kind == "honor" or ch.kind == "rp") then
+      ch.cause = lastTurnIn
+      local from, to = ch.kind == "honor" and "otherHonor" or "otherRp", ch.kind == "honor" and "questHonor" or "questRp"
+      d.src[from] = math.max(0, d.src[from] - ch.amount)
+      d.src[to] = d.src[to] + ch.amount
+    end
+  end
+  redraw()
 end
 
 -- ---------------------------------------------------------------------------

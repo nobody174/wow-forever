@@ -31,15 +31,15 @@ FIT = 60                # an icon is fitted into this many px of its cell (2 px 
 RANKS = [
     ("rank-01", "ranks-01-14.jpeg", 0),
     ("rank-02", "ranks-02-05.jpeg", 0), ("rank-03", "ranks-02-05.jpeg", 1),
-    ("rank-04", "ranks-04-05-v2.jpeg", 0), ("rank-05", "ranks-04-05-v2.jpeg", 1),
+    ("rank-04", "ranks-04-05-v3.jpeg", 0), ("rank-05", "ranks-04-05-v3.jpeg", 1),
     ("rank-06", "ranks-06-09.jpeg", 0), ("rank-07", "ranks-06-09.jpeg", 1),
     ("rank-08", "ranks-06-09.jpeg", 2), ("rank-09", "ranks-06-09.jpeg", 3),
     ("rank-10", "ranks-10-13.jpeg", 0),
     ("rank-11", "ranks-11-13-v2.jpeg", 0), ("rank-12", "ranks-11-13-v2.jpeg", 1), ("rank-13", "ranks-11-13-v2.jpeg", 2),
-    ("rank-14", "rank-14-v2.jpeg", 0),
+    ("rank-14", "rank-14-v3.jpeg", 0),
 ]
 # battleground plaques: 2x2 grid in bg-sigils.jpeg (row, column), and the redone Alterac on its own
-BGS = [("bg-alterac", "bg-alterac-v2.jpeg", None), ("bg-warsong", "bg-sigils.jpeg", (0, 1)),
+BGS = [("bg-alterac", "bg-alterac-v3.jpeg", None), ("bg-warsong", "bg-sigils.jpeg", (0, 1)),
        ("bg-arathi", "bg-sigils.jpeg", (1, 0)), ("bg-darkspear", "bg-sigils.jpeg", (1, 1))]
 BG_ORDER = ["bg-alterac", "bg-warsong", "bg-arathi", "bg-darkspear"]
 

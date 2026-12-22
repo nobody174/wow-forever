@@ -19,8 +19,8 @@ local PAGE_LABEL = { standing = "HONOR_PAGE_STANDING", bg = "HONOR_PAGE_BG",
   matches = "HONOR_PAGE_MATCHES", av = "HONOR_PAGE_AV" }
 local TOP = -40                -- where a page starts below the button row
 local BAR_H = 12
-local CHANGE_ROWS = 5
-local CHANGE_STEP = 17
+local CHANGE_ROWS = 3
+local CHANGE_STEP = 16
 local BG_ROWS, MATCH_ROWS, ROW_H = 6, 10, 20
 -- The art: one sheet of 14 rank insignia (4 x 4 cells), one of 4 battleground sigils (2 x 2). Drawn only with the Codex images.
 local RANKS_TEX = "Interface\\AddOns\\RoadToForever\\media\\codex\\pvp_ranks"
@@ -31,7 +31,7 @@ local root, pageFrames, pageButtons, current = nil, {}, {}, "standing"
 local S = {}                   -- Standing widgets
 local B = { rows = {} }        -- Battlegrounds widgets
 local M = { rows = {}, filter = "all", bg = nil }
-local AVP = { values = {}, rows = {} }
+local AVP = { values = {}, labels = {}, rows = {} }
 
 local function text(parent, font, x, y, width, justify)
   local fs = parent:CreateFontString(nil, "ARTWORK", font)
@@ -57,8 +57,8 @@ end
 local function duration(sec)
   sec = math.max(0, math.floor(sec or 0))
   local d, h, m = math.floor(sec / 86400), math.floor(sec % 86400 / 3600), math.floor(sec % 3600 / 60)
-  if d > 0 then return ("%dd %dh"):format(d, h) end
-  if h > 0 then return ("%dh %dm"):format(h, m) end
+  if d > 0 then return h > 0 and ("%dd %dh"):format(d, h) or ("%dd"):format(d) end
+  if h > 0 then return m > 0 and ("%dh %dm"):format(h, m) or ("%dh"):format(h) end
   return ("%dm"):format(m)
 end
 
@@ -75,48 +75,47 @@ end
 -- A progress bar: label and value above, a hairline track, a fill, a lighter "pending" part, an optional marker line
 -- ---------------------------------------------------------------------------
 
-local function makeBar(page, y)
-  local b = { y = y }
-  b.label = text(page, "R2FBody", 0, y, 400)
+local function makeBar(page, y, x0, w, labelFont)
+  local b = { y = y, x0 = x0 or 0, w = w or W }
+  b.label = text(page, labelFont or "R2FBody", b.x0, y, b.w - 222)
   R2F.Theme.PaintText(b.label, "heading")
-  b.value = text(page, "R2FBody", 400, y, 222, "RIGHT")
-  R2F.Deco.Panel(page, "hairline", 0, y - 20, W, BAR_H)
+  b.value = text(page, "R2FBody", b.x0 + b.w - 222, y, 222, "RIGHT")
+  R2F.Deco.Panel(page, "hairline", b.x0, y - 20, b.w, BAR_H)
   b.fill = page:CreateTexture(nil, "ARTWORK")
   b.fill:SetHeight(BAR_H - 2)
   R2F.Theme.PaintTex(b.fill, "accentTex")
   b.pend = page:CreateTexture(nil, "ARTWORK", nil, 1)
   b.pend:SetHeight(BAR_H - 2)
-  R2F.Theme.PaintTex(b.pend, "highlight")
-  b.pend:SetAlpha(0.45)
+  R2F.Theme.PaintTex(b.pend, "good")
   b.mark = page:CreateTexture(nil, "OVERLAY")
   b.mark:SetSize(2, BAR_H + 6)
   R2F.Theme.PaintTex(b.mark, "highlight")
   b.markText = text(page, "R2FDimSmall", 0, y - 38, 140, "CENTER")
-  b.note = text(page, "R2FDimSmall", 0, y - 36, W)
+  b.note = text(page, "R2FDimSmall", b.x0, y - 36, b.w)
   b.page = page
   return b
 end
 
 -- frac and pending are 0..1 of the track.
 local function setBar(b, frac, pending, mark)
-  local inner = W - 2
+  local inner = b.w - 2
   frac, pending = clamp01(frac), clamp01(pending or 0)
   if frac + pending > 1 then pending = 1 - frac end
   local top = b.y - 21
   b.fill:ClearAllPoints()
-  b.fill:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1, top)
+  b.fill:SetPoint("TOPLEFT", b.page, "TOPLEFT", b.x0 + 1, top)
   b.fill:SetWidth(math.max(1, inner * frac))
   b.fill:SetShown(frac > 0)
   b.pend:ClearAllPoints()
-  b.pend:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1 + inner * frac, top)
+  b.pend:SetPoint("TOPLEFT", b.page, "TOPLEFT", b.x0 + 1 + inner * frac, top)
   b.pend:SetWidth(math.max(1, inner * pending))
   b.pend:SetShown(pending > 0)
   if mark then
     b.mark:ClearAllPoints()
-    b.mark:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1 + inner * clamp01(mark), top + 3)
+    b.mark:SetPoint("TOPLEFT", b.page, "TOPLEFT", b.x0 + 1 + inner * clamp01(mark), top + 3)
     b.mark:Show()
     b.markText:ClearAllPoints()
-    b.markText:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1 + inner * clamp01(mark) - 70, b.y - 36)
+    b.markText:SetPoint("TOPLEFT", b.page, "TOPLEFT", b.x0 + 1 + math.min(inner * clamp01(mark) - 70, b.w - 142), b.y - 36)
     b.markText:SetText(L.HONOR_CAP_MARK)
     b.markText:Show()
   else
@@ -157,40 +156,43 @@ local function refreshStanding()
   local s = Honor.Summary()
   local on = R2F.Gameplay.IsOn("pvpcount") and true or false
   if S.box.SetChecked then S.box:SetChecked(on) end
-  S.off:SetShown(not on)
-  S.next:SetText(on and Honor.Next(s) or L.HONOR_OFF_HINT)
+  local title, detail = Honor.NextParts(s)
+  S.nextTitle:SetText(on and title or L.HONOR_OFF_HINT)
+  S.nextDetail:SetText(on and detail or "")
 
-  -- the rank insignia (Codex images only) and the two bars about rank
+  -- the rank insignia (Codex images only), the rank in words and its bar
   local art = R2F.Deco.On()
   S.crest:SetShown(art and s.rank ~= nil and s.rank >= 1)
-  if s.rank and s.rank >= 1 then setIcon(S.crest, RANKS_TEX, 4, math.min(s.rank, 14) - 1, 56) end
+  if s.rank and s.rank >= 1 then setIcon(S.crest, RANKS_TEX, 4, math.min(s.rank, 14) - 1, 64) end
 
   local w = s.weekly
   local pend = (w and w.done) and w.rp or 0
+  local bar = S.rankBar
   if s.rank then
+    S.rankTitle:SetText(L.HONOR_RANK:format(s.rank))
     if s.rank >= (s.maxRank or 14) then
-      S.next1.label:SetText(L.HONOR_BAR_MAXED:format(s.rank))
-      S.next1.value:SetText(thousands(s.points))
-      setBar(S.next1, 1, 0)
-      S.next1.note:SetText("")
+      S.rankGo:SetText("")
+      bar.note:SetText(thousands(s.points))
+      setBar(bar, 1, 0)
+      S.rankHint:SetText("")
     else
-      S.next1.label:SetText(L.HONOR_BAR_NEXT:format(s.rank, s.rank + 1, thousands(s.toNext)))
       local need = s.need or 0
-      S.next1.value:SetText(("%s / %s (%d%%)"):format(thousands(s.into), thousands(need),
-        need > 0 and math.floor((s.into or 0) * 100 / need) or 0))
-      setBar(S.next1, need > 0 and (s.into or 0) / need or 0, need > 0 and pend / need or 0)
-      S.next1.note:SetText(pend > 0 and L.HONOR_PENDING:format(pend) or "")
+      S.rankGo:SetText(L.HONOR_RANK_TO_GO:format(thousands(s.toNext), s.rank + 1))
+      bar.note:SetText(("%s / %s"):format(thousands(s.into), thousands(need)))
+      setBar(bar, need > 0 and (s.into or 0) / need or 0, need > 0 and pend / need or 0)
+      S.rankHint:SetText(pend > 0 and L.HONOR_RANK_PENDING or "")
     end
   else
-    S.next1.label:SetText(L.HONOR_NODATA)
-    S.next1.value:SetText("")
-    setBar(S.next1, 0, 0)
-    S.next1.note:SetText("")
+    S.rankTitle:SetText("")
+    S.rankGo:SetText(L.HONOR_NODATA)
+    bar.note:SetText("")
+    S.rankHint:SetText("")
+    setBar(bar, 0, 0)
   end
 
   if s.capPoints then
     S.cap.label:SetText(L.HONOR_BAR_CAP:format(s.week or 0, s.capRank or 0))
-    S.cap.value:SetText(("%s / %s (%d%%)"):format(thousands(s.points), thousands(s.capPoints),
+    S.cap.value:SetText(("%s / %s total (%d%%)"):format(thousands(s.points), thousands(s.capPoints),
       math.floor(s.points * 100 / s.capPoints)))
     setBar(S.cap, s.points / s.capPoints, pend / s.capPoints)
     local reset = s.resetIn and duration(s.resetIn) or "-"
@@ -254,27 +256,29 @@ local function refreshStanding()
 end
 
 local function buildStanding(p)
-  S.box = UI.CheckButton(p, L.HONOR_COUNT)
-  S.box:SetPoint("TOPLEFT", p, "TOPLEFT", 0, -2)
-  S.box:SetScript("OnClick", function()
-    R2F.Gameplay.SetOn("pvpcount", not R2F.Gameplay.IsOn("pvpcount"))
-    Tab.Refresh()
-  end)
-  S.off = text(p, "R2FDim", 240, -8, 380)
-  S.off:SetText(L.HONOR_OFF_HINT)
-
+  -- the rank: crest, name in big type, points to go, the bar
   S.crest = p:CreateTexture(nil, "ARTWORK")
-  S.crest:SetPoint("TOPRIGHT", p, "TOPRIGHT", 0, 0)
+  S.crest:SetPoint("TOPLEFT", p, "TOPLEFT", 0, -2)
   S.crest:Hide()
+  S.rankTitle = text(p, "R2FRank", 76, -2, 300)
+  S.rankGo = text(p, "R2FBody", 340, -14, 282, "RIGHT")
+  S.rankBar = makeBar(p, -24, 76, W - 76, "R2FBody")
+  S.rankBar.label:SetText("")
+  S.rankBar.value:SetText("")
+  S.rankBar.note:SetWidth(200)
+  S.rankHint = text(p, "R2FDimSmall", 340, -60, 282, "RIGHT")
+  R2F.Theme.PaintText(S.rankHint, "good")
 
-  local strip = text(p, "R2FHeadingSmall", 0, -34, 60)
-  strip:SetText(L.HONOR_NEXT)
-  S.next = text(p, "R2FBody", 64, -34, W - 140)
-  R2F.Deco.Panel(p, "hairline", -6, -28, W - 64, 30)
+  -- the one thing to do next, in the relic frame
+  R2F.Deco.Panel(p, "relic", 0, -88, W, 58)
+  local tag = text(p, "R2FHeadingSmall", 14, -110, 56)
+  tag:SetText(L.HONOR_NEXT)
+  S.nextTitle = text(p, "R2FStat", 72, -97, W - 90)
+  S.nextDetail = text(p, "R2FBody", 72, -119, W - 90)
+  R2F.Theme.PaintText(S.nextDetail, "good")
 
-  S.next1 = makeBar(p, -72)
-  S.cap = makeBar(p, -130)
-  S.top = makeBar(p, -188)
+  S.cap = makeBar(p, -164)
+  S.top = makeBar(p, -218)
   S.top.note:SetWidth(380)
 
   S.cards = {}
@@ -282,26 +286,24 @@ local function buildStanding(p)
                  { "kills", L.HONOR_CARD_KILLS } }
   for i, def in ipairs(keys) do
     local x = (i - 1) * 158
-    R2F.Deco.Panel(p, "hairline", x, -246, 148, 52)
+    R2F.Deco.Panel(p, "hairline", x, -276, 148, 66)
     local card = {}
-    local label = text(p, "R2FDimSmall", x + 8, -251, 132)
-    label:SetText(def[2])
-    card.value = text(p, "R2FHeading", x + 8, -264, 132)
-    card.sub = text(p, "R2FDimSmall", x + 8, -282, 132)
+    text(p, "R2FDimSmall", x + 8, -282, 132):SetText(def[2])
+    card.value = text(p, "R2FStatBig", x + 8, -296, 132)
+    card.sub = text(p, "R2FDimSmall", x + 8, -324, 132)
     S.cards[def[1]] = card
   end
   S.cards.kills.sub:SetText(L.HONOR_CARD_KILLS_SUB)
 
-  S.live = text(p, "R2FBody", 0, -304, W)
-  R2F.Theme.PaintText(S.live, "heading")
-
-  local head = text(p, "R2FHeadingSmall", 0, -324, 300)
+  local head = text(p, "R2FHeadingSmall", 0, -352, 180)
   head:SetText(L.HONOR_CHANGES)
-  S.none = text(p, "R2FDim", 0, -346, W)
+  S.live = text(p, "R2FBody", 190, -352, W - 190, "RIGHT")
+  R2F.Theme.PaintText(S.live, "heading")
+  S.none = text(p, "R2FDim", 0, -372, W)
   S.none:SetText(L.HONOR_CHANGES_NONE)
   S.changes = {}
   for i = 1, CHANGE_ROWS do
-    local y = -346 - (i - 1) * CHANGE_STEP
+    local y = -372 - (i - 1) * CHANGE_STEP
     S.changes[i] = { text = text(p, "R2FBody", 0, y, 470), when = text(p, "R2FDimSmall", 480, y, 142, "RIGHT") }
   end
 end
@@ -348,6 +350,16 @@ local function refreshBG()
       end
     end
   end
+  local last = math.min(#rows, BG_ROWS)
+  local base = -46 - math.max(last, 1) * (ROW_H + 4) - 4
+  B.note:ClearAllPoints()
+  B.note:SetPoint("TOPLEFT", B.page, "TOPLEFT", 0, base)
+  B.bestHead:ClearAllPoints()
+  B.bestHead:SetPoint("TOPLEFT", B.page, "TOPLEFT", 0, base - 30)
+  B.honor:ClearAllPoints()
+  B.honor:SetPoint("TOPLEFT", B.page, "TOPLEFT", 0, base - 54)
+  B.rp:ClearAllPoints()
+  B.rp:SetPoint("TOPLEFT", B.page, "TOPLEFT", 0, base - 76)
   local best = rows[1]
   if best and best.best then
     B.honor:SetText(L.HONOR_BEST_HONOR:format(best.name, best.perHour))
@@ -358,8 +370,10 @@ local function refreshBG()
   for _, r in ipairs(rows) do
     if r.winRp and r.winRp > topRp then topRp, topName = r.winRp, r.name end
   end
-  if weekly and weekly.rp > 0 and weekly.rp > topRp then
-    B.rp:SetText(L.HONOR_BEST_RP_WEEKLY:format(weekly.title, weekly.rp))
+  if weekly and weekly.rp > 0 and topRp > 0 and weekly.rp > topRp then
+    B.rp:SetText(L.HONOR_BEST_RP_WEEKLY:format(weekly.title, weekly.rp, topRp))
+  elseif weekly and weekly.rp > 0 and topRp == 0 then
+    B.rp:SetText(L.HONOR_BEST_RP_QUEST:format(weekly.title, weekly.rp))
   elseif topName then
     B.rp:SetText(L.HONOR_BEST_RP:format(topName, topRp))
   else
@@ -393,8 +407,9 @@ local function buildBG(p)
   B.none:SetText(L.HONOR_BG_NONE)
   B.note = text(p, "R2FDimSmall", 0, -46 - BG_ROWS * (ROW_H + 4) - 4, W)
   B.note:SetText(L.HONOR_BG_NOTE:format(Honor.MIN_MATCHES))
-  local best = text(p, "R2FHeadingSmall", 0, -224, 300)
-  best:SetText(L.HONOR_BEST_HEAD)
+  B.page = p
+  B.bestHead = text(p, "R2FHeadingSmall", 0, -224, 300)
+  B.bestHead:SetText(L.HONOR_BEST_HEAD)
   B.honor = text(p, "R2FBody", 0, -248, W)
   B.rp = text(p, "R2FBody", 0, -270, W)
 end
@@ -484,6 +499,7 @@ end
 
 local AV_LEFT = { "MATCHES", "WINS", "LOSSES", "RATE", "GAINED" }
 local AV_RIGHT = { "WINAVG", "LOSSAVG", "REP", "LEFT", "MATCHESLEFT" }
+local AV_EXALTED = { LEFT = true, MATCHESLEFT = true }   -- hidden once there is nothing left to earn
 local AV_COLS = { { "WHEN", 0, 130 }, { "RESULT", 136, 60 }, { "REP", 200, 90 }, { "TIME", 296, 90 },
                   { "KB", 390, 80 }, { "HK", 474, 80 }, { "DEATHS", 558, 60 } }
 
@@ -503,13 +519,18 @@ local function refreshAV()
   v.REP:SetText(show(s.rep))
   v.LEFT:SetText(show(s.left))
   v.MATCHESLEFT:SetText(show(s.matchesLeft))
+  local done = s.left == 0
+  for key in pairs(AV_EXALTED) do
+    v[key]:SetShown(not done)
+    AVP.labels[key]:SetShown(not done)
+  end
   AVP.empty:SetShown(#s.log == 0)
   for i = 1, 10 do
     local m, row = s.log[i], AVP.rows[i]
     row.WHEN:SetText(m and date and date("%d %b %H:%M", m.when) or "")
     row.RESULT:SetText(m and (m.won and L.PVP_WON or L.PVP_LOST) or "")
     if m then R2F.Theme.PaintText(row.RESULT, m.won and "good" or "bad") end
-    row.REP:SetText(m and show(m.rep) or "")
+    row.REP:SetText(m and ((m.rep or 0) > 0 and show(m.rep) or "-") or "")
     row.TIME:SetText(m and (m.secs and L.PVP_MINUTES:format(math.floor(m.secs / 60 + 0.5)) or "-") or "")
     row.KB:SetText(m and show(m.kills) or "")
     row.HK:SetText(m and show(m.hks) or "")
@@ -532,8 +553,9 @@ local function buildAV(p)
     local x = col == 1 and 0 or 320
     for i, key in ipairs(keys) do
       local y = -76 - (i - 1) * 22
-      text(p, "R2FBody", x, y, 190):SetText(L["PVP_" .. key])
-      AVP.values[key] = text(p, "R2FHeading", x + 194, y, 90, "RIGHT")
+      AVP.labels[key] = text(p, "R2FBody", x, y, 190)
+      AVP.labels[key]:SetText(L["PVP_" .. key])
+      AVP.values[key] = text(p, "R2FStat", x + 194, y, 90, "RIGHT")
     end
   end
   text(p, "R2FHeadingSmall", 0, -200, 300):SetText(L.PVP_RECENT)
@@ -568,6 +590,7 @@ function Tab.ShowPage(key)
     pageFrames[k]:SetShown(k == key)
     Tab.SetSegment(pageButtons[k], k == key)
   end
+  S.box:SetShown(key == "standing")
   Tab.Refresh()
 end
 
@@ -592,6 +615,12 @@ function Tab.Build(f)
     p:Hide()
     pageFrames[key] = p
   end
+  S.box = UI.CheckButton(f, L.HONOR_TRACKING)
+  S.box:SetPoint("TOPRIGHT", f, "TOPRIGHT", -56, -8)
+  S.box:SetScript("OnClick", function()
+    R2F.Gameplay.SetOn("pvpcount", not R2F.Gameplay.IsOn("pvpcount"))
+    Tab.Refresh()
+  end)
   buildStanding(pageFrames.standing)
   buildBG(pageFrames.bg)
   buildMatches(pageFrames.matches)

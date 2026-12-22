@@ -524,6 +524,41 @@ function H.Summary()
   return s
 end
 
+-- A finished weekly can lift you over a rank: the rank you reach, and how far into the next one. nil if it does not.
+function H.Rankup(s)
+  local w = s.weekly
+  if not (w and w.done and s.points and s.rank) then return end
+  local total, r = s.points + (w.rp or 0), 0
+  for n = 1, H.MAX_RANK do
+    if H.TOTALS[n] and H.TOTALS[n] <= total then r = n end
+  end
+  if r <= s.rank then return end
+  local nextTotal = H.TOTALS[r + 1]
+  if not nextTotal then return r end
+  return r, total - H.TOTALS[r], nextTotal - H.TOTALS[r]
+end
+
+-- The Next box in two parts: what to do, and what it gives.
+function H.NextParts(s)
+  s = s or H.Summary()
+  local w = s.weekly
+  if s.current or s.atCap or not (w and w.done) then return H.Next(s), "" end
+  local detail = (L.HONOR_TURNIN_DETAIL):format(w.rp, w.honor)
+  local r, into, need = H.Rankup(s)
+  if r and need then
+    detail = detail .. " " .. (L.HONOR_RANKUP):format(r, H.Group(into), H.Group(need), r + 1)
+  elseif r then
+    detail = detail .. " " .. (L.HONOR_RANKUP_TOP):format(r)
+  end
+  return (L.HONOR_TURNIN_TITLE):format(w.title), detail
+end
+
+-- 12345 -> "12,345"
+function H.Group(n)
+  local out = tostring(math.floor(n or 0)):reverse():gsub("(%d%d%d)", "%1,"):reverse()
+  return (out:gsub("^,", ""))
+end
+
 -- The one line on what to do now.
 function H.Next(s)
   s = s or H.Summary()

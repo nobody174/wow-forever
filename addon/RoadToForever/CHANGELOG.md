@@ -1,5 +1,9 @@
 # Road to Forever changelog
 
+## 0.100.3 (2026-12-22)
+- PvP tab, Standing, redrawn after a design review: the rank is the headline (crest, "Rank 4" in large type, points to go, the bar), the Next box has the gold frame and says when a turn-in ranks you up ("You reach rank 5, with 495 / 1,500 toward rank 6"), the part a finished weekly adds is green, the cards have big numbers in a face whose digits cannot be mistaken for letters, and the bars have more room. The tracking box moved to the button row.
+- Battlegrounds: the notes follow the last row; "more than a win" is only said once a win is recorded. Alterac Valley: "Left to Exalted" and "Matches left" go away once there is nothing left, 0 reputation shows as "-", and the averages are named reputation.
+
 ## 0.100.2 (2026-12-22)
 - PvP tab: killing blows and deaths are read from the scoreboard in more ways (the new records and the old rows, names with the realm), and the board is asked for when a match ends. New `/r2f debug honorprobe score` shows what the client gives.
 - Standing: the first bar says "Rank 2 to rank 3: 155 to go"; the road to rank 14 says in which week the weekly cap reaches it, and its estimate uses only matches that paid rank points (three needed).

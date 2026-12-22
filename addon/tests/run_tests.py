@@ -2647,6 +2647,14 @@ def test_honor_tracker():
     check(lua.eval("R2F.Honor.Summary().perMatchRp") == 50, "honor: the estimate averages the matches that paid")
     check(lua.eval("R2F.Honor.Summary().opensWeek") == 9, "honor: the week the cap reaches rank 14")
 
+    # A finished weekly can lift you over a rank: rank 4 at 4,995 points plus 750 reaches rank 5, 495 into the next.
+    lua.execute("RS = { weekly = { done = true, rp = 750 }, points = 4995, rank = 4 }")
+    check(lua.eval("select('#', R2F.Honor.Rankup(RS))") == 3 and lua.eval("(R2F.Honor.Rankup(RS))") == 5
+          and lua.eval("(select(2, R2F.Honor.Rankup(RS)))") == 495 and lua.eval("(select(3, R2F.Honor.Rankup(RS)))") == 1500,
+          "honor: the weekly turn-in that ranks you up says how far into the next rank it leaves you")
+    lua.execute("RS.weekly.rp = 100")
+    check(lua.eval("R2F.Honor.Rankup(RS)") is None, "honor: no rank-up line when the weekly stays inside the rank")
+
 
 def test_gameplay():
     """ADDON_PLAN 17 step 1: Gameplay tab with repair, sell grey, block duels, error filter, XP bar text."""

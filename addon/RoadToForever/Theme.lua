@@ -184,6 +184,10 @@ Theme.FONTS = {
   R2FTab = { "GameFontHighlight", "tab", "bold", 12 },
   R2FTabOn = { "GameFontNormal", "tabOn", "bold", 12 },
   R2FNumber = { "NumberFontNormalHuge", "heading" },
+  -- Numbers on the PvP tab: the body face, whose digits cannot be mistaken for letters (the heading face's 0 and 1 can).
+  R2FStat = { "GameFontNormalLarge", "heading", "bold", 15 },
+  R2FStatBig = { "GameFontNormalHuge", "heading", "bold", 24 },
+  R2FRank = { "GameFontNormalHuge", "title", "title", 30 },
   -- On-screen HUD text (reminders, banner, flight timer, arrow): always outlined, so it reads over the world.
   R2FHudCount = { "NumberFontNormal", "body", "bold", 14, "OUTLINE" },
   R2FHudBanner = { "GameFontNormalHuge", "title", "title", 30, "OUTLINE" },

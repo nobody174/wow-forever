@@ -1,21 +1,37 @@
--- UI/PvP.lua: the PvP tab. Alterac Valley numbers for this character (AlteracValley.lua keeps them): the totals, the
--- way to Exalted and the last matches. Read-only apart from the counter's own on/off box.
+-- UI/PvP.lua: the PvP tab. Four pages, one row of buttons on top:
+--   Standing       rank, weekly cap and honor against 25,000, what to do next, and what counted (Honor.lua keeps the numbers)
+--   Battlegrounds  one row per battleground: averages and honor an hour
+--   Matches        the last matches, filtered by result or battleground
+--   Alterac Valley the old reputation counter (AlteracValley.lua), kept for its history
+-- Read-only apart from the two counters' own on/off boxes. Mock: docs/plans/honor-tab-mock.html.
 
 local _, R2F = ...
 local L = R2F.L
 local UI = R2F.UI
+local Honor = R2F.Honor
 
 local Tab = {}
 R2F.PvPTab = Tab
 
-local W, ROW_H, ROWS = 622, 18, 10
-local LEFT = { "MATCHES", "WINS", "LOSSES", "RATE", "GAINED" }
-local RIGHT = { "WINAVG", "LOSSAVG", "REP", "LEFT", "MATCHESLEFT" }
-local COLS = { { "WHEN", 0, 130 }, { "RESULT", 136, 60 }, { "REP", 200, 90 }, { "TIME", 296, 90 },
-               { "KB", 390, 80 }, { "HK", 474, 80 }, { "DEATHS", 558, 60 } }
+local W = 622                  -- the width every page uses
+local PAGES = { "standing", "bg", "matches", "av" }
+local PAGE_LABEL = { standing = "HONOR_PAGE_STANDING", bg = "HONOR_PAGE_BG",
+  matches = "HONOR_PAGE_MATCHES", av = "HONOR_PAGE_AV" }
+local TOP = -40                -- where a page starts below the button row
+local BAR_H = 12
+local CHANGE_ROWS = 5
+local CHANGE_STEP = 17
+local BG_ROWS, MATCH_ROWS, ROW_H = 6, 10, 20
+-- The art: one sheet of 14 rank insignia (4 x 4 cells), one of 4 battleground sigils (2 x 2). Drawn only with the Codex images.
+local RANKS_TEX = "Interface\\AddOns\\RoadToForever\\media\\codex\\pvp_ranks"
+local BGS_TEX = "Interface\\AddOns\\RoadToForever\\media\\codex\\pvp_bgs"
+local SIGIL_OF = { ["Alterac Valley"] = 0, ["Warsong Gulch"] = 1, ["Arathi Basin"] = 2, ["Darkspear Islands"] = 3 }
 
-local page, box, off, empty
-local values, rows = {}, {}
+local root, pageFrames, pageButtons, current = nil, {}, {}, "standing"
+local S = {}                   -- Standing widgets
+local B = { rows = {} }        -- Battlegrounds widgets
+local M = { rows = {}, filter = "all", bg = nil }
+local AVP = { values = {}, rows = {} }
 
 local function text(parent, font, x, y, width, justify)
   local fs = parent:CreateFontString(nil, "ARTWORK", font)
@@ -30,25 +46,461 @@ local function show(v, suffix)
   return tostring(v) .. (suffix or "")
 end
 
-function Tab.Refresh()
-  if not page then return end
+-- 12345 -> "12,345"
+local function thousands(n)
+  if n == nil then return "-" end
+  local s = tostring(math.floor(n))
+  local out = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+  return (out:gsub("^,", ""))
+end
+
+local function duration(sec)
+  sec = math.max(0, math.floor(sec or 0))
+  local d, h, m = math.floor(sec / 86400), math.floor(sec % 86400 / 3600), math.floor(sec % 3600 / 60)
+  if d > 0 then return ("%dd %dh"):format(d, h) end
+  if h > 0 then return ("%dh %dm"):format(h, m) end
+  return ("%dm"):format(m)
+end
+
+local function clamp01(v)
+  if v ~= v or v < 0 then return 0 end
+  return v > 1 and 1 or v
+end
+
+local function whenText(t)
+  return t and date and date("%d %b %H:%M", t) or ""
+end
+
+-- ---------------------------------------------------------------------------
+-- A progress bar: label and value above, a hairline track, a fill, a lighter "pending" part, an optional marker line
+-- ---------------------------------------------------------------------------
+
+local function makeBar(page, y)
+  local b = { y = y }
+  b.label = text(page, "R2FBody", 0, y, 400)
+  R2F.Theme.PaintText(b.label, "heading")
+  b.value = text(page, "R2FBody", 400, y, 222, "RIGHT")
+  R2F.Deco.Panel(page, "hairline", 0, y - 20, W, BAR_H)
+  b.fill = page:CreateTexture(nil, "ARTWORK")
+  b.fill:SetHeight(BAR_H - 2)
+  R2F.Theme.PaintTex(b.fill, "accentTex")
+  b.pend = page:CreateTexture(nil, "ARTWORK", nil, 1)
+  b.pend:SetHeight(BAR_H - 2)
+  R2F.Theme.PaintTex(b.pend, "highlight")
+  b.pend:SetAlpha(0.45)
+  b.mark = page:CreateTexture(nil, "OVERLAY")
+  b.mark:SetSize(2, BAR_H + 6)
+  R2F.Theme.PaintTex(b.mark, "highlight")
+  b.markText = text(page, "R2FDimSmall", 0, y - 38, 140, "CENTER")
+  b.note = text(page, "R2FDimSmall", 0, y - 36, W)
+  b.page = page
+  return b
+end
+
+-- frac and pending are 0..1 of the track.
+local function setBar(b, frac, pending, mark)
+  local inner = W - 2
+  frac, pending = clamp01(frac), clamp01(pending or 0)
+  if frac + pending > 1 then pending = 1 - frac end
+  local top = b.y - 21
+  b.fill:ClearAllPoints()
+  b.fill:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1, top)
+  b.fill:SetWidth(math.max(1, inner * frac))
+  b.fill:SetShown(frac > 0)
+  b.pend:ClearAllPoints()
+  b.pend:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1 + inner * frac, top)
+  b.pend:SetWidth(math.max(1, inner * pending))
+  b.pend:SetShown(pending > 0)
+  if mark then
+    b.mark:ClearAllPoints()
+    b.mark:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1 + inner * clamp01(mark), top + 3)
+    b.mark:Show()
+    b.markText:ClearAllPoints()
+    b.markText:SetPoint("TOPLEFT", b.page, "TOPLEFT", 1 + inner * clamp01(mark) - 70, b.y - 36)
+    b.markText:SetText(L.HONOR_CAP_MARK)
+    b.markText:Show()
+  else
+    b.mark:Hide()
+    b.markText:Hide()
+  end
+end
+
+local function setIcon(tex, sheet, cols, cell, size)
+  tex:SetTexture(sheet)
+  local w = 1 / cols
+  local col, row = cell % cols, math.floor(cell / cols)
+  tex:SetTexCoord(col * w, (col + 1) * w, row * w, (row + 1) * w)
+  tex:SetSize(size, size)
+end
+
+-- ---------------------------------------------------------------------------
+-- Standing
+-- ---------------------------------------------------------------------------
+
+local function causeName(cause)
+  if cause == "kill" then return L.HONOR_CAUSE_KILL end
+  if cause == "other" or cause == nil then return L.HONOR_CAUSE_OTHER end
+  return cause
+end
+
+local function changeLine(ch)
+  if ch.kind == "match" then
+    local rp = ch.extra and ch.extra.rp or 0
+    if rp == 0 then return L.HONOR_C_NORP:format(ch.cause, ch.amount) end
+    return ((ch.extra and ch.extra.won) and L.HONOR_C_WON or L.HONOR_C_LOST):format(ch.cause, ch.amount, rp)
+  end
+  return (ch.kind == "rp" and L.HONOR_C_RP or L.HONOR_C_HONOR):format(ch.amount, causeName(ch.cause))
+end
+
+local function refreshStanding()
+  local s = Honor.Summary()
+  local on = R2F.Gameplay.IsOn("pvpcount") and true or false
+  if S.box.SetChecked then S.box:SetChecked(on) end
+  S.off:SetShown(not on)
+  S.next:SetText(on and Honor.Next(s) or L.HONOR_OFF_HINT)
+
+  -- the rank insignia (Codex images only) and the two bars about rank
+  local art = R2F.Deco.On()
+  S.crest:SetShown(art and s.rank ~= nil and s.rank >= 1)
+  if s.rank and s.rank >= 1 then setIcon(S.crest, RANKS_TEX, 4, math.min(s.rank, 14) - 1, 56) end
+
+  local w = s.weekly
+  local pend = (w and w.done) and w.rp or 0
+  if s.rank then
+    if s.rank >= (s.maxRank or 14) then
+      S.next1.label:SetText(L.HONOR_BAR_MAXED:format(s.rank))
+      S.next1.value:SetText(thousands(s.points))
+      setBar(S.next1, 1, 0)
+      S.next1.note:SetText("")
+    else
+      S.next1.label:SetText(L.HONOR_BAR_NEXT:format(s.rank + 1))
+      local need = s.need or 0
+      S.next1.value:SetText(("%s / %s (%d%%)"):format(thousands(s.into), thousands(need),
+        need > 0 and math.floor((s.into or 0) * 100 / need) or 0))
+      setBar(S.next1, need > 0 and (s.into or 0) / need or 0, need > 0 and pend / need or 0)
+      S.next1.note:SetText(pend > 0 and L.HONOR_PENDING:format(pend) or "")
+    end
+  else
+    S.next1.label:SetText(L.HONOR_NODATA)
+    S.next1.value:SetText("")
+    setBar(S.next1, 0, 0)
+    S.next1.note:SetText("")
+  end
+
+  if s.capPoints then
+    S.cap.label:SetText(L.HONOR_BAR_CAP:format(s.week or 0, s.capRank or 0))
+    S.cap.value:SetText(("%s / %s (%d%%)"):format(thousands(s.points), thousands(s.capPoints),
+      math.floor(s.points * 100 / s.capPoints)))
+    setBar(S.cap, s.points / s.capPoints, pend / s.capPoints)
+    local reset = s.resetIn and duration(s.resetIn) or "-"
+    S.cap.note:SetText(s.room > 0 and L.HONOR_ROOM:format(thousands(s.room), reset) or L.HONOR_ROOM_NONE:format(reset))
+  else
+    S.cap.label:SetText("")
+    S.cap.value:SetText("")
+    setBar(S.cap, 0, 0)
+    S.cap.note:SetText("")
+  end
+
+  if s.top then
+    S.top.label:SetText(L.HONOR_BAR_TOP:format(14))
+    S.top.value:SetText(("%s / %s (%d%%)"):format(thousands(s.points), thousands(s.top), math.floor(s.points * 100 / s.top)))
+    setBar(S.top, s.points / s.top, 0, s.capPoints and s.capPoints / s.top or nil)
+    local left = s.top - s.points
+    if left <= 0 then
+      S.top.note:SetText("")
+    elseif s.perMatchRp and s.perMatchRp > 0 then
+      S.top.note:SetText(L.HONOR_ETA:format(math.ceil(left / s.perMatchRp), s.perMatchRp))
+    else
+      S.top.note:SetText(L.HONOR_ETA_NONE)
+    end
+  else
+    S.top.label:SetText("")
+    S.top.value:SetText("")
+    setBar(S.top, 0, 0)
+    S.top.note:SetText("")
+  end
+
+  -- the four cards
+  S.cards.honor.value:SetText(thousands(s.honor))
+  S.cards.honor.sub:SetText(L.HONOR_CARD_HONOR_SUB:format(thousands(s.honorMax)))
+  S.cards.today.value:SetText("+" .. thousands(s.todayHonor))
+  S.cards.today.sub:SetText(L.HONOR_CARD_TODAY_SUB:format(s.todayRp))
+  S.cards.week.value:SetText("+" .. thousands(s.weekHonor))
+  S.cards.week.sub:SetText(L.HONOR_CARD_WEEK_SUB:format(s.weekRp))
+  S.cards.kills.value:SetText(thousands(s.kills))
+
+  local c = s.current
+  if c then
+    S.live:SetText(L.HONOR_LIVE:format(c.killHonor + c.objHonor + c.bonusHonor + c.otherHonor, c.hkEvents))
+  else
+    S.live:SetText("")
+  end
+
+  local changes = R2F.Library.cdb.honor.changes
+  S.none:SetShown(#changes == 0)
+  for i = 1, CHANGE_ROWS do
+    local ch, row = changes[i], S.changes[i]
+    row.text:SetText(ch and changeLine(ch) or "")
+    row.when:SetText(ch and whenText(ch.when) or "")
+    if ch then
+      R2F.Theme.PaintText(row.text, (ch.kind == "match" and ch.extra and ch.extra.rp == 0) and "warn" or "good")
+    end
+  end
+end
+
+local function buildStanding(p)
+  S.box = UI.CheckButton(p, L.HONOR_COUNT)
+  S.box:SetPoint("TOPLEFT", p, "TOPLEFT", 0, -2)
+  S.box:SetScript("OnClick", function()
+    R2F.Gameplay.SetOn("pvpcount", not R2F.Gameplay.IsOn("pvpcount"))
+    Tab.Refresh()
+  end)
+  S.off = text(p, "R2FDim", 240, -8, 380)
+  S.off:SetText(L.HONOR_OFF_HINT)
+
+  S.crest = p:CreateTexture(nil, "ARTWORK")
+  S.crest:SetPoint("TOPRIGHT", p, "TOPRIGHT", 0, 0)
+  S.crest:Hide()
+
+  local strip = text(p, "R2FHeadingSmall", 0, -34, 60)
+  strip:SetText(L.HONOR_NEXT)
+  S.next = text(p, "R2FBody", 64, -34, W - 140)
+  R2F.Deco.Panel(p, "hairline", -6, -28, W - 64, 30)
+
+  S.next1 = makeBar(p, -72)
+  S.cap = makeBar(p, -124)
+  S.top = makeBar(p, -176)
+  S.top.note:SetWidth(380)
+
+  S.cards = {}
+  local keys = { { "honor", L.HONOR_CARD_HONOR }, { "today", L.HONOR_CARD_TODAY }, { "week", L.HONOR_CARD_WEEK },
+                 { "kills", L.HONOR_CARD_KILLS } }
+  for i, def in ipairs(keys) do
+    local x = (i - 1) * 158
+    R2F.Deco.Panel(p, "hairline", x, -236, 148, 52)
+    local card = {}
+    local label = text(p, "R2FDimSmall", x + 8, -241, 132)
+    label:SetText(def[2])
+    card.value = text(p, "R2FHeading", x + 8, -254, 132)
+    card.sub = text(p, "R2FDimSmall", x + 8, -272, 132)
+    S.cards[def[1]] = card
+  end
+  S.cards.kills.sub:SetText(L.HONOR_CARD_KILLS_SUB)
+
+  S.live = text(p, "R2FBody", 0, -296, W)
+  R2F.Theme.PaintText(S.live, "heading")
+
+  local head = text(p, "R2FHeadingSmall", 0, -318, 300)
+  head:SetText(L.HONOR_CHANGES)
+  S.none = text(p, "R2FDim", 0, -340, W)
+  S.none:SetText(L.HONOR_CHANGES_NONE)
+  S.changes = {}
+  for i = 1, CHANGE_ROWS do
+    local y = -340 - (i - 1) * CHANGE_STEP
+    S.changes[i] = { text = text(p, "R2FBody", 0, y, 470), when = text(p, "R2FDimSmall", 480, y, 142, "RIGHT") }
+  end
+end
+
+-- ---------------------------------------------------------------------------
+-- Battlegrounds
+-- ---------------------------------------------------------------------------
+
+local BG_COLS = { { "BG", 28, 150 }, { "MATCHES", 180, 50, "RIGHT" }, { "RATE", 234, 54, "RIGHT" },
+                  { "WINHONOR", 292, 70, "RIGHT" }, { "LOSSHONOR", 366, 70, "RIGHT" }, { "WINRP", 440, 54, "RIGHT" },
+                  { "LOSSRP", 498, 54, "RIGHT" }, { "PERHOUR", 556, 66, "RIGHT" } }
+
+local function setSigil(tex, name, size)
+  local cell = SIGIL_OF[name or ""]
+  if cell and R2F.Deco.On() then
+    setIcon(tex, BGS_TEX, 2, cell, size)
+    tex:Show()
+  else
+    tex:Hide()
+  end
+end
+
+local function refreshBG()
+  local rows = Honor.BGRows()
+  B.none:SetShown(#rows == 0)
+  B.note:SetShown(#rows > 0)
+  for i = 1, BG_ROWS do
+    local r, row = rows[i], B.rows[i]
+    row:SetShown(r ~= nil)
+    if r then
+      row.key = r.key
+      row.sigil:Hide()
+      setSigil(row.sigil, r.name, 20)
+      row.BG:SetText(r.name .. (r.best and " *" or ""))
+      row.MATCHES:SetText(show(r.matches))
+      row.RATE:SetText(show(r.rate, "%"))
+      row.WINHONOR:SetText(show(r.winHonor))
+      row.LOSSHONOR:SetText(show(r.lossHonor))
+      row.WINRP:SetText(show(r.winRp))
+      row.LOSSRP:SetText(show(r.lossRp))
+      row.PERHOUR:SetText(r.enough and show(r.perHour) or "-")
+      for _, col in ipairs(BG_COLS) do
+        R2F.Theme.PaintText(row[col[1]], r.enough and (r.best and "heading" or "body") or "dim")
+      end
+    end
+  end
+  local best = rows[1]
+  if best and best.best then
+    B.honor:SetText(L.HONOR_BEST_HONOR:format(best.name, best.perHour))
+  else
+    B.honor:SetText(L.HONOR_BEST_HONOR_NONE)
+  end
+  local weekly, topRp, topName = Honor.Weekly(), 0, nil
+  for _, r in ipairs(rows) do
+    if r.winRp and r.winRp > topRp then topRp, topName = r.winRp, r.name end
+  end
+  if weekly and weekly.rp > 0 and weekly.rp > topRp then
+    B.rp:SetText(L.HONOR_BEST_RP_WEEKLY:format(weekly.title, weekly.rp))
+  elseif topName then
+    B.rp:SetText(L.HONOR_BEST_RP:format(topName, topRp))
+  else
+    B.rp:SetText(L.HONOR_BEST_RP_NONE)
+  end
+end
+
+local function buildBG(p)
+  local head = text(p, "R2FHeadingSmall", 0, -2, 300)
+  head:SetText(L.HONOR_BG_HEAD)
+  for _, col in ipairs(BG_COLS) do
+    text(p, "R2FDimSmall", col[2], -26, col[3], col[4]):SetText(L["HONOR_COL_" .. col[1]])
+  end
+  for i = 1, BG_ROWS do
+    local row = CreateFrame("Button", nil, p)
+    row:SetSize(W, ROW_H + 2)
+    row:SetPoint("TOPLEFT", p, "TOPLEFT", 0, -46 - (i - 1) * (ROW_H + 4))
+    row.sigil = row:CreateTexture(nil, "ARTWORK")
+    row.sigil:SetPoint("TOPLEFT", row, "TOPLEFT", 0, 0)
+    row.sigil:Hide()
+    for _, col in ipairs(BG_COLS) do
+      row[col[1]] = text(row, "R2FBody", col[2], -2, col[3], col[4])
+    end
+    row:SetScript("OnClick", function(self)
+      M.bg = self.key
+      Tab.ShowPage("matches")
+    end)
+    B.rows[i] = row
+  end
+  B.none = text(p, "R2FDim", 0, -46, W)
+  B.none:SetText(L.HONOR_BG_NONE)
+  B.note = text(p, "R2FDimSmall", 0, -46 - BG_ROWS * (ROW_H + 4) - 4, W)
+  B.note:SetText(L.HONOR_BG_NOTE:format(Honor.MIN_MATCHES))
+  local best = text(p, "R2FHeadingSmall", 0, -224, 300)
+  best:SetText(L.HONOR_BEST_HEAD)
+  B.honor = text(p, "R2FBody", 0, -248, W)
+  B.rp = text(p, "R2FBody", 0, -270, W)
+end
+
+-- ---------------------------------------------------------------------------
+-- Matches
+-- ---------------------------------------------------------------------------
+
+local M_COLS = { { "WHEN", 0, 106 }, { "BG", 112, 130 }, { "RESULT", 246, 44 }, { "HONOR", 294, 62, "RIGHT" },
+                 { "RP", 360, 60, "RIGHT" }, { "TIME", 424, 56, "RIGHT" }, { "KB", 484, 40, "RIGHT" },
+                 { "HK", 528, 40, "RIGHT" }, { "DEATHS", 572, 50, "RIGHT" } }
+
+local function refreshMatches()
+  local log = R2F.Library.cdb.honor.log
+  local shown = {}
+  for _, m in ipairs(log) do
+    local keep = true
+    if M.filter == "won" and not m.won then keep = false end
+    if M.filter == "lost" and m.won then keep = false end
+    if M.bg and tostring(m.bg or m.name or "?") ~= M.bg then keep = false end
+    if keep then shown[#shown + 1] = m end
+  end
+  M.empty:SetShown(#shown == 0)
+  for key, btn in pairs(M.pills) do Tab.SetSegment(btn, key == M.filter) end
+  local name
+  for _, r in ipairs(Honor.BGRows()) do if r.key == M.bg then name = r.name end end
+  M.chip:SetShown(M.bg ~= nil)
+  if M.bg then M.chip:SetText(L.HONOR_FILTER_BG:format(name or M.bg)) end
+  for i = 1, MATCH_ROWS do
+    local m, row = shown[i], M.rows[i]
+    row.WHEN:SetText(m and whenText(m.when) or "")
+    row.BG:SetText(m and (m.name or "-") or "")
+    row.RESULT:SetText(m and (m.won and L.PVP_WON or L.PVP_LOST) or "")
+    if m then R2F.Theme.PaintText(row.RESULT, m.won and "good" or "bad") end
+    row.HONOR:SetText(m and show(m.honor) or "")
+    row.RP:SetText(m and show(m.rp) or "")
+    row.TIME:SetText(m and (m.secs and L.PVP_MINUTES:format(math.floor(m.secs / 60 + 0.5)) or "-") or "")
+    row.KB:SetText(m and show(m.kb) or "")
+    row.HK:SetText(m and show(m.hks) or "")
+    row.DEATHS:SetText(m and show(m.deaths) or "")
+  end
+end
+
+function Tab.SetSegment(btn, on)
+  if R2F.Deco and R2F.Deco.SetSelected then R2F.Deco.SetSelected(btn, on) end
+end
+
+local function buildMatches(p)
+  local head = text(p, "R2FHeadingSmall", 0, -2, 300)
+  head:SetText(L.HONOR_MATCHES_HEAD)
+  M.pills = {}
+  for i, key in ipairs({ "all", "won", "lost" }) do
+    local b = UI.Button(p, "segment", L["HONOR_FILTER_" .. key:upper()])
+    b:SetSize(64, 22)
+    b:SetPoint("TOPLEFT", p, "TOPLEFT", (i - 1) * 68, -24)
+    b:SetScript("OnClick", function()
+      M.filter = key
+      Tab.Refresh()
+    end)
+    M.pills[key] = b
+  end
+  M.chip = UI.Button(p, "secondary", "")
+  M.chip:SetSize(240, 22)
+  M.chip:SetPoint("TOPLEFT", p, "TOPLEFT", 220, -24)
+  M.chip:SetScript("OnClick", function()
+    M.bg = nil
+    Tab.Refresh()
+  end)
+  M.chip:Hide()
+  for _, c in ipairs(M_COLS) do
+    text(p, "R2FDimSmall", c[2], -56, c[3], c[4]):SetText(L["HONOR_COL_" .. c[1]])
+  end
+  for i = 1, MATCH_ROWS do
+    local row = {}
+    for _, c in ipairs(M_COLS) do
+      row[c[1]] = text(p, "R2FBody", c[2], -76 - (i - 1) * ROW_H, c[3], c[4])
+    end
+    M.rows[i] = row
+  end
+  M.empty = text(p, "R2FDim", 0, -76, W)
+  M.empty:SetText(L.HONOR_MATCHES_NONE)
+end
+
+-- ---------------------------------------------------------------------------
+-- Alterac Valley (the old counter)
+-- ---------------------------------------------------------------------------
+
+local AV_LEFT = { "MATCHES", "WINS", "LOSSES", "RATE", "GAINED" }
+local AV_RIGHT = { "WINAVG", "LOSSAVG", "REP", "LEFT", "MATCHESLEFT" }
+local AV_COLS = { { "WHEN", 0, 130 }, { "RESULT", 136, 60 }, { "REP", 200, 90 }, { "TIME", 296, 90 },
+                  { "KB", 390, 80 }, { "HK", 474, 80 }, { "DEATHS", 558, 60 } }
+
+local function refreshAV()
   local s = R2F.AlteracValley.Stats()
   local on = R2F.Gameplay.IsOn("avcount") and true or false
-  if box.SetChecked then box:SetChecked(on) end
-  off:SetShown(not on)
-  values.MATCHES:SetText(show(s.total))
-  values.WINS:SetText(show(s.wins))
-  values.LOSSES:SetText(show(s.losses))
-  values.RATE:SetText(show(s.rate, "%"))
-  values.GAINED:SetText(show(s.gained))
-  values.WINAVG:SetText(show(s.winAvg))
-  values.LOSSAVG:SetText(show(s.lossAvg))
-  values.REP:SetText(show(s.rep))
-  values.LEFT:SetText(show(s.left))
-  values.MATCHESLEFT:SetText(show(s.matchesLeft))
-  empty:SetShown(#s.log == 0)
-  for i = 1, ROWS do
-    local m, row = s.log[i], rows[i]
+  if AVP.box.SetChecked then AVP.box:SetChecked(on) end
+  AVP.off:SetShown(not on)
+  local v = AVP.values
+  v.MATCHES:SetText(show(s.total))
+  v.WINS:SetText(show(s.wins))
+  v.LOSSES:SetText(show(s.losses))
+  v.RATE:SetText(show(s.rate, "%"))
+  v.GAINED:SetText(show(s.gained))
+  v.WINAVG:SetText(show(s.winAvg))
+  v.LOSSAVG:SetText(show(s.lossAvg))
+  v.REP:SetText(show(s.rep))
+  v.LEFT:SetText(show(s.left))
+  v.MATCHESLEFT:SetText(show(s.matchesLeft))
+  AVP.empty:SetShown(#s.log == 0)
+  for i = 1, 10 do
+    local m, row = s.log[i], AVP.rows[i]
     row.WHEN:SetText(m and date and date("%d %b %H:%M", m.when) or "")
     row.RESULT:SetText(m and (m.won and L.PVP_WON or L.PVP_LOST) or "")
     if m then R2F.Theme.PaintText(row.RESULT, m.won and "good" or "bad") end
@@ -60,39 +512,84 @@ function Tab.Refresh()
   end
 end
 
-function Tab.Build(f)
-  if page then return end
-  page = f
-  local head = text(f, "R2FHeading", 12, -10, 300)
+local function buildAV(p)
+  local head = text(p, "R2FHeading", 0, -2, 300)
   head:SetText(L.PVP_HEAD)
-  box = UI.CheckButton(f, L.PVP_COUNT)
-  box:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -34)
-  box:SetScript("OnClick", function()
+  AVP.box = UI.CheckButton(p, L.PVP_COUNT)
+  AVP.box:SetPoint("TOPLEFT", p, "TOPLEFT", 0, -26)
+  AVP.box:SetScript("OnClick", function()
     R2F.Gameplay.SetOn("avcount", not R2F.Gameplay.IsOn("avcount"))
     Tab.Refresh()
   end)
-  off = text(f, "R2FDim", 12, -60, W)
-  off:SetText(L.PVP_OFF)
-
-  for col, keys in ipairs({ LEFT, RIGHT }) do
-    local x = col == 1 and 12 or 332
+  AVP.off = text(p, "R2FDim", 0, -52, W)
+  AVP.off:SetText(L.PVP_OFF)
+  for col, keys in ipairs({ AV_LEFT, AV_RIGHT }) do
+    local x = col == 1 and 0 or 320
     for i, key in ipairs(keys) do
-      local y = -84 - (i - 1) * 22
-      text(f, "R2FBody", x, y, 190):SetText(L["PVP_" .. key])
-      values[key] = text(f, "R2FHeading", x + 194, y, 90, "RIGHT")
+      local y = -76 - (i - 1) * 22
+      text(p, "R2FBody", x, y, 190):SetText(L["PVP_" .. key])
+      AVP.values[key] = text(p, "R2FHeading", x + 194, y, 90, "RIGHT")
     end
   end
+  text(p, "R2FHeadingSmall", 0, -200, 300):SetText(L.PVP_RECENT)
+  for _, c in ipairs(AV_COLS) do
+    text(p, "R2FDimSmall", c[2], -224, c[3]):SetText(L["PVP_COL_" .. c[1]])
+  end
+  for i = 1, 10 do
+    AVP.rows[i] = {}
+    for _, c in ipairs(AV_COLS) do
+      AVP.rows[i][c[1]] = text(p, "R2FBody", c[2], -244 - (i - 1) * 18, c[3])
+    end
+  end
+  AVP.empty = text(p, "R2FDim", 0, -244, W)
+  AVP.empty:SetText(L.PVP_NONE)
+end
 
-  text(f, "R2FHeadingSmall", 12, -208, 300):SetText(L.PVP_RECENT)
-  for _, c in ipairs(COLS) do
-    text(f, "R2FDimSmall", 12 + c[2], -232, c[3]):SetText(L["PVP_COL_" .. c[1]])
+-- ---------------------------------------------------------------------------
+-- The tab
+-- ---------------------------------------------------------------------------
+
+local REFRESH = { standing = refreshStanding, bg = refreshBG, matches = refreshMatches, av = refreshAV }
+
+function Tab.Refresh()
+  if not root then return end
+  REFRESH[current]()
+end
+
+function Tab.ShowPage(key)
+  if not pageFrames[key] then return end
+  current = key
+  for _, k in ipairs(PAGES) do
+    pageFrames[k]:SetShown(k == key)
+    Tab.SetSegment(pageButtons[k], k == key)
   end
-  for i = 1, ROWS do
-    rows[i] = {}
-    for _, c in ipairs(COLS) do
-      rows[i][c[1]] = text(f, "R2FBody", 12 + c[2], -252 - (i - 1) * ROW_H, c[3])
-    end
+  Tab.Refresh()
+end
+
+function Tab.CurrentPage()
+  return current
+end
+
+function Tab.Build(f)
+  if root then return end
+  root = f
+  local x = 0
+  for _, key in ipairs(PAGES) do
+    local b = UI.Button(f, "segment", L[PAGE_LABEL[key]])
+    b:SetSize(key == "bg" and 130 or 116, 24)
+    b:SetPoint("TOPLEFT", f, "TOPLEFT", x, -8)
+    b:SetScript("OnClick", function() Tab.ShowPage(key) end)
+    x = x + (key == "bg" and 134 or 120)
+    pageButtons[key] = b
+    local p = CreateFrame("Frame", nil, f)
+    p:SetSize(W, 430)
+    p:SetPoint("TOPLEFT", f, "TOPLEFT", 0, TOP - 4)
+    p:Hide()
+    pageFrames[key] = p
   end
-  empty = text(f, "R2FDim", 12, -252, W)
-  empty:SetText(L.PVP_NONE)
+  buildStanding(pageFrames.standing)
+  buildBG(pageFrames.bg)
+  buildMatches(pageFrames.matches)
+  buildAV(pageFrames.av)
+  Tab.ShowPage("standing")
 end

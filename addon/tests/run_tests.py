@@ -2513,7 +2513,7 @@ def test_alterac_valley():
     match(1, 500)
     row = [lua.eval("R2FCharDB.av.log[1]." + k) for k in ("won", "rep", "kills", "hks", "deaths")]
     check(row == [True, 500, 3, 17, 4] and lua.eval("#R2FCharDB.av.log") == 3, "av: the match is listed: %s" % row)
-    lua.execute("R2F.MainWindow.Show('pvp')")
+    lua.execute("R2F.MainWindow.Show('pvp') R2F.PvPTab.ShowPage('av')")
     check(lua.eval("R2F.MainWindow.Title()") == "Road to Forever: PvP", "av: the PvP tab opens")
     find_frames(lua, "f.__kind == 'FontString' and f.__text == R2F.L.PVP_WON", "WONS")
     check(lua.eval("#WONS") >= 2, "av: the tab lists the won matches")
@@ -2525,6 +2525,90 @@ def test_alterac_valley():
 def test_gameplay():
     """ADDON_PLAN 17 step 1: Gameplay tab with repair, sell grey, block duels, error filter, XP bar text."""
     lua, T = gameplay_runtime()
+def test_honor_tracker():
+    """The honor and rank tracker: each match's honor (by cause) and rank points, from the events the game sends."""
+    lua, T = gameplay_runtime()
+    lua.execute("""MAP, KIND, HONOR, EARNED, SIDE = 0, 'none', 9996, 970, 'Alliance'
+      UnitFactionGroup = function() return SIDE end
+      GetInstanceInfo = function() return MAP == 0 and 'Eastern Kingdoms' or 'Darkspear Islands', KIND, 0, '', 0, 0, false, MAP end
+      C_CurrencyInfo = { GetCurrencyInfo = function(id) assert(id == 1792) return { quantity = HONOR, maxQuantity = 25000 } end }
+      C_MajorFactions = {
+        GetMajorFactionProgressionInfo = function(id) assert(id == 2800)
+          return { renownLevel = 4, renownReputationEarned = EARNED, renownLevelThreshold = 1350, maxLevel = 14,
+                   currentWeekProgressiveMaxLevel = 12, previousWeekProgressiveMaxLevel = 11, weekNumber = 7 } end,
+        GetTotalReputationForRenownLevel = function(id, rank)
+          return ({ 750, 1650, 2700, 3900, 5250, 6750, 8400, 10200, 12150, 14250, 16600, 19100, 21750, 24750 })[rank] end }
+      C_DateAndTime = { GetSecondsUntilWeeklyReset = function() return 100000 end }
+      C_PvP, GetBattlefieldWinner = nil, nil
+      function gain(n, source) HONOR = HONOR + n TEST.fire('CURRENCY_DISPLAY_UPDATE', 1792, HONOR, n, source, 18) end
+      function rank(n) EARNED = EARNED + n TEST.fire('UPDATE_FACTION') end
+      function enter() MAP, KIND = 1234, 'pvp' TEST.fire('PLAYER_ENTERING_WORLD') end
+      function leave() MAP, KIND = 0, 'none' TEST.fire('PLAYER_ENTERING_WORLD') end""")
+    check(lua.eval("R2FDB.gameplay.pvpcount") is False, "honor: ships off")
+    lua.execute("R2F.Gameplay.SetOn('pvpcount', true)")
+
+    # A loss, as the game sent it in Darkspear Islands: kills +1, a flag +28, then the end bonus +55 and 25 rank points.
+    lua.execute("enter() gain(1, 6) gain(28, 49) TEST.fire('PVP_MATCH_COMPLETE', 0, 982) gain(55, 49) rank(25) leave()")
+    row = lambda k: lua.eval("R2FCharDB.honor.log[1]." + k)
+    check(row("won") is False and row("honor") == 84 and row("kill") == 1 and row("obj") == 28 and row("bonus") == 55,
+          "honor: a loss is booked with its honor by cause")
+    check(row("rp") == 25 and row("secs") == 982 and row("name") == "Darkspear Islands" and row("bg") == 1234,
+          "honor: rank points, the match length from the event and the battleground")
+    check(lua.eval("R2FCharDB.honor.week.honor") == 84 and lua.eval("R2FCharDB.honor.week.rp") == 25
+          and lua.eval("R2FCharDB.honor.today.honor") == 84, "honor: the week and the day add up")
+    check(lua.eval("R2FCharDB.honor.perBG['1234'].losses") == 1 and lua.eval("R2FCharDB.honor.perBG['1234'].lossRp") == 25,
+          "honor: the battleground's totals")
+    check(lua.eval("R2FCharDB.honor.changes[1].kind") == "match" and lua.eval("R2FCharDB.honor.changes[1].extra.rp") == 25,
+          "honor: the match is the newest line of the changes list")
+    check(lua.eval("R2FCharDB.honor.current") is None, "honor: nothing is left open after leaving")
+    check(lua.eval("R2F.Honor.BGRows()[1].enough") is False and lua.eval("R2F.Honor.BGRows()[1].perHour") is None
+          and lua.eval("R2F.Honor.BGRows()[1].lossHonor") == 84, "honor: no honor per hour before three matches")
+
+    # A win; Horde would be 0, so the Alliance win is 1.
+    lua.execute("enter() gain(2, 6) gain(30, 49) TEST.fire('PVP_MATCH_COMPLETE', 1, 600) gain(120, 49) rank(100) leave()")
+    check(row("won") is True and row("honor") == 152 and row("rp") == 100 and row("secs") == 600, "honor: a win")
+    lua.execute("SIDE = 'Horde' enter() TEST.fire('PVP_MATCH_COMPLETE', 1, 500) leave() SIDE = 'Alliance'")
+    check(row("won") is False, "honor: the same winner is a loss for the other side")
+
+    # Leaving before the end counts no match, but the honor is still honor.
+    before = lua.eval("#R2FCharDB.honor.log")
+    lua.execute("enter() gain(5, 6) leave()")
+    check(lua.eval("#R2FCharDB.honor.log") == before and lua.eval("R2FCharDB.honor.earned") == 84 + 152 + 5,
+          "honor: leaving early books no match, the honor still counts")
+
+    # Outside a match: a world kill, and a weekly turn-in (honor and rank points credited to the quest).
+    lua.execute("gain(1, 6)")
+    check(lua.eval("R2FCharDB.honor.src.worldHonor") == 1, "honor: a kill in the world")
+    lua.execute("""C_QuestLog = { GetTitleForQuestID = function() return 'Field of Honor: Week 5' end }
+      TEST.fire('QUEST_TURNED_IN', 96916) gain(300, 49) rank(750)""")
+    check(lua.eval("R2FCharDB.honor.src.questHonor") == 300 and lua.eval("R2FCharDB.honor.src.questRp") == 750
+          and lua.eval("R2FCharDB.honor.changes[1].cause") == "Field of Honor: Week 5", "honor: a weekly turn-in")
+
+    # The summary: points, the cap, room, and averages only once there are enough matches.
+    s = lambda k: lua.eval("R2F.Honor.Summary()." + k)
+    check(s("rank") == 4 and s("points") == 3900 + 970 + 25 + 100 + 750 and s("capRank") == 12 and s("capPoints") == 19100,
+          "honor: summary has the rank, the points and the weekly cap in points")
+    check(s("room") == 19100 - s("points") and s("atCap") is False, "honor: room under the weekly cap")
+    lua.execute("enter() gain(40, 49) TEST.fire('PVP_MATCH_COMPLETE', 1, 900) gain(100, 49) rank(100) leave()")
+    row1 = lambda k: lua.eval("R2F.Honor.BGRows()[1]." + k)
+    check(row1("enough") is True and row1("perHour") is not None and row1("best") is True and row1("winHonor") is not None,
+          "honor: averages and honor per hour from three matches")
+
+    # The weekly cap, and the line saying what to do.
+    lua.execute("EARNED = 1350 + 1000 TEST.fire('UPDATE_FACTION')")
+    check(isinstance(lua.eval("R2F.Honor.Next()"), str) and lua.eval("R2F.Honor.Next()") != "", "honor: there is always a next line")
+
+    # The PvP tab and the commands.
+    lua.execute('SlashCmdList.R2F("honor")')
+    check(any("Rank 4" in c for c in chat_lines(lua)), "honor: /r2f honor prints a summary")
+    lua.execute('SlashCmdList.R2F("honor reset")')
+    check(lua.eval("#R2FCharDB.honor.log") == 0 and lua.eval("R2FCharDB.honor.earned") == 0, "honor: /r2f honor reset")
+
+    # A profile that had the Alterac Valley counter on gets the tracker on once.
+    lua2, _ = gameplay_runtime(preset="{ gameplay = { avcount = true } }")
+    check(lua2.eval("R2FDB.gameplay.pvpcount") is True, "honor: the old counter's setting carries over")
+
+
     G = "R2FDB.gameplay."
     # --- Defaults and the tab ---------------------------------------------------------------------
     check(all(lua.eval(G + k) is False for k in ("repair", "sellgray", "duels", "errorfilter", "xpbar")),
@@ -8773,6 +8857,7 @@ def main():
     test_combat_banner()
     test_setup()
     test_general()
+    test_honor_tracker()
     test_action_bars()
     test_gameplay_quests()
     test_copychat()

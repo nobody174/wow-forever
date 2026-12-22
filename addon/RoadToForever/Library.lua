@@ -121,6 +121,27 @@ local function seedHud(db)
   db.banner = { shown = false, lock = true }
 end
 
+-- The honor tracker's saved data (Honor.lua), per character: every field present and the right type.
+local function honorDefaults(cdb)
+  if type(cdb.honor) ~= "table" then cdb.honor = {} end
+  local h = cdb.honor
+  if type(h.earned) ~= "number" then h.earned = 0 end
+  if type(h.week) ~= "table" then h.week = { id = 0, honor = 0, rp = 0 } end
+  if type(h.today) ~= "table" then h.today = { day = "", honor = 0, rp = 0 } end
+  if type(h.src) ~= "table" then h.src = {} end
+  for _, key in ipairs({ "matchHonor", "worldHonor", "questHonor", "otherHonor", "matchRp", "questRp", "otherRp" }) do
+    if type(h.src[key]) ~= "number" then h.src[key] = 0 end
+  end
+  for _, key in ipairs({ "perBG", "log", "changes", "last" }) do
+    if type(h[key]) ~= "table" then h[key] = {} end
+  end
+  if type(h.current) ~= "table" then h.current = nil end
+end
+
+function Library.InitHonor()
+  honorDefaults(Library.cdb)
+end
+
 function Library.Init()
   local fresh = type(_G.R2FDB) ~= "table"
   local db = _G.R2FDB
@@ -176,6 +197,8 @@ function Library.Init()
   for _, key in ipairs({ "corpsearrow", "tomtomshim" }) do
     if type(db.gameplay[key]) ~= "boolean" then db.gameplay[key] = false end
   end
+  -- The honor tracker replaces the Alterac Valley counter's box on the PvP tab: whoever had that on gets this on once.
+  if type(db.gameplay.pvpcount) ~= "boolean" then db.gameplay.pvpcount = db.gameplay.avcount == true end
   -- The 3D arrow (Nav.lua) starts ON; switching it off gives the flat dart.
   if db.gameplay.arrow3d == nil then db.gameplay.arrow3d = true end
   -- Where the floating combat text starts (GameplayExtras.lua): offset from the screen centre, UIParent units.
@@ -388,6 +411,7 @@ function Library.Init()
   end
   if type(cdb.av.log) ~= "table" then cdb.av.log = {} end
   if type(cdb.av.current) ~= "table" then cdb.av.current = nil end
+  honorDefaults(cdb)
   if type(cdb.training) ~= "table" then cdb.training = {} end
   if type(cdb.training.spells) ~= "table" then cdb.training.spells = {} end
   -- Spells the player hid on the Training tab ("name|rank" -> true): out of the page, Home and the minimap alike.

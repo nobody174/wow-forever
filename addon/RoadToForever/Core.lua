@@ -202,6 +202,8 @@ local function printHelp()
 end
 
 local COMMANDS = {
+  honor = function() R2F.Honor.Print() end,
+  ["honor reset"] = function() R2F.Honor.Reset() end,
   av = function() R2F.AlteracValley.Print() end,
   ["av reset"] = function() R2F.AlteracValley.Reset() end,
   [""] = function() R2F.MainWindow.Toggle() end,

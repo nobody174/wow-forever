@@ -68,6 +68,7 @@ BiZMe.lua
 TrainingData.lua
 Training.lua
 AlteracValley.lua
+Honor.lua
 Theme.lua
 UI\Widgets.lua
 UI\ImportFrame.lua

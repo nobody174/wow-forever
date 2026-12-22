@@ -2,6 +2,12 @@
   "discord": "https://discord.gg/Yh2sTMZksq",
   "news": [
     {
+      "date": "2026-12-22",
+      "title": "The PvP tab counts honor",
+      "text": "The addon's PvP tab now tracks honor and rank points: your rank and weekly cap, what each battleground gives, and the last matches. The Alterac Valley counter is still there on its own page.",
+      "link": "addons.html"
+    },
+    {
       "date": "2026-12-19",
       "title": "A shorter top bar",
       "text": "The top bar now has four menus: Classes, Tools, Addons and More (the site name takes you home). Talents, Professions, Auction House and Macros moved into Tools, and every class still has its own Builds button in the Classes menu. The home page shows the latest news right under the picture.",

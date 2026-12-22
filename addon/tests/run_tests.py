@@ -2598,6 +2598,18 @@ def test_honor_tracker():
     # The PvP tab and the commands.
     lua.execute('SlashCmdList.R2F("honor")')
     check(any("Rank 4" in c for c in chat_lines(lua)), "honor: /r2f honor prints a summary")
+    # /r2f honor fix <n>: takes rank points off the counters and the "something else" line, keeps the matches.
+    lua.execute("""local d = R2FCharDB.honor
+      d.today.rp, d.week.rp, d.src.otherRp = 1425, 1425, 1350
+      table.insert(d.changes, 1, { when = 1, kind = "rp", amount = 1350, cause = "other" })""")
+    matches = lua.eval("#R2FCharDB.honor.log")
+    lua.execute('SlashCmdList.R2F("honor fix 600")')
+    check(lua.eval("R2FCharDB.honor.today.rp") == 825 and lua.eval("R2FCharDB.honor.week.rp") == 825,
+          "honor: fix takes the points off today and this week")
+    check(lua.eval("R2FCharDB.honor.changes[1].amount") == 750, "honor: fix corrects the something-else line")
+    check(lua.eval("#R2FCharDB.honor.log") == matches, "honor: fix keeps the matches")
+    lua.execute('SlashCmdList.R2F("honor fix")')
+    check(any("honor fix and a number" in c for c in chat_lines(lua)), "honor: fix without a number says how to use it")
     lua.execute('SlashCmdList.R2F("honor reset")')
     check(lua.eval("#R2FCharDB.honor.log") == 0 and lua.eval("R2FCharDB.honor.earned") == 0, "honor: /r2f honor reset")
 

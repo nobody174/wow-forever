@@ -8,8 +8,9 @@ user-facing release notes.
 Entries from before 2026-11-01 (site entries and the detailed addon version log 0.1.0 - 0.80.1) are in
 `docs/history/changelog-2026-10.md`.
 
-## 2026-12-22 (Honor and rank tracker, addon 0.100.0 to 0.100.4)
+## 2026-12-22 (Honor and rank tracker, addon 0.100.0 to 0.100.5)
 
+- Addon 0.100.5: `/r2f honor fix <points>` corrects counters that booked rank points twice, keeping the matches.
 - Addon 0.100.4: rank-up no longer double counts rank points; quest rewards credited to the quest; number and layout polish.
 - Addon 0.100.3: Standing page redrawn (rank as headline, rank-up in the Next box, bigger numbers, clearer digits), Battlegrounds and Alterac Valley tidied.
 - Addon 0.100.2: scoreboard reading (killing blows, deaths), the current rank in words, a rank 14 estimate from matches that paid, early-left matches listed, quest rewards in a battleground kept apart, the off/on gap not booked, Alterac counter switched off on migration.

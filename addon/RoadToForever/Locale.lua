@@ -404,6 +404,10 @@ R2F.L = {
   HONOR_LINE_HONOR = "Honor %d of %d. Today +%d, this week +%d.",
   HONOR_OFF = "The tracker is off: tick Tweaks > Alerts > Honor and rank tracker.",
   HONOR_RESET = "Honor and rank tracker set to zero.",
+  HONOR_FIX_USAGE = "Type /r2f honor fix and a number, for example /r2f honor fix 600: "
+    .. "that many rank points come off today and this week.",
+  HONOR_FIX_DONE = "%d rank points taken off today, this week and the newest \"something else\" line. "
+    .. "Your matches are kept.",
   HONOR_NEXT_MATCH = "In %s: the match is counted when you leave after it ends.",
   HONOR_NEXT_CAP = "You are at this week's cap (%d points). More rank points will not count until it rises. Battlegrounds still give honor.",
   HONOR_NEXT_TURNIN = "Turn in %s (it is done): +%d rank points, +%d honor.",

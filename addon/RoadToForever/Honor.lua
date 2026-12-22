@@ -615,6 +615,24 @@ function H.Reset()
   R2F.Print(L.HONOR_RESET)
 end
 
+-- Takes rank points that were booked twice off today, this week and the newest "something else" line, and keeps the matches.
+function H.Fix(points)
+  points = num(points)
+  if not points or points <= 0 then R2F.Print(L.HONOR_FIX_USAGE) return end
+  local d = db()
+  d.today.rp, d.week.rp = math.max(0, d.today.rp - points), math.max(0, d.week.rp - points)
+  d.src.otherRp = math.max(0, d.src.otherRp - points)
+  for i, ch in ipairs(d.changes) do
+    if ch.kind == "rp" and ch.cause == "other" then
+      ch.amount = ch.amount - points
+      if ch.amount <= 0 then table.remove(d.changes, i) end
+      break
+    end
+  end
+  redraw()
+  R2F.Print(L.HONOR_FIX_DONE:format(points))
+end
+
 R2F.Gameplay.Register({
   key = "pvpcount", group = "auto", title = "HONOR_TITLE", tip = "HONOR_TIP",
   events = {

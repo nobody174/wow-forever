@@ -1,5 +1,8 @@
 # Road to Forever changelog
 
+## 0.100.5 (2026-12-22)
+- New command `/r2f honor fix <points>`: takes rank points that were booked twice off today, this week and the newest "something else" line, and keeps your matches (for the +1,350 that 0.100.3 booked, `/r2f honor fix 600`).
+
 ## 0.100.4 (2026-12-22)
 - PvP tab: passing a rank no longer books too many rank points (the game reports the new rank a moment before the points into it, so the total read too high; it is now read half a second later). A quest reward that arrives just before the turn-in is credited to the quest. Big numbers have thousands separators; a single-line Next text sits in the middle of its box; the rank 14 estimate note fits on one line. Counters that went wrong before this: `/r2f honor reset`.
 

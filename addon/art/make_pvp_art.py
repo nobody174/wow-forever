@@ -39,7 +39,7 @@ RANKS = [
     ("rank-14", "rank-14-v3.jpeg", 0),
 ]
 # battleground plaques: 2x2 grid in bg-sigils.jpeg (row, column), and the redone Alterac on its own
-BGS = [("bg-alterac", "bg-alterac-v3.jpeg", None), ("bg-warsong", "bg-sigils.jpeg", (0, 1)),
+BGS = [("bg-alterac", "bg-alterac-v4.jpeg", None), ("bg-warsong", "bg-sigils.jpeg", (0, 1)),
        ("bg-arathi", "bg-sigils.jpeg", (1, 0)), ("bg-darkspear", "bg-sigils.jpeg", (1, 1))]
 BG_ORDER = ["bg-alterac", "bg-warsong", "bg-arathi", "bg-darkspear"]
 
